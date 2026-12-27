@@ -51,7 +51,7 @@
   /* ═══════════════ i18n (4 learner UI languages) ═══════════════ */
   var I18N = {
     en: {
-      wpText: 'japanese.malpop.com · v1.3',
+      wpText: 'jp.malpop.com · v1.3',
       langAria: 'Learner language',
       streakOne: '🔥 Day 1 streak', streakMany: '🔥 {n}-day streak',
       heroTitle: 'Speak real Japanese,<br>one pop at a time.',
@@ -151,7 +151,7 @@
       gsMore: '+{n} more in this tab — open a result or try a narrower search',
     },
     ko: {
-      wpText: 'japanese.malpop.com · v1.3',
+      wpText: 'jp.malpop.com · v1.3',
       langAria: '학습 언어',
       streakOne: '🔥 1일 연속', streakMany: '🔥 {n}일 연속',
       heroTitle: '진짜 일본어를,<br>한 음씩.',
@@ -251,7 +251,7 @@
       gsMore: '이 탭에 {n}개 더 있어요 — 결과를 열거나 검색어를 좁혀 보세요',
     },
     es: {
-      wpText: 'japanese.malpop.com · v1.3',
+      wpText: 'jp.malpop.com · v1.3',
       langAria: 'Idioma de estudio',
       streakOne: '🔥 Racha de 1 día', streakMany: '🔥 Racha de {n} días',
       heroTitle: 'Habla japonés de verdad,<br>pop a pop.',
@@ -351,7 +351,7 @@
       gsMore: '+{n} más en esta pestaña — abre un resultado o busca de nuevo',
     },
     zh: {
-      wpText: 'japanese.malpop.com · v1.3',
+      wpText: 'jp.malpop.com · v1.3',
       langAria: '學習語言',
       streakOne: '🔥 連續 1 天', streakMany: '🔥 連續 {n} 天',
       heroTitle: '開口說真正的日語，<br>一次一個音。',

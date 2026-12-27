@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://japanese.malpop.com/sitemap.xml
+Sitemap: https://jp.malpop.com/sitemap.xml
