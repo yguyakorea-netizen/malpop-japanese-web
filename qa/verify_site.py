@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MalPop Japanese v1.1 — self-contained QA & visual preview.
+"""MalPop Japanese v1.2 — self-contained QA & visual preview.
 
 Runs headless Chromium (Playwright) against a local HTTP server on the repo folder.
 
@@ -26,7 +26,7 @@ import argparse, functools, http.server, json, os, re, socketserver, sys, thread
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUTDIR = os.path.join(HERE, 'out')
-PREVIEW = '/workspace/downloads/malpop-japanese-v1-1-preview-2026-12-28.png'
+PREVIEW = '/workspace/downloads/malpop-japanese-v1-2-preview-2026-12-28.png'
 
 results = []
 def check(name, ok, detail=''):
@@ -130,8 +130,59 @@ def main():
                          sample: ait.filter(x => x.tier === 'sample').length,
                          pro: ait.filter(x => x.tier === 'pro').length,
                          langsOk: ait.every(x => ['en','ko','es','zh'].every(l => x.meaning[l] && x.note[l] && x.scene[l])) },
+                voc: (function () {
+                    const v = window.MALPOP_JP_VOCAB || { categories: [], items: [] };
+                    const cats = v.categories || [], items = v.items || [];
+                    return {
+                        total: items.length, sample: items.filter(x => x.tier === 'sample').length,
+                        pro: items.filter(x => x.tier === 'pro').length, cats: cats.length,
+                        perCat: cats.map(c => items.filter(x => x.cat === c.id).length),
+                        samplePerCat: cats.map(c => items.filter(x => x.cat === c.id && x.tier === 'sample').length),
+                        idsUnique: new Set(items.map(x => x.id)).size === items.length,
+                        jpUnique: new Set(items.map(x => x.jp)).size === items.length,
+                        exUnique: new Set(items.map(x => x.ex.jp)).size === items.length,
+                        langsOk: items.every(x => x.jp && x.kana && x.romaji && x.ex && x.ex.jp && x.ex.kana && x.ex.romaji
+                            && ['en','ko','es','zh'].every(l => x.t && x.t[l] && x.ex.t && x.ex.t[l])),
+                        catLangsOk: cats.every(c => ['en','ko','es','zh'].every(l => c.name[l] && c.desc[l])),
+                        packs: Array.isArray(window.MALPOP_JP_VOCAB_PACKS)
+                    };
+                })(),
+                vb: (function () {
+                    const v = window.MALPOP_JP_VIBE || { categories: [], items: [] };
+                    const cats = v.categories || [], items = v.items || [];
+                    return {
+                        total: items.length, sample: items.filter(x => x.tier === 'sample').length,
+                        pro: items.filter(x => x.tier === 'pro').length, cats: cats.length,
+                        perCat: cats.map(c => items.filter(x => x.cat === c.id).length),
+                        samplePerCat: cats.map(c => items.filter(x => x.cat === c.id && x.tier === 'sample').length),
+                        levels: items.filter(x => (x.levels || []).length === 3).length,
+                        levelsUnique: new Set(items.flatMap(x => (x.levels || []).map(l => l.jp))).size,
+                        langsOk: items.every(x => (x.levels || []).length === 3 && ['en','ko','es','zh'].every(l => x.scene[l])
+                            && x.levels.every(lv => lv.jp && lv.kana && lv.romaji
+                                && ['en','ko','es','zh'].every(l => lv.t[l] && lv.note[l]))),
+                        idsOk: items.map(x => x.id).join(',') === Array.from({length: 50}, (_, i) => 'vb-' + String(i + 1).padStart(3, '0')).join(','),
+                        packs: Array.isArray(window.MALPOP_JP_VIBE_PACKS)
+                    };
+                })(),
+                rz: (function () {
+                    const v = window.MALPOP_JP_RIZZ || { groups: [], items: [] };
+                    const gs = v.groups || [], items = v.items || [];
+                    return {
+                        total: items.length, sample: items.filter(x => x.tier === 'sample').length,
+                        pro: items.filter(x => x.tier === 'pro').length,
+                        groups: gs.map(g => g.id), perGroup: gs.map(g => items.filter(x => x.group === g.id).length),
+                        samplePerGroup: gs.map(g => items.filter(x => x.group === g.id && x.tier === 'sample').length),
+                        langsOk: items.every(x => x.jp && x.kana && x.romaji && ['en','ko','es','zh'].every(l => x.t[l] && x.tip[l])),
+                        groupsLangsOk: gs.every(g => ['en','ko','es','zh'].every(l => g.name[l] && g.desc[l])),
+                        idsOk: items.map(x => x.id).join(',') === Array.from({length: 30}, (_, i) => 'rz-' + String(i + 1).padStart(2, '0')).join(','),
+                        packs: Array.isArray(window.MALPOP_JP_RIZZ_PACKS)
+                    };
+                })(),
                 arrays: { survPacks: Array.isArray(window.MALPOP_JP_SURVIVAL_PACKS),
-                          patPacks: Array.isArray(window.MALPOP_JP_PATTERNS_PACKS) }
+                          patPacks: Array.isArray(window.MALPOP_JP_PATTERNS_PACKS),
+                          vocPacks: Array.isArray(window.MALPOP_JP_VOCAB_PACKS),
+                          vbPacks: Array.isArray(window.MALPOP_JP_VIBE_PACKS),
+                          rzPacks: Array.isArray(window.MALPOP_JP_RIZZ_PACKS) }
             };
         }''')
         check('Kana data 46 hiragana + 46 katakana', data['kana']['hira'] == 46 and data['kana']['kata'] == 46, data['kana'])
@@ -156,8 +207,25 @@ def main():
               and data['dial']['regions'] == ['osaka','kyoto','hakata','hokkaido'], data['dial'])
         check('Dialect 4-language scene + meaning + vibe note on every item', data['dial']['langsOk'])
         check('Anime vs Real 60 · 12 SAMPLE / 48 PRO · 4-language', data['anime']['total'] == 60 and data['anime']['sample'] == 12 and data['anime']['pro'] == 48 and data['anime']['langsOk'], data['anime'])
-        check('Modular pack arrays ready (MALPOP_JP_SURVIVAL_PACKS · MALPOP_JP_PATTERNS_PACKS)',
-              data['arrays']['survPacks'] and data['arrays']['patPacks'], data['arrays'])
+        check('Modular pack arrays ready (MALPOP_JP_SURVIVAL_PACKS · MALPOP_JP_PATTERNS_PACKS · VOCAB_PACKS · VIBE_PACKS · RIZZ_PACKS)',
+              all(data['arrays'].values()), data['arrays'])
+        check('Vocab 500 · 10 categories × 50 · 50 SAMPLE (first 5 per category) / 450 PRO',
+              data['voc']['total'] == 500 and data['voc']['cats'] == 10 and data['voc']['perCat'] == [50]*10
+              and data['voc']['sample'] == 50 and data['voc']['pro'] == 450 and data['voc']['samplePerCat'] == [5]*10,
+              (data['voc']['total'], data['voc']['cats'], data['voc']['sample'], data['voc']['pro']))
+        check('Vocab fields: unique ids/jp/examples · 4-language word + example + kana/romaji on every item · category names/desc 4-language',
+              data['voc']['idsUnique'] and data['voc']['jpUnique'] and data['voc']['exUnique'] and data['voc']['langsOk'] and data['voc']['catLangsOk'] and data['voc']['packs'])
+        check('Vibe 50 trios (10 categories × 5) · 10 SAMPLE (first per category) / 40 PRO · 150 unique levels · 4-language scene + meaning + nuance note',
+              data['vb']['total'] == 50 and data['vb']['cats'] == 10 and data['vb']['perCat'] == [5]*10
+              and data['vb']['sample'] == 10 and data['vb']['pro'] == 40 and data['vb']['samplePerCat'] == [1]*10
+              and data['vb']['levels'] == 50 and data['vb']['levelsUnique'] == 150 and data['vb']['langsOk']
+              and data['vb']['idsOk'] and data['vb']['packs'],
+              (data['vb']['total'], data['vb']['sample'], data['vb']['levelsUnique']))
+        check('Rizz 30 lines · cute/smooth/drama × 10 · 2 SAMPLE per group (6) / 24 PRO · 4-language + usage tip · modular pack array',
+              data['rz']['total'] == 30 and data['rz']['groups'] == ['cute','smooth','drama'] and data['rz']['perGroup'] == [10,10,10]
+              and data['rz']['sample'] == 6 and data['rz']['pro'] == 24 and data['rz']['samplePerGroup'] == [2,2,2]
+              and data['rz']['langsOk'] and data['rz']['groupsLangsOk'] and data['rz']['idsOk'] and data['rz']['packs'],
+              (data['rz']['total'], data['rz']['sample'], data['rz']['groups']))
 
         # ───────── 2. Head SEO + live label + hero counts ─────────
         seo = page.evaluate('''() => {
@@ -183,17 +251,21 @@ def main():
               and seo['ogImage'] == 'https://japanese.malpop.com/assets/og-card.png'
               and seo['ogW'] == '1200' and seo['ogH'] == '630', (seo['ogType'], seo['ogImage'], seo['ogW'], seo['ogH']))
         check('Twitter Card tags complete (summary_large_image)', seo['twCard'] == 'summary_large_image' and seo['twImage'] == seo['ogImage'] and bool(seo['twTitle']) and bool(seo['twDesc']))
-        check('Top-right live label is clean ("japanese.malpop.com · v1.1")', seo['banner'].strip() == 'japanese.malpop.com · v1.1' and not seo['bodyHasOldBanner'], seo['banner'])
-        check('Hero subtitle counts match real data (92/240/180/100/60)',
-              seo['heroSub'].strip() == '92 kana · 240 survival · 180 patterns · 100 dialects · 60 anime vs real', seo['heroSub'])
-        check('Meta description mentions 240 / 180 / 100 / 60', all(s in seo['desc'] for s in ['240', '180', '100', '60', 'Hokkaido']))
+        check('Top-right live label is clean ("japanese.malpop.com · v1.2")', seo['banner'].strip() == 'japanese.malpop.com · v1.2' and not seo['bodyHasOldBanner'], seo['banner'])
+        check('Hero subtitle counts match real data (92/500/50/30/240/180/100/60)',
+              seo['heroSub'].strip() == '92 kana · 500 vocab · 50 vibe · 30 rizz · 240 survival · 180 patterns · 100 dialects · 60 anime vs real', seo['heroSub'])
+        check('Meta description mentions 500 / 50 / 30 / 240 / 180 / 100 / 60', all(s in seo['desc'] for s in ['500', '50', '30', '240', '180', '100', '60', 'Hokkaido']))
         # og-card asset actually exists on the server
         r = page.request.get(f'http://127.0.0.1:{port}/assets/og-card.png')
         check('OG card image served (200, image/png)', r.status == 200 and 'image/png' in (r.headers.get('content-type') or ''), r.status)
         tabs_txt = page.locator('.mode-tab').all_inner_texts()
-        check('Nav tabs show live counts: Survival (240) · Dialects (100) · Anime vs Real (60) · Patterns (180)',
-              len(tabs_txt) == 6 and any('240' in x for x in tabs_txt) and any('100' in x for x in tabs_txt)
-              and any('60' in x for x in tabs_txt) and any('180' in x for x in tabs_txt), tabs_txt)
+        check('Nav tabs show live counts (8 tabs): Vocab (500) · Vibe (50) · Patterns (180) · Survival (240) · Dialects (100) · Anime vs Real (60)',
+              len(tabs_txt) == 8 and any('500' in x for x in tabs_txt) and any('50' in x for x in tabs_txt) and any('180' in x for x in tabs_txt)
+              and any('240' in x for x in tabs_txt) and any('100' in x for x in tabs_txt) and any('60' in x for x in tabs_txt), tabs_txt)
+        check('Daily 3-Min Quest bar rendered under hero with 3 steps (Listen 3 times · Save 1 bookmark · Finish 1 quiz)',
+              page.locator('#questBar .quest-step').count() == 3
+              and all(s in page.locator('#questBar').inner_text() for s in ['Daily 3-Min Quest', 'Listen 3 times', 'Save 1 bookmark', 'Finish 1 quiz']),
+              page.locator('#questBar').inner_text().replace('\n', ' | ')[:120])
 
         # ───────── 3. DOM counts: Kana tab ─────────
         tiles = page.locator('.kana-tile').count()
@@ -217,7 +289,7 @@ def main():
                 return { sw: d.scrollWidth, iw: window.innerWidth, body: document.body.scrollWidth };
             }''')
 
-        TABS = ['kana', 'patterns', 'survival', 'dialects', 'anime', 'quiz']
+        TABS = ['kana', 'vocab', 'vibe', 'patterns', 'survival', 'dialects', 'anime', 'quiz']
         def tabs_cycle(pg):
             out = {}
             for tab in TABS:
@@ -242,8 +314,8 @@ def main():
               page.locator('.pat-card').first.locator('.pat-ex').count() == 2
               and page.locator('.pat-card').first.locator('.pat-ex .pat-ex-jp').count() == 2)
         pc0 = page.locator('.pat-card').first.inner_text()
-        check('Pattern card shows formula + romaji + SLOT + meaning + NOTE + examples + Listen / Slow',
-              all(s in pc0 for s in ['〜は〜です', 'wa ~ desu', 'SLOT', 'NOTE', 'EXAMPLES', 'Listen 1.0x', 'Slow 0.8x', '学生', 'watashi wa gakusei desu']), pc0[:140].replace('\n', ' | '))
+        check('Pattern card shows formula + romaji + SLOT + meaning + NOTE + examples + Listen / Slow / 🔁 3x',
+              all(s in pc0 for s in ['〜は〜です', 'wa ~ desu', 'SLOT', 'NOTE', 'EXAMPLES', 'Listen 1.0x', 'Slow 0.8x', '🔁 3x', '学生', 'watashi wa gakusei desu']), pc0[:140].replace('\n', ' | '))
         check('Pattern card shows SAMPLE / PRO badge', page.locator('.pat-card .sample-badge, .pat-card .pro-badge').count() == 10)
         # expand all 180
         for _ in range(24):
@@ -259,10 +331,16 @@ def main():
         pat_locked = page.locator('.pat-card.is-locked').count()
         check('Non-Pro: 156 PRO pattern cards gated (blur + lock row)', pat_locked == 156 and page.locator('.pat-card .lock-row').count() == 156, pat_locked)
         ex_acts = page.locator('.pat-card').first.locator('.pat-ex .act').count()
-        check('Each pattern card has 2 examples × (Listen 1.0x + Slow 0.8x) = 4 TTS buttons', ex_acts == 4, ex_acts)
+        check('Each pattern card has 2 examples × (Listen 1.0x + Slow 0.8x + 🔁 3x) = 6 TTS buttons', ex_acts == 6, ex_acts)
         page.locator('.pat-card .pat-ex .act').nth(0).click(); page.wait_for_timeout(60)
         page.locator('.pat-card .pat-ex .act').nth(1).click(); page.wait_for_timeout(60)
         check('Pattern example Listen 1.0x / Slow 0.8x click without errors', True)
+        ploop = page.locator('.pat-card .pat-ex .act-loop').first
+        ploop.click(); page.wait_for_timeout(120)
+        ploop_on = 'is-looping' in (ploop.get_attribute('class') or '')
+        ploop.click(); page.wait_for_timeout(120)
+        ploop_off = 'is-looping' not in (ploop.get_attribute('class') or '')
+        check('🔁 3x loop button on Pattern cards toggles on/off (1.0x → 0.8x → 1.0x)', ploop_on and ploop_off, (ploop_on, ploop_off))
         # level filter
         page.locator('#patPills .pill[data-pat-level="beginner"]').click(); page.wait_for_timeout(140)
         check('Pattern level pill filters to Beginner (first page 10 of 60)', page.locator('.pat-card').count() == 10 and '60' in page.locator('#patCount').inner_text(), page.locator('#patCount').inner_text())
@@ -311,8 +389,8 @@ def main():
         check('Search bar is present with placeholder', page.locator('#survSearch').count() == 1 and 'Search' in (page.locator('#survSearch').get_attribute('placeholder') or ''))
         first_card = page.locator('.surv-card').first
         fc_txt = first_card.inner_text()
-        check('Survival card has JP + romaji + translation + tip + Listen 1.0x + Slow 0.8x',
-              all(s in fc_txt for s in ['Listen 1.0x', 'Slow 0.8x', 'TIP']) and 'sumimasen' in fc_txt.lower(), fc_txt[:90].replace('\n', ' | '))
+        check('Survival card has JP + romaji + translation + tip + Listen 1.0x + Slow 0.8x + 🔁 3x',
+              all(s in fc_txt for s in ['Listen 1.0x', 'Slow 0.8x', '🔁 3x', 'TIP']) and 'sumimasen' in fc_txt.lower(), fc_txt[:90].replace('\n', ' | '))
         for _ in range(30):
             more = page.locator('#survMore')
             if more.is_hidden():
@@ -328,6 +406,12 @@ def main():
         page.locator('.surv-card .act').nth(0).click(); page.wait_for_timeout(60)
         page.locator('.surv-card .act').nth(1).click(); page.wait_for_timeout(60)
         check('Survival Listen 1.0x / Slow 0.8x buttons click without errors', True)
+        sloop = page.locator('.surv-card .act-loop').first
+        sloop.click(); page.wait_for_timeout(120)
+        sloop_on = 'is-looping' in (sloop.get_attribute('class') or '')
+        sloop.click(); page.wait_for_timeout(120)
+        sloop_off = 'is-looping' not in (sloop.get_attribute('class') or '')
+        check('🔁 3x loop button on Survival cards toggles on/off', sloop_on and sloop_off, (sloop_on, sloop_off))
 
         # Category filter pill → 40 cards (6 SAMPLE each)
         page.locator('#survPills .pill[data-surv-cat="conv"]').click(); page.wait_for_timeout(140)
@@ -389,6 +473,180 @@ def main():
         page.locator('#survPills .pill[data-surv-cat="all"]').click(); page.wait_for_timeout(100)
         check('Unstarring pack2 + core clears Saved list', '0' in page.locator('#survPills .pill-saved').inner_text(), page.locator('#survPills .pill-saved').inner_text())
 
+
+        # ───────── 6b. Vocab tab (500) ─────────
+        page.locator('.mode-tab[data-tab="vocab"]').click(); page.wait_for_timeout(180)
+        page.evaluate('() => window.scrollTo(0, 0)'); page.wait_for_timeout(120)
+        vp = page.locator('#vocPills .pill').all_inner_texts()
+        check('Vocab pills: All · 500 + 10 categories × 50 + Saved = 12 pills',
+              len(vp) == 12 and '500' in vp[0] and all('50' in x for x in vp[1:11]) and 'Saved' in vp[11], (vp[:3], vp[-1]))
+        check('Vocab header counts: "500 words" + hint "50 SAMPLE · 450 PRO"',
+              '500' in page.locator('#vocCount').inner_text() and '50 SAMPLE' in page.locator('#vocHint').inner_text()
+              and '450 PRO' in page.locator('#vocHint').inner_text(),
+              (page.locator('#vocCount').inner_text(), page.locator('#vocHint').inner_text()))
+        vc0 = page.locator('.voc-card').first.inner_text()
+        check('Vocab card: kanji/kana + reading + romaji + 4-UI meaning + EXAMPLE phrase + Listen 1.0x / Slow 0.8x + SAMPLE badge',
+              all(s in vc0 for s in ['ご飯', 'ごはん', 'gohan', 'rice; a meal', 'EXAMPLE', 'ご飯を食べる', 'gohan o taberu', 'to eat a meal', 'Listen 1.0x', 'Slow 0.8x', 'SAMPLE'])
+              and page.locator('.voc-card').first.locator('.sample-badge').count() == 1, vc0[:150].replace('\n', ' | '))
+        for _ in range(60):
+            if page.locator('#vocMore').is_hidden(): break
+            page.locator('#vocMore').click(); page.wait_for_timeout(20)
+        n_voc = page.locator('.voc-card').count()
+        n_vs = page.locator('.voc-card .sample-badge').count()
+        n_vp = page.locator('.voc-card .pro-badge').count()
+        check('All 500 vocab cards render (50 SAMPLE / 450 PRO badges)', n_voc == 500 and n_vs == 50 and n_vp == 450, (n_voc, n_vs, n_vp))
+        check('Non-Pro: 450 PRO vocab cards gated (blur + lock row)',
+              page.locator('.voc-card.is-locked').count() == 450 and page.locator('.voc-card .lock-row').count() == 450,
+              page.locator('.voc-card.is-locked').count())
+        page.locator('.voc-card .voc-ex .act').nth(0).click(); page.wait_for_timeout(60)
+        page.locator('.voc-card .voc-ex .act').nth(1).click(); page.wait_for_timeout(60)
+        check('Vocab example Listen 1.0x / Slow 0.8x click without errors', True)
+        page.locator('#vocPills .pill[data-voc-cat="food"]').click(); page.wait_for_timeout(150)
+        check('Vocab category pill "Food & Cafe" → 50 words (first page 12 cards, count 50 words)',
+              page.locator('.voc-card').count() == 12 and '50' in page.locator('#vocCount').inner_text()
+              and 'Food & Cafe' in page.locator('#vocBanner').inner_text(),
+              (page.locator('.voc-card').count(), page.locator('#vocCount').inner_text()))
+        for _ in range(8):
+            if page.locator('#vocMore').is_hidden(): break
+            page.locator('#vocMore').click(); page.wait_for_timeout(25)
+        check('Food & Cafe shows 50 cards with 5 SAMPLE badges',
+              page.locator('.voc-card').count() == 50 and page.locator('.voc-card .sample-badge').count() == 5,
+              (page.locator('.voc-card').count(), page.locator('.voc-card .sample-badge').count()))
+        page.locator('#vocPills .pill[data-voc-cat="all"]').click(); page.wait_for_timeout(140)
+        vsearch = page.locator('#vocSearch')
+        vsearch.fill('お手洗い'); page.wait_for_timeout(150)
+        v1 = page.locator('.voc-card').evaluate_all('els => els.map(e => e.dataset.id)')
+        vsearch.fill('otearai'); page.wait_for_timeout(150)
+        v2 = page.locator('.voc-card').evaluate_all('els => els.map(e => e.dataset.id)')
+        vsearch.fill('restroom'); page.wait_for_timeout(150)
+        v3 = page.locator('.voc-card').evaluate_all('els => els.map(e => e.dataset.id)')
+        vsearch.fill('gohan'); page.wait_for_timeout(150)
+        v4 = page.locator('.voc-card').evaluate_all('els => els.map(e => e.dataset.id)')
+        check('Vocab search: JP "お手洗い" / romaji "otearai" / EN "restroom" → vc-place-47 · romaji "gohan" → vc-food-01',
+              all('vc-place-47' in x for x in (v1, v2, v3)) and 'vc-food-01' in v4, (v1[:3], v3[:3], v4[:3]))
+        page.locator('#vocSearchClear').click(); page.wait_for_timeout(140)
+        check('Vocab search clear restores first page (12 cards) and hides ✕',
+              page.locator('.voc-card').count() == 12 and page.locator('#vocSearchClear').is_hidden(), page.locator('.voc-card').count())
+        vsearch.fill('zzzznotfound'); page.wait_for_timeout(140)
+        check('Vocab empty search state is shown', page.locator('#vocEmpty').is_visible() and 'No words' in page.locator('#vocEmpty').inner_text(), page.locator('#vocEmpty').inner_text()[:50])
+        vsearch.fill(''); page.wait_for_timeout(120)
+        page.locator('.voc-card .star-btn').first.click(); page.wait_for_timeout(140)
+        check('Vocab bookmark star → Saved · 1', '1' in page.locator('#vocPills .pill-saved').inner_text(), page.locator('#vocPills .pill-saved').inner_text())
+        page.reload(wait_until='load'); page.wait_for_selector('.kana-tile')
+        page.locator('.mode-tab[data-tab="vocab"]').click(); page.wait_for_timeout(160)
+        check('Vocab bookmark persists after reload (localStorage)', '1' in page.locator('#vocPills .pill-saved').inner_text(), page.locator('#vocPills .pill-saved').inner_text())
+        page.locator('.voc-card .star-btn').first.click(); page.wait_for_timeout(140)
+        check('Unstarring vocab clears Saved list', '0' in page.locator('#vocPills .pill-saved').inner_text(), page.locator('#vocPills .pill-saved').inner_text())
+        page.locator('.voc-card.is-locked .jp-big').first.click(); page.wait_for_timeout(160)
+        check('Clicking a locked vocab card opens the Pro sheet with vocab note',
+              page.locator('#proModal').is_visible() and 'word' in page.locator('#proNote').inner_text().lower(), page.locator('#proNote').inner_text()[:70])
+        page.locator('#proCloseBtn').click(); page.wait_for_timeout(120)
+
+        # ───────── 6c. Vibe Slider (50) + Rizz (30) ─────────
+        page.locator('.mode-tab[data-tab="vibe"]').click(); page.wait_for_timeout(200)
+        page.evaluate('() => window.scrollTo(0, 0)'); page.wait_for_timeout(120)
+        check('Vibe panel has segmented switch Slider · 50 / Rizz · 30',
+              page.locator('#vibeSeg .seg-btn').count() == 2 and '50' in page.locator('#vibeSegSlider').inner_text()
+              and '30' in page.locator('#vibeSegRizz').inner_text(), page.locator('#vibeSeg .seg-btn').all_inner_texts())
+        vbp = page.locator('#vibePills .pill').all_inner_texts()
+        check('Vibe pills: All · 50 + 10 categories × 5 + Saved = 12 pills',
+              len(vbp) == 12 and '50' in vbp[0] and all('5' in x for x in vbp[1:11]) and 'Saved' in vbp[11], vbp[:3])
+        check('Vibe header counts: "50 situations" + hint "10 SAMPLE · 40 PRO"',
+              '50' in page.locator('#vibeCount').inner_text() and '10 SAMPLE' in page.locator('#vibeHint').inner_text()
+              and '40 PRO' in page.locator('#vibeHint').inner_text(),
+              (page.locator('#vibeCount').inner_text(), page.locator('#vibeHint').inner_text()))
+        vb0 = page.locator('.vb-card').first
+        vb0_txt = vb0.inner_text()
+        check('Vibe card: scene + 3-step slider + 3 stops + Lv2 default phrase (jp/kana/romaji/meaning/note) + Listen/Slow + SAMPLE',
+              all(s in vb0_txt for s in ['Running into a close friend', 'Lv 1 · Casual', 'Lv 2 · Polite', 'Lv 3 · Keigo',
+                                         'お久しぶりです。お元気でしたか。', 'ohisashiburi desu', "It's been a while", 'VIBE', 'Listen 1.0x', 'Slow 0.8x', 'SAMPLE'])
+              and vb0.locator('.vb-range').count() == 1 and vb0.locator('.vb-stop').count() == 3, vb0_txt[:160].replace('\n', ' | '))
+        vb0.locator('.vb-stop[data-vb-lv="0"]').click(); page.wait_for_timeout(140)
+        lv0_txt = vb0.locator('.vb-stage').inner_text()
+        check('Vibe stop Lv1 → casual phrase changes', '久しぶり！元気だった？' in lv0_txt and 'CASUAL' in lv0_txt.upper(), lv0_txt[:80].replace('\n', ' | '))
+        vb0.locator('.vb-range').fill('2'); page.wait_for_timeout(140)
+        lv2_txt = vb0.locator('.vb-stage').inner_text()
+        check('Vibe slider drag to max → Lv3 keigo phrase changes', 'ご無沙汰しております' in lv2_txt and 'KEIGO' in lv2_txt.upper(), lv2_txt[:80].replace('\n', ' | '))
+        vb0.locator('.vb-range').fill('0'); page.wait_for_timeout(120)
+        check('Vibe slider drag to min → Lv1 casual again', '久しぶり！元気だった？' in vb0.locator('.vb-stage').inner_text())
+        vb0.locator('.vb-stage .act').nth(0).click(); page.wait_for_timeout(60)
+        vb0.locator('.vb-stage .act').nth(1).click(); page.wait_for_timeout(60)
+        check('Vibe Listen 1.0x / Slow 0.8x click without errors', True)
+        for _ in range(10):
+            if page.locator('#vibeMore').is_hidden(): break
+            page.locator('#vibeMore').click(); page.wait_for_timeout(25)
+        check('All 50 vibe cards render (10 SAMPLE / 40 PRO badges)',
+              page.locator('.vb-card').count() == 50 and page.locator('.vb-card .sample-badge').count() == 10
+              and page.locator('.vb-card .pro-badge').count() == 40,
+              (page.locator('.vb-card').count(), page.locator('.vb-card .sample-badge').count(), page.locator('.vb-card .pro-badge').count()))
+        check('Non-Pro: 40 PRO vibe cards gated (blur + lock row)',
+              page.locator('.vb-card.is-locked').count() == 40 and page.locator('.vb-card .lock-row').count() == 40,
+              page.locator('.vb-card.is-locked').count())
+        page.locator('#vibePills .pill[data-vb-cat="work"]').click(); page.wait_for_timeout(150)
+        check('Vibe category pill Work · Business → 5 cards (1 SAMPLE / 4 PRO)',
+              page.locator('.vb-card').count() == 5 and page.locator('.vb-card .sample-badge').count() == 1
+              and page.locator('.vb-card .pro-badge').count() == 4,
+              (page.locator('.vb-card').count(), page.locator('.vb-card .sample-badge').count()))
+        page.locator('#vibePills .pill[data-vb-cat="all"]').click(); page.wait_for_timeout(140)
+        page.locator('.vb-card .star-btn').first.click(); page.wait_for_timeout(140)
+        check('Vibe bookmark star → Saved · 1', '1' in page.locator('#vibePills .pill-saved').inner_text(), page.locator('#vibePills .pill-saved').inner_text())
+        page.locator('.vb-card .star-btn').first.click(); page.wait_for_timeout(120)
+        check('Vibe unstar clears Saved list', '0' in page.locator('#vibePills .pill-saved').inner_text(), page.locator('#vibePills .pill-saved').inner_text())
+        page.locator('.vb-card.is-locked .vb-scene').first.click(); page.wait_for_timeout(160)
+        check('Clicking a locked vibe card opens the Pro sheet with vibe note',
+              page.locator('#proModal').is_visible() and 'vibe' in page.locator('#proNote').inner_text().lower(), page.locator('#proNote').inner_text()[:70])
+        page.locator('#proCloseBtn').click(); page.wait_for_timeout(120)
+
+        page.locator('#vibeSegRizz').click(); page.wait_for_timeout(200)
+        page.evaluate('() => window.scrollTo(0, 0)'); page.wait_for_timeout(100)
+        rtitle = page.locator('#vibeTitleEl').inner_text()
+        rp = page.locator('#rizzPills .pill').all_inner_texts()
+        check('Rizz switch: title + 5 pills (All · 30 + 3 vibes × 10 + Saved) + counts 30 lines / 6 SAMPLE · 24 PRO',
+              ('Rizz' in rtitle or 'Flirting' in rtitle or 'Compliments' in rtitle)
+              and len(rp) == 5 and '30' in rp[0] and 'Cute / Casual' in rp[1] and 'Smooth / Polite' in rp[2] and 'J-Drama Style' in rp[3]
+              and '30' in page.locator('#rizzCount').inner_text() and '6 SAMPLE' in page.locator('#rizzHint').inner_text()
+              and '24 PRO' in page.locator('#rizzHint').inner_text(),
+              (rtitle[:40], rp))
+        rc0 = page.locator('.rz-card').first.inner_text()
+        check('Rizz card: Japanese + kana + romaji + 4-UI meaning + WHEN TO USE tip + Listen 1.0x / Slow 0.8x / 🔁 3x + SAMPLE + bookmark',
+              all(s in rc0 for s in ['話してると楽しい。', 'はなしてるとたのしい', 'hanashiteru to tanoshii', 'I love talking with you.',
+                                     'WHEN TO USE', 'Listen 1.0x', 'Slow 0.8x', '🔁 3x', 'SAMPLE'])
+              and page.locator('.rz-card').first.locator('.star-btn').count() == 1, rc0[:150].replace('\n', ' | '))
+        rl = page.locator('.rz-card .act-loop').first
+        rl.click(); page.wait_for_timeout(120)
+        r_on = 'is-looping' in (rl.get_attribute('class') or '')
+        rl.click(); page.wait_for_timeout(120)
+        r_off = 'is-looping' not in (rl.get_attribute('class') or '')
+        check('🔁 3x loop button on Rizz cards toggles on/off', r_on and r_off, (r_on, r_off))
+        page.locator('.rz-card .act').nth(0).click(); page.wait_for_timeout(60)
+        page.locator('.rz-card .act').nth(1).click(); page.wait_for_timeout(60)
+        check('Rizz Listen 1.0x / Slow 0.8x click without errors', True)
+        for _ in range(5):
+            if page.locator('#rizzMore').is_hidden(): break
+            page.locator('#rizzMore').click(); page.wait_for_timeout(25)
+        check('All 30 Rizz cards render (6 SAMPLE / 24 PRO badges)',
+              page.locator('.rz-card').count() == 30 and page.locator('.rz-card .sample-badge').count() == 6
+              and page.locator('.rz-card .pro-badge').count() == 24,
+              (page.locator('.rz-card').count(), page.locator('.rz-card .sample-badge').count(), page.locator('.rz-card .pro-badge').count()))
+        check('Non-Pro: 24 PRO Rizz cards gated (blur + lock row)',
+              page.locator('.rz-card.is-locked').count() == 24 and page.locator('.rz-card .lock-row').count() == 24,
+              page.locator('.rz-card.is-locked').count())
+        page.locator('#rizzPills .pill[data-rizz-group="drama"]').click(); page.wait_for_timeout(150)
+        check('Rizz group pill J-Drama Style → 10 cards (2 SAMPLE / 8 PRO), first 君の笑顔',
+              page.locator('.rz-card').count() == 10 and page.locator('.rz-card .sample-badge').count() == 2
+              and page.locator('.rz-card .pro-badge').count() == 8 and '君の笑顔' in page.locator('.rz-card').first.inner_text(),
+              page.locator('.rz-card').count())
+        page.locator('#rizzPills .pill[data-rizz-group="all"]').click(); page.wait_for_timeout(140)
+        page.locator('.rz-card .star-btn').first.click(); page.wait_for_timeout(120)
+        check('Rizz bookmark star → Saved · 1', '1' in page.locator('#rizzPills .pill-saved').inner_text(), page.locator('#rizzPills .pill-saved').inner_text())
+        page.locator('.rz-card .star-btn').first.click(); page.wait_for_timeout(120)
+        check('Rizz unstar clears Saved list', '0' in page.locator('#rizzPills .pill-saved').inner_text(), page.locator('#rizzPills .pill-saved').inner_text())
+        page.locator('.rz-card.is-locked .rz-jp').first.click(); page.wait_for_timeout(160)
+        check('Clicking a locked Rizz card opens the Pro sheet with rizz note',
+              page.locator('#proModal').is_visible() and 'rizz' in page.locator('#proNote').inner_text().lower(), page.locator('#proNote').inner_text()[:70])
+        page.locator('#proCloseBtn').click(); page.wait_for_timeout(120)
+        page.locator('#vibeSegSlider').click(); page.wait_for_timeout(150)
+
         # ───────── 7. Dialects / Anime / Quiz DOM counts ─────────
         page.locator('.mode-tab[data-tab="dialects"]').click(); page.wait_for_timeout(160)
         page.evaluate('() => window.scrollTo(0, 0)'); page.wait_for_timeout(120)
@@ -444,6 +702,23 @@ def main():
         check('Pro unlocks dialect lock rows', page.locator('.cmp-card.is-locked').count() == 0 and page.locator('.cmp-card .lock-row').count() == 0)
         page.locator('.mode-tab[data-tab="anime"]').click(); page.wait_for_timeout(120)
         check('Pro unlocks all 60 anime vs real cards', page.locator('.an-card.is-locked').count() == 0)
+        page.locator('.mode-tab[data-tab="vocab"]').click(); page.wait_for_timeout(120)
+        for _ in range(60):
+            if page.locator('#vocMore').is_hidden(): break
+            page.locator('#vocMore').click(); page.wait_for_timeout(20)
+        check('Pro unlocks all 500 vocab cards (0 locked)', page.locator('.voc-card.is-locked').count() == 0 and page.locator('.voc-card .lock-row').count() == 0, page.locator('.voc-card.is-locked').count())
+        page.locator('.mode-tab[data-tab="vibe"]').click(); page.wait_for_timeout(120)
+        page.locator('#vibeSegSlider').click(); page.wait_for_timeout(120)
+        for _ in range(10):
+            if page.locator('#vibeMore').is_hidden(): break
+            page.locator('#vibeMore').click(); page.wait_for_timeout(20)
+        check('Pro unlocks all 50 vibe cards (0 locked)', page.locator('.vb-card.is-locked').count() == 0 and page.locator('.vb-card .lock-row').count() == 0, page.locator('.vb-card.is-locked').count())
+        page.locator('#vibeSegRizz').click(); page.wait_for_timeout(120)
+        for _ in range(5):
+            if page.locator('#rizzMore').is_hidden(): break
+            page.locator('#rizzMore').click(); page.wait_for_timeout(20)
+        check('Pro unlocks all 30 Rizz cards (0 locked)', page.locator('.rz-card.is-locked').count() == 0 and page.locator('.rz-card .lock-row').count() == 0, page.locator('.rz-card.is-locked').count())
+        page.locator('#vibeSegSlider').click(); page.wait_for_timeout(100)
         page.evaluate('() => window.MalPopJP._setPro(false)'); page.wait_for_timeout(100)
         page.locator('.mode-tab[data-tab="patterns"]').click(); page.wait_for_timeout(120)
         check('Pro toggle off restores pattern gating (156 locked)', page.locator('.pat-card.is-locked').count() == 156, page.locator('.pat-card.is-locked').count())
@@ -464,7 +739,43 @@ def main():
         best = page.evaluate("() => JSON.parse(localStorage.getItem('malpop_jp_quiz_v1') || '{}')")
         check('Quiz best score saved in localStorage', best.get('lv1', {}).get('s') == 8, best)
 
-        page.locator('#quizResult [data-quiz-back]').click(); page.wait_for_timeout(100)
+        # ───────── 9b. Daily 3-Min Quest (fresh day → complete → persisted) ─────────
+        page.evaluate("() => { localStorage.removeItem('malpop_jp_quest_v1'); }")
+        page.reload(wait_until='load'); page.wait_for_selector('.kana-tile'); page.wait_for_timeout(150)
+        qtxt0 = page.locator('#questBar').inner_text()
+        check('Quest starts fresh at 0 / 3 with 3 open steps',
+              '0 / 3' in qtxt0 and page.locator('#questBar .quest-step.is-done').count() == 0 and page.locator('#questBar .quest-done').count() == 0, qtxt0[:90].replace('\\n', ' | '))
+        for _ in range(3):
+            page.locator('#kanaDetail [data-speak][data-rate="1"]').first.click(); page.wait_for_timeout(70)
+        qtxt1 = page.locator('#questBar').inner_text()
+        check('Quest · Listen 3 times → step 1 done (1 / 3)', '1 / 3' in qtxt1 and page.locator('#questBar .quest-step.is-done').count() == 1, qtxt1[:90].replace('\\n', ' | '))
+        page.locator('.mode-tab[data-tab="vocab"]').click(); page.wait_for_timeout(160)
+        page.locator('.voc-card .star-btn').first.click(); page.wait_for_timeout(140)
+        page.locator('.voc-card .star-btn').first.click(); page.wait_for_timeout(120)  # unstar again (quest keeps the save)
+        qtxt2 = page.locator('#questBar').inner_text()
+        check('Quest · Save 1 bookmark → step 2 done (2 / 3)', '2 / 3' in qtxt2 and page.locator('#questBar .quest-step.is-done').count() == 2, qtxt2[:90].replace('\\n', ' | '))
+        page.locator('.mode-tab[data-tab="quiz"]').click(); page.wait_for_timeout(140)
+        page.locator('.quiz-lv').nth(0).click(); page.wait_for_timeout(160)
+        for i in range(8):
+            qc = page.evaluate('() => window.MalPopJP.state.quiz.qs[window.MalPopJP.state.quiz.idx].correct')
+            page.locator(f'[data-qz-opt="{qc}"]').click(); page.wait_for_timeout(50)
+            page.locator('[data-quiz-next]').click(); page.wait_for_timeout(50)
+        qtxt3 = page.locator('#questBar').inner_text()
+        qstore = page.evaluate("() => JSON.parse(localStorage.getItem('malpop_jp_quest_v1') || '{}')")
+        check('Quest · Finish 1 quiz → 3 / 3 complete badge + localStorage done + toast-ready state',
+              '3 / 3' in qtxt3 and page.locator('#questBar.is-complete').count() == 1 and page.locator('#questBar .quest-done').count() == 1
+              and qstore.get('done') is True and qstore.get('listen') == 3 and qstore.get('save') == 1 and qstore.get('quiz') == 1,
+              (qtxt3[:80].replace('\\n', ' | '), qstore))
+        page.reload(wait_until='load'); page.wait_for_selector('.kana-tile'); page.wait_for_timeout(150)
+        check('Quest completion persists after reload (same day)',
+              page.locator('#questBar.is-complete').count() == 1 and '3 / 3' in page.locator('#questBar').inner_text(),
+              page.locator('#questBar').inner_text()[:80].replace('\\n', ' | '))
+        page.evaluate("() => { localStorage.removeItem('malpop_jp_quest_v1'); }")
+        page.reload(wait_until='load'); page.wait_for_selector('.kana-tile'); page.wait_for_timeout(120)
+        check('Quest reset clears completion (fresh 0 / 3 after clearing storage)',
+              '0 / 3' in page.locator('#questBar').inner_text() and page.locator('#questBar.is-complete').count() == 0,
+              page.locator('#questBar').inner_text()[:60].replace('\n', ' | '))
+        page.locator('.mode-tab[data-tab="quiz"]').click(); page.wait_for_timeout(140)
         page.locator('.quiz-lv').nth(3).click(); page.wait_for_timeout(120)
         q0 = page.evaluate('() => { const s = window.MalPopJP.state.quiz; return { correct: s.qs[0].correct, n: s.qs.length }; }')
         wrong = 0 if q0['correct'] != 0 else 1
@@ -476,10 +787,14 @@ def main():
 
         # ───────── 10. Language switch across all 4 languages ─────────
         expect = {
-            'en': {'lang': 'en', 'hero': 'Speak real Japanese', 'tab': 'Kana', 'ptab': 'Patterns (180)', 'heroSub': '92 kana · 240 survival · 180 patterns · 100 dialects · 60 anime vs real'},
-            'ko': {'lang': 'ko', 'hero': '진짜 일본어를', 'tab': '가나', 'ptab': '패턴 (180)', 'heroSub': '가나 92자 · 여행 생존 240문장 · 패턴 180개 · 방언 100 · 애니 vs 현실 60'},
-            'es': {'lang': 'es', 'hero': 'Habla japonés de verdad', 'tab': 'Kana', 'ptab': 'Patrones (180)', 'heroSub': '92 kana · 240 de supervivencia · 180 patrones · 100 dialectos · 60 anime vs realidad'},
-            'zh': {'lang': 'zh-Hant', 'hero': '開口說真正的日語', 'tab': '五十音', 'ptab': '句型 (180)', 'heroSub': '假名 92 個 · 旅遊生存 240 句 · 句型 180 個 · 方言 100 · 動漫 vs 現實 60'},
+            'en': {'lang': 'en', 'hero': 'Speak real Japanese', 'tab': 'Kana', 'ptab': 'Patterns (180)', 'heroSub': '92 kana · 500 vocab · 50 vibe · 30 rizz · 240 survival · 180 patterns · 100 dialects · 60 anime vs real',
+                   'vtab': 'Vocab (500)', 'rseg': 'Rizz · 30'},
+            'ko': {'lang': 'ko', 'hero': '진짜 일본어를', 'tab': '가나', 'ptab': '패턴 (180)', 'heroSub': '가나 92자 · 단어 500개 · 말투 50 · 리즈 30 · 생존 240문장 · 패턴 180개 · 방언 100 · 애니 vs 현실 60',
+                   'vtab': '단어 (500)', 'rseg': '리즈 · 30'},
+            'es': {'lang': 'es', 'hero': 'Habla japonés de verdad', 'tab': 'Kana', 'ptab': 'Patrones (180)', 'heroSub': '92 kana · 500 vocabulario · 50 vibe · 30 rizz · 240 de supervivencia · 180 patrones · 100 dialectos · 60 anime vs realidad',
+                   'vtab': 'Vocab (500)', 'rseg': 'Rizz · 30'},
+            'zh': {'lang': 'zh-Hant', 'hero': '開口說真正的日語', 'tab': '五十音', 'ptab': '句型 (180)', 'heroSub': '假名 92 個 · 單字 500 個 · 語氣 50 組 · 撩人金句 30 句 · 旅遊生存 240 句 · 句型 180 個 · 方言 100 · 動漫 vs 現實 60',
+                   'vtab': '單字 (500)', 'rseg': '撩人金句 · 30'},
         }
         for l, ex in expect.items():
             page.locator(f'#langSwitch .lang-btn[data-lang="{l}"]').click(); page.wait_for_timeout(160)
@@ -491,6 +806,9 @@ def main():
             check(f'Language switch → {l}: html lang + hero + tab labels + hero counts update',
                   hl == ex['lang'] and ex['hero'] in hero and ex['tab'] in tab0 and ex['ptab'] in ptab and hsub.strip() == ex['heroSub'],
                   (hl, hero[:20], ptab[:18], hsub[:50]))
+            vtab = page.locator('#tab-vocab').inner_text(); rseg = page.locator('#vibeSegRizz').inner_text()
+            check(f'Language switch → {l}: new v1.2 labels localized (Vocab tab · Rizz switch)',
+                  ex['vtab'] in vtab and ex['rseg'] in rseg, (vtab, rseg))
             # patterns tab localized: placeholder + first card meaning/example match data
             page.locator('.mode-tab[data-tab="patterns"]').click(); page.wait_for_timeout(140)
             pph = page.locator('#patSearch').get_attribute('placeholder')
@@ -569,8 +887,16 @@ def main():
                     hits.append((l, tab, txt[max(0, m.start()-30):m.end()+30].replace('\n', ' ')))
                 if '\ufffd' in txt or '□' in txt:
                     tofu_hits.append((l, tab))
-        check('Zero FREE / 무료 / gratis / 免費 overclaiming text (4 languages × 6 tabs)', len(hits) == 0, hits[:5])
-        check('Zero replacement-character / tofu glyphs in visible text (4 languages × 6 tabs)', len(tofu_hits) == 0, tofu_hits[:5])
+            page.locator('.mode-tab[data-tab="vibe"]').click(); page.wait_for_timeout(120)
+            page.locator('#vibeSegRizz').click(); page.wait_for_timeout(140)
+            txt = page.locator('body').inner_text()
+            for m in banned.finditer(txt):
+                hits.append((l, 'rizz', txt[max(0, m.start()-30):m.end()+30].replace('\n', ' ')))
+            if '\ufffd' in txt or '□' in txt:
+                tofu_hits.append((l, 'rizz'))
+            page.locator('#vibeSegSlider').click(); page.wait_for_timeout(100)
+        check('Zero FREE / 무료 / gratis / 免費 overclaiming text (4 languages × 8 tabs + Rizz view)', len(hits) == 0, hits[:5])
+        check('Zero replacement-character / tofu glyphs in visible text (4 languages × 8 tabs + Rizz view)', len(tofu_hits) == 0, tofu_hits[:5])
         page.locator('#langSwitch .lang-btn[data-lang="en"]').click(); page.wait_for_timeout(140)
 
         # ───────── 12. Desktop 1280×800 ─────────
@@ -585,7 +911,7 @@ def main():
         pcols = page.evaluate("() => getComputedStyle(document.getElementById('patList')).gridTemplateColumns.split(' ').length")
         check('Desktop pattern cards use a 2-column grid', pcols == 2, pcols)
         tcols = page.evaluate("() => getComputedStyle(document.getElementById('modeTabs')).gridTemplateColumns.split(' ').length")
-        check('Desktop mode tabs use a 6-column grid', tcols == 6, tcols)
+        check('Desktop mode tabs use an 8-column grid', tcols == 8, tcols)
         page.locator('.mode-tab[data-tab="kana"]').click(); page.wait_for_timeout(140)
         kcols = page.evaluate("() => getComputedStyle(document.querySelector('.kana-grid')).gridTemplateColumns.split(' ').length")
         check('Desktop kana grid uses 10 columns', kcols == 10, kcols)
@@ -593,8 +919,8 @@ def main():
         # ───────── 13. Touch target sizes on mobile ─────────
         page.set_viewport_size({'width': 390, 'height': 844}); page.wait_for_timeout(160)
         page.locator('.mode-tab[data-tab="kana"]').click(); page.wait_for_timeout(120)
-        check('Mobile mode tabs wrap into a 3-column grid (6 tabs, 2 rows)',
-              page.evaluate("() => getComputedStyle(document.getElementById('modeTabs')).gridTemplateColumns.split(' ').length") == 3)
+        check('Mobile mode tabs wrap into a 4-column grid (8 tabs, 2 rows)',
+              page.evaluate("() => getComputedStyle(document.getElementById('modeTabs')).gridTemplateColumns.split(' ').length") == 4)
         small = page.evaluate('''() => {
             const sels = ['.mode-tab', '#langSwitch .lang-btn', '#kanaPills .pill', '.kana-tile', '.speak-big', '#proTopBtn'];
             const bad = [];
@@ -628,6 +954,40 @@ def main():
             return bad;
         }''')
         check('Mobile survival controls ≥ 44px (Listen/Slow, star, search)', len(small2) == 0, small2[:6])
+        page.locator('.mode-tab[data-tab="vocab"]').click(); page.wait_for_timeout(140)
+        small_v = page.evaluate('''() => {
+            const bad = [];
+            document.querySelectorAll('#vocPills .pill, #vocSearch, .voc-card .act, .voc-card .star-btn, .voc-card .speak-big').forEach(el => {
+                const r = el.getBoundingClientRect();
+                if (r.width === 0 && r.height === 0) return;
+                if (r.height < 44 || r.width < 44) bad.push([el.className.slice(0, 24), Math.round(r.width), Math.round(r.height)]);
+            });
+            return bad;
+        }''')
+        check('Mobile vocab controls ≥ 44px (pills, search, Listen/Slow, star, speak)', len(small_v) == 0, small_v[:6])
+        page.locator('.mode-tab[data-tab="vibe"]').click(); page.wait_for_timeout(140)
+        small_vb = page.evaluate('''() => {
+            const bad = [];
+            document.querySelectorAll('#vibeSeg .seg-btn, #vibePills .pill, .vb-card .vb-stop, .vb-card .act, .vb-card .star-btn, .vb-card .speak-big').forEach(el => {
+                const r = el.getBoundingClientRect();
+                if (r.width === 0 && r.height === 0) return;
+                if (r.height < 44 || r.width < 44) bad.push([el.className.slice(0, 24), Math.round(r.width), Math.round(r.height)]);
+            });
+            return bad;
+        }''')
+        check('Mobile vibe controls ≥ 44px (seg switch, pills, Lv stops, Listen/Slow, star)', len(small_vb) == 0, small_vb[:6])
+        page.locator('#vibeSegRizz').click(); page.wait_for_timeout(140)
+        small_rz = page.evaluate('''() => {
+            const bad = [];
+            document.querySelectorAll('#rizzPills .pill, .rz-card .act, .rz-card .star-btn, .rz-card .speak-big').forEach(el => {
+                const r = el.getBoundingClientRect();
+                if (r.width === 0 && r.height === 0) return;
+                if (r.height < 44 || r.width < 44) bad.push([el.className.slice(0, 24), Math.round(r.width), Math.round(r.height)]);
+            });
+            return bad;
+        }''')
+        check('Mobile rizz controls ≥ 44px (pills, Listen/Slow/3x, star, speak)', len(small_rz) == 0, small_rz[:6])
+        page.locator('#vibeSegSlider').click(); page.wait_for_timeout(100)
 
         # ───────── 14. Console / page errors / failed requests ─────────
         check('Zero console errors', len(console_errors) == 0, console_errors[:5])
@@ -657,6 +1017,17 @@ def main():
             page.locator('.kana-tile[data-kana="hira-01"]').click(); page.wait_for_timeout(120)
             top_and_shot('d_kana')
 
+            page.locator('.mode-tab[data-tab="vocab"]').click(); page.wait_for_timeout(150)
+            top_and_shot('d_voc')
+
+            page.locator('.mode-tab[data-tab="vibe"]').click(); page.wait_for_timeout(150)
+            page.locator('#vibeSegSlider').click(); page.wait_for_timeout(120)
+            top_and_shot('d_vibe')
+
+            page.locator('#vibeSegRizz').click(); page.wait_for_timeout(150)
+            top_and_shot('d_rizz')
+            page.locator('#vibeSegSlider').click(); page.wait_for_timeout(100)
+
             page.locator('.mode-tab[data-tab="patterns"]').click(); page.wait_for_timeout(150)
             top_and_shot('d_pat')
 
@@ -682,6 +1053,20 @@ def main():
             page.locator('.mode-tab[data-tab="kana"]').click(); page.wait_for_timeout(150)
             page.locator('.kana-tile[data-kana="hira-01"]').click(); page.wait_for_timeout(120)
             top_and_shot('m_kana')
+
+            page.locator('.mode-tab[data-tab="vocab"]').click(); page.wait_for_timeout(150)
+            page.evaluate("() => { const el = document.querySelector('#vocList .voc-card'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 150); }"); page.wait_for_timeout(160)
+            shots['m_voc'] = os.path.join(OUTDIR, 'm_voc.png'); page.screenshot(path=shots['m_voc'])
+
+            page.locator('.mode-tab[data-tab="vibe"]').click(); page.wait_for_timeout(150)
+            page.locator('#vibeSegSlider').click(); page.wait_for_timeout(120)
+            page.evaluate("() => { const el = document.querySelector('#vibeList .vb-card'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 150); }"); page.wait_for_timeout(160)
+            shots['m_vibe'] = os.path.join(OUTDIR, 'm_vibe.png'); page.screenshot(path=shots['m_vibe'])
+
+            page.locator('#vibeSegRizz').click(); page.wait_for_timeout(150)
+            page.evaluate("() => { const el = document.querySelector('#rizzList .rz-card'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 150); }"); page.wait_for_timeout(160)
+            shots['m_rizz'] = os.path.join(OUTDIR, 'm_rizz.png'); page.screenshot(path=shots['m_rizz'])
+            page.locator('#vibeSegSlider').click(); page.wait_for_timeout(100)
 
             page.locator('.mode-tab[data-tab="patterns"]').click(); page.wait_for_timeout(150)
             top_and_shot('m_pat')
@@ -724,7 +1109,7 @@ def main():
     total = len(results)
     print(f'\n=== SUMMARY: {passed}/{total} checks passed ===')
     with open(args.report, 'w', encoding='utf-8') as f:
-        f.write(f'MalPop Japanese v1.1 QA — {passed}/{total} PASS\n\n')
+        f.write(f'MalPop Japanese v1.2 QA — {passed}/{total} PASS\n\n')
         for name, ok, detail in results:
             f.write(('PASS ' if ok else 'FAIL ') + name + ((' — ' + str(detail)) if detail else '') + '\n')
     sys.exit(0 if passed == total else 1)
@@ -751,15 +1136,17 @@ def build_preview(shots):
 
     dw = (W - pad*2 - gap) // 2
     dh = int(dw * 1200 / 1280)
-    dshots = [('d_kana', '1 · Hero + Kana (desktop 1280)'), ('d_pat', '2 · Core Patterns 180 (desktop)'),
-              ('d_surv', '3 · Travel Survival 240 (desktop)'), ('d_dial', '4 · Dialects 100 · Hokkaido (desktop)'),
-              ('d_anime', '5 · Anime vs Real 60 (desktop)'), ('d_quiz', '6 · 5-Level Quiz (desktop)'),
-              ('d_pro', '7 · Pro sheet (QA preview toggle)')]
-    mshots = [('m_kana', 'Hero + Kana'), ('m_pat', 'Patterns'), ('m_surv', 'Survival'),
-              ('m_dial', 'Dialects'), ('m_anime', 'Anime vs Real'), ('m_quiz', 'Quiz feedback'), ('m_result', 'Quiz result')]
+    dshots = [('d_kana', '1 · Hero + Quest + Kana (desktop 1280)'), ('d_voc', '2 · 📚 Vocab 500 (desktop)'),
+              ('d_vibe', '3 · 🌡️ Vibe Slider 50 (desktop)'), ('d_rizz', '4 · 💘 Rizz 30 (desktop)'),
+              ('d_pat', '5 · Core Patterns 180 (desktop)'), ('d_surv', '6 · Travel Survival 240 (desktop)'),
+              ('d_dial', '7 · Dialects 100 · Hokkaido (desktop)'), ('d_anime', '8 · Anime vs Real 60 (desktop)'),
+              ('d_quiz', '9 · 5-Level Quiz (desktop)'), ('d_pro', '10 · Pro sheet (QA preview toggle)')]
+    mshots = [('m_kana', 'Hero + Quest + Kana'), ('m_voc', 'Vocab'), ('m_vibe', 'Vibe Slider'), ('m_rizz', 'Rizz'),
+              ('m_pat', 'Patterns'), ('m_surv', 'Survival'), ('m_dial', 'Dialects'), ('m_anime', 'Anime vs Real'),
+              ('m_quiz', 'Quiz feedback'), ('m_result', 'Quiz result')]
 
     Wm = W
-    m_cols = 7
+    m_cols = 10
     mw = (Wm - pad*2 - gap*(m_cols-1)) // m_cols
     mh = int(mw * 1000 / 390)
 
@@ -773,8 +1160,8 @@ def build_preview(shots):
     canvas = Image.new('RGB', (W, H), bg)
     dr = ImageDraw.Draw(canvas)
     dr.rectangle([0, 0, W, 12], fill=(255, 94, 26))
-    dr.text((pad, 30), 'MalPop Japanese v1.1 — Web preview', font=f_title, fill=ink)
-    dr.text((pad, 92), 'Kana 92 · Travel Survival 240 · Core Patterns 180 · Dialects 100 (Osaka·Kyoto·Hakata·Hokkaido) · Anime vs Real 60 · 5-Level Quiz  |  EN · 한국어 · ES · 繁體中文  |  japanese.malpop.com', font=f_sub, fill=accent)
+    dr.text((pad, 30), 'MalPop Japanese v1.2 — Web preview', font=f_title, fill=ink)
+    dr.text((pad, 92), 'Kana 92 · Vocab 500 · Vibe 50 · Rizz 30 · Survival 240 · Patterns 180 · Dialects 100 · Anime 60 · Quiz · Daily Quest  |  EN · 한국어 · ES · 繁體中文  |  japanese.malpop.com', font=f_sub, fill=accent)
 
     y = header_h + 20
     for i, (k, cap) in enumerate(dshots):
@@ -787,7 +1174,7 @@ def build_preview(shots):
         dr.rectangle([x, yy + cap_h, x + dw - 1, yy + cap_h + dh - 1], outline=(220, 210, 195), width=1)
 
     y2 = y + d_block + 20
-    dr.text((pad, y2), 'Mobile 390px — Hero + Kana · Patterns · Survival · Dialects · Anime vs Real · Quiz feedback · Quiz result', font=f_cap, fill=ink)
+    dr.text((pad, y2), 'Mobile 390px — Hero + Quest + Kana · Vocab · Vibe · Rizz · Patterns · Survival · Dialects · Anime vs Real · Quiz feedback · Quiz result', font=f_cap, fill=ink)
     for i, (k, cap) in enumerate(mshots):
         x = pad + i * (mw + gap)
         yy = y2 + cap_h

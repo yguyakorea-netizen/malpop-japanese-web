@@ -111,9 +111,28 @@ a { color: var(--accent-d); }
 .switch input:focus-visible + .slider { outline: 2px solid var(--accent-btn); outline-offset: 2px; }
 body.phon-off .phonetic, body.phon-off .kt-rom, body.phon-off .kd-word-rom { display: none; }
 
+/* ───────── Daily 3-Min Quest ───────── */
+.quest { margin: 8px 16px 0; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 11px 13px 10px; box-shadow: var(--shadow); }
+.quest.is-complete { border-color: var(--mint-ink); background: linear-gradient(160deg, var(--mint) 0%, var(--card) 72%); }
+.quest-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.quest-title { font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
+.quest-prog { font-size: 11.5px; font-weight: 800; color: var(--ink-2); background: var(--chip-bg); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.quest-prog.is-done { background: var(--mint); color: var(--mint-ink); }
+.quest-bar { margin-top: 7px; height: 8px; border-radius: 999px; background: var(--bg-2); overflow: hidden; border: 1px solid var(--line); }
+.quest-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #FFB38A); border-radius: 999px; transition: width .3s ease; }
+.quest.is-complete .quest-bar span { background: linear-gradient(90deg, var(--mint-ink), #7CDDB7); }
+.quest-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.quest-step { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 7px 5px 6px; min-height: 62px; }
+.quest-step .qs-ico { font-size: 15px; line-height: 1; }
+.quest-step .qs-txt { font-size: 10.5px; font-weight: 800; color: var(--ink-2); line-height: 1.2; word-break: normal; overflow-wrap: anywhere; }
+.quest-step .qs-num { font-size: 10px; font-weight: 800; color: var(--ink-3); }
+.quest-step.is-done { background: var(--mint); border-color: var(--mint-ink); }
+.quest-step.is-done .qs-txt, .quest-step.is-done .qs-num { color: var(--mint-ink); }
+.quest-done { margin-top: 8px; text-align: center; font-size: 12px; font-weight: 800; color: var(--mint-ink); line-height: 1.4; }
+
 /* ───────── Tabs (sticky) ───────── */
 .tabs-wrap { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 10px 16px 8px; }
-.mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--bg-2); border-radius: 16px; padding: 4px; box-shadow: inset 0 0 0 1px var(--line); }
+.mode-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: var(--bg-2); border-radius: 16px; padding: 4px; box-shadow: inset 0 0 0 1px var(--line); }
 .mode-tab { min-width: 0; padding: 6px 2px; border-radius: 12px; font-size: 11px; font-weight: 800; letter-spacing: -.02em; color: var(--ink-2); white-space: normal; line-height: 1.18; text-align: center; display: flex; align-items: center; justify-content: center; min-height: 48px; overflow-wrap: anywhere; word-break: normal; transition: background .15s, color .15s, box-shadow .15s; }
 .mode-tab.is-active { background: var(--card); color: var(--ink); box-shadow: 0 4px 10px -6px rgba(21,36,63,.35); }
 
@@ -419,6 +438,57 @@ body.modal-open { overflow: hidden; }
 .card-list > .pat-card { content-visibility: auto; contain-intrinsic-size: auto 560px; }
 body.phon-off .pat-romaji { display: none; }
 
+/* ───────── Segmented switch (Vibe / Rizz) ───────── */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin: 2px 0 6px; }
+.seg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: var(--ink-2); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .15s, color .15s; }
+.seg-btn.is-active { background: var(--card); color: var(--ink); box-shadow: 0 3px 8px -4px rgba(21,36,63,.35); }
+
+/* ───────── Vocab cards ───────── */
+.voc-ex { margin-top: 10px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 16px; padding: 10px 11px; }
+.voc-ex-lbl { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--ink-3); margin-bottom: 3px; }
+.voc-ex-t { margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.voc-ex .actions { margin-top: 8px; }
+.voc-card.is-locked { cursor: pointer; }
+.voc-card.is-locked .kana-line, .voc-card.is-locked .phonetic, .voc-card.is-locked .voc-ex-t { filter: blur(4.5px); opacity: .62; user-select: none; pointer-events: none; }
+
+/* ───────── Vibe slider cards ───────── */
+.vb-card .vb-scene { margin-top: 8px; font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.4; }
+.vb-slider-row { margin-top: 10px; padding: 2px 2px 0; }
+.vb-range { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: transparent; cursor: pointer; display: block; }
+.vb-range::-webkit-slider-runnable-track { height: 10px; border-radius: 999px; background: linear-gradient(90deg, #4C8DD9 0%, #F6B440 50%, #FF5E1A 100%); }
+.vb-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); box-shadow: 0 4px 10px -4px rgba(21,36,63,.45); }
+.vb-range::-moz-range-track { height: 10px; border-radius: 999px; background: linear-gradient(90deg, #4C8DD9 0%, #F6B440 50%, #FF5E1A 100%); }
+.vb-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.vb-range:focus-visible { outline: 2px solid var(--accent-btn); outline-offset: 2px; border-radius: 12px; }
+.vb-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 4px; }
+.vb-stop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 5px 3px; border-radius: 12px; background: var(--bg-2); border: 1.5px solid var(--line-2); text-align: center; line-height: 1.15; transition: background .15s, border-color .15s, color .15s; }
+.vb-stop .vbs-name { font-size: 11px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.vb-stop .vbs-sub { font-size: 9.5px; font-weight: 700; color: var(--ink-3); overflow-wrap: anywhere; }
+.vb-stop.is-active { background: var(--card); border-color: var(--accent); box-shadow: 0 5px 12px -8px rgba(21,36,63,.45); }
+.vb-stop.is-active .vbs-name { color: var(--accent-d); }
+.vb-stop.vb-s0.is-active { border-color: #4C8DD9; }
+.vb-stop.vb-s0.is-active .vbs-name { color: #1B5A9F; }
+.vb-stop.vb-s2.is-active { border-color: var(--violet-ink); }
+.vb-stop.vb-s2.is-active .vbs-name { color: var(--violet-ink); }
+.vb-stage { margin-top: 10px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 16px; padding: 11px 12px; }
+.vb-lv-tag { display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-d); background: var(--accent-soft); padding: 3px 8px; border-radius: 999px; }
+.vb-lv0 .vb-lv-tag { color: var(--sky-ink); background: var(--sky); }
+.vb-lv2 .vb-lv-tag { color: var(--violet-ink); background: var(--violet); }
+.vb-jp { margin-top: 6px; font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -.01em; word-break: normal; overflow-wrap: anywhere; }
+.vb-stage .tip-box { margin-top: 9px; }
+.vb-card.is-locked { cursor: pointer; }
+.vb-card.is-locked .kana-line, .vb-card.is-locked .phonetic, .vb-card.is-locked .meaning, .vb-card.is-locked .tip-box p { filter: blur(4.5px); opacity: .62; user-select: none; pointer-events: none; }
+
+/* ───────── Rizz (flirting & compliments) cards ───────── */
+.rz-group-chip { background: var(--pink); color: var(--pink-ink); }
+.rz-jp { font-size: 20px; }
+.rz-card.is-locked { cursor: pointer; }
+.rz-card.is-locked .kana-line, .rz-card.is-locked .phonetic, .rz-card.is-locked .meaning, .rz-card.is-locked .tip-box p { filter: blur(4.5px); opacity: .62; user-select: none; pointer-events: none; }
+
+/* ───────── 🔁 3x loop button ───────── */
+.act-loop { flex: 0 0 auto; padding: 8px 10px; background: var(--violet); color: var(--violet-ink); }
+.act-loop.is-looping { background: var(--accent-btn); color: var(--on-accent); }
+
 /* ───────── Toast ───────── */
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 8px); z-index: 100; max-width: calc(100% - 32px); background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.35; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; box-shadow: 0 12px 28px -12px rgba(0,0,0,.5); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -443,6 +513,9 @@ body.phon-off .pat-romaji { display: none; }
   .lang-bar-wrap { padding: 0 28px 2px; }
   .lang-switch { max-width: 460px; }
   .hero { margin: 10px 28px 0; padding: 20px 22px 16px; border-radius: 30px; }
+  .quest { margin: 10px 28px 0; padding: 13px 16px 12px; }
+  .quest-step .qs-txt { font-size: 12px; }
+  .seg { max-width: 520px; }
   .mascot { width: 100px; height: 100px; border-radius: 30px; }
   .hero-main { gap: 18px; }
   .hero h1 { font-size: 34px; }
@@ -451,7 +524,7 @@ body.phon-off .pat-romaji { display: none; }
   .phon-title { font-size: 13.5px; }
   .phon-sample { font-size: 12.5px; }
   .tabs-wrap { padding: 12px 28px 10px; }
-  .mode-tabs { grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 5px; border-radius: 18px; }
+  .mode-tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; padding: 5px; border-radius: 18px; }
   .mode-tab { font-size: 12.5px; min-height: 48px; padding: 8px 4px; }
   main { padding: 0 28px 54px; }
   .panel-head { padding: 6px 4px 12px; }
