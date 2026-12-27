@@ -1,11 +1,11 @@
-# MalPop Japanese v1.0 — web app (japanese.malpop.com-ready)
+# MalPop Japanese v1.0 — web app (japanese.malpop.com)
 
 Standalone, mobile-first Japanese-learning web app built by Onvia Trading Inc. (MalPop).
 Pure HTML / CSS / JS, **zero external requests, zero build step, zero CDN** — the folder can be
 served as static files from GitHub Pages (`japanese.malpop.com`, see `CNAME`) or wrapped in
 Capacitor for Android (`capacitor.config.json`, `package.json`).
 
-> Status: **v1.0 local build** — not pushed, not deployed, DNS / GitHub Pages untouched.
+> Status: **v1.0 LIVE** — https://japanese.malpop.com/ · GitHub Pages (`main` branch, `/` root) · HTTPS enforced (Let's Encrypt) · repo https://github.com/yguyakorea-netizen/malpop-japanese-web
 
 ## What's inside (v1.0 MVP)
 
@@ -35,7 +35,7 @@ Capacitor for Android (`capacitor.config.json`, `package.json`).
 | `privacy.html` | Privacy Policy — EN · 한국어 · ES · 繁體中文, Onvia Trading Inc. · onviatrading365@gmail.com |
 | `assets/` | `malpop-logo.webp` (brand icon), `malpop-mascot.webp` (3D Malpopi mascot), `icon-192/512`, `icon-maskable-512`, `apple-touch-icon` |
 | `manifest.json` · `capacitor.config.json` · `package.json` | PWA manifest + Capacitor 6 Android-ready config (`appId: com.onvia.malpopjapanese`, `webDir: "."`) |
-| `CNAME` · `robots.txt` · `sitemap.xml` · `.nojekyll` | GitHub Pages ready for `japanese.malpop.com` (not deployed yet) |
+| `CNAME` · `robots.txt` · `sitemap.xml` · `.nojekyll` | GitHub Pages custom domain `japanese.malpop.com` (live · Gabia DNS CNAME `japanese` → `yguyakorea-netizen.github.io.`) |
 | `qa/verify_site.py` | Self-contained Playwright QA (77 checks) + preview stitcher |
 
 ## Scaling Travel Survival from 120 → 800+ phrases (no UI refactor)
