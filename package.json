@@ -1,8 +1,8 @@
 {
   "name": "malpop-japanese-web",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "MalPop Japanese v1.0 — mobile-first Japanese learning web app (Capacitor/Android-ready, zero build step).",
+  "description": "MalPop Japanese v1.1 — mobile-first Japanese learning web app (Kana 92 · Travel Survival 240 · Core Patterns 180 · Dialects 100 · Anime vs Real 60 · 5-Level Quiz, Capacitor/Android-ready, zero build step).",
   "scripts": {
     "serve": "python3 -m http.server 8787",
     "qa": "python3 qa/verify_site.py",

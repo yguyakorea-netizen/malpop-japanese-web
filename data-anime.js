@@ -1,11 +1,11 @@
-/* MalPop Japanese — Anime vs Real-Life: 40 original side-by-side cards.
+/* MalPop Japanese — Anime vs Real-Life: 60 original side-by-side cards.
    Anime lines are original fictional-style phrasing (not quotes from any series). */
 window.MALPOP_JP_ANIME = {
  "version": 1,
  "counts": {
-  "total": 40,
-  "sample": 8,
-  "pro": 32
+  "total": 60,
+  "sample": 12,
+  "pro": 48
  },
  "items": [
   {
@@ -1285,6 +1285,646 @@ window.MALPOP_JP_ANIME = {
     "ko": "「さらば」는 소설 같은 말투예요. 현실에서는 「またね」나 「じゃあね、元気で」라고 해요.",
     "es": "«さらば» suena a novela; en la vida real: «またね» o «じゃあね、元気で».",
     "zh": "「さらば」像小說台詞；現實中說「またね」或「じゃあね、元気で」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-41",
+   "scene": {
+    "en": "Getting senpai's attention",
+    "ko": "선배의 관심 끌기",
+    "es": "Llamar la atención del senpai",
+    "zh": "引起學長姐注意"
+   },
+   "anime": {
+    "jp": "先輩! 先輩ってば!!",
+    "kana": "せんぱい! せんぱいってば!!",
+    "romaji": "senpai! senpai tte ba!!"
+   },
+   "real": {
+    "jp": "すみません、先輩。ちょっとよろしいですか",
+    "kana": "すみません、せんぱい。ちょっとよろしいですか",
+    "romaji": "sumimasen, senpai. chotto yoroshii desu ka"
+   },
+   "meaning": {
+    "en": "Senpai! Hey, senpai!!",
+    "ko": "선배! 선배라고요!!",
+    "es": "¡Senpai! ¡Senpai, te hablo!",
+    "zh": "學長！學長你說句話啊！"
+   },
+   "note": {
+    "en": "Anime senpai are called with a shout; in real life students approach a senpai politely with 「すみません」.",
+    "ko": "애니에선 소리쳐 부르지만, 현실에선 「すみません」과 함께 정중히 말을 걸어요.",
+    "es": "En anime se grita; en la vida real se acerca con un «すみません» cortés.",
+    "zh": "動漫裡會大喊，現實中則以「すみません」禮貌搭話。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-42",
+   "scene": {
+    "en": "Dramatic overthinking",
+    "ko": "과장된 고민",
+    "es": "Drama mental excesivo",
+    "zh": "誇張的內心戲"
+   },
+   "anime": {
+    "jp": "くっ、これが現実というやつか…",
+    "kana": "くっ、これがげんじつというやつか…",
+    "romaji": "ku', kore ga genjitsu to iu yatsu ka..."
+   },
+   "real": {
+    "jp": "めんどくさいなあ",
+    "kana": "めんどくさいなあ",
+    "romaji": "mendokusai naa"
+   },
+   "meaning": {
+    "en": "Ugh, so this is what reality is like…",
+    "ko": "크윽, 이게 현실이란 건가…",
+    "es": "Uf, así que esto es la realidad…",
+    "zh": "唔，這就是所謂的現實嗎…"
+   },
+   "note": {
+    "en": "Anime narrates its inner drama; real people just sigh 「めんどくさいなあ」 (what a hassle).",
+    "ko": "애니는 속마음을 장황하게 읊조리지만, 현실에선 「めんどくさいなあ」(귀찮네) 한숨이 전부예요.",
+    "es": "El anime declama su drama interno; en la realidad basta un suspiro «めんどくさいなあ».",
+    "zh": "動漫愛把內心戲念出來，現實中只會嘆一句「めんどくさいなあ」。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-43",
+   "scene": {
+    "en": "Denying loneliness (tsundere)",
+    "ko": "외롭지 않다고 부정",
+    "es": "Negar la soledad",
+    "zh": "嘴硬說不寂寞"
+   },
+   "anime": {
+    "jp": "べ、別に寂しくなんかないし…!",
+    "kana": "べ、べつにさびしくなんかないし…!",
+    "romaji": "be, betsu ni sabishiku nanka nai shi...!"
+   },
+   "real": {
+    "jp": "ちょっと寂しいかも",
+    "kana": "ちょっとさびしいかも",
+    "romaji": "chotto sabishii kamo"
+   },
+   "meaning": {
+    "en": "I-it's not like I'm lonely or anything…!",
+    "ko": "따, 딱히 외롭지 않거든…!",
+    "es": "¡N-no es que esté sola o algo así…!",
+    "zh": "我、我才不寂寞呢…！"
+   },
+   "note": {
+    "en": "The tsundere denial is a trope; real people admit it softly with 「〜かも」.",
+    "ko": "츤데레 부정은 애니의 클리셰예요. 현실에선 「〜かも」(~인 것 같아)로 솔직하게 말해요.",
+    "es": "La negación tsundere es un cliché; en la vida real se admite suave con «〜かも».",
+    "zh": "傲嬌否認是動漫套路，現實中會用「〜かも」坦率承認。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-44",
+   "scene": {
+    "en": "Never giving up (shonen)",
+    "ko": "절대 포기하지 않기",
+    "es": "No rendirse jamás",
+    "zh": "永不放棄"
+   },
+   "anime": {
+    "jp": "俺は絶対に諦めない!!",
+    "kana": "おれはぜったいにあきらめない!!",
+    "romaji": "ore wa zettai ni akiramenai!!"
+   },
+   "real": {
+    "jp": "もう少し頑張ってみます",
+    "kana": "もうすこしがんばってみます",
+    "romaji": "mou sukoshi ganbatte mimasu"
+   },
+   "meaning": {
+    "en": "I will never give up!!",
+    "ko": "난 절대로 포기하지 않아!!",
+    "es": "¡¡Jamás me rendiré!!",
+    "zh": "我絕對不會放棄！！"
+   },
+   "note": {
+    "en": "Shonen heroes shout their vow; real adults promise to 'try a bit harder'.",
+    "ko": "소년만화 주인공은 소리쳐 맹세하지만, 현실의 어른은 '조금 더 해 보겠다'고 해요.",
+    "es": "Los héroes shonen gritan su promesa; los adultos reales dicen que 'lo intentarán un poco más'.",
+    "zh": "少年漫主角會大喊誓言，現實中的大人則說「再努力看看」。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-45",
+   "scene": {
+    "en": "Running out of power",
+    "ko": "체력이 바닥날 때",
+    "es": "Quedarse sin fuerzas",
+    "zh": "體力透支"
+   },
+   "anime": {
+    "jp": "くっ…力が入らん…",
+    "kana": "くっ…ちからがはいらん…",
+    "romaji": "ku'... chikara ga hairan..."
+   },
+   "real": {
+    "jp": "ちょっと休憩します",
+    "kana": "ちょっときゅうけいします",
+    "romaji": "chotto kyuukei shimasu"
+   },
+   "meaning": {
+    "en": "Ugh… I can't muster any strength…",
+    "ko": "크윽… 힘이 안 들어가…",
+    "es": "Uf… no me quedan fuerzas…",
+    "zh": "唔…使不上力…"
+   },
+   "note": {
+    "en": "In anime a power-up follows; in real life 「ちょっと休憩します」 is the sensible move.",
+    "ko": "애니에선 이때 각성하지만, 현실에선 「ちょっと休憩します」(잠깐 쉴게요)가 정답이에요.",
+    "es": "En anime llega la transformación; en la vida real «ちょっと休憩します» es lo sensato.",
+    "zh": "動漫裡這時會覺醒，現實中「ちょっと休憩します」（休息一下）才明智。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-46",
+   "scene": {
+    "en": "Villain-style amusement",
+    "ko": "악당식 미소",
+    "es": "Diversión de villano",
+    "zh": "反派式冷笑"
+   },
+   "anime": {
+    "jp": "ククク…面白い…",
+    "kana": "くくく…おもしろい…",
+    "romaji": "kukuku... omoshiroi..."
+   },
+   "real": {
+    "jp": "そういうことですか",
+    "kana": "そういうことですか",
+    "romaji": "sou iu koto desu ka"
+   },
+   "meaning": {
+    "en": "Heh heh heh… interesting…",
+    "ko": "후후후… 흥미롭군…",
+    "es": "Je, je, je… interesante…",
+    "zh": "呵呵呵…有意思…"
+   },
+   "note": {
+    "en": "No one laughs like a villain in Japan — 「そういうことですか」 (ah, I see) is the calm reply.",
+    "ko": "현실에서 악당처럼 웃는 사람은 없어요. 침착하게 「そういうことですか」(아, 그런 거군요)라고 해요.",
+    "es": "Nadie ríe como villano en Japón; la respuesta serena es «そういうことですか».",
+    "zh": "現實中沒人會像反派那樣笑，冷靜回「そういうことですか」就好。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-47",
+   "scene": {
+    "en": "Farewell to a rival",
+    "ko": "라이벌과의 작별",
+    "es": "Despedida de un rival",
+    "zh": "與宿敵道別"
+   },
+   "anime": {
+    "jp": "次に会う時は敵同士だ…!",
+    "kana": "つぎにあうときはてきどうしだ…!",
+    "romaji": "tsugi ni au toki wa teki doushi da...!"
+   },
+   "real": {
+    "jp": "また今度ゆっくり話しましょう",
+    "kana": "またこんどゆっくりはなしましょう",
+    "romaji": "mata kondo yukkuri hanashimashou"
+   },
+   "meaning": {
+    "en": "Next time we meet, we're rivals again…!",
+    "ko": "다음에 만나면 우린 적이다…!",
+    "es": "¡La próxima vez seremos rivales…!",
+    "zh": "下次見面時就是敵人了…！"
+   },
+   "note": {
+    "en": "Real parting is warm: 「また今度ゆっくり話しましょう」 keeps the door open.",
+    "ko": "현실의 작별은 따뜻해요. 「また今度ゆっくり話しましょう」로 다음을 기약해요.",
+    "es": "La despedida real es cálida: «また今度ゆっくり話しましょう» deja la puerta abierta.",
+    "zh": "現實的道別很溫暖，用「また今度ゆっくり話しましょう」留個下次。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-48",
+   "scene": {
+    "en": "Realizing it's love",
+    "ko": "사랑을 깨달을 때",
+    "es": "Descubrir el amor",
+    "zh": "發現心動"
+   },
+   "anime": {
+    "jp": "こ、これが恋というものか…!?",
+    "kana": "こ、これがこいというものか…!?",
+    "romaji": "ko, kore ga koi to iu mono ka...!?"
+   },
+   "real": {
+    "jp": "いいなって思う人がいるんだ",
+    "kana": "いいなっておもうひとがいるんだ",
+    "romaji": "ii na tte omou hito ga irun da"
+   },
+   "meaning": {
+    "en": "I-is this what love is…?!",
+    "ko": "이, 이게 사랑이라는 건가…!?",
+    "es": "¿E-esto es el amor…?",
+    "zh": "這、這就是戀愛嗎…！？"
+   },
+   "note": {
+    "en": "Adults rarely announce love; 「いいなって思う人がいる」 is an honest, low-key way to say it.",
+    "ko": "어른은 사랑을 선언하지 않아요. 「いいなって思う人がいる」(호감 가는 사람이 있어)라고 담담하게 말해요.",
+    "es": "Los adultos no proclaman el amor; «いいなって思う人がいる» lo dice con sencillez.",
+    "zh": "大人不會高調宣布戀愛，只會淡淡說「いいなって思う人がいる」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-49",
+   "scene": {
+    "en": "Gracious winner",
+    "ko": "승리의 여유",
+    "es": "Ganador elegante",
+    "zh": "贏家的從容"
+   },
+   "anime": {
+    "jp": "フッ…当然の結果だ",
+    "kana": "ふっ…とうぜんのけっかだ",
+    "romaji": "fu... touzen no kekka da"
+   },
+   "real": {
+    "jp": "やったー!",
+    "kana": "やったー!",
+    "romaji": "yattaa!"
+   },
+   "meaning": {
+    "en": "Heh… it was only natural.",
+    "ko": "흥… 당연한 결과지.",
+    "es": "Je… era de esperar.",
+    "zh": "哼…理所當然的結果。"
+   },
+   "note": {
+    "en": "In real life even winners cheer 「やったー!」 — modesty comes after the joy.",
+    "ko": "현실에선 이겨도 「やったー!」라고 좋아해요. 기쁨 뒤에 겸손이 와요.",
+    "es": "En la vida real hasta los ganadores gritan «やったー!»; la modestia viene después.",
+    "zh": "現實中贏了也會喊「やったー！」，先開心再謙虛。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-50",
+   "scene": {
+    "en": "Dramatic vow",
+    "ko": "극적인 다짐",
+    "es": "Voto dramático",
+    "zh": "戲劇化的誓言"
+   },
+   "anime": {
+    "jp": "必ず取り戻してみせる!",
+    "kana": "かならずとりもどしてみせる!",
+    "romaji": "kanarazu torimodoshite miseru!"
+   },
+   "real": {
+    "jp": "もう一回やってみます",
+    "kana": "もういっかいやってみます",
+    "romaji": "mou ikkai yatte mimasu"
+   },
+   "meaning": {
+    "en": "I'll get it back, no matter what!",
+    "ko": "반드시 되찾고 말 거야!",
+    "es": "¡Lo recuperaré cueste lo que cueste!",
+    "zh": "我一定會奪回來！"
+   },
+   "note": {
+    "en": "The 「〜てみせる」 vow sounds heroic; the everyday version is 「もう一回やってみます」.",
+    "ko": "「〜てみせる」는 영웅적인 다짐이에요. 일상판은 「もう一回やってみます」(한 번 더 해 볼게요).",
+    "es": "El voto «〜てみせる» suena heroico; la versión diaria es «もう一回やってみます».",
+    "zh": "「〜てみせる」的誓言很英雄；日常版是「もう一回やってみます」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-51",
+   "scene": {
+    "en": "Hiding an injury",
+    "ko": "부상 숨기기",
+    "es": "Ocultar una herida",
+    "zh": "硬撐傷勢"
+   },
+   "anime": {
+    "jp": "このくらいの傷、平気だ…!",
+    "kana": "このくらいのきず、へいきだ…!",
+    "romaji": "kono kurai no kizu, heiki da...!"
+   },
+   "real": {
+    "jp": "大丈夫、ちょっと切っただけ",
+    "kana": "だいじょうぶ、ちょっときっただけ",
+    "romaji": "daijoubu, chotto kitta dake"
+   },
+   "meaning": {
+    "en": "A cut like this is nothing…!",
+    "ko": "이 정도 상처쯤 아무것도 아냐…!",
+    "es": "¡Una herida así no es nada…!",
+    "zh": "這點小傷，沒事…！"
+   },
+   "note": {
+    "en": "Real people undersell it: 「大丈夫、ちょっと切っただけ」 — then put on a bandage.",
+    "ko": "현실에선 「大丈夫、ちょっと切っただけ」(괜찮아, 살짝 베였어)라며 반창고를 붙여요.",
+    "es": "En la realidad se quita importancia: «大丈夫、ちょっと切っただけ» y luego una tirita.",
+    "zh": "現實中會輕描淡寫說「大丈夫、ちょっと切っただけ」，然後貼上OK繃。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-52",
+   "scene": {
+    "en": "Drowning in paperwork",
+    "ko": "서류 더미에 파묻힐 때",
+    "es": "Ahogado en papeleo",
+    "zh": "被文件淹沒"
+   },
+   "anime": {
+    "jp": "書類の山が…我を襲う…!",
+    "kana": "しょるいのやまが…われをおそう…!",
+    "romaji": "shorui no yama ga... ware o osou...!"
+   },
+   "real": {
+    "jp": "今日中に終わるかな",
+    "kana": "きょうじゅうにおわるかな",
+    "romaji": "kyoujuu ni owaru kana"
+   },
+   "meaning": {
+    "en": "The mountain of documents… attacks me…!",
+    "ko": "서류 산이… 나를 덮친다…!",
+    "es": "¡La montaña de papeles… me ataca…!",
+    "zh": "文件山…向我襲來…！"
+   },
+   "note": {
+    "en": "Workplace stress in real life is a quiet 「今日中に終わるかな」 (will I finish today?).",
+    "ko": "직장 스트레스는 조용히 「今日中に終わるかな」(오늘 안에 끝날까)로 표현돼요.",
+    "es": "El estrés laboral real es un discreto «今日中に終わるかな» (¿acabaré hoy?).",
+    "zh": "現實中的職場壓力是輕聲說「今日中に終わるかな」（今天做得完嗎）。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-53",
+   "scene": {
+    "en": "Illness melodrama",
+    "ko": "아플 때의 과장",
+    "es": "Melodrama de enfermedad",
+    "zh": "生病時的戲劇化"
+   },
+   "anime": {
+    "jp": "俺の命もここまでか…",
+    "kana": "おれのいのちもここまでか…",
+    "romaji": "ore no inochi mo koko made ka..."
+   },
+   "real": {
+    "jp": "風邪をひいたみたいです",
+    "kana": "かぜをひいたみたいです",
+    "romaji": "kaze o hiita mitai desu"
+   },
+   "meaning": {
+    "en": "So my life ends here…",
+    "ko": "내 목숨도 여기까지인가…",
+    "es": "Así que mi vida acaba aquí…",
+    "zh": "我的命也到此為止了嗎…"
+   },
+   "note": {
+    "en": "A common cold isn't a death scene — 「風邪をひいたみたいです」 is what you tell the doctor.",
+    "ko": "감기는 죽음의 장면이 아니에요. 의사에겐 「風邪をひいたみたいです」(감기 걸린 것 같아요)라고 해요.",
+    "es": "Un resfriado no es una escena de muerte: al médico le dices «風邪をひいたみたいです».",
+    "zh": "感冒不是生死場面，對醫生說「風邪をひいたみたいです」就好。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-54",
+   "scene": {
+    "en": "Noticing a haircut",
+    "ko": "머리 바꾼 걸 알아챌 때",
+    "es": "Notar un corte de pelo",
+    "zh": "發現換髮型"
+   },
+   "anime": {
+    "jp": "お、お前、その髪は…!?",
+    "kana": "お、おまえ、そのかみは…!?",
+    "romaji": "o, omae, sono kami wa...!?"
+   },
+   "real": {
+    "jp": "髪、切りました?",
+    "kana": "かみ、きりました?",
+    "romaji": "kami, kirimashita?"
+   },
+   "meaning": {
+    "en": "Y-you, your hair…?!",
+    "ko": "너, 그 머리…?!",
+    "es": "¿T-tú, ese pelo…?!",
+    "zh": "你、你的頭髮…！？"
+   },
+   "note": {
+    "en": "Calling someone お前 is rude outside close friends; 「髪、切りました?」 is the friendly question.",
+    "ko": "「お前」는 친한 사이가 아니면 무례해요. 「髪、切りました?」가 친근한 질문이에요.",
+    "es": "Llamar お前 es grosero fuera de amigos íntimos; «髪、切りました?» es la pregunta amable.",
+    "zh": "「お前」在非摯友間很失禮，現實會問「髪、切りました?」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-55",
+   "scene": {
+    "en": "Scolding a mistake",
+    "ko": "실수 꾸중",
+    "es": "Reprender un error",
+    "zh": "責備犯錯"
+   },
+   "anime": {
+    "jp": "愚か者めが!",
+    "kana": "おろかものめが!",
+    "romaji": "orokamono mega!"
+   },
+   "real": {
+    "jp": "気をつけてくださいね",
+    "kana": "きをつけてくださいね",
+    "romaji": "ki o tsukete kudasai ne"
+   },
+   "meaning": {
+    "en": "You fool!",
+    "ko": "이 어리석은 자!",
+    "es": "¡Necio!",
+    "zh": "你這個笨蛋！"
+   },
+   "note": {
+    "en": "In real Japanese workplaces, mistakes are handled with a gentle 「気をつけてくださいね」.",
+    "ko": "현실 일본 직장에선 실수에 「気をつけてくださいね」(조심해 주세요)로 부드럽게 말해요.",
+    "es": "En el trabajo japonés real los errores se corrigen con un suave «気をつけてくださいね».",
+    "zh": "現實日本職場會用溫和的「気をつけてくださいね」提醒失誤。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-56",
+   "scene": {
+    "en": "Dramatic entrance",
+    "ko": "등장할 때",
+    "es": "Entrada dramática",
+    "zh": "帥氣登場"
+   },
+   "anime": {
+    "jp": "待たせたな!",
+    "kana": "またせたな!",
+    "romaji": "mataseta na!"
+   },
+   "real": {
+    "jp": "お待たせしました",
+    "kana": "おまたせしました",
+    "romaji": "omatase shimashita"
+   },
+   "meaning": {
+    "en": "Did I keep you waiting!",
+    "ko": "기다리게 했군!",
+    "es": "¡Te hice esperar!",
+    "zh": "久等了！"
+   },
+   "note": {
+    "en": "The casual 「待たせたな」 is for friends; customers hear the polite 「お待たせしました」.",
+    "ko": "반말 「待たせたな」는 친구에게, 손님에겐 정중한 「お待たせしました」를 써요.",
+    "es": "«待たせたな» es para amigos; a los clientes se les dice «お待たせしました».",
+    "zh": "「待たせたな」是朋友間用的；對客人要說「お待たせしました」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-57",
+   "scene": {
+    "en": "Grudging agreement",
+    "ko": "마지못한 동의",
+    "es": "Aceptación a regañadientes",
+    "zh": "勉為其難同意"
+   },
+   "anime": {
+    "jp": "フン、まあいいだろう",
+    "kana": "ふん、まあいいだろう",
+    "romaji": "fun, maa ii darou"
+   },
+   "real": {
+    "jp": "まあ、いいですよ",
+    "kana": "まあ、いいですよ",
+    "romaji": "maa, ii desu yo"
+   },
+   "meaning": {
+    "en": "Hmph, fine, I suppose.",
+    "ko": "흥, 뭐 좋지.",
+    "es": "Hum, está bien, supongo.",
+    "zh": "哼，好吧。"
+   },
+   "note": {
+    "en": "Real agreement is lighter: 「まあ、いいですよ」 — still a little reluctant, but polite.",
+    "ko": "현실의 동의는 더 가벼워요. 「まあ、いいですよ」(뭐, 괜찮아요)로 약간 망설이면서도 정중해요.",
+    "es": "El acuerdo real es más ligero: «まあ、いいですよ», algo reticente pero cortés.",
+    "zh": "現實中的同意更輕描淡寫：「まあ、いいですよ」帶點勉強但客氣。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-58",
+   "scene": {
+    "en": "Answering the phone",
+    "ko": "전화 받을 때",
+    "es": "Contestar el teléfono",
+    "zh": "接電話"
+   },
+   "anime": {
+    "jp": "もしもし、俺だ",
+    "kana": "もしもし、おれだ",
+    "romaji": "moshi moshi, ore da"
+   },
+   "real": {
+    "jp": "もしもし、私ですが",
+    "kana": "もしもし、わたしですが",
+    "romaji": "moshi moshi, watashi desu ga"
+   },
+   "meaning": {
+    "en": "Hello, it's me.",
+    "ko": "여보세요, 나인데.",
+    "es": "¿Dígame? Soy yo.",
+    "zh": "喂，是我。"
+   },
+   "note": {
+    "en": "Announcing 「俺だ」 is rough on the phone; adults say 「私ですが」 or give their name.",
+    "ko": "전화로 「俺だ」는 거칠게 들려요. 어른은 「私ですが」라고 하거나 이름을 말해요.",
+    "es": "Decir 俺だ por teléfono es brusco; los adultos dicen «私ですが» o su nombre.",
+    "zh": "接電話說「俺だ」很粗魯，大人會說「私ですが」或報名字。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-59",
+   "scene": {
+    "en": "Yelling to stop",
+    "ko": "그만하라고 할 때",
+    "es": "Gritar que pare",
+    "zh": "喊停"
+   },
+   "anime": {
+    "jp": "や、やめろーっ!",
+    "kana": "や、やめろーっ!",
+    "romaji": "ya, yameroo!"
+   },
+   "real": {
+    "jp": "やめてください",
+    "kana": "やめてください",
+    "romaji": "yamete kudasai"
+   },
+   "meaning": {
+    "en": "S-stop it!",
+    "ko": "그, 그만둬!",
+    "es": "¡P-para!",
+    "zh": "住、住手！"
+   },
+   "note": {
+    "en": "「やめろ」 is an order; 「やめてください」 is how you ask in real life without escalating.",
+    "ko": "「やめろ」는 명령이에요. 현실에선 「やめてください」로 부드럽게 말해요.",
+    "es": "«やめろ» es una orden; «やめてください» pide sin escalar el conflicto.",
+    "zh": "「やめろ」是命令；現實中說「やめてください」避免升級衝突。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-60",
+   "scene": {
+    "en": "Final-episode farewell",
+    "ko": "최종화식 작별",
+    "es": "Despedida de último episodio",
+    "zh": "最終回式道別"
+   },
+   "anime": {
+    "jp": "さらばだ、また会う日まで…!",
+    "kana": "さらばだ、またあうひまで…!",
+    "romaji": "saraba da, mata au hi made...!"
+   },
+   "real": {
+    "jp": "またお会いしましょう",
+    "kana": "またおあいしましょう",
+    "romaji": "mata oai shimashou"
+   },
+   "meaning": {
+    "en": "Farewell, until we meet again…!",
+    "ko": "잘 가라, 다시 만날 그날까지…!",
+    "es": "¡Adiós, hasta que volvamos a encontrarnos…!",
+    "zh": "再會，直到再相見的那天…！"
+   },
+   "note": {
+    "en": "「さらば」 is an old literary goodbye; the polite real phrase is 「またお会いしましょう」.",
+    "ko": "「さらば」는 오래된 문어체 작별 인사예요. 정중한 현실 표현은 「またお会いしましょう」.",
+    "es": "«さらば» es un adiós literario antiguo; la frase real y cortés es «またお会いしましょう».",
+    "zh": "「さらば」是古老的書面道別，現實中的禮貌說法是「またお会いしましょう」。"
    },
    "tier": "pro"
   }

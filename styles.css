@@ -113,7 +113,7 @@ body.phon-off .phonetic, body.phon-off .kt-rom, body.phon-off .kd-word-rom { dis
 
 /* ───────── Tabs (sticky) ───────── */
 .tabs-wrap { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 10px 16px 8px; }
-.mode-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; background: var(--bg-2); border-radius: 16px; padding: 4px; box-shadow: inset 0 0 0 1px var(--line); }
+.mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--bg-2); border-radius: 16px; padding: 4px; box-shadow: inset 0 0 0 1px var(--line); }
 .mode-tab { min-width: 0; padding: 6px 2px; border-radius: 12px; font-size: 11px; font-weight: 800; letter-spacing: -.02em; color: var(--ink-2); white-space: normal; line-height: 1.18; text-align: center; display: flex; align-items: center; justify-content: center; min-height: 48px; overflow-wrap: anywhere; word-break: normal; transition: background .15s, color .15s, box-shadow .15s; }
 .mode-tab.is-active { background: var(--card); color: var(--ink); box-shadow: 0 4px 10px -6px rgba(21,36,63,.35); }
 
@@ -145,10 +145,12 @@ main { padding: 0 16px 42px; }
 .r-osaka, .dl-osaka { --reg-bg: #FFE9DE; --reg-ink: #A6380B; --reg-dot: #FF5E1A; }
 .r-kyoto, .dl-kyoto { --reg-bg: #E4F3EC; --reg-ink: #0E7351; --reg-dot: #2EAF86; }
 .r-hakata, .dl-hakata { --reg-bg: #E5EFFB; --reg-ink: #1B5A9F; --reg-dot: #4C8DD9; }
+.r-hokkaido, .dl-hokkaido { --reg-bg: #EFE8FB; --reg-ink: #5B3A9E; --reg-dot: #8B63D8; }
 @media (prefers-color-scheme: dark) {
   .r-osaka, .dl-osaka { --reg-bg: #3A2519; --reg-ink: #FFAF85; }
   .r-kyoto, .dl-kyoto { --reg-bg: #1B2E27; --reg-ink: #7CDDB7; }
   .r-hakata, .dl-hakata { --reg-bg: #1A2838; --reg-ink: #90C1F5; }
+  .r-hokkaido, .dl-hokkaido { --reg-bg: #2A2142; --reg-ink: #C4AAFF; }
 }
 
 /* ───────── Tint helper ───────── */
@@ -397,6 +399,26 @@ body.modal-open { overflow: hidden; }
 .pro-fine { margin-top: 8px; font-size: 11.5px; color: var(--ink-3); font-weight: 600; text-align: center; line-height: 1.5; }
 .qa-link { display: block; width: 100%; margin-top: 10px; min-height: 44px; text-align: center; font-size: 12px; font-weight: 800; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
 
+/* ───────── Core Pattern cards ───────── */
+.pat-card { min-width: 0; }
+.pat-ex-main { min-width: 0; }
+.pat-card .pat-formula { margin-top: 8px; font-size: 23px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
+.pat-card .pat-romaji { margin-top: 2px; font-size: 14.5px; font-weight: 800; color: var(--accent-d); letter-spacing: .005em; line-height: 1.35; overflow-wrap: anywhere; }
+.pat-card .pat-slot { margin-top: 8px; display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 5px; padding: 4px 9px; border-radius: 10px; background: var(--chip-bg); font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.45; max-width: 100%; }
+.pat-slot-tag { font-size: 10px; font-weight: 800; letter-spacing: .07em; color: var(--violet-ink, var(--ink-3)); background: var(--violet); padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+.pat-slot-val { overflow-wrap: anywhere; }
+.pat-level { background: var(--violet); color: var(--ink); }
+.pat-ex-label { margin-top: 10px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--ink-3); }
+.pat-examples { display: flex; flex-direction: column; gap: 8px; margin-top: 5px; }
+.pat-ex { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 16px; padding: 10px 11px; }
+.pat-ex-jp { font-size: 17.5px; font-weight: 800; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
+.pat-ex-t { margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.pat-ex .actions { margin-top: 8px; }
+.pat-card.is-locked { cursor: pointer; }
+.pat-card.is-locked .pat-ex-jp, .pat-card.is-locked .pat-ex .kana-line, .pat-card.is-locked .pat-ex .phonetic, .pat-card.is-locked .pat-ex-t, .pat-card.is-locked .tip-box p { filter: blur(4.5px); opacity: .62; user-select: none; pointer-events: none; }
+.card-list > .pat-card { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+body.phon-off .pat-romaji { display: none; }
+
 /* ───────── Toast ───────── */
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 8px); z-index: 100; max-width: calc(100% - 32px); background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.35; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; box-shadow: 0 12px 28px -12px rgba(0,0,0,.5); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -429,14 +451,14 @@ body.modal-open { overflow: hidden; }
   .phon-title { font-size: 13.5px; }
   .phon-sample { font-size: 12.5px; }
   .tabs-wrap { padding: 12px 28px 10px; }
-  .mode-tabs { grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 5px; border-radius: 18px; }
-  .mode-tab { font-size: 13.5px; min-height: 48px; padding: 8px 6px; }
+  .mode-tabs { grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 5px; border-radius: 18px; }
+  .mode-tab { font-size: 12.5px; min-height: 48px; padding: 8px 4px; }
   main { padding: 0 28px 54px; }
   .panel-head { padding: 6px 4px 12px; }
   .panel-head h2 { font-size: 22px; }
   .panel-head p { font-size: 13.5px; }
   .pills { padding: 4px 28px 4px; margin: 0 -28px; flex-wrap: wrap; overflow-x: visible; }
-  .card-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
   .card-list.cmp-list { grid-template-columns: 1fr; }
   .card { padding: 15px 16px; }
   .jp-big { font-size: 22px; }

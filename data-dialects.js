@@ -1,11 +1,11 @@
-/* MalPop Japanese — Dialect comparisons: Tokyo Standard vs Osaka (30) · Kyoto (15) · Hakata (15) = 60.
+/* MalPop Japanese — Dialect comparisons: Tokyo Standard vs Osaka (40) · Kyoto (25) · Hakata (20) · Hokkaido (15) = 100.
    100% original; every line has EN / KO / ES / zh-TW meaning + vibe note. */
 window.MALPOP_JP_DIALECTS = {
  "version": 1,
  "counts": {
-  "total": 60,
-  "sample": 15,
-  "pro": 45
+  "total": 100,
+  "sample": 20,
+  "pro": 80
  },
  "regions": [
   {
@@ -57,6 +57,23 @@ window.MALPOP_JP_DIALECTS = {
     "ko": "경쾌한 장사꾼 말투, 노래하듯 끝나는 어미.",
     "es": "Habla vivaz de mercaderes con finales cantarines.",
     "zh": "商人味道的活潑腔調，尾音像唱歌。"
+   }
+  },
+  {
+   "id": "hokkaido",
+   "flag": "🐻",
+   "tint": "violet",
+   "name": {
+    "en": "Hokkaido (Dosanko-ben)",
+    "ko": "홋카이도 (도산코벤)",
+    "es": "Hokkaido (dosanko-ben)",
+    "zh": "北海道（道產子腔）"
+   },
+   "desc": {
+    "en": "Big-hearted, snowy-country talk with relaxed, sing-song endings.",
+    "ko": "눈 나라의 여유롭고 리듬 있는 큼직한 말투.",
+    "es": "Habla relajada y cantarina del país de la nieve.",
+    "zh": "雪國爽朗、語尾帶節奏的說話方式。"
    }
   }
  ],
@@ -2038,6 +2055,1326 @@ window.MALPOP_JP_DIALECTS = {
     "ko": "すいとーよ(好いとーよ)는 하카타식 고백 표현. 부드럽고 유명하게 사랑받는 말이에요.",
     "es": "すいとーよ (好いとーよ) es la frase de declaración de Hakata: tierna y muy querida.",
     "zh": "「すいとーよ（好いとーよ）」是博多式告白，溫柔又出名。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-31",
+   "region": "osaka",
+   "scene": {
+    "en": "Good morning (friendly)",
+    "ko": "좋은 아침 (친근하게)",
+    "es": "Buenos días (cercano)",
+    "zh": "早安（親切問候）"
+   },
+   "tokyo": {
+    "jp": "おはようございます",
+    "kana": "おはようございます",
+    "romaji": "ohayou gozaimasu"
+   },
+   "dialect": {
+    "jp": "おはようさん",
+    "kana": "おはようさん",
+    "romaji": "ohayou san"
+   },
+   "meaning": {
+    "en": "Good morning — warm and friendly",
+    "ko": "좋은 아침이에요 — 다정한 인사",
+    "es": "Buenos días (cercano)",
+    "zh": "早安（親切問候）"
+   },
+   "note": {
+    "en": "Adding 「さん」 makes the morning greeting warmer; used between neighbours and shopkeepers, not in formal writing.",
+    "ko": "「さん」을 붙이면 훨씬 다정하고 친근해요. 이웃·상인끼리 쓰고 격식 있는 글엔 쓰지 않아요.",
+    "es": "Añadir «さん» vuelve el saludo más cálido; se usa entre vecinos y comerciantes, no en textos formales.",
+    "zh": "加上「さん」讓早安問候更熱絡，用於鄰居、店家之間，不寫進正式文書。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-32",
+   "region": "osaka",
+   "scene": {
+    "en": "At a market stall",
+    "ko": "시장 노점에서",
+    "es": "En un puesto de mercado",
+    "zh": "在市場攤位"
+   },
+   "tokyo": {
+    "jp": "おまけしますね",
+    "kana": "おまけしますね",
+    "romaji": "omake shimasu ne"
+   },
+   "dialect": {
+    "jp": "おまけしとくわ",
+    "kana": "おまけしとくわ",
+    "romaji": "omake shitoku wa"
+   },
+   "meaning": {
+    "en": "I'll throw in a little extra for you.",
+    "ko": "덤으로 하나 더 얹어 줄게요.",
+    "es": "Te añado un poquito de regalo.",
+    "zh": "算你便宜，多送你一點。"
+   },
+   "note": {
+    "en": "Kansai merchants say 「おまけ」 for an extra thrown in or a small discount — part of the warm haggling charm.",
+    "ko": "간사이 상인들이 덤·서비스로 「おまけ」를 줘요. 따뜻한 흥정 문화의 일부예요.",
+    "es": "Los comerciantes de Kansai dicen «おまけ» para un extra de regalo o pequeño descuento.",
+    "zh": "關西店家說「おまけ」就是送你一點或便宜一點，是溫暖的買賣文化。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-33",
+   "region": "osaka",
+   "scene": {
+    "en": "Comic disbelief",
+    "ko": "어이없을 때",
+    "es": "Incredulidad cómica",
+    "zh": "傻眼吐槽"
+   },
+   "tokyo": {
+    "jp": "どういうことですか",
+    "kana": "どういうことですか",
+    "romaji": "dou iu koto desu ka"
+   },
+   "dialect": {
+    "jp": "なんでやねん",
+    "kana": "なんでやねん",
+    "romaji": "nande yanen"
+   },
+   "meaning": {
+    "en": "What the heck?! / That makes no sense!",
+    "ko": "뭐야 그게! (어이없는 츳코미)",
+    "es": "¡¿Pero qué demonios?! (réplica cómica)",
+    "zh": "搞什麼啦！（吐槽）"
+   },
+   "note": {
+    "en": "Osaka's famous comedy reply (tsukkomi) — playful between friends, never to a boss or stranger.",
+    "ko": "오사카 개그의 대표 츳코미예요. 친구 사이에서 장난스럽게만 쓰고 윗사람·낯선 사람에게는 안 해요.",
+    "es": "La famosa réplica cómica de Osaka (tsukkomi): solo entre amigos, nunca a un jefe o desconocido.",
+    "zh": "大阪喜劇的招牌吐槽，只對朋友開玩笑用，別對上司或陌生人說。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-34",
+   "region": "osaka",
+   "scene": {
+    "en": "There's plenty",
+    "ko": "많이 있을 때",
+    "es": "Hay un montón",
+    "zh": "很多"
+   },
+   "tokyo": {
+    "jp": "たくさん",
+    "kana": "たくさん",
+    "romaji": "takusan"
+   },
+   "dialect": {
+    "jp": "ようけ",
+    "kana": "ようけ",
+    "romaji": "youke"
+   },
+   "meaning": {
+    "en": "A lot / plenty",
+    "ko": "많이·잔뜩",
+    "es": "Mucho / un montón",
+    "zh": "很多"
+   },
+   "note": {
+    "en": "Common around Kansai markets and kitchens — 「ようけあるな」 means 'there's plenty, eh'.",
+    "ko": "간사이 시장·주방에서 자주 들어요. 「ようけあるな」는 '많이 있네'라는 뜻이에요.",
+    "es": "Muy común en mercados y cocinas de Kansai: «ようけあるな» = 'hay un montón'.",
+    "zh": "關西市場、廚房常聽到；「ようけあるな」就是「好多喔」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-35",
+   "region": "osaka",
+   "scene": {
+    "en": "When things fall through",
+    "ko": "어쩔 수 없을 때",
+    "es": "Cuando algo no se puede evitar",
+    "zh": "無可奈何時"
+   },
+   "tokyo": {
+    "jp": "仕方ないですね",
+    "kana": "しかたないですね",
+    "romaji": "shikata nai desu ne"
+   },
+   "dialect": {
+    "jp": "しゃあないな",
+    "kana": "しゃあないな",
+    "romaji": "shaa nai na"
+   },
+   "meaning": {
+    "en": "It can't be helped.",
+    "ko": "어쩔 수 없지.",
+    "es": "No hay más remedio.",
+    "zh": "沒辦法啦。"
+   },
+   "note": {
+    "en": "A soft shrug in Kansai speech — 「しゃあない」 takes the sting out of bad luck.",
+    "ko": "간사이식으로 툭 내뱉는 체념이에요. 어쩔 수 없는 일을 가볍게 넘겨요.",
+    "es": "Un encogimiento de hombros de Kansai; quita hierro a la mala suerte.",
+    "zh": "關西式的灑脫，把倒楣事輕輕帶過。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-36",
+   "region": "osaka",
+   "scene": {
+    "en": "Saying you can't",
+    "ko": "못 한다고 할 때",
+    "es": "No se puede",
+    "zh": "做不到"
+   },
+   "tokyo": {
+    "jp": "できません",
+    "kana": "できません",
+    "romaji": "dekimasen"
+   },
+   "dialect": {
+    "jp": "でけへん",
+    "kana": "でけへん",
+    "romaji": "dekehen"
+   },
+   "meaning": {
+    "en": "I can't do it. / It's impossible.",
+    "ko": "못 해요.",
+    "es": "No puedo. / No se puede.",
+    "zh": "做不到／不行。"
+   },
+   "note": {
+    "en": "でけへん is the Kansai negative of できる; 「でけへんわ」 adds a resigned sigh.",
+    "ko": "できる의 간사이 부정형이에요. 「でけへんわ」라고 하면 한숨 섞인 체념이 돼요.",
+    "es": "Es la negación de できる en Kansai; «でけへんわ» añade un suspiro.",
+    "zh": "是「できる」的關西否定形；加「わ」就有嘆氣感。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-37",
+   "region": "osaka",
+   "scene": {
+    "en": "Hearing something surprising",
+    "ko": "놀랄 때",
+    "es": "Ante algo sorprendente",
+    "zh": "聽到意外的事"
+   },
+   "tokyo": {
+    "jp": "本当ですか",
+    "kana": "ほんとうですか",
+    "romaji": "hontou desu ka"
+   },
+   "dialect": {
+    "jp": "ほんまかいな",
+    "kana": "ほんまかいな",
+    "romaji": "honma kai na"
+   },
+   "meaning": {
+    "en": "Really? / Are you serious?",
+    "ko": "진짜야? (어이없다)",
+    "es": "¿En serio? / ¿Me estás tomando el pelo?",
+    "zh": "真的假的？"
+   },
+   "note": {
+    "en": "More doubting than 「ほんま?」 — it works like a gentle 'no way'.",
+    "ko": "「ほんま?」보다 의심 섞인 표현이에요. 부드러운 '설마' 같은 느낌.",
+    "es": "Más incrédulo que «ほんま?»: funciona como un 'no me digas' suave.",
+    "zh": "比「ほんま?」更帶懷疑，像溫和的「不會吧」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-38",
+   "region": "osaka",
+   "scene": {
+    "en": "At a local shop",
+    "ko": "동네 가게·노점",
+    "es": "En una tienda local",
+    "zh": "在當地小店"
+   },
+   "tokyo": {
+    "jp": "少し安くしてください",
+    "kana": "すこしやすくしてください",
+    "romaji": "sukoshi yasuku shite kudasai"
+   },
+   "dialect": {
+    "jp": "まけといて",
+    "kana": "まけといて",
+    "romaji": "maketoite"
+   },
+   "meaning": {
+    "en": "Knock a little off the price, eh?",
+    "ko": "좀 깎아 주세요.",
+    "es": "Rebájame un poquito, ¿va?",
+    "zh": "算便宜一點嘛。"
+   },
+   "note": {
+    "en": "「まける」 = give a discount; use it lightly at markets, not in big chain stores.",
+    "ko": "「まける」는 깎아 준다는 뜻이에요. 시장에서 가볍게 쓰고 대형 체인점에서는 쓰지 않아요.",
+    "es": "«まける» es dar descuento; úsalo con ligereza en mercados, no en cadenas grandes.",
+    "zh": "「まける」是算便宜的意思；在市場輕鬆用，別對大型連鎖店說。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-39",
+   "region": "osaka",
+   "scene": {
+    "en": "A stye in the eye",
+    "ko": "다래끼",
+    "es": "Un orzuelo",
+    "zh": "長針眼"
+   },
+   "tokyo": {
+    "jp": "ものもらい",
+    "kana": "ものもらい",
+    "romaji": "monomorai"
+   },
+   "dialect": {
+    "jp": "めばちこ",
+    "kana": "めばちこ",
+    "romaji": "mebachiko"
+   },
+   "meaning": {
+    "en": "A stye (eye infection)",
+    "ko": "다래끼",
+    "es": "Un orzuelo",
+    "zh": "針眼"
+   },
+   "note": {
+    "en": "Kansai's lively word for a stye — Tokyo says ものもらい, and both are everyday speech.",
+    "ko": "간사이에서는 다래끼를 「めばちこ」라고 해요. 도쿄식은 「ものもらい」예요.",
+    "es": "En Kansai el orzuelo se llama «めばちこ»; en Tokio, «ものもらい».",
+    "zh": "關西把針眼叫「めばちこ」，東京說「ものもらい」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-40",
+   "region": "osaka",
+   "scene": {
+    "en": "Agreeing, then disagreeing",
+    "ko": "인정하고 반박",
+    "es": "Aceptar y matizar",
+    "zh": "先認同再轉折"
+   },
+   "tokyo": {
+    "jp": "そうですが",
+    "kana": "そうですが",
+    "romaji": "sou desu ga"
+   },
+   "dialect": {
+    "jp": "せやけど",
+    "kana": "せやけど",
+    "romaji": "se ya kedo"
+   },
+   "meaning": {
+    "en": "That's true, but…",
+    "ko": "그렇긴 한데…",
+    "es": "Eso es verdad, pero…",
+    "zh": "話是沒錯，可是…"
+   },
+   "note": {
+    "en": "「せや」 (そうだ) + 「けど」 — a natural way to concede a point before giving your own view.",
+    "ko": "「せや」(그렇다) + 「けど」. 상대 말을 인정한 뒤 반박할 때 자연스러워요.",
+    "es": "«せや» (eso es) + «けど» (pero): concede antes de dar tu opinión.",
+    "zh": "「せや」（是這樣）＋「けど」（可是），先認同再表達意見。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-16",
+   "region": "kyoto",
+   "scene": {
+    "en": "Calling someone mean (playfully)",
+    "ko": "짓궂다",
+    "es": "Malo, poco amable",
+    "zh": "壞心眼"
+   },
+   "tokyo": {
+    "jp": "意地悪",
+    "kana": "いじわる",
+    "romaji": "ijiwaru"
+   },
+   "dialect": {
+    "jp": "いけず",
+    "kana": "いけず",
+    "romaji": "ikezu"
+   },
+   "meaning": {
+    "en": "Mean / unkind (often playful)",
+    "ko": "못됐다·짓궂다",
+    "es": "Malo / poco amable",
+    "zh": "壞心眼／欺負人"
+   },
+   "note": {
+    "en": "Kyoto's gentle way to call out bad behaviour — soft enough that nobody loses face.",
+    "ko": "교토식으로 얄미움을 표현하는 부드러운 말이에요. 상대 체면을 안 상하게 해요.",
+    "es": "La forma suave de Kioto de señalar mala conducta sin humillar.",
+    "zh": "京都式指出壞行為的柔軟說法，不讓對方丟臉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-17",
+   "region": "kyoto",
+   "scene": {
+    "en": "Describing a place or look",
+    "ko": "우아하고 화사한 느낌",
+    "es": "Elegante y sereno",
+    "zh": "雅緻柔美"
+   },
+   "tokyo": {
+    "jp": "上品",
+    "kana": "じょうひん",
+    "romaji": "jouhin"
+   },
+   "dialect": {
+    "jp": "はんなり",
+    "kana": "はんなり",
+    "romaji": "hannari"
+   },
+   "meaning": {
+    "en": "Elegant, bright and softly refined",
+    "ko": "우아하고 화사한",
+    "es": "Elegante y sereno",
+    "zh": "雅緻柔美"
+   },
+   "note": {
+    "en": "The word Kyoto's image was built on — used for colours, sweets, kimono and the city itself.",
+    "ko": "교토 이미지의 핵심 단어예요. 색·화과자·기모노·도시 분위기에 써요.",
+    "es": "La palabra que define la imagen de Kioto: colores, dulces, kimono y la propia ciudad.",
+    "zh": "京都形象的關鍵字，用來形容色彩、和菓子、和服和城市氛圍。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-18",
+   "region": "kyoto",
+   "scene": {
+    "en": "Agreeing something is good",
+    "ko": "좋네요",
+    "es": "Qué bien, ¿no?",
+    "zh": "不錯呢"
+   },
+   "tokyo": {
+    "jp": "いいですね",
+    "kana": "いいですね",
+    "romaji": "ii desu ne"
+   },
+   "dialect": {
+    "jp": "よろしおすな",
+    "kana": "よろしおすな",
+    "romaji": "yoroshi osu na"
+   },
+   "meaning": {
+    "en": "That's nice / good, isn't it?",
+    "ko": "좋네요.",
+    "es": "Qué bien, ¿no?",
+    "zh": "不錯呢。"
+   },
+   "note": {
+    "en": "よろしおす is Kyoto's polite 「いいです」; it sounds calm and refined.",
+    "ko": "よろしおす는 교토식 정중한 「いいです」예요. 차분하고 우아하게 들려요.",
+    "es": "よろしおす es el «いいです» cortés de Kioto; suena sereno y refinado.",
+    "zh": "よろしおす是京都式的禮貌「いいです」，聽起來沉穩優雅。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-19",
+   "region": "kyoto",
+   "scene": {
+    "en": "Encouraging someone",
+    "ko": "힘내세요",
+    "es": "Ánimo",
+    "zh": "加油"
+   },
+   "tokyo": {
+    "jp": "頑張ってください",
+    "kana": "がんばってください",
+    "romaji": "ganbatte kudasai"
+   },
+   "dialect": {
+    "jp": "おきばりやす",
+    "kana": "おきばりやす",
+    "romaji": "okibari yasu"
+   },
+   "meaning": {
+    "en": "Do your best / Work hard!",
+    "ko": "힘내세요!",
+    "es": "¡Ánimo, esfuérzate!",
+    "zh": "加油！"
+   },
+   "note": {
+    "en": "A classic Kyoto greeting between neighbours and shopkeepers — 「おきばりやす」 says 'carry on well'.",
+    "ko": "이웃·상인 사이의 교토 전통 인사예요. '잘 해내세요'라는 뜻이에요.",
+    "es": "Saludo clásico de Kioto entre vecinos y comerciantes: 'sigue adelante con bien'.",
+    "zh": "京都鄰居、店家之間的傳統問候，意思是「好好加油」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-20",
+   "region": "kyoto",
+   "scene": {
+    "en": "Asking someone to do it well",
+    "ko": "잘 좀 해 달라고",
+    "es": "Pedir que lo haga bien",
+    "zh": "好好地做"
+   },
+   "tokyo": {
+    "jp": "うまく",
+    "kana": "うまく",
+    "romaji": "umaku"
+   },
+   "dialect": {
+    "jp": "あんじょう",
+    "kana": "あんじょう",
+    "romaji": "anjou"
+   },
+   "meaning": {
+    "en": "Properly / well / nicely",
+    "ko": "잘·알맞게",
+    "es": "Bien / con cuidado",
+    "zh": "好好地／得體地"
+   },
+   "note": {
+    "en": "Kyoto merchants say 「あんじょう頼んます」 — please handle it well.",
+    "ko": "교토 상인들이 「あんじょう頼んます」(잘 좀 부탁해요)라고 자주 해요.",
+    "es": "Los comerciantes de Kioto dicen «あんじょう頼んます»: por favor, házmalo bien.",
+    "zh": "京都店家常說「あんじょう頼んます」，就是請好好關照。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-21",
+   "region": "kyoto",
+   "scene": {
+    "en": "Asking to be left alone",
+    "ko": "내버려 두세요",
+    "es": "Déjame en paz",
+    "zh": "別管我"
+   },
+   "tokyo": {
+    "jp": "放っておいてください",
+    "kana": "ほうっておいてください",
+    "romaji": "houtte oite kudasai"
+   },
+   "dialect": {
+    "jp": "ほっといて",
+    "kana": "ほっといて",
+    "romaji": "hottoite"
+   },
+   "meaning": {
+    "en": "Leave it alone. / Never mind me.",
+    "ko": "내버려 둬. / 신경 쓰지 마.",
+    "es": "Déjalo. / No te preocupes por mí.",
+    "zh": "別管了。"
+   },
+   "note": {
+    "en": "Can sound blunt in Kyoto — say it softly with a smile, or 「ほっといてや」.",
+    "ko": "교토에선 퉁명스럽게 들릴 수 있어요. 살짝 웃으며 「ほっといてや」라고 하면 부드러워요.",
+    "es": "En Kioto puede sonar brusco; dilo suave y con sonrisa, o «ほっといてや».",
+    "zh": "在京都聽起來可能有點衝，帶笑輕聲說或加「や」較柔和。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-22",
+   "region": "kyoto",
+   "scene": {
+    "en": "The famous Kyoto hint",
+    "ko": "교토식 '이만 가보세요' 완곡 표현",
+    "es": "La indirecta de Kioto",
+    "zh": "京都式的委婉送客"
+   },
+   "tokyo": {
+    "jp": "そろそろ失礼しませんか",
+    "kana": "そろそろしつれいしませんか",
+    "romaji": "sorosoro shitsurei shimasen ka"
+   },
+   "dialect": {
+    "jp": "ぶぶ漬けでもどうどす",
+    "kana": "ぶぶづけでもどうどす",
+    "romaji": "bubuzuke demo dou dosu"
+   },
+   "meaning": {
+    "en": "Would you like some rice with tea? (Kyoto's classic hint that it's time to go home)",
+    "ko": "오차즈케라도 드실래요? (교토식 '이만 가보세요')",
+    "es": "¿Quiere arroz con té? (la pista clásica de Kioto para que te vayas)",
+    "zh": "要不要來點茶泡飯？（京都式請客人回家的經典暗示）"
+   },
+   "note": {
+    "en": "A playful cultural legend rather than an everyday phrase — in modern Kyoto, hosts usually just say 「そろそろ…」.",
+    "ko": "실제로 자주 쓰이는 말이라기보다 유명한 교토 문화 일화예요. 요즘은 「そろそろ…」라고 해요.",
+    "es": "Más leyenda cultural que frase diaria; hoy los anfitriones suelen decir «そろそろ…».",
+    "zh": "比較像有名的文化傳說，現代京都人通常只說「そろそろ…」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-23",
+   "region": "kyoto",
+   "scene": {
+    "en": "Asking someone to wait",
+    "ko": "잠시 기다려 주세요",
+    "es": "Espere, por favor",
+    "zh": "請稍等"
+   },
+   "tokyo": {
+    "jp": "待ってください",
+    "kana": "まってください",
+    "romaji": "matte kudasai"
+   },
+   "dialect": {
+    "jp": "待っとくれやす",
+    "kana": "まっとくれやす",
+    "romaji": "matto kureyasu"
+   },
+   "meaning": {
+    "en": "Please wait a moment.",
+    "ko": "잠시만 기다려 주세요.",
+    "es": "Espere un momento, por favor.",
+    "zh": "請稍等一下。"
+   },
+   "note": {
+    "en": "「〜とくれやす」 is Kyoto's warm polite request ending, also heard in shops.",
+    "ko": "「〜とくれやす」는 교토식의 다정한 정중 요청 표현이에요. 가게에서도 들어요.",
+    "es": "«〜とくれやす» es el final cortés y cálido de Kioto para pedir algo; se oye en tiendas.",
+    "zh": "「〜とくれやす」是京都溫暖有禮的請求說法，店裡也常聽到。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-24",
+   "region": "kyoto",
+   "scene": {
+    "en": "Not knowing",
+    "ko": "잘 모르겠어요",
+    "es": "No sé bien",
+    "zh": "不太清楚"
+   },
+   "tokyo": {
+    "jp": "よく分かりません",
+    "kana": "よくわかりません",
+    "romaji": "yoku wakarimasen"
+   },
+   "dialect": {
+    "jp": "なんやしらん",
+    "kana": "なんやしらん",
+    "romaji": "nan ya shiran"
+   },
+   "meaning": {
+    "en": "I don't really know.",
+    "ko": "잘 모르겠어요.",
+    "es": "No sé bien.",
+    "zh": "不太清楚。"
+   },
+   "note": {
+    "en": "Softens 'I don't know' so it sounds thoughtful rather than dismissive.",
+    "ko": "'모르겠다'를 부드럽게 표현해요. 무성의하게 들리지 않아요.",
+    "es": "Suaviza el 'no sé' para que suene atento y no despectivo.",
+    "zh": "把「不知道」說得柔和，不顯得敷衍。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-25",
+   "region": "kyoto",
+   "scene": {
+    "en": "Chatting about the weather",
+    "ko": "날씨 이야기",
+    "es": "Charlar del tiempo",
+    "zh": "聊天氣"
+   },
+   "tokyo": {
+    "jp": "今日はいい天気ですね",
+    "kana": "きょうはいいてんきですね",
+    "romaji": "kyou wa ii tenki desu ne"
+   },
+   "dialect": {
+    "jp": "今日はええ天気どすえ",
+    "kana": "きょうはええてんきどすえ",
+    "romaji": "kyou wa ee tenki dosu e"
+   },
+   "meaning": {
+    "en": "It's lovely weather today, isn't it?",
+    "ko": "오늘 날씨 좋네요.",
+    "es": "Hoy hace buen tiempo, ¿eh?",
+    "zh": "今天天氣真好呢。"
+   },
+   "note": {
+    "en": "「どす」 is Kyoto's polite copula; adding 「え」 makes it gentle and inviting.",
+    "ko": "「どす」는 교토식 정중 어미예요. 「え」를 붙이면 한층 부드러워요.",
+    "es": "«どす» es la cópula cortés de Kioto; con «え» suena más suave y cercano.",
+    "zh": "「どす」是京都式的禮貌語尾，加上「え」更柔和親切。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-16",
+   "region": "hakata",
+   "scene": {
+    "en": "Welcoming a visitor",
+    "ko": "멀리서 온 손님 환영",
+    "es": "Recibir a un visitante",
+    "zh": "歡迎遠道而來"
+   },
+   "tokyo": {
+    "jp": "よく来てくれましたね",
+    "kana": "よくきてくれましたね",
+    "romaji": "yoku kite kuremashita ne"
+   },
+   "dialect": {
+    "jp": "よく来んしゃったね",
+    "kana": "よくきんしゃったね",
+    "romaji": "yoku kinshatta ne"
+   },
+   "meaning": {
+    "en": "You made it! So glad you came.",
+    "ko": "멀리서 와 줘서 고마워요.",
+    "es": "¡Qué bien que hayas venido!",
+    "zh": "謝謝你來，真高興。"
+   },
+   "note": {
+    "en": "「来んしゃった」 is the Hakata respectful past of 来る — warm and very local.",
+    "ko": "「来んしゃった」는 하카타식 높임 과거형이에요. 따뜻하고 아주 현지적인 표현.",
+    "es": "«来んしゃった» es el pasado respetuoso de 来る en Hakata; cálido y muy local.",
+    "zh": "「来んしゃった」是博多式的尊敬過去形，親切又在地。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-17",
+   "region": "hakata",
+   "scene": {
+    "en": "Keeping something for a friend",
+    "ko": "맡아 둘게",
+    "es": "Te lo guardo",
+    "zh": "幫你留著"
+   },
+   "tokyo": {
+    "jp": "取っておきますから",
+    "kana": "とっておきますから",
+    "romaji": "totte okimasu kara"
+   },
+   "dialect": {
+    "jp": "とっとくけん",
+    "kana": "とっとくけん",
+    "romaji": "tottoku ken"
+   },
+   "meaning": {
+    "en": "I'll keep it for you, so don't worry.",
+    "ko": "내가 맡아 둘 테니 걱정 마.",
+    "es": "Te lo guardo, no te preocupes.",
+    "zh": "我幫你留著，放心。"
+   },
+   "note": {
+    "en": "「とく」 = ておく and 「けん」 = から — Hakata speech glues them together.",
+    "ko": "「とく」(=ておく)와 「けん」(=から)을 붙여 쓴 하카타 말투예요.",
+    "es": "«とく» = ておく y «けん» = から; el habla de Hakata los une.",
+    "zh": "「とく」＝ておく、「けん」＝から，博多腔把它們連在一起。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-18",
+   "region": "hakata",
+   "scene": {
+    "en": "Calling someone over",
+    "ko": "이리 와",
+    "es": "Ven acá",
+    "zh": "過來"
+   },
+   "tokyo": {
+    "jp": "来てください",
+    "kana": "きてください",
+    "romaji": "kite kudasai"
+   },
+   "dialect": {
+    "jp": "きんしゃい",
+    "kana": "きんしゃい",
+    "romaji": "kinshai"
+   },
+   "meaning": {
+    "en": "Come here! / Come on over.",
+    "ko": "이리 와요!",
+    "es": "¡Ven aquí!",
+    "zh": "過來吧！"
+   },
+   "note": {
+    "en": "Hakata's friendly command form — soft enough for family and close friends.",
+    "ko": "하카타식 다정한 명령형이에요. 가족·친한 친구에게 쓰기 좋아요.",
+    "es": "Forma de mandato cariñosa de Hakata; sirve con familia y amigos cercanos.",
+    "zh": "博多式的親切命令形，適合家人和好朋友。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-19",
+   "region": "hakata",
+   "scene": {
+    "en": "Accepting bad luck",
+    "ko": "어쩔 수 없을 때",
+    "es": "No hay más remedio",
+    "zh": "沒辦法"
+   },
+   "tokyo": {
+    "jp": "仕方ないですね",
+    "kana": "しかたないですね",
+    "romaji": "shikata nai desu ne"
+   },
+   "dialect": {
+    "jp": "しゃあしか",
+    "kana": "しゃあしか",
+    "romaji": "shaashika"
+   },
+   "meaning": {
+    "en": "It can't be helped.",
+    "ko": "어쩔 수 없지.",
+    "es": "No hay más remedio.",
+    "zh": "沒辦法啦。"
+   },
+   "note": {
+    "en": "Fukuoka's version of 仕方ない — said with a shrug when plans change.",
+    "ko": "후쿠오카식 「仕方ない」예요. 일정이 틀어졌을 때 어깨를 으쓱하며 해요.",
+    "es": "La versión de Fukuoka de 仕方ない, con un encogimiento de hombros.",
+    "zh": "福岡版的「仕方ない」，計畫變卦時聳聳肩說。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-20",
+   "region": "hakata",
+   "scene": {
+    "en": "Being startled",
+    "ko": "깜짝 놀랐을 때",
+    "es": "Me dio un susto",
+    "zh": "嚇我一跳"
+   },
+   "tokyo": {
+    "jp": "びっくりしました",
+    "kana": "びっくりしました",
+    "romaji": "bikkuri shimashita"
+   },
+   "dialect": {
+    "jp": "たまがった",
+    "kana": "たまがった",
+    "romaji": "tamagatta"
+   },
+   "meaning": {
+    "en": "I was so surprised!",
+    "ko": "깜짝 놀랐어!",
+    "es": "¡Qué susto me di!",
+    "zh": "嚇我一跳！"
+   },
+   "note": {
+    "en": "「たまがる」 = びっくりする in Kyushu; fun when a dish arrives bigger than expected.",
+    "ko": "규슈에서 「たまがる」는 깜짝 놀란다는 뜻이에요. 음식 양이 상상보다 많을 때 쓰면 좋아요.",
+    "es": "En Kyushu «たまがる» es sorprenderse; ideal si el plato llega más grande de lo esperado.",
+    "zh": "在九州「たまがる」就是嚇一跳，菜比想像大盤時很好用。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-01",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Very / super",
+    "ko": "엄청",
+    "es": "Muy / re suuuper",
+    "zh": "超／非常"
+   },
+   "tokyo": {
+    "jp": "とても",
+    "kana": "とても",
+    "romaji": "totemo"
+   },
+   "dialect": {
+    "jp": "なまら",
+    "kana": "なまら",
+    "romaji": "namara"
+   },
+   "meaning": {
+    "en": "Very / super",
+    "ko": "엄청",
+    "es": "Muy / re suuuper",
+    "zh": "超／非常"
+   },
+   "note": {
+    "en": "Hokkaido's signature intensity word — 「なまらうまい」 = super tasty.",
+    "ko": "홋카이도를 대표하는 강조어예요. 「なまらうまい」= 완전 맛있어요.",
+    "es": "La palabra estrella de Hokkaido: «なまらうまい» = buenísimo.",
+    "zh": "北海道的招牌強調詞，「なまらうまい」就是超好吃。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "dl-hokkaido-02",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Saying goodbye",
+    "ko": "그럼 이따 봐",
+    "es": "Entonces, hasta luego",
+    "zh": "那就再見啦"
+   },
+   "tokyo": {
+    "jp": "それじゃあ",
+    "kana": "それじゃあ",
+    "romaji": "sore jaa"
+   },
+   "dialect": {
+    "jp": "したっけ",
+    "kana": "したっけ",
+    "romaji": "shitakke"
+   },
+   "meaning": {
+    "en": "Well then / See you later",
+    "ko": "그럼 / 이따 봐",
+    "es": "Entonces / hasta luego",
+    "zh": "那就這樣／再見"
+   },
+   "note": {
+    "en": "Classic Hokkaido farewell — 「それじゃ」 stretched into a friendly send-off.",
+    "ko": "홋카이도식 작별 인사예요. 「それじゃ」가 부드럽게 늘어진 말.",
+    "es": "Despedida clásica de Hokkaido: «それじゃ» estirado de forma amistosa.",
+    "zh": "北海道經典道別語，是「それじゃ」拉長後的親切說法。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "dl-hokkaido-03",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Agreeing",
+    "ko": "맞아요",
+    "es": "Sí, tienes razón",
+    "zh": "對呀"
+   },
+   "tokyo": {
+    "jp": "そうですね",
+    "kana": "そうですね",
+    "romaji": "sou desu ne"
+   },
+   "dialect": {
+    "jp": "そだねー",
+    "kana": "そだねー",
+    "romaji": "soda nee"
+   },
+   "meaning": {
+    "en": "Yeah, that's right / I agree",
+    "ko": "맞아요·그러게요",
+    "es": "Sí, es verdad",
+    "zh": "對呀／就是說"
+   },
+   "note": {
+    "en": "A relaxed all-purpose agreement; it became famous at the 2018 PyeongChang Olympics.",
+    "ko": "부담 없이 맞장구치는 말이에요. 2018 평창 올림픽으로 유명해졌어요.",
+    "es": "Un «sí» relajado para todo; se hizo famoso en los JJ. OO. de PyeongChang 2018.",
+    "zh": "輕鬆通用的附和語，因 2018 平昌冬奧而爆紅。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "dl-hokkaido-04",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Calling something cute",
+    "ko": "귀엽다",
+    "es": "Algo mono",
+    "zh": "可愛"
+   },
+   "tokyo": {
+    "jp": "可愛い",
+    "kana": "かわいい",
+    "romaji": "kawaii"
+   },
+   "dialect": {
+    "jp": "めんこい",
+    "kana": "めんこい",
+    "romaji": "menkoi"
+   },
+   "meaning": {
+    "en": "Cute / adorable",
+    "ko": "귀엽다",
+    "es": "Mono / adorable",
+    "zh": "可愛"
+   },
+   "note": {
+    "en": "One of Hokkaido's best-loved words — used for pets, children and cute goods.",
+    "ko": "홋카이도에서 가장 사랑받는 단어 중 하나예요. 반려동물·아이·귀여운 물건에 써요.",
+    "es": "Una de las palabras más queridas de Hokkaido, para mascotas, niños y cosas mono.",
+    "zh": "北海道最受歡迎的方言之一，用於寵物、小孩和可愛小物。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "dl-hokkaido-05",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Accidental action",
+    "ko": "실수로 밀었을 때",
+    "es": "Empujar sin querer",
+    "zh": "不小心推到"
+   },
+   "tokyo": {
+    "jp": "押してしまう",
+    "kana": "おしてしまう",
+    "romaji": "oshite shimau"
+   },
+   "dialect": {
+    "jp": "押ささる",
+    "kana": "おささる",
+    "romaji": "osasaru"
+   },
+   "meaning": {
+    "en": "To push (something) by accident",
+    "ko": "실수로 밀려 버리다",
+    "es": "Empujar sin querer",
+    "zh": "不小心推到"
+   },
+   "note": {
+    "en": "The 〜さる ending shows something happens against your will — a hallmark of Dosanko-ben.",
+    "ko": "〜さる는 의도치 않게 일어난 일을 나타내요. 도산코벤의 대표 문법이에요.",
+    "es": "La terminación 〜さる indica algo involuntario, marca del dosanko-ben.",
+    "zh": "〜さる表示不小心發生的事，是道產子腔的代表語法。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "dl-hokkaido-06",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Bitter cold day",
+    "ko": "뼈가 시릴 만큼 추움",
+    "es": "Frío glacial",
+    "zh": "冷到刺骨"
+   },
+   "tokyo": {
+    "jp": "とても寒い",
+    "kana": "とてもさむい",
+    "romaji": "totemo samui"
+   },
+   "dialect": {
+    "jp": "しばれる",
+    "kana": "しばれる",
+    "romaji": "shibareru"
+   },
+   "meaning": {
+    "en": "It's freezing cold!",
+    "ko": "완전 얼어붙을 만큼 춥다!",
+    "es": "¡Hace un frío que pela!",
+    "zh": "冷到刺骨！"
+   },
+   "note": {
+    "en": "Hokkaido's winter word for bitter, skin-stinging cold — heard from December to March.",
+    "ko": "12월~3월 홋카이도 겨울에 자주 듣는 말이에요. 살을 에는 추위를 뜻해요.",
+    "es": "Palabra de invierno de Hokkaido para el frío que muerde la piel (diciembre–marzo).",
+    "zh": "北海道冬季用語，形容凍得刺骨的冷（12 月到 3 月）。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-07",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Cold water or drink",
+    "ko": "차가울 때",
+    "es": "Frío al tacto",
+    "zh": "冰冷"
+   },
+   "tokyo": {
+    "jp": "冷たい",
+    "kana": "つめたい",
+    "romaji": "tsumetai"
+   },
+   "dialect": {
+    "jp": "しゃっこい",
+    "kana": "しゃっこい",
+    "romaji": "shakkoi"
+   },
+   "meaning": {
+    "en": "Cold (to the touch)",
+    "ko": "차갑다",
+    "es": "Frío al tacto",
+    "zh": "冰涼的"
+   },
+   "note": {
+    "en": "Used for water, snow and hands — 「しゃっこい水」 is icy cold water.",
+    "ko": "물·눈·손에 쓰는 말이에요. 「しゃっこい水」는 얼음처럼 찬 물.",
+    "es": "Para agua, nieve y manos: «しゃっこい水» es agua helada.",
+    "zh": "用於水、雪、手；「しゃっこい水」就是冰涼的水。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-08",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Feeling at home",
+    "ko": "아늑하고 편안함",
+    "es": "Cómodo y acogedor",
+    "zh": "舒適自在"
+   },
+   "tokyo": {
+    "jp": "快適",
+    "kana": "かいてき",
+    "romaji": "kaiteki"
+   },
+   "dialect": {
+    "jp": "あずましい",
+    "kana": "あずましい",
+    "romaji": "azumashii"
+   },
+   "meaning": {
+    "en": "Comfortable / cozy / feels just right",
+    "ko": "편안하다·아늑하다",
+    "es": "Cómodo / acogedor",
+    "zh": "舒適自在"
+   },
+   "note": {
+    "en": "A favourite Hokkaido word for a warm room, a good chair or a homely shop.",
+    "ko": "따뜻한 방·편한 의자·아늑한 가게를 표현할 때 애용하는 홋카이도 말이에요.",
+    "es": "Palabra muy querida en Hokkaido para una habitación cálida, una buena silla o una tienda acogedora.",
+    "zh": "北海道人的愛用詞，形容溫暖的房間、好椅子或舒服的小店。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-09",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Something goes wrong",
+    "ko": "완전 엉망",
+    "es": "Un desastre",
+    "zh": "一團糟"
+   },
+   "tokyo": {
+    "jp": "台無し",
+    "kana": "だいなし",
+    "romaji": "dainashi"
+   },
+   "dialect": {
+    "jp": "わや",
+    "kana": "わや",
+    "romaji": "waya"
+   },
+   "meaning": {
+    "en": "A mess / ruined",
+    "ko": "엉망·망침",
+    "es": "Un desastre / arruinado",
+    "zh": "一團糟"
+   },
+   "note": {
+    "en": "Say 「わやだ」 when plans fall apart — Hokkaido's own version of 'total chaos'.",
+    "ko": "일이 망가졌을 때 「わやだ」라고 해요. 홋카이도식 '완전 엉망'이에요.",
+    "es": "Di «わやだ» cuando los planes se deshacen: el 'caos total' de Hokkaido.",
+    "zh": "計畫泡湯時說「わやだ」，是北海道版的「全毀了」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-10",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Friendly teasing",
+    "ko": "바보 같다",
+    "es": "Tonto",
+    "zh": "傻氣"
+   },
+   "tokyo": {
+    "jp": "ばかみたい",
+    "kana": "ばかみたい",
+    "romaji": "baka mitai"
+   },
+   "dialect": {
+    "jp": "はんかくさい",
+    "kana": "はんかくさい",
+    "romaji": "hankakusai"
+   },
+   "meaning": {
+    "en": "Silly / foolish (playful)",
+    "ko": "바보 같다 (장난스럽게)",
+    "es": "Tonto (en broma)",
+    "zh": "傻呼呼的"
+   },
+   "note": {
+    "en": "Softer than calling someone バカ — a teasing, good-natured Hokkaido jab.",
+    "ko": "バカ라고 하는 것보다 부드러워요. 장난스럽고 정다운 홋카이도식 잔소리.",
+    "es": "Más suave que llamar バカ a alguien: una broma cariñosa de Hokkaido.",
+    "zh": "比直接罵「バカ」溫和，是北海道式的玩笑話。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-11",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Telling someone not to touch",
+    "ko": "건드리지 마",
+    "es": "No toques",
+    "zh": "別碰"
+   },
+   "tokyo": {
+    "jp": "触る",
+    "kana": "さわる",
+    "romaji": "sawaru"
+   },
+   "dialect": {
+    "jp": "ちょす",
+    "kana": "ちょす",
+    "romaji": "chosu"
+   },
+   "meaning": {
+    "en": "To touch / fiddle with",
+    "ko": "만지다·건드리다",
+    "es": "Tocar / manosear",
+    "zh": "碰／亂動"
+   },
+   "note": {
+    "en": "「ちょすな」 means 'don't touch' — common in Hokkaido homes and shops.",
+    "ko": "「ちょすな」는 '건드리지 마'예요. 홋카이도 집·가게에서 자주 들어요.",
+    "es": "«ちょすな» significa 'no toques'; muy común en casas y tiendas de Hokkaido.",
+    "zh": "「ちょすな」就是別碰，在北海道家庭和商店很常聽到。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-12",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Swapping something",
+    "ko": "맞바꾸다",
+    "es": "Intercambiar",
+    "zh": "交換"
+   },
+   "tokyo": {
+    "jp": "交換する",
+    "kana": "こうかんする",
+    "romaji": "koukan suru"
+   },
+   "dialect": {
+    "jp": "ばくる",
+    "kana": "ばくる",
+    "romaji": "bakuru"
+   },
+   "meaning": {
+    "en": "To swap / exchange",
+    "ko": "맞바꾸다·교환하다",
+    "es": "Intercambiar",
+    "zh": "交換"
+   },
+   "note": {
+    "en": "Kids say 「ばくろう」 ('let's trade') for snacks or cards — a Hokkaido classroom favourite.",
+    "ko": "아이들이 「ばくろう」(바꾸자)라고 해요. 간식·카드를 바꿀 때 쓰는 홋카이도 말.",
+    "es": "Los niños dicen «ばくろう» ('cambiemos') para intercambiar snacks o cartas.",
+    "zh": "小朋友會說「ばくろう」（交換吧），是北海道換零食、卡片的說法。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-13",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Soaking dishes or rice",
+    "ko": "물에 담가 두다",
+    "es": "Poner en remojo",
+    "zh": "泡水"
+   },
+   "tokyo": {
+    "jp": "水に浸す",
+    "kana": "みずにひたす",
+    "romaji": "mizu ni hitasu"
+   },
+   "dialect": {
+    "jp": "うるかす",
+    "kana": "うるかす",
+    "romaji": "urukasu"
+   },
+   "meaning": {
+    "en": "To soak something in water",
+    "ko": "물에 담가 두다",
+    "es": "Poner en remojo",
+    "zh": "泡在水裡"
+   },
+   "note": {
+    "en": "Hear it at home: 「お皿うるかしといて」 = leave the dishes soaking.",
+    "ko": "집에서 많이 들어요. 「お皿うるかしといて」= 그릇 물에 담가 둬.",
+    "es": "Se oye en casa: «お皿うるかしといて» = deja los platos en remojo.",
+    "zh": "在家裡常聽到：「お皿うるかしといて」就是碗盤先泡著。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-14",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Taking out the garbage",
+    "ko": "쓰레기 버리기",
+    "es": "Tirar la basura",
+    "zh": "倒垃圾"
+   },
+   "tokyo": {
+    "jp": "ごみを捨てる",
+    "kana": "ごみをすてる",
+    "romaji": "gomi o suteru"
+   },
+   "dialect": {
+    "jp": "ごみをなげる",
+    "kana": "ごみをなげる",
+    "romaji": "gomi o nageru"
+   },
+   "meaning": {
+    "en": "To throw away the trash",
+    "ko": "쓰레기를 버리다",
+    "es": "Tirar la basura",
+    "zh": "丟垃圾"
+   },
+   "note": {
+    "en": "In Hokkaido 「なげる」 means 捨てる — don't be surprised when someone says 'throw the trash'.",
+    "ko": "홋카이도에서 「なげる」는 버리다는 뜻이에요. '쓰레기를 던져'라고 해도 놀라지 마세요.",
+    "es": "En Hokkaido «なげる» significa 捨てる: no te extrañe oír 'lanzar la basura'.",
+    "zh": "在北海道「なげる」就是丟掉，聽到「把垃圾扔了」別嚇到。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-15",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Checking agreement",
+    "ko": "그렇지?",
+    "es": "¿Verdad?",
+    "zh": "對吧？"
+   },
+   "tokyo": {
+    "jp": "～でしょう",
+    "kana": "～でしょう",
+    "romaji": "~ deshou"
+   },
+   "dialect": {
+    "jp": "～だべ",
+    "kana": "～だべ",
+    "romaji": "~ dabe"
+   },
+   "meaning": {
+    "en": "…, right? / …, isn't it?",
+    "ko": "…그렇지?",
+    "es": "…, ¿verdad?",
+    "zh": "…對吧？"
+   },
+   "note": {
+    "en": "Add 「だべ」 to the end of a sentence to seek agreement — classic snowy-country friendliness.",
+    "ko": "문장 끝에 「だべ」를 붙여 동의를 구해요. 눈 나라의 대표적인 친근한 말투예요.",
+    "es": "Añade «だべ» al final para buscar acuerdo: la simpatía clásica del país nevado.",
+    "zh": "句尾加「だべ」尋求認同，是雪國的經典親切口氣。"
    },
    "tier": "pro"
   }
