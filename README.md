@@ -1,11 +1,11 @@
-# MalPop Japanese v1.3 — web app (japanese.malpop.com)
+# MalPop Japanese v1.3 — web app (jp.malpop.com)
 
 Standalone, mobile-first Japanese-learning web app built by Onvia Trading Inc. (MalPop).
 Pure HTML / CSS / JS, **zero external requests, zero build step, zero CDN** — the folder can be
-served as static files from GitHub Pages (`japanese.malpop.com`, see `CNAME`) or wrapped in
+served as static files from GitHub Pages (`jp.malpop.com`, see `CNAME`) or wrapped in
 Capacitor for Android (`capacitor.config.json`, `package.json`).
 
-> Status: **v1.3 LIVE** — https://japanese.malpop.com/ · GitHub Pages (`main` branch, `/` root) · HTTPS enforced (Let's Encrypt) · repo https://github.com/yguyakorea-netizen/malpop-japanese-web
+> Status: **v1.3 LIVE** — https://jp.malpop.com/ · GitHub Pages (`main` branch, `/` root) · HTTPS enforced (Let's Encrypt) · repo https://github.com/yguyakorea-netizen/malpop-japanese-web
 
 ## What's inside (v1.3)
 
@@ -25,7 +25,7 @@ Capacitor for Android (`capacitor.config.json`, `package.json`).
 | 🔁 3x Loop | Cake-style repeat play on every Survival, Pattern example and Rizz card (`1.0x → 0.8x → 1.0x`), tap again to stop |
 | Honest gating | `SAMPLE`: 100 vocab (10/category) · 10 vibe · 6 rizz · 60 survival (10/category) · 36 patterns (12/level) · 30 dialects (5/region) · 20 anime. Everything else shows `👑 PRO` and blurs reading + tip behind `🔒 Unlock with MalPop Pro` → Pro sheet. Kana and all 5 quiz levels are open |
 | Pro sheet | $6.99/mo · $49.99/yr · $24.99 launch lifetime, CTA "Pro opens at Google Play launch" — no payment in the web preview. QA link "QA preview: unlock everything on this device" (`window.MalPopJP._setPro(true)`) |
-| SEO / production polish | canonical → https://japanese.malpop.com/ · Open Graph + Twitter Card tags (`og:image` = `assets/og-card.png`, 1200×630, v1.3 counts) · live label `japanese.malpop.com · v1.3` · every count in the UI computed live from the data files (formatted with commas) |
+| SEO / production polish | canonical → https://jp.malpop.com/ · Open Graph + Twitter Card tags (`og:image` = `assets/og-card.png`, 1200×630, v1.3 counts) · live label `jp.malpop.com · v1.3` · every count in the UI computed live from the data files (formatted with commas) |
 | Extras | 🔥 streak badge, Romaji on/off switch, light + dark theme, touch targets ≥ 44px, desktop ≥ 900px 2-col cards / 8-col tabs / 10-col kana grid, mobile 4×2 tabs, 4-language privacy policy, terms footer |
 
 ## Files
@@ -50,9 +50,9 @@ Capacitor for Android (`capacitor.config.json`, `package.json`).
 | `privacy.html` | Privacy Policy — EN · 한국어 · ES · 繁體中文 |
 | `assets/` | logo, mascot, `og-card.png` (1200×630, v1.3), icons |
 | `manifest.json` · `capacitor.config.json` · `package.json` | PWA manifest + Capacitor 6 Android-ready config (`appId: com.onvia.malpopjapanese`) · **v1.3.0** |
-| `CNAME` · `robots.txt` · `sitemap.xml` · `.nojekyll` | GitHub Pages custom domain `japanese.malpop.com` |
+| `CNAME` · `robots.txt` · `sitemap.xml` · `.nojekyll` | GitHub Pages custom domain `jp.malpop.com` |
 | `qa/verify_site.py` | Self-contained local Playwright QA (mobile 390 + desktop 1280, global search, all tabs, preview stitcher) |
-| `qa/verify_live.py` | Live-site Playwright QA on https://japanese.malpop.com/ + stitched live screenshot |
+| `qa/verify_live.py` | Live-site Playwright QA on https://jp.malpop.com/ + stitched live screenshot |
 
 ## Scaling (no UI refactor)
 
@@ -74,7 +74,7 @@ python3 qa/verify_live.py                 # verifies the live site + writes the 
 Local QA drives headless Chromium (Playwright) at **390×844** and **1280×800**:
 
 - Data counts: kana 92 · vocab 1,000 (10×100; 100 SAMPLE / 900 PRO) · vibe 50 (10/40) · rizz 30 (6/24) · survival 400 (120 + 120 + 160; 60/340) · patterns 300 (100/100/100; 36/264) · dialects 160 (50/35/30/25/10/10; 30/130) · anime 100 (20/80) · 4-language fields on every item · zero dupes
-- SEO: canonical · OG/Twitter tags · `assets/og-card.png` 1200×630 served · live label `japanese.malpop.com · v1.3` · hero subtitle `92 kana · 1,000 vocab · 50 vibe · 30 rizz · 400 survival · 300 patterns · 160 dialects · 100 anime vs real` · 8 tabs
+- SEO: canonical · OG/Twitter tags · `assets/og-card.png` 1200×630 served · live label `jp.malpop.com · v1.3` · hero subtitle `92 kana · 1,000 vocab · 50 vibe · 30 rizz · 400 survival · 300 patterns · 160 dialects · 100 anime vs real` · 8 tabs
 - **Global search**: header button ≥44px & localized in EN/KO/ES/zh-TW · opens sheet with focused input · searches all 7 datasets (vocab, survival, patterns incl. pack3, dialects incl. Nagoya/Hiroshima, anime, vibe, rizz) by JP / kana / romaji / any of 4 translations · grouped result cards with tab badges · `1.0x` / `0.8x` TTS buttons · `Open in tab` jump switches tab, clears the filter, lands on the right page and highlights the card · clear / empty / no-results states · Esc & backdrop close · zero overflow on 390 + 1280
 - Vocab / survival / patterns / dialects / anime / vibe / rizz card UX, search, filters, pagination, bookmarks, gating and Pro unlock
 - Language switcher EN → KO → ES → zh-TW, search in each language, reload persistence
