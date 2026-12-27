@@ -1,11 +1,11 @@
-/* MalPop Japanese — Anime vs Real-Life: 60 original side-by-side cards.
+/* MalPop Japanese — Anime vs Real-Life: 100 original side-by-side cards.
    Anime lines are original fictional-style phrasing (not quotes from any series). */
 window.MALPOP_JP_ANIME = {
  "version": 1,
  "counts": {
-  "total": 60,
-  "sample": 12,
-  "pro": 48
+  "total": 100,
+  "sample": 20,
+  "pro": 80
  },
  "items": [
   {
@@ -1925,6 +1925,1286 @@ window.MALPOP_JP_ANIME = {
     "ko": "「さらば」는 오래된 문어체 작별 인사예요. 정중한 현실 표현은 「またお会いしましょう」.",
     "es": "«さらば» es un adiós literario antiguo; la frase real y cortés es «またお会いしましょう».",
     "zh": "「さらば」是古老的書面道別，現實中的禮貌說法是「またお会いしましょう」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-61",
+   "scene": {
+    "en": "Asking a favor",
+    "ko": "부탁하기",
+    "es": "Pedir un favor",
+    "zh": "請人幫忙"
+   },
+   "anime": {
+    "jp": "頼みがあるのだが…聞いてくれるか",
+    "kana": "たのみがあるのだが…きいてくれるか",
+    "romaji": "tanomi ga aru no da ga... kiite kureru ka"
+   },
+   "real": {
+    "jp": "ちょっとお願いがあるんですが",
+    "kana": "ちょっとおねがいがあるんですが",
+    "romaji": "chotto onegai ga aru n desu ga"
+   },
+   "meaning": {
+    "en": "I have a little favor to ask.",
+    "ko": "부탁이 하나 있는데요.",
+    "es": "Tengo un pequeño favor que pedirles.",
+    "zh": "我有個小忙想拜託。"
+   },
+   "note": {
+    "en": "Anime heroes announce a favor like a quest; real people lead with ちょっと to soften it.",
+    "ko": "애니 주인공은 부탁을 의뢰처럼 선언하지만, 현실에서는 ちょっと로 부드럽게 시작해요.",
+    "es": "El héroe anuncia el favor como una misión; en la vida real se suaviza con ちょっと.",
+    "zh": "動漫主角把請求說得像任務；現實中用「ちょっと」緩和語氣。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-62",
+   "scene": {
+    "en": "Cheering someone on",
+    "ko": "응원하기",
+    "es": "Animar a alguien",
+    "zh": "替人加油"
+   },
+   "anime": {
+    "jp": "頑張れー!負けるなー!",
+    "kana": "がんばれー!まけるなー!",
+    "romaji": "ganbaree! makeru naa!"
+   },
+   "real": {
+    "jp": "頑張ってください!",
+    "kana": "がんばってください!",
+    "romaji": "ganbatte kudasai!"
+   },
+   "meaning": {
+    "en": "Please do your best!",
+    "ko": "힘내세요!",
+    "es": "¡Ánimo, tú puedes!",
+    "zh": "請加油！"
+   },
+   "note": {
+    "en": "Cheering at a stadium is fine; in daily life a calm 頑張ってください is more natural.",
+    "ko": "경기장 응원은 괜찮지만 일상에서는 차분한 頑張ってください가 자연스러워요.",
+    "es": "Gritar en un estadio está bien; en el día a día suena más natural 頑張ってください.",
+    "zh": "在球場吶喊沒問題，日常中平靜地說「頑張ってください」更自然。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-63",
+   "scene": {
+    "en": "Paying the bill",
+    "ko": "계산하기",
+    "es": "Pagar la cuenta",
+    "zh": "結帳"
+   },
+   "anime": {
+    "jp": "会計は俺が持つ!",
+    "kana": "かいけいはおれがもつ!",
+    "romaji": "kaikei wa ore ga motsu!"
+   },
+   "real": {
+    "jp": "今日は私が払いますね",
+    "kana": "きょうはわたしがはらいますね",
+    "romaji": "kyou wa watashi ga haraimasu ne"
+   },
+   "meaning": {
+    "en": "I'll get the bill today.",
+    "ko": "오늘은 제가 낼게요.",
+    "es": "Hoy invito yo.",
+    "zh": "今天我請客。"
+   },
+   "note": {
+    "en": "「持つ」 sounds like a showdown; real friends say 「私が払います」 or 「ごちそうします」.",
+    "ko": "「持つ」는 결투 같은 느낌이고 친구끼리는 「私が払います」나 「ごちそうします」를 써요.",
+    "es": "«持つ» suena a duelo; entre amigos se dice «私が払います» o «ごちそうします».",
+    "zh": "「持つ」像在決鬥，朋友間說「私が払います」或「ごちそうします」。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-64",
+   "scene": {
+    "en": "Complimenting a cook",
+    "ko": "요리 칭찬하기",
+    "es": "Elogiar al cocinero",
+    "zh": "稱讚廚藝"
+   },
+   "anime": {
+    "jp": "な、なんという料理の腕前…!",
+    "kana": "な、なんというりょうりのうでまえ…!",
+    "romaji": "na, nan to iu ryouri no udemae...!"
+   },
+   "real": {
+    "jp": "すごくおいしいです、料理上手ですね",
+    "kana": "すごくおいしいです、りょうりじょうずですね",
+    "romaji": "sugoku oishii desu, ryouri jouzu desu ne"
+   },
+   "meaning": {
+    "en": "This is delicious — you're a great cook.",
+    "ko": "정말 맛있어요, 요리 잘하시네요.",
+    "es": "Está delicioso, cocinas muy bien.",
+    "zh": "好好吃，你廚藝真好。"
+   },
+   "note": {
+    "en": "Admiration in anime is often shouted; in real life praise the dish first, then the cook.",
+    "ko": "애니에서는 감탄을 외치지만 현실에서는 음식 칭찬을 먼저 해요.",
+    "es": "En anime se grita la admiración; en la realidad primero elogia el plato.",
+    "zh": "動漫會大喊驚嘆，現實中先誇菜好吃。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-65",
+   "scene": {
+    "en": "Asking for directions",
+    "ko": "길 묻기",
+    "es": "Preguntar el camino",
+    "zh": "問路"
+   },
+   "anime": {
+    "jp": "道を教えてもらおうか",
+    "kana": "みちをおしえてもらおうか",
+    "romaji": "michi o oshiete moraou ka"
+   },
+   "real": {
+    "jp": "すみません、道を教えていただけますか",
+    "kana": "すみません、みちをおしえていただけますか",
+    "romaji": "sumimasen, michi o oshiete itadakemasu ka"
+   },
+   "meaning": {
+    "en": "Excuse me, could you tell me the way?",
+    "ko": "실례지만 길 좀 알려 주실 수 있나요?",
+    "es": "Disculpe, ¿podría indicarme el camino?",
+    "zh": "不好意思，可以告訴我路怎麼走嗎？"
+   },
+   "note": {
+    "en": "Start with すみません and end with いただけますか — polite and clear.",
+    "ko": "すみません으로 시작해 いただけますか로 끝내면 정중하고 명확해요.",
+    "es": "Empieza con すみません y termina con いただけますか.",
+    "zh": "以「すみません」開頭、「いただけますか」結尾，禮貌又清楚。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-66",
+   "scene": {
+    "en": "Surprised by the price",
+    "ko": "가격에 놀람",
+    "es": "Sorpresa por el precio",
+    "zh": "被價格嚇到"
+   },
+   "anime": {
+    "jp": "な、なんだこの値段は…!?",
+    "kana": "な、なんだこのねだんは…!?",
+    "romaji": "na, nanda kono nedan wa...!?"
+   },
+   "real": {
+    "jp": "え、意外と高いですね",
+    "kana": "え、いがいとたかいですね",
+    "romaji": "e, igai to takai desu ne"
+   },
+   "meaning": {
+    "en": "Oh, it's surprisingly expensive.",
+    "ko": "어, 생각보다 비싸네요.",
+    "es": "Vaya, es más caro de lo que pensaba.",
+    "zh": "咦，比想像中還貴呢。"
+   },
+   "note": {
+    "en": "Say 「意外と高いですね」 softly instead of gasping at the price.",
+    "ko": "가격에 놀라 숨을 들이쉬지 말고 「意外と高いですね」라고 조용히 말해요.",
+    "es": "Mejor di «意外と高いですね» en voz baja que jadear.",
+    "zh": "別倒抽一口氣，輕聲說「意外と高いですね」就好。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-67",
+   "scene": {
+    "en": "Bargaining",
+    "ko": "값 깎기",
+    "es": "Regatear",
+    "zh": "殺價"
+   },
+   "anime": {
+    "jp": "まけてくれ、頼む!",
+    "kana": "まけてくれ、たのむ!",
+    "romaji": "makete kure, tanomu!"
+   },
+   "real": {
+    "jp": "少し安くなりませんか",
+    "kana": "すこしやすくなりませんか",
+    "romaji": "sukoshi yasuku narimasen ka"
+   },
+   "meaning": {
+    "en": "Could you make it a little cheaper?",
+    "ko": "조금 깎아 주실 수 없나요?",
+    "es": "¿No podría rebajarlo un poco?",
+    "zh": "可以便宜一點嗎？"
+   },
+   "note": {
+    "en": "Bargaining is rare at shops, but fine at flea markets and some markets.",
+    "ko": "가게에서는 흥정이 드물지만 벼룩시장이나 일부 시장에서는 통해요.",
+    "es": "Regatear es raro en tiendas, pero normal en mercadillos.",
+    "zh": "商店很少能殺價，但跳蚤市場或部分市場可以。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-68",
+   "scene": {
+    "en": "Meeting a friend by chance",
+    "ko": "우연히 친구를 만남",
+    "es": "Encontrarse con un amigo",
+    "zh": "巧遇朋友"
+   },
+   "anime": {
+    "jp": "奇遇だな、こんな所で",
+    "kana": "きぐうだな、こんなところで",
+    "romaji": "kiguu da na, konna tokoro de"
+   },
+   "real": {
+    "jp": "あれ、こんなところで会うなんて",
+    "kana": "あれ、こんなところであうなんて",
+    "romaji": "are, konna tokoro de au nante"
+   },
+   "meaning": {
+    "en": "Oh, fancy meeting you here.",
+    "ko": "어, 이런 데서 만나다니.",
+    "es": "Vaya, qué casualidad encontrarte aquí.",
+    "zh": "咦，居然在這裡遇到你。"
+   },
+   "note": {
+    "en": "The anime line 「奇遇だな」 sounds old-fashioned; use 「あれ、こんなところで」.",
+    "ko": "「奇遇だな」는 옛날식이에요. 「あれ、こんなところで」가 자연스러워요.",
+    "es": "«奇遇だな» suena anticuado; di «あれ、こんなところで».",
+    "zh": "「奇遇だな」很有戲，現實用「あれ、こんなところで」。"
+   },
+   "tier": "sample"
+  },
+  {
+   "id": "an-69",
+   "scene": {
+    "en": "Long time no see",
+    "ko": "오랜만이야",
+    "es": "Cuánto tiempo",
+    "zh": "好久不見"
+   },
+   "anime": {
+    "jp": "久しぶりだな、元気だったか",
+    "kana": "ひさしぶりだな、げんきだったか",
+    "romaji": "hisashiburi da na, genki datta ka"
+   },
+   "real": {
+    "jp": "お久しぶりです、お元気でしたか",
+    "kana": "おひさしぶりです、おげんきでしたか",
+    "romaji": "ohisashiburi desu, ogenki deshita ka"
+   },
+   "meaning": {
+    "en": "It's been a while — how have you been?",
+    "ko": "오랜만이에요, 잘 지냈어요?",
+    "es": "Cuánto tiempo, ¿cómo has estado?",
+    "zh": "好久不見，你好嗎？"
+   },
+   "note": {
+    "en": "With teachers or seniors use お久しぶりです + お元気でしたか.",
+    "ko": "선생님이나 선배에게는 お久しぶりです + お元気でしたか를 써요.",
+    "es": "Con profesores o mayores usa お久しぶりです + お元気でしたか.",
+    "zh": "對老師或長輩說「お久しぶりです」＋「お元気でしたか」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-70",
+   "scene": {
+    "en": "Thanking for a meal",
+    "ko": "식사 감사",
+    "es": "Agradecer la comida",
+    "zh": "感謝款待"
+   },
+   "anime": {
+    "jp": "この味…忘れられない…!",
+    "kana": "このあじ…わすれられない…!",
+    "romaji": "kono aji... wasurerarenai...!"
+   },
+   "real": {
+    "jp": "ごちそうさまでした、おいしかったです",
+    "kana": "ごちそうさまでした、おいしかったです",
+    "romaji": "gochisousama deshita, oishikatta desu"
+   },
+   "meaning": {
+    "en": "Thank you for the meal — it was delicious.",
+    "ko": "잘 먹었습니다, 맛있었어요.",
+    "es": "Gracias por la comida, estaba deliciosa.",
+    "zh": "多謝款待，很好吃。"
+   },
+   "note": {
+    "en": "「ごちそうさまでした」 is the phrase when leaving the table.",
+    "ko": "「ごちそうさまでした」는 식탁을 떠날 때 하는 인사예요.",
+    "es": "«ごちそうさまでした» se dice al levantarse de la mesa.",
+    "zh": "「ごちそうさまでした」是離桌時的感謝語。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-71",
+   "scene": {
+    "en": "Inviting to karaoke",
+    "ko": "노래방 가자",
+    "es": "Invitar al karaoke",
+    "zh": "約去唱K"
+   },
+   "anime": {
+    "jp": "歌うぞ!歌うぞ!",
+    "kana": "うたうぞ!うたうぞ!",
+    "romaji": "utau zo! utau zo!"
+   },
+   "real": {
+    "jp": "カラオケ行きませんか",
+    "kana": "カラオケいきませんか",
+    "romaji": "karaoke ikimasen ka"
+   },
+   "meaning": {
+    "en": "Shall we go to karaoke?",
+    "ko": "노래방 가지 않을래요?",
+    "es": "¿Vamos al karaoke?",
+    "zh": "要不要去唱卡拉OK？"
+   },
+   "note": {
+    "en": "Use the negative-question invitation 「行きませんか」 — polite and easy to say no to.",
+    "ko": "「行きませんか」는 부드러운 초대 표현이에요.",
+    "es": "«行きませんか» es una invitación cortés y fácil de rechazar.",
+    "zh": "用否定疑問「行きませんか」邀約，禮貌又容易拒絕。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-72",
+   "scene": {
+    "en": "Making a toast",
+    "ko": "건배하기",
+    "es": "Brindar",
+    "zh": "乾杯"
+   },
+   "anime": {
+    "jp": "勝利の美酒を飲もうぞ!",
+    "kana": "しょうりのびしゅをのもうぞ!",
+    "romaji": "shouri no bishu o nomou zo!"
+   },
+   "real": {
+    "jp": "乾杯しましょう",
+    "kana": "かんぱいしましょう",
+    "romaji": "kanpai shimashou"
+   },
+   "meaning": {
+    "en": "Let's have a toast.",
+    "ko": "건배해요.",
+    "es": "Brindemos.",
+    "zh": "我們來乾杯吧。"
+   },
+   "note": {
+    "en": "Raise your glass, meet eyes and say 乾杯; 「乾杯しましょう」 means \"let's toast\".",
+    "ko": "잔을 들고 눈을 맞추며 乾杯라고 해요. 「乾杯しましょう」는 \"건배합시다\".",
+    "es": "Levanta la copa, cruza la mirada y di 乾杯; «乾杯しましょう» es «brindemos».",
+    "zh": "舉杯對視說「乾杯」；「乾杯しましょう」是「我們乾杯吧」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-73",
+   "scene": {
+    "en": "Being late",
+    "ko": "지각",
+    "es": "Llegar tarde",
+    "zh": "遲到"
+   },
+   "anime": {
+    "jp": "す、すまない、遅れた!",
+    "kana": "す、すまない、おくれた!",
+    "romaji": "su, sumanai, okureta!"
+   },
+   "real": {
+    "jp": "遅れてすみません",
+    "kana": "おくれてすみません",
+    "romaji": "okurete sumimasen"
+   },
+   "meaning": {
+    "en": "Sorry I'm late.",
+    "ko": "늦어서 죄송합니다.",
+    "es": "Perdón por llegar tarde.",
+    "zh": "抱歉遲到了。"
+   },
+   "note": {
+    "en": "Add why you were late in one short clause — 電車が遅れて — then apologize.",
+    "ko": "電車が遅れて처럼 한 마디 이유를 덧붙인 뒤 사과하세요.",
+    "es": "Añade en una frase el motivo (電車が遅れて) y luego disculpa.",
+    "zh": "用一句話說明原因（電車が遅れて），再道歉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-74",
+   "scene": {
+    "en": "Forgetting something",
+    "ko": "깜빡함",
+    "es": "Olvido",
+    "zh": "忘記"
+   },
+   "anime": {
+    "jp": "し、しまった…忘れた…!",
+    "kana": "し、しまった…わすれた…!",
+    "romaji": "shi, shimatta... wasureta...!"
+   },
+   "real": {
+    "jp": "あ、忘れちゃいました",
+    "kana": "あ、わすれちゃいました",
+    "romaji": "a, wasurechaimashita"
+   },
+   "meaning": {
+    "en": "Oh, I completely forgot.",
+    "ko": "아, 깜빡했어요.",
+    "es": "Ay, se me olvidó.",
+    "zh": "啊，忘記了。"
+   },
+   "note": {
+    "en": "「忘れちゃいました」 is the casual spoken form of 忘れてしまいました.",
+    "ko": "「忘れちゃいました」는 忘れてしまいました의 편한 구어예요.",
+    "es": "«忘れちゃいました» es la forma coloquial de 忘れてしまいました.",
+    "zh": "「忘れちゃいました」是「忘れてしまいました」的口語。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-75",
+   "scene": {
+    "en": "Asking for a photo",
+    "ko": "사진 부탁",
+    "es": "Pedir una foto",
+    "zh": "請人拍照"
+   },
+   "anime": {
+    "jp": "その姿、写真に収めたい…!",
+    "kana": "そのすがた、しゃしんにおさめたい…!",
+    "romaji": "sono sugata, shashin ni osametai...!"
+   },
+   "real": {
+    "jp": "写真撮ってもらえますか",
+    "kana": "しゃしんとってもらえますか",
+    "romaji": "shashin totte moraemasu ka"
+   },
+   "meaning": {
+    "en": "Could you take a photo of us?",
+    "ko": "사진 좀 찍어 주실 수 있나요?",
+    "es": "¿Nos podría hacer una foto?",
+    "zh": "可以幫我們拍張照嗎？"
+   },
+   "note": {
+    "en": "Hand over your phone already open to the camera app.",
+    "ko": "카메라를 켠 폰을 건네세요.",
+    "es": "Entrega el móvil con la cámara abierta.",
+    "zh": "把手機開好相機遞過去。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-76",
+   "scene": {
+    "en": "Photographing a view",
+    "ko": "풍경 사진",
+    "es": "Fotografiar el paisaje",
+    "zh": "拍風景"
+   },
+   "anime": {
+    "jp": "なんと美しい眺めだ…",
+    "kana": "なんとうつくしいながめだ…",
+    "romaji": "nanto utsukushii nagame da..."
+   },
+   "real": {
+    "jp": "きれいですね、写真撮りますね",
+    "kana": "きれいですね、しゃしんとりますね",
+    "romaji": "kirei desu ne, shashin torimasu ne"
+   },
+   "meaning": {
+    "en": "It's beautiful — I'll take a photo.",
+    "ko": "예쁘네요, 사진 찍을게요.",
+    "es": "Es hermoso, voy a hacer una foto.",
+    "zh": "好美，我拍張照。"
+   },
+   "note": {
+    "en": "Say 「写真撮りますね」 before shooting and avoid people's faces.",
+    "ko": "찍기 전에 「写真撮りますね」라고 말하고 사람 얼굴은 피하세요.",
+    "es": "Di «写真撮りますね» antes de disparar y evita rostros ajenos.",
+    "zh": "拍之前先說「写真撮りますね」，避開別人的臉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-77",
+   "scene": {
+    "en": "Praying at a shrine",
+    "ko": "신사 참배",
+    "es": "Rezar en un santuario",
+    "zh": "神社參拜"
+   },
+   "anime": {
+    "jp": "神よ…どうかお守りください…",
+    "kana": "かみよ…どうかおまもりください…",
+    "romaji": "kami yo... douka omamori kudasai..."
+   },
+   "real": {
+    "jp": "お参りしてきますね",
+    "kana": "おまいりしてきますね",
+    "romaji": "omairi shite kimasu ne"
+   },
+   "meaning": {
+    "en": "I'm going to pray for a moment.",
+    "ko": "잠깐 참배하고 올게요.",
+    "es": "Voy a rezar un momento.",
+    "zh": "我去參拜一下。"
+   },
+   "note": {
+    "en": "Bow twice, clap twice, bow once — 「お参りしてきます」 means \"I'm going to pray\".",
+    "ko": "두 번 절하고 두 번 박수 치고 한 번 절해요. 「お参りしてきます」는 참배하고 오겠다는 말.",
+    "es": "Dos reverencias, dos palmadas y una reverencia; 「お参りしてきます» es «voy a rezar».",
+    "zh": "二拜二拍手一拜；「お参りしてきます」是「我去參拜」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-78",
+   "scene": {
+    "en": "Trying on clothes",
+    "ko": "옷 입어 보기",
+    "es": "Probarse ropa",
+    "zh": "試穿衣服"
+   },
+   "anime": {
+    "jp": "ふむ、似合うではないか",
+    "kana": "ふむ、にあうではないか",
+    "romaji": "fumu, niau dewa nai ka"
+   },
+   "real": {
+    "jp": "これ、似合いますか",
+    "kana": "これ、にあいますか",
+    "romaji": "kore, niaimasu ka"
+   },
+   "meaning": {
+    "en": "Does this suit me?",
+    "ko": "이거 어울려요?",
+    "es": "¿Me queda bien?",
+    "zh": "這件適合我嗎？"
+   },
+   "note": {
+    "en": "「似合う」 is the exact verb for \"look good on someone\".",
+    "ko": "「似合う」는 \"어울리다\"를 뜻하는 정확한 동사예요.",
+    "es": "«似合う» es el verbo exacto para «quedar bien».",
+    "zh": "「似合う」就是「適合、好看」的動詞。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-79",
+   "scene": {
+    "en": "Finding a bargain",
+    "ko": "득템",
+    "es": "Encontrar una ganga",
+    "zh": "撿到便宜"
+   },
+   "anime": {
+    "jp": "半額だと…!? 買いだ!",
+    "kana": "はんがくだと…!? かいだ!",
+    "romaji": "hangaku da to...!? kai da!"
+   },
+   "real": {
+    "jp": "半額になってますよ",
+    "kana": "はんがくになってますよ",
+    "romaji": "hangaku ni natte masu yo"
+   },
+   "meaning": {
+    "en": "It's half price!",
+    "ko": "반값이래요.",
+    "es": "¡Está a mitad de precio!",
+    "zh": "半價耶！"
+   },
+   "note": {
+    "en": "Look for red 「半額」 stickers on ready-made meals before closing time.",
+    "ko": "마감 시간 전 도시락에 붙는 빨간 「半額」 스티커를 찾아보세요.",
+    "es": "Busca las pegatinas rojas de «半額» en las comidas preparadas antes de cerrar.",
+    "zh": "打烊前找熟食上的紅色「半額」貼紙。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-80",
+   "scene": {
+    "en": "Leaving home",
+    "ko": "외출",
+    "es": "Salir de casa",
+    "zh": "出門"
+   },
+   "anime": {
+    "jp": "いってまいります!",
+    "kana": "いってまいります!",
+    "romaji": "itte mairimasu!"
+   },
+   "real": {
+    "jp": "いってきます",
+    "kana": "いってきます",
+    "romaji": "itte kimasu"
+   },
+   "meaning": {
+    "en": "I'm heading out.",
+    "ko": "다녀오겠습니다.",
+    "es": "Me voy.",
+    "zh": "我出門了。"
+   },
+   "note": {
+    "en": "「いってきます」 is what you say at home; 「いってまいります」 is the business version.",
+    "ko": "집에서는 「いってきます」, 회사에서는 「いってまいります」예요.",
+    "es": "En casa se dice «いってきます»; en el trabajo, «いってまいります».",
+    "zh": "在家說「いってきます」，公司用「いってまいります」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-81",
+   "scene": {
+    "en": "Asking about Wi-Fi",
+    "ko": "Wi-Fi 묻기",
+    "es": "Preguntar por el wifi",
+    "zh": "問 Wi-Fi"
+   },
+   "anime": {
+    "jp": "この魔導の通信…使えるのか?",
+    "kana": "このまどうのつうしん…つかえるのか?",
+    "romaji": "kono madou no tsuushin... tsukaeru no ka?"
+   },
+   "real": {
+    "jp": "Wi-Fiのパスワードは何ですか",
+    "kana": "ワイファイのパスワードはなんですか",
+    "romaji": "waifai no pasuwaado wa nan desu ka"
+   },
+   "meaning": {
+    "en": "What's the Wi-Fi password?",
+    "ko": "와이파이 비밀번호가 뭐예요?",
+    "es": "¿Cuál es la contraseña del wifi?",
+    "zh": "Wi-Fi 密碼是多少？"
+   },
+   "note": {
+    "en": "First ask 「Wi-Fiはありますか」, then 「パスワードは何ですか」.",
+    "ko": "먼저 「Wi-Fiはありますか」를 묻고 「パスワードは何ですか」라고 해요.",
+    "es": "Primero pregunta 「Wi-Fiはありますか」 y luego 「パスワードは何ですか」.",
+    "zh": "先問「Wi-Fiはありますか」，再問「パスワードは何ですか」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-82",
+   "scene": {
+    "en": "Phone battery dying",
+    "ko": "스마트폰 배터리 방전",
+    "es": "Batería agotada",
+    "zh": "手機快沒電"
+   },
+   "anime": {
+    "jp": "くっ…魔力が尽きる…!",
+    "kana": "くっ…まりょくがつきる…!",
+    "romaji": "ku... maryoku ga tsukiru...!"
+   },
+   "real": {
+    "jp": "スマホの充電が切れそう",
+    "kana": "スマホのじゅうでんがきれそう",
+    "romaji": "sumaho no juuden ga kiresou"
+   },
+   "meaning": {
+    "en": "My phone is about to die.",
+    "ko": "스마트폰 배터리가 곧 끊길 것 같아요.",
+    "es": "El móvil está a punto de quedarse sin batería.",
+    "zh": "手機快沒電了。"
+   },
+   "note": {
+    "en": "Carry a portable battery — 「充電が切れそう」 is the natural phrase.",
+    "ko": "보조배터리를 챙기세요. 「充電が切れそう」가 자연스러운 표현이에요.",
+    "es": "Lleva una batería portátil; la frase natural es «充電が切れそう».",
+    "zh": "帶行動電源；自然說法是「充電が切れそう」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-83",
+   "scene": {
+    "en": "Looking for a charger",
+    "ko": "충전기 찾기",
+    "es": "Buscar un cargador",
+    "zh": "找充電器"
+   },
+   "anime": {
+    "jp": "充電器という聖遺物はどこだ…",
+    "kana": "じゅうでんきというせいいぶつはどこだ…",
+    "romaji": "juudenki to iu seii butsu wa doko da..."
+   },
+   "real": {
+    "jp": "充電器、貸してもらえますか",
+    "kana": "じゅうでんき、かしてもらえますか",
+    "romaji": "juudenki, kashite moraemasu ka"
+   },
+   "meaning": {
+    "en": "Could I borrow a charger?",
+    "ko": "충전기 좀 빌릴 수 있나요?",
+    "es": "¿Me presta un cargador?",
+    "zh": "可以借我充電器嗎？"
+   },
+   "note": {
+    "en": "Cafés and hotel front desks often keep spare chargers to lend.",
+    "ko": "카페와 호텔 프런트에 빌려주는 충전기가 있는 경우가 많아요.",
+    "es": "Muchas cafés y recepciones prestan cargadores.",
+    "zh": "許多咖啡廳和飯店櫃檯有充電器可借。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-84",
+   "scene": {
+    "en": "Waiting in a long line",
+    "ko": "긴 줄 기다리기",
+    "es": "Esperar en una fila larga",
+    "zh": "排長隊"
+   },
+   "anime": {
+    "jp": "この行列…試練か…!",
+    "kana": "このぎょうれつ…しれんか…!",
+    "romaji": "kono gyouretsu... shiren ka...!"
+   },
+   "real": {
+    "jp": "けっこう並んでますね",
+    "kana": "けっこうならんでますね",
+    "romaji": "kekkou narande masu ne"
+   },
+   "meaning": {
+    "en": "That's quite a long queue.",
+    "ko": "꽤 줄이 길네요.",
+    "es": "Menuda cola, ¿eh?",
+    "zh": "排得挺長的。"
+   },
+   "note": {
+    "en": "Use 「並んでますね」 to comment on the line and start a light chat.",
+    "ko": "「並んでますね」로 줄에 대해 가볍게 이야기를 걸어 보세요.",
+    "es": "Usa «並んでますね» para comentar la fila y charlar.",
+    "zh": "用「並んでますね」聊聊隊伍。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-85",
+   "scene": {
+    "en": "Rain starts",
+    "ko": "비가 옴",
+    "es": "Empieza a llover",
+    "zh": "下雨了"
+   },
+   "anime": {
+    "jp": "天よ、なぜ雨を降らせる…!",
+    "kana": "てんよ、なぜあめをふらせる…!",
+    "romaji": "ten yo, naze ame o furaseru...!"
+   },
+   "real": {
+    "jp": "あ、雨降ってきましたね",
+    "kana": "あ、あめふってきましたね",
+    "romaji": "a, ame futte kimashita ne"
+   },
+   "meaning": {
+    "en": "Oh, it's started to rain.",
+    "ko": "아, 비 오기 시작하네요.",
+    "es": "Ay, ha empezado a llover.",
+    "zh": "啊，開始下雨了。"
+   },
+   "note": {
+    "en": "「降ってきました」 expresses \"started to rain\" naturally.",
+    "ko": "「降ってきました」는 \"비가 오기 시작했다\"를 자연스럽게 표현해요.",
+    "es": "«降ってきました» indica que empezó a llover.",
+    "zh": "「降ってきました」自然表達「開始下雨了」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-86",
+   "scene": {
+    "en": "Asking about the weather",
+    "ko": "날씨 묻기",
+    "es": "Preguntar el tiempo",
+    "zh": "問天氣"
+   },
+   "anime": {
+    "jp": "明日の天気はどうだ?",
+    "kana": "あしたのてんきはどうだ?",
+    "romaji": "ashita no tenki wa dou da?"
+   },
+   "real": {
+    "jp": "明日の天気どうですか",
+    "kana": "あしたのてんきどうですか",
+    "romaji": "ashita no tenki dou desu ka"
+   },
+   "meaning": {
+    "en": "How's the weather tomorrow?",
+    "ko": "내일 날씨 어때요?",
+    "es": "¿Qué tiempo hará mañana?",
+    "zh": "明天天氣怎麼樣？"
+   },
+   "note": {
+    "en": "For trips, add 「雨降るかな」 (\"will it rain?\") for a friendlier question.",
+    "ko": "여행 전에는 「雨降るかな」을 덧붙이면 더 친근해요.",
+    "es": "Antes de un viaje, añade «雨降るかな» («¿lloverá?»).",
+    "zh": "旅行前加一句「雨降るかな」更親切。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-87",
+   "scene": {
+    "en": "Sleepy at work",
+    "ko": "일할 때 졸림",
+    "es": "Somnolencia en el trabajo",
+    "zh": "上班想睡"
+   },
+   "anime": {
+    "jp": "睡魔が…俺を襲う…",
+    "kana": "すいまが…おれをおそう…",
+    "romaji": "suima ga... ore o osou..."
+   },
+   "real": {
+    "jp": "眠いですね",
+    "kana": "ねむいですね",
+    "romaji": "nemui desu ne"
+   },
+   "meaning": {
+    "en": "I'm sleepy.",
+    "ko": "졸리네요.",
+    "es": "Tengo sueño.",
+    "zh": "好想睡。"
+   },
+   "note": {
+    "en": "「睡魔」 is literary; in the office just say 「眠いですね」.",
+    "ko": "「睡魔」는 문학적 표현이고 사무실에서는 그냥 「眠いですね」라고 해요.",
+    "es": "«睡魔» es literario; en la oficina basta con «眠いですね».",
+    "zh": "「睡魔」太文藝，辦公室說「眠いですね」就好。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-88",
+   "scene": {
+    "en": "Caffeine kick",
+    "ko": "커피 한 잔",
+    "es": "Cafeína",
+    "zh": "咖啡提神"
+   },
+   "anime": {
+    "jp": "コーヒーとは、かくも強力な薬か…",
+    "kana": "コーヒーとは、かくもきょうりょくなくすりか…",
+    "romaji": "koohii to wa, kaku mo kyouryoku na kusuri ka..."
+   },
+   "real": {
+    "jp": "コーヒー飲んで頑張ります",
+    "kana": "コーヒーのんでがんばります",
+    "romaji": "koohii nonde ganbarimasu"
+   },
+   "meaning": {
+    "en": "I'll have a coffee and keep going.",
+    "ko": "커피 마시고 힘낼게요.",
+    "es": "Me tomo un café y sigo.",
+    "zh": "喝杯咖啡撐一下。"
+   },
+   "note": {
+    "en": "Say 「コーヒー飲んで頑張ります」 for a light \"I'll push through\".",
+    "ko": "「コーヒー飲んで頑張ります」는 \"커피 마시고 힘내겠다\"는 가벼운 표현이에요.",
+    "es": "«コーヒー飲んで頑張ります» es «me tomo un café y sigo».",
+    "zh": "「コーヒー飲んで頑張ります」是「喝杯咖啡再撐一下」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-89",
+   "scene": {
+    "en": "Asking for a recommendation",
+    "ko": "추천 묻기",
+    "es": "Pedir recomendación",
+    "zh": "問推薦"
+   },
+   "anime": {
+    "jp": "おすすめを教えてくれ!",
+    "kana": "おすすめをおしえてくれ!",
+    "romaji": "osusume o oshiete kure!"
+   },
+   "real": {
+    "jp": "おすすめは何ですか",
+    "kana": "おすすめはなんですか",
+    "romaji": "osusume wa nan desu ka"
+   },
+   "meaning": {
+    "en": "What do you recommend?",
+    "ko": "추천 메뉴가 뭐예요?",
+    "es": "¿Qué me recomienda?",
+    "zh": "有什麼推薦的？"
+   },
+   "note": {
+    "en": "「おすすめは何ですか」 works in restaurants, shops and sightseeing.",
+    "ko": "「おすすめは何ですか」는 식당·가게·관광지에서 다 통해요.",
+    "es": "«おすすめは何ですか» sirve en restaurantes, tiendas y turismo.",
+    "zh": "「おすすめは何ですか」在餐廳、商店、景點都通用。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-90",
+   "scene": {
+    "en": "Asking for a receipt",
+    "ko": "영수증 요청",
+    "es": "Pedir el recibo",
+    "zh": "要收據"
+   },
+   "anime": {
+    "jp": "証文をいただけますか…!",
+    "kana": "しょうもんをいただけますか…!",
+    "romaji": "shoumon o itadakemasu ka...!"
+   },
+   "real": {
+    "jp": "レシートをいただけますか",
+    "kana": "レシートをいただけますか",
+    "romaji": "reeshiito o itadakemasu ka"
+   },
+   "meaning": {
+    "en": "Could I have the receipt?",
+    "ko": "영수증 받을 수 있을까요?",
+    "es": "¿Me da el recibo?",
+    "zh": "可以給我收據嗎？"
+   },
+   "note": {
+    "en": "「証文」 means a written pledge — modern receipts are just 「レシート」.",
+    "ko": "「証文」은 옛날 서약서이고 요즘 영수증은 「レシート」예요.",
+    "es": "«証文» era una promesa escrita; hoy se dice «レシート».",
+    "zh": "「証文」是古代字據，現在收據就叫「レシート」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-91",
+   "scene": {
+    "en": "Calling a taxi",
+    "ko": "택시 부르기",
+    "es": "Llamar a un taxi",
+    "zh": "叫計程車"
+   },
+   "anime": {
+    "jp": "タクシーを呼べ!",
+    "kana": "タクシーをよべ!",
+    "romaji": "takushii o yobe!"
+   },
+   "real": {
+    "jp": "タクシーを呼んでもらえますか",
+    "kana": "タクシーをよんでもらえますか",
+    "romaji": "takushii o yonde moraemasu ka"
+   },
+   "meaning": {
+    "en": "Could you call a taxi for me?",
+    "ko": "택시 좀 불러 주실 수 있나요?",
+    "es": "¿Me puede llamar un taxi?",
+    "zh": "可以幫我叫計程車嗎？"
+   },
+   "note": {
+    "en": "Hotel and restaurant staff are happy to call one for you.",
+    "ko": "호텔·식당 직원에게 부탁하면 불러 줘요.",
+    "es": "El personal de hoteles y restaurantes te llama uno.",
+    "zh": "飯店與餐廳員工都會幫你叫車。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-92",
+   "scene": {
+    "en": "Checking an empty seat",
+    "ko": "자리 묻기",
+    "es": "Preguntar si está libre",
+    "zh": "問座位"
+   },
+   "anime": {
+    "jp": "この座は空いておるか",
+    "kana": "このざはあいておるか",
+    "romaji": "kono za wa aite oru ka"
+   },
+   "real": {
+    "jp": "この席、空いてますか",
+    "kana": "このせき、あいてますか",
+    "romaji": "kono seki, aite masu ka"
+   },
+   "meaning": {
+    "en": "Is this seat available?",
+    "ko": "이 자리 비어 있나요?",
+    "es": "¿Está libre este asiento?",
+    "zh": "這個位子有人嗎？"
+   },
+   "note": {
+    "en": "「空いてますか」 is the natural spoken contraction of 空いていますか.",
+    "ko": "「空いてますか」는 空いていますか의 자연스러운 구어 줄임말이에요.",
+    "es": "«空いてますか» es la contracción hablada de 空いていますか.",
+    "zh": "「空いてますか」是「空いていますか」的口語縮略。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-93",
+   "scene": {
+    "en": "Offering a seat",
+    "ko": "자리 양보",
+    "es": "Ceder el asiento",
+    "zh": "讓座"
+   },
+   "anime": {
+    "jp": "どうぞ、座られよ",
+    "kana": "どうぞ、すわられよ",
+    "romaji": "douzo, suwarare yo"
+   },
+   "real": {
+    "jp": "どうぞ、お座りください",
+    "kana": "どうぞ、おすわりください",
+    "romaji": "douzo, osuwari kudasai"
+   },
+   "meaning": {
+    "en": "Please, take a seat.",
+    "ko": "앉으세요.",
+    "es": "Siéntese, por favor.",
+    "zh": "請坐。"
+   },
+   "note": {
+    "en": "Say 「どうぞ」 with a gesture — it's the most natural offer.",
+    "ko": "「どうぞ」와 손짓만으로 충분히 자연스러워요.",
+    "es": "Basta decir «どうぞ» con un gesto.",
+    "zh": "說聲「どうぞ」加上手勢就很自然。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-94",
+   "scene": {
+    "en": "Lost wallet",
+    "ko": "지갑 분실",
+    "es": "Cartera perdida",
+    "zh": "錢包不見"
+   },
+   "anime": {
+    "jp": "財布が…消えた…!?",
+    "kana": "さいふが…きえた…!?",
+    "romaji": "saifu ga... kieta...!?"
+   },
+   "real": {
+    "jp": "財布をなくしました",
+    "kana": "さいふをなくしました",
+    "romaji": "saifu o nakushimashita"
+   },
+   "meaning": {
+    "en": "I lost my wallet.",
+    "ko": "지갑을 잃어버렸어요.",
+    "es": "Perdí la cartera.",
+    "zh": "我丟了錢包。"
+   },
+   "note": {
+    "en": "Report it at the nearest police box (交番) right away.",
+    "ko": "가까운 파출소(交番)에 바로 신고하세요.",
+    "es": "Denúncialo en el koban más cercano.",
+    "zh": "立刻到最近的派出所報案。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-95",
+   "scene": {
+    "en": "Asking for English",
+    "ko": "영어로 부탁",
+    "es": "Pedir inglés",
+    "zh": "請說英語"
+   },
+   "anime": {
+    "jp": "異国の言葉など恐れるに足らん!",
+    "kana": "いこくのことばなどおそれるにたらん!",
+    "romaji": "ikoku no kotoba nado osoreru ni taran!"
+   },
+   "real": {
+    "jp": "英語でお願いできますか",
+    "kana": "えいごでおねがいできますか",
+    "romaji": "eigo de onegai dekimasu ka"
+   },
+   "meaning": {
+    "en": "Could you speak in English?",
+    "ko": "영어로 부탁드려도 될까요?",
+    "es": "¿Podría hablarlo en inglés?",
+    "zh": "可以說英語嗎？"
+   },
+   "note": {
+    "en": "Add 「ゆっくり」 for \"slowly\": 「ゆっくり英語でお願いできますか」.",
+    "ko": "「ゆっくり」를 붙이면 \"천천히 영어로 부탁해요\"가 돼요.",
+    "es": "Añade «ゆっくり»: «ゆっくり英語でお願いできますか».",
+    "zh": "加「ゆっくり」就是「請慢慢說英語」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-96",
+   "scene": {
+    "en": "Introducing yourself",
+    "ko": "자기소개",
+    "es": "Presentarse",
+    "zh": "自我介紹"
+   },
+   "anime": {
+    "jp": "我が名は…!",
+    "kana": "わがなは…!",
+    "romaji": "waga na wa...!"
+   },
+   "real": {
+    "jp": "はじめまして、よろしくお願いします",
+    "kana": "はじめまして、よろしくおねがいします",
+    "romaji": "hajimemashite, yoroshiku onegaishimasu"
+   },
+   "meaning": {
+    "en": "Nice to meet you.",
+    "ko": "처음 뵙겠습니다, 잘 부탁합니다.",
+    "es": "Encantado de conocerte.",
+    "zh": "初次見面，請多指教。"
+   },
+   "note": {
+    "en": "End any self-introduction with 「よろしくお願いします」.",
+    "ko": "자기소개는 「よろしくお願いします」로 끝내요.",
+    "es": "Termina la presentación con «よろしくお願いします».",
+    "zh": "自我介紹以「よろしくお願いします」結尾。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-97",
+   "scene": {
+    "en": "Asking someone's name",
+    "ko": "이름 묻기",
+    "es": "Preguntar el nombre",
+    "zh": "問名字"
+   },
+   "anime": {
+    "jp": "名を名乗れ!",
+    "kana": "なをなのれ!",
+    "romaji": "na o nanore!"
+   },
+   "real": {
+    "jp": "お名前を伺ってもいいですか",
+    "kana": "おなまえをうかがってもいいですか",
+    "romaji": "onamae o ukagatte mo ii desu ka"
+   },
+   "meaning": {
+    "en": "May I ask your name?",
+    "ko": "성함을 여쭤봐도 될까요?",
+    "es": "¿Podría preguntarle su nombre?",
+    "zh": "請問怎麼稱呼您？"
+   },
+   "note": {
+    "en": "For friends 「名前は？」 is fine; for adults use 「お名前を伺ってもいいですか」.",
+    "ko": "친구끼리는 「名前は？」도 되지만 어른에게는 「お名前を伺ってもいいですか」를 써요.",
+    "es": "Entre amigos basta «名前は？»; con adultos usa «お名前を伺ってもいいですか».",
+    "zh": "朋友間說「名前は？」就好，對大人用「お名前を伺ってもいいですか」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-98",
+   "scene": {
+    "en": "See you tomorrow",
+    "ko": "내일 봐",
+    "es": "Hasta mañana",
+    "zh": "明天見"
+   },
+   "anime": {
+    "jp": "明日、運命の再会を果たそうぞ!",
+    "kana": "あした、うんめいのさいかいをはたそうぞ!",
+    "romaji": "ashita, unmei no saikai o hatasou zo!"
+   },
+   "real": {
+    "jp": "また明日ね",
+    "kana": "またあしたね",
+    "romaji": "mata ashita ne"
+   },
+   "meaning": {
+    "en": "See you tomorrow.",
+    "ko": "내일 봐요.",
+    "es": "Hasta mañana.",
+    "zh": "明天見。"
+   },
+   "note": {
+    "en": "「また明日ね」 is casual; 「また明日お会いしましょう」 is formal.",
+    "ko": "「また明日ね」는 편한 말이고 「また明日お会いしましょう」는 격식이에요.",
+    "es": "«また明日ね» es casual; «また明日お会いしましょう» formal.",
+    "zh": "「また明日ね」隨性，「また明日お会いしましょう」正式。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-99",
+   "scene": {
+    "en": "Wishing good luck",
+    "ko": "행운 빌기",
+    "es": "Desear suerte",
+    "zh": "祝好運"
+   },
+   "anime": {
+    "jp": "幸運を祈る…!",
+    "kana": "こううんをいのる…!",
+    "romaji": "kouun o inoru...!"
+   },
+   "real": {
+    "jp": "うまくいくといいですね",
+    "kana": "うまくいくといいですね",
+    "romaji": "umaku iku to ii desu ne"
+   },
+   "meaning": {
+    "en": "I hope it goes well.",
+    "ko": "잘되길 바랄게요.",
+    "es": "Espero que te vaya bien.",
+    "zh": "希望你順利。"
+   },
+   "note": {
+    "en": "「うまくいくといいですね」 works for exams, interviews and trips.",
+    "ko": "「うまくいくといいですね」는 시험·면접·여행 모두에 쓸 수 있어요.",
+    "es": "«うまくいくといいですね» sirve para exámenes, entrevistas y viajes.",
+    "zh": "「うまくいくといいですね」考試、面試、旅行都適用。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "an-100",
+   "scene": {
+    "en": "Are you OK?",
+    "ko": "괜찮아?",
+    "es": "¿Estás bien?",
+    "zh": "還好嗎？"
+   },
+   "anime": {
+    "jp": "無事か!?",
+    "kana": "ぶじか!?",
+    "romaji": "buji ka!?"
+   },
+   "real": {
+    "jp": "大丈夫ですか",
+    "kana": "だいじょうぶですか",
+    "romaji": "daijoubu desu ka"
+   },
+   "meaning": {
+    "en": "Are you all right?",
+    "ko": "괜찮으세요?",
+    "es": "¿Está bien?",
+    "zh": "您還好嗎？"
+   },
+   "note": {
+    "en": "Say 「大丈夫ですか」 softly with concern — it covers injury, worry and shock.",
+    "ko": "걱정을 담아 「大丈夫ですか」라고 부드럽게 물어보세요.",
+    "es": "Pregunta con suavidad «大丈夫ですか»; sirve ante lesiones, preocupación o susto.",
+    "zh": "帶著關心輕聲問「大丈夫ですか」，受傷、擔心、驚嚇都適用。"
    },
    "tier": "pro"
   }

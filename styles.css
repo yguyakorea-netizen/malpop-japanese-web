@@ -234,7 +234,7 @@ main { padding: 0 16px 42px; }
 .cat-banner .cat-txt { min-width: 0; flex: 1; }
 .cat-banner b { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
 .cat-banner small { display: block; font-size: 12px; color: var(--ink-2); font-weight: 600; margin-top: 1px; line-height: 1.4; }
-.cat-free { margin-left: auto; flex: none; font-size: 11px; font-weight: 800; color: var(--ink-3); background: var(--chip-bg); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.cat-n { margin-left: auto; flex: none; font-size: 11px; font-weight: 800; color: var(--ink-3); background: var(--chip-bg); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
 
 /* ───────── Kana tab ───────── */
 .kana-detail { margin: 6px 0 12px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 14px; box-shadow: var(--shadow-lift); position: relative; overflow: hidden; }
@@ -572,4 +572,64 @@ body.phon-off .pat-romaji { display: none; }
 @media (min-width: 900px) and (max-height: 760px) {
   .modal { align-items: flex-end; }
   .sheet { border-radius: 28px 28px 0 0; max-height: 92dvh; }
+}
+
+/* ───────── v1.3 · Nagoya / Hiroshima region tokens ───────── */
+.r-nagoya, .dl-nagoya { --reg-bg: #FFF1D4; --reg-ink: #85500A; --reg-dot: #E59A00; }
+.r-hiroshima, .dl-hiroshima { --reg-bg: #FDE7F0; --reg-ink: #A02F66; --reg-dot: #E0669A; }
+@media (prefers-color-scheme: dark) {
+  .r-nagoya, .dl-nagoya { --reg-bg: #33280F; --reg-ink: #F1C46C; }
+  .r-hiroshima, .dl-hiroshima { --reg-bg: #331E2A; --reg-ink: #F59DC3; }
+}
+
+/* ───────── v1.3 · Header global-search button ───────── */
+.search-top-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-d); border: 1.5px solid var(--accent-line); font-size: 12px; font-weight: 800; white-space: nowrap; line-height: 1; transition: transform .12s, background .15s; }
+.search-top-btn:active { transform: scale(.96); }
+.search-top-btn span:first-child { font-size: 13px; }
+@media (max-width: 370px) {
+  .brand-sub { display: none; }
+  .search-top-btn { padding: 0 10px; }
+}
+
+/* ───────── v1.3 · Global instant search sheet ───────── */
+.search-sheet { width: min(680px, 100%); max-height: 92dvh; display: flex; flex-direction: column; padding-top: 16px; }
+.gs-head { text-align: left; padding: 0 44px 0 2px; margin-bottom: 10px; }
+.gs-head .sheet-ico { font-size: 22px; }
+.gs-head h2 { margin-top: 2px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.gs-head p { margin-top: 3px; font-size: 12px; color: var(--ink-2); font-weight: 600; line-height: 1.45; }
+.gs-input-wrap { margin: 0 0 6px; flex: none; }
+.gs-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 4px 2px 8px; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+.gs-count { color: var(--accent-d); font-weight: 800; }
+.gs-results { overflow-y: auto; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 2px 2px 8px; -webkit-overflow-scrolling: touch; }
+.gs-empty { padding-top: 22px; }
+.gs-group { display: flex; flex-direction: column; gap: 8px; }
+.gs-group-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); padding: 2px 2px 0; position: sticky; top: 0; background: var(--card); z-index: 1; }
+.gs-group-title small { font-size: 11px; font-weight: 800; color: var(--ink-3); background: var(--chip-bg); padding: 1px 7px; border-radius: 999px; }
+.gs-card { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 18px; padding: 10px 12px 11px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gs-card-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.gs-type-badge { background: var(--accent-soft); color: var(--accent-d); }
+.gs-t-survival .gs-type-badge { background: var(--sky); color: var(--sky-ink); }
+.gs-t-patterns .gs-type-badge { background: var(--violet); color: var(--violet-ink); }
+.gs-t-dialects .gs-type-badge { background: var(--mint); color: var(--mint-ink); }
+.gs-t-anime .gs-type-badge { background: var(--sand); color: var(--sand-ink); }
+.gs-t-vibe .gs-type-badge, .gs-t-rizz .gs-type-badge { background: var(--pink); color: var(--pink-ink); }
+.gs-badge { background: var(--chip-bg); color: var(--ink-2); }
+.gs-card-body { min-width: 0; }
+.gs-jp { font-size: 18px; font-weight: 800; line-height: 1.32; letter-spacing: -.01em; color: var(--ink); word-break: normal; overflow-wrap: anywhere; }
+.gs-kana { margin-top: 1px; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.35; }
+.gs-romaji { margin-top: 1px; font-size: 13px; font-weight: 800; color: var(--accent-d); line-height: 1.35; overflow-wrap: anywhere; }
+.gs-mean { margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.gs-sub { margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.45; overflow-wrap: anywhere; }
+body.phon-off .gs-romaji { display: none; }
+.gs-card-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.gs-act { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border-radius: 12px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.gs-act-primary { background: var(--accent-btn); color: var(--on-accent); }
+.gs-act-soft { background: var(--accent-soft); color: var(--accent-d); }
+.gs-jump-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-left: auto; padding: 0 12px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--line); color: var(--ink); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.gs-more { font-size: 11.5px; font-weight: 700; color: var(--ink-3); padding: 2px 3px 0; line-height: 1.4; }
+.gs-flash { animation: gsFlash 1.9s ease-out; }
+@keyframes gsFlash { 0% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: var(--shadow); } }
+@media (min-width: 900px) {
+  .search-sheet { padding: 20px 24px 22px; }
+  .gs-results { gap: 14px; }
 }
