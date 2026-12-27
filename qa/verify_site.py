@@ -1136,8 +1136,8 @@ def build_preview(shots):
 
     dw = (W - pad*2 - gap) // 2
     dh = int(dw * 1200 / 1280)
-    dshots = [('d_kana', '1 · Hero + Quest + Kana (desktop 1280)'), ('d_voc', '2 · 📚 Vocab 500 (desktop)'),
-              ('d_vibe', '3 · 🌡️ Vibe Slider 50 (desktop)'), ('d_rizz', '4 · 💘 Rizz 30 (desktop)'),
+    dshots = [('d_kana', '1 · Hero + Quest + Kana (desktop 1280)'), ('d_voc', '2 · Vocab 500 (desktop)'),
+              ('d_vibe', '3 · Vibe Slider 50 (desktop)'), ('d_rizz', '4 · Rizz 30 (desktop)'),
               ('d_pat', '5 · Core Patterns 180 (desktop)'), ('d_surv', '6 · Travel Survival 240 (desktop)'),
               ('d_dial', '7 · Dialects 100 · Hokkaido (desktop)'), ('d_anime', '8 · Anime vs Real 60 (desktop)'),
               ('d_quiz', '9 · 5-Level Quiz (desktop)'), ('d_pro', '10 · Pro sheet (QA preview toggle)')]

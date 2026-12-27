@@ -398,8 +398,8 @@ def build_live(shots, out_path, url):
         return ImageFont.load_default()
     f_title = font(46); f_sub = font(21); f_cap = font(20); f_cap2 = font(17)
     dw = (W - pad*2 - gap) // 2; dh = int(dw * 1200 / 1280)
-    dshots = [('d_kana', '1 · Hero + Quest + Kana (live desktop 1280)'), ('d_voc', '2 · 📚 Vocab 500 (live)'),
-              ('d_vibe', '3 · 🌡️ Vibe Slider 50 (live)'), ('d_rizz', '4 · 💘 Rizz 30 (live)'),
+    dshots = [('d_kana', '1 · Hero + Quest + Kana (live desktop 1280)'), ('d_voc', '2 · Vocab 500 (live)'),
+              ('d_vibe', '3 · Vibe Slider 50 (live)'), ('d_rizz', '4 · Rizz 30 (live)'),
               ('d_pat', '5 · Core Patterns 180 (live)'), ('d_surv', '6 · Travel Survival 240 (live)'),
               ('d_dial', '7 · Dialects 100 · Hokkaido (live)'), ('d_anime', '8 · Anime vs Real 60 (live)'),
               ('d_quiz', '9 · 5-Level Quiz (live)'), ('d_pro', '10 · Pro sheet (live)')]
@@ -415,7 +415,7 @@ def build_live(shots, out_path, url):
     dr.rectangle([0, 0, W, 12], fill=(255, 94, 26))
     dr.text((pad, 28), 'MalPop Japanese v1.2 — LIVE at japanese.malpop.com', font=f_title, fill=ink)
     dr.text((pad, 76), f'Verified live {time.strftime("%Y-%m-%d %H:%M KST")} · HTTP 200 · 0 console errors · 0 overflow · zero FREE overclaiming', font=font(18), fill=accent)
-    dr.text((pad, 104), 'Kana 92 · Vocab 500 · Vibe 50 · Rizz 30 · Survival 240 · Patterns 180 · Dialects 100 · Anime 60 · Quiz · Daily 3-Min Quest · 🔁 3x loop', font=font(18), fill=ink)
+    dr.text((pad, 104), 'Kana 92 · Vocab 500 · Vibe 50 · Rizz 30 · Survival 240 · Patterns 180 · Dialects 100 · Anime 60 · Quiz · Daily 3-Min Quest · 3x loop', font=font(18), fill=ink)
     y = header_h + 10
     for i, (k, cap) in enumerate(dshots):
         col = i % 2; row = i // 2
