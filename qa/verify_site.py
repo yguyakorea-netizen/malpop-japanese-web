@@ -91,7 +91,7 @@ def main():
     check('New Mochipop JP hand-flag assets in place (mascot · og · favicon-64 · apple-touch-icon sha256)',
           sha('assets/malpop-mascot.webp') == MASCOT_SHA and sha('assets/og-card.png') == OG_SHA and sha('assets/favicon-64.png') == FAV_SHA and sha('assets/apple-touch-icon.png') == APPLE_SHA)
     priv = open(os.path.join(ROOT, 'privacy.html'), encoding='utf-8').read()
-    check('privacy.html v1.5 (4 languages)', priv.count('MalPop Japanese v1.5') == 4, priv.count('MalPop Japanese v1.5'))
+    check('privacy.html v1.5 (10 languages)', priv.count('MalPop Japanese v1.5') == 10 and all(('data-privacy-card="%s"' % lg) in priv for lg in ['en', 'ko', 'zh', 'es', 'vi', 'th', 'fr', 'de', 'id', 'pt']), priv.count('MalPop Japanese v1.5'))
     check('Data files v1.5 vocab packs/pattern pack present on disk', all(os.path.isfile(os.path.join(ROOT, f)) for f in ['data-vocab-pack4.js', 'data-vocab-pack5.js', 'data-vocab-pack6.js', 'data-patterns-pack5.js', 'data-places-30.js', 'data-jfood-30.js']))
 
     srv, port = start_server()
@@ -333,15 +333,18 @@ def main():
         ctx2.close()
         check('color_scheme=dark still renders warm cream (same bg as light) + color-scheme light only', dark_bg['body'] == light_bg['body'] and dark_bg['html'] == light_bg['html'] and 'light' in dark_bg['cs'], (light_bg, dark_bg))
 
-        # ── 4-language pass on review + vibe quiz labels ──
+        # ── 10-language pass on review panel + undefined scan ──
+        rv_expect = {'en': 'Review Notebook', 'ko': '복습 노트북', 'zh': '複習筆記本', 'es': 'Cuaderno de repaso', 'vi': 'Sổ ôn tập',
+                     'th': 'สมุดทบทวน', 'fr': 'Carnet de révision', 'de': 'Wiederholungsheft', 'id': 'Buku Catatan Ulasan', 'pt': 'Caderno de revisão'}
         lang_ok = True; lang_bad = []
-        for lg in ['en', 'ko', 'es', 'zh']:
+        for lg in ['en', 'ko', 'zh', 'es', 'vi', 'th', 'fr', 'de', 'id', 'pt']:
             page.locator(f'#langSwitch .lang-btn[data-lang="{lg}"]').click(); page.wait_for_timeout(160)
             page.locator('.mode-tab[data-tab="review"]').click(); page.wait_for_timeout(160)
             rv = page.locator('#panel-review').inner_text()
-            if 'Review' not in rv and '복습' not in rv and 'repaso' not in rv.lower() and '複習' not in rv:
+            body_txt = page.locator('body').inner_text()
+            if rv_expect[lg] not in rv or 'undefined' in body_txt:
                 lang_ok = False; lang_bad.append(lg)
-        check('Review Notebook panel renders in all 4 UI languages', lang_ok, lang_bad)
+        check('Review Notebook panel renders in all 10 UI languages (no undefined)', lang_ok, lang_bad)
 
         # ── console / page errors ──
         check('Console errors 0', len(console_errors) == 0, console_errors[:3])

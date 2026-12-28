@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="MalPop Japanese — learn real Japanese in bite-sized pops. 92-character Kana chart, 3,000 essential words (10 categories × 300), 50 Vibe Slider politeness trios plus the Vibe Lab temperature quiz, 30 tasteful Flirting &amp; Compliments (Rizz) lines, 600 Travel Survival phrases, 1,000 Core Patterns with plug-and-play examples, 260 dialect comparisons (Osaka · Kyoto · Hakata · Hokkaido · Nagoya · Hiroshima · Okinawa · Tohoku), 100 Anime vs Real-Life cards, Japan Top 30 Must-See Places, J-Food 30, a Review Notebook (SRS 1·3·7·14·30), an instant global search of 5,100 items, a 5-level Survival Quiz and a daily 3-minute quest — for English, 한국어, Español and 繁體中文 learners.">
+<meta name="description" content="MalPop Japanese — learn real Japanese in bite-sized pops. 92-character Kana chart, 3,000 essential words (10 categories × 300), 50 Vibe Slider politeness trios plus the Vibe Lab temperature quiz, 30 tasteful Flirting &amp; Compliments (Rizz) lines, 600 Travel Survival phrases, 1,000 Core Patterns with plug-and-play examples, 260 dialect comparisons (Osaka · Kyoto · Hakata · Hokkaido · Nagoya · Hiroshima · Okinawa · Tohoku), 100 Anime vs Real-Life cards, Japan Top 30 Must-See Places, J-Food 30, a Review Notebook (SRS 1·3·7·14·30), an instant global search of 5,100 items, a 5-level Survival Quiz and a daily 3-minute quest — for English, 한국어, 繁體中文, Español, Tiếng Việt, ไทย, Français, Deutsch, Bahasa Indonesia and Português learners.">
 <title>MalPop Japanese — Real Japanese: Kana, Vocab, Vibe, Patterns, Dialects &amp; Survival</title>
 <link rel="canonical" href="https://jp.malpop.com/">
 <meta property="og:type" content="website">
@@ -20,8 +20,14 @@
 <meta property="og:image:alt" content="MalPop Japanese v1.5 — 92 kana · 3,000 vocab · 1,000 patterns · 600 survival · 50 vibe · Vibe Lab Quiz · Review SRS · 260 dialects · 100 anime vs real · 30 places · J-Food 30">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:locale:alternate" content="es_ES">
 <meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="pt_PT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MalPop Japanese — Real Japanese: Kana, Vocab, Vibe, Patterns, Dialects &amp; Survival">
 <meta name="twitter:description" content="92 kana · 3,000 vocab · 1,000 patterns · 600 survival · 50 vibe + Vibe Lab Quiz · 30 rizz · 260 dialects · 100 anime vs real · 30 places · J-Food 30 · Review SRS.">
@@ -53,13 +59,19 @@
     </div>
   </header>
 
-  <!-- 4 learner UI languages -->
+  <!-- 10 learner UI languages -->
   <div class="lang-bar-wrap">
     <div class="lang-switch" role="group" id="langSwitch" data-i18n-aria="langAria">
       <button class="lang-btn is-active" type="button" data-lang="en" id="langEn" aria-pressed="true" lang="en" title="English">EN</button>
       <button class="lang-btn" type="button" data-lang="ko" id="langKo" aria-pressed="false" lang="ko" title="한국어">한국어</button>
-      <button class="lang-btn" type="button" data-lang="es" id="langEs" aria-pressed="false" lang="es" title="Español">ES</button>
       <button class="lang-btn" type="button" data-lang="zh" id="langZh" aria-pressed="false" lang="zh-Hant" title="繁體中文">繁體中文</button>
+      <button class="lang-btn" type="button" data-lang="es" id="langEs" aria-pressed="false" lang="es" title="Español">ES</button>
+      <button class="lang-btn" type="button" data-lang="vi" id="langVi" aria-pressed="false" lang="vi" title="Tiếng Việt">VI</button>
+      <button class="lang-btn" type="button" data-lang="th" id="langTh" aria-pressed="false" lang="th" title="ไทย">ไทย</button>
+      <button class="lang-btn" type="button" data-lang="fr" id="langFr" aria-pressed="false" lang="fr" title="Français">FR</button>
+      <button class="lang-btn" type="button" data-lang="de" id="langDe" aria-pressed="false" lang="de" title="Deutsch">DE</button>
+      <button class="lang-btn" type="button" data-lang="id" id="langId" aria-pressed="false" lang="id" title="Bahasa Indonesia">ID</button>
+      <button class="lang-btn" type="button" data-lang="pt" id="langPt" aria-pressed="false" lang="pt" title="Português">PT</button>
     </div>
   </div>
 
@@ -200,6 +212,90 @@
 
     <!-- ═══════════ TAB 5 · TRAVEL SURVIVAL ═══════════ -->
     <section class="panel" id="panel-survival" role="tabpanel" aria-labelledby="tab-survival" hidden>
+      <!-- 🚨 Emergency & travel phone numbers (official Japan numbers · one-tap tel: links) -->
+      <div class="emg-bar" id="emgBar" role="group" aria-label="Emergency and travel phone numbers" data-i18n-aria="emgAria">
+        <div class="emg-head">
+          <span class="emg-emoji" aria-hidden="true">🚨</span>
+          <b data-i18n="emgTitle">Emergency &amp; travel phone numbers — tap to call</b>
+        </div>
+        <div class="emg-grid">
+          <a class="emg-card" href="tel:110" data-emg="police">
+            <span class="emg-emoji" aria-hidden="true">🚓</span>
+            <span class="emg-body">
+              <span class="emg-name" data-i18n="emgPoliceName">Police</span>
+              <span class="emg-num">110</span>
+              <span class="emg-sub" data-i18n="emgPoliceSub">24 hours · Japan</span>
+            </span>
+            <span class="emg-call" aria-hidden="true">📞</span>
+          </a>
+          <a class="emg-card" href="tel:119" data-emg="fire">
+            <span class="emg-emoji" aria-hidden="true">🚒</span>
+            <span class="emg-body">
+              <span class="emg-name" data-i18n="emgFireName">Fire / Ambulance</span>
+              <span class="emg-num">119</span>
+              <span class="emg-sub" data-i18n="emgFireSub">24 hours · Japan</span>
+            </span>
+            <span class="emg-call" aria-hidden="true">📞</span>
+          </a>
+          <a class="emg-card emg-wide" href="tel:050-3816-2787" data-emg="jnto">
+            <span class="emg-emoji" aria-hidden="true">☎️</span>
+            <span class="emg-body">
+              <span class="emg-name" data-i18n="emgJntoName">JNTO Japan Visitor Hotline</span>
+              <span class="emg-num">050-3816-2787</span>
+              <span class="emg-sub" data-i18n="emgJntoSub">24h · English · Chinese · Korean · Japanese</span>
+              <span class="emg-alt" data-i18n="emgJntoAlt">From abroad: +81-50-3816-2787</span>
+            </span>
+            <span class="emg-call" aria-hidden="true">📞</span>
+          </a>
+          <a class="emg-card emg-wide" href="tel:0570-550-142" data-emg="lost">
+            <span class="emg-emoji" aria-hidden="true">🧳</span>
+            <span class="emg-body">
+              <span class="emg-name" data-i18n="emgLostName">Police Lost &amp; Found (Tokyo)</span>
+              <span class="emg-num">0570-550-142</span>
+              <span class="emg-sub" data-i18n="emgLostSub">Mon–Fri 8:30–17:15</span>
+            </span>
+            <span class="emg-call" aria-hidden="true">📞</span>
+          </a>
+          <a class="emg-card emg-wide" href="tel:03-3503-8484" data-emg="info">
+            <span class="emg-emoji" aria-hidden="true">🗣️</span>
+            <span class="emg-body">
+              <span class="emg-name" data-i18n="emgInfoName">Police consultation for foreign nationals (Tokyo)</span>
+              <span class="emg-num">03-3503-8484</span>
+              <span class="emg-sub" data-i18n="emgInfoSub">Mon–Fri 8:30–17:15 · EN·ZH·KO·VI·TL·ES·TH·FA·UR</span>
+            </span>
+            <span class="emg-call" aria-hidden="true">📞</span>
+          </a>
+        </div>
+        <p class="emg-note" data-i18n="emgNote">Tap a number to call. From abroad or a foreign SIM, dial +81 and drop the first 0 (050-3816-2787 → +81-50-3816-2787).</p>
+      </div>
+
+      <!-- 📱 9:16 lock-screen travel emergency wallpaper (generated on-device with canvas) -->
+      <div class="wl-card" id="wlCard">
+        <div class="wl-head">
+          <h3 data-i18n="wlTitle">📱 Travel emergency lock-screen wallpaper (9:16)</h3>
+          <p data-i18n="wlSub">1080×1920 PNG · the top 28% stays clear for the lock-screen clock.</p>
+        </div>
+        <div class="wl-checks" id="wlChecks" role="group">
+          <label class="wl-chk"><input type="checkbox" data-wl="peanut"><span data-i18n="wlChkPeanut">No peanuts</span></label>
+          <label class="wl-chk"><input type="checkbox" data-wl="pork"><span data-i18n="wlChkPork">No pork</span></label>
+          <label class="wl-chk"><input type="checkbox" data-wl="seafood"><span data-i18n="wlChkSeafood">Seafood allergy</span></label>
+          <label class="wl-chk"><input type="checkbox" data-wl="spicy"><span data-i18n="wlChkSpicy">Not spicy</span></label>
+          <label class="wl-chk"><input type="checkbox" data-wl="veg"><span data-i18n="wlChkVeg">Vegetarian</span></label>
+        </div>
+        <label class="wl-addr-lbl" for="wlAddr" data-i18n="wlAddrLabel">Hotel / lodging address (optional)</label>
+        <input id="wlAddr" class="wl-addr" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="wlAddrPh" placeholder="Paste your hotel name or address…" aria-label="Hotel address">
+        <p class="wl-hint" data-i18n="wlAddrHint">Shown together with 「ここへお願いします」 — please take me here.</p>
+        <div class="wl-actions">
+          <button class="wl-btn wl-save" id="wlSaveBtn" type="button"><span aria-hidden="true">⬇️</span> <span data-i18n="wlBtn">Save wallpaper PNG · 1080×1920</span></button>
+          <button class="wl-btn wl-share" id="wlShareBtn" type="button"><span aria-hidden="true">📤</span> <span data-i18n="wlShare">Share wallpaper</span></button>
+        </div>
+        <p class="wl-hint" data-i18n="wlHint">Emergency numbers are always included. Tick the phrases you need and they appear in big Japanese right on your lock screen.</p>
+        <div class="wl-preview-wrap">
+          <img id="wlPreview" class="wl-preview" alt="Wallpaper preview" aria-label="Wallpaper preview" data-i18n-aria="wlPreviewAria" width="540" height="960" decoding="async">
+        </div>
+        <canvas id="wlCanvas" width="1080" height="1920" hidden></canvas>
+      </div>
+
       <div class="panel-head">
         <h2 data-i18n="survTitle">Travel Survival — 600 phrases</h2>
         <p data-i18n="survSub">6 real-life situations · 600 phrases.</p>
@@ -365,9 +461,10 @@
     <div class="search-wrap gs-input-wrap">
       <span class="search-ico" aria-hidden="true">🔍</span>
       <input id="gSearchInput" class="search-input" type="search" inputmode="search" autocomplete="off" spellcheck="false" data-i18n-ph="gsPlaceholder" placeholder="Japanese, romaji, kana or your language…" aria-label="Search all words and phrases">
+      <button id="gMicBtn" class="mic-btn" type="button" aria-label="Voice search" data-i18n-aria="micAria" aria-pressed="false"><span aria-hidden="true">🎙️</span><span class="mic-pro" aria-hidden="true">👑</span></button>
       <button id="gSearchClear" class="search-clear" type="button" hidden data-i18n-aria="survClear" aria-label="Clear search">✕</button>
     </div>
-    <div class="gs-meta"><span id="gsCount" class="gs-count"></span><span id="gsTip" class="gs-tip" data-i18n="gsTip">Tap 🔊 1.0x / 🐢 0.8x to hear it</span></div>
+    <div class="gs-meta"><span id="gsCount" class="gs-count"></span><span id="gsMicStatus" class="gs-mic-status" hidden><i class="mic-dot" aria-hidden="true"></i><span data-i18n="micListening">Listening…</span></span><span id="gsTip" class="gs-tip" data-i18n="gsTip">Tap 🔊 1.0x / 🐢 0.8x to hear it</span></div>
     <div id="gsResults" class="gs-results"></div>
     <p id="gsEmpty" class="empty gs-empty" data-i18n="gsEmpty">Type a word in Japanese, romaji, kana or English.</p>
   </div>
