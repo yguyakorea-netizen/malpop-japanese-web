@@ -469,7 +469,7 @@ def main():
                 page.evaluate('''() => { const tw = document.querySelector('.tabs-wrap'); const h = tw ? tw.getBoundingClientRect().height : 0; const el = document.querySelector('#panel-patterns'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -(h + 8)); }'''); page.wait_for_timeout(250)
                 s_pat = os.path.join(LIVE_SHOTS, 'patterns.png'); page.screenshot(path=s_pat)
                 # 3) business (Pro on to show unlocked cards)
-                page.locator('#proTopBtn').click(); page.wait_for_timeout(200); page.locator('#qaToggleBtn').click(); page.wait_for_timeout(200); page.locator('#proCloseBtn').click(); page.wait_for_timeout(250)
+                page.locator('#proTopBtn').click(); page.wait_for_timeout(200); page.locator('#qaToggleBtn').click(); page.wait_for_timeout(200); page.locator('#proCloseBtn').click(); page.wait_for_timeout(3000)   # let the QA-preview toast fade before the shots
                 for tid, sel, name in [('business', '#panel-business', 'business'), ('humor', '#panel-humor', 'humor'), ('literal', '#panel-literal', 'literal')]:
                     page.locator(f'#modeTabs [data-tab="{tid}"]').click(); page.wait_for_timeout(450)
                     page.evaluate(f'''() => {{ const tw = document.querySelector('.tabs-wrap'); const h = tw ? tw.getBoundingClientRect().height : 0; const el = document.querySelector('{sel}'); el.scrollIntoView({{ block: 'start' }}); window.scrollBy(0, -(h + 8)); }}'''); page.wait_for_timeout(250)
