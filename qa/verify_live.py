@@ -164,15 +164,18 @@ def main():
             shot1 = os.path.join(SHOTS_DIR, 'live_top.png'); page.screenshot(path=shot1)
             # review panel (add a fresh due item so the question is visible)
             page.evaluate('''() => { const M = window.MalPopJP; const id = 'vocab:vc4-food-25'; if (!M.state.srs[id]) M.srsAdd(id, false); M.state.srs[id].due = M.srsToday(); M.selectTab('review'); }''')
-            page.wait_for_timeout(300); page.evaluate('window.scrollTo(0, 0)'); page.wait_for_timeout(200)
+            page.wait_for_timeout(300)
+            page.evaluate('''() => { const el = document.querySelector('#panel-review .panel-head') || document.querySelector('#panel-review'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }''')
+            page.wait_for_timeout(250)
             shot2 = os.path.join(SHOTS_DIR, 'live_review.png'); page.screenshot(path=shot2)
             # vibe quiz panel (answered state with explanation)
             page.locator('.mode-tab[data-tab="vibe"]').click(); page.wait_for_timeout(220)
             page.locator('#vibeSegQuiz').click(); page.wait_for_timeout(260)
-            vq2 = page.evaluate('''() => window.MalPopJP.state.vq.q ? window.MalPopJP.state.vq.q.correct : null''')
-            if vq2 is not None:
-                page.locator(f'#vibeQuizBox [data-vq-opt="{vq2}"]').click(); page.wait_for_timeout(260)
-            page.evaluate('window.scrollTo(0, 0)'); page.wait_for_timeout(200)
+            vq2 = page.evaluate('''() => ({ c: window.MalPopJP.state.vq.q ? window.MalPopJP.state.vq.q.correct : null, ans: window.MalPopJP.state.vq.answered })''')
+            if vq2['c'] is not None and not vq2['ans']:
+                page.locator(f'#vibeQuizBox [data-vq-opt="{vq2["c"]}"]').click(); page.wait_for_timeout(260)
+            page.evaluate('''() => { const el = document.querySelector('#panel-vibe .panel-head') || document.querySelector('#panel-vibe'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }''')
+            page.wait_for_timeout(250)
             shot3 = os.path.join(SHOTS_DIR, 'live_vibe_quiz.png'); page.screenshot(path=shot3)
             try:
                 from PIL import Image
