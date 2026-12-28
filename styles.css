@@ -1,9 +1,10 @@
 /* MalPop Japanese v1.0 — 4 learner UI languages (EN · 한국어 · ES · 繁體中文)
    Design: warm cream + MalPop orange (#FF5E1A) + deep slate. Mobile-first (390×844, down to 320), desktop ≥900px.
-   Light + dark friendly via CSS variables (prefers-color-scheme). Touch targets ≥44px. */
+   Warm MalPop cream theme only (color-scheme: light only). Touch targets ≥44px. */
 
 * { box-sizing: border-box; }
 :root {
+  color-scheme: light only;
   --bg: #FBF5EA; --bg-2: #F6EEDF; --card: #FFFFFF; --shell: #F4ECDD;
   --ink: #15243F; --ink-2: #4A5870; --ink-3: #5C6577;
   --accent: #FF5E1A; --accent-d: #A6380B; --accent-btn: #CE440B; --accent-soft: #FFE9DE; --accent-line: #FFCBB4;
@@ -19,26 +20,8 @@
   --shadow-lift: 0 2px 4px rgba(21,36,63,.06), 0 18px 38px -20px rgba(21,36,63,.38);
   --scrim: rgba(15, 22, 38, .58);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16120F; --bg-2: #1C1814; --card: #231F1B; --shell: #0E0C0A;
-    --ink: #F7F0E7; --ink-2: #CEC3B5; --ink-3: #A99C8C;
-    --accent: #FF7A3C; --accent-d: #FFAF85; --accent-btn: #F06523; --accent-soft: #3A2519; --accent-line: #5A3520;
-    --on-accent: #1A0E06;
-    --mint: #1B2E27; --mint-ink: #7CDDB7;
-    --sky: #1A2838; --sky-ink: #90C1F5;
-    --sand: #33280F; --sand-ink: #F1C46C; --sand-line: #5A4416;
-    --pink: #331E2A; --pink-ink: #F59DC3;
-    --violet: #251F3D; --violet-ink: #BCA9F7;
-    --line: #342C25; --line-2: #2C251F;
-    --chip-bg: #2C2620;
-    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 30px -22px rgba(0,0,0,.8);
-    --shadow-lift: 0 2px 4px rgba(0,0,0,.4), 0 18px 38px -20px rgba(0,0,0,.85);
-    --scrim: rgba(0, 0, 0, .68);
-  }
-}
 html, body { min-height: 100%; }
-html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); color-scheme: light only; }
 body {
   margin: 0; background: var(--shell); color: var(--ink);
   font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK KR", "Noto Sans CJK TC", "Malgun Gothic", system-ui, sans-serif;
@@ -132,7 +115,7 @@ body.phon-off .phonetic, body.phon-off .kt-rom, body.phon-off .kd-word-rom { dis
 
 /* ───────── Tabs (sticky) ───────── */
 .tabs-wrap { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 10px 16px 8px; }
-.mode-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: var(--bg-2); border-radius: 16px; padding: 4px; box-shadow: inset 0 0 0 1px var(--line); }
+.mode-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; background: var(--bg-2); border-radius: 16px; padding: 4px; box-shadow: inset 0 0 0 1px var(--line); }
 .mode-tab { min-width: 0; padding: 6px 2px; border-radius: 12px; font-size: 11px; font-weight: 800; letter-spacing: -.02em; color: var(--ink-2); white-space: normal; line-height: 1.18; text-align: center; display: flex; align-items: center; justify-content: center; min-height: 48px; overflow-wrap: anywhere; word-break: normal; transition: background .15s, color .15s, box-shadow .15s; }
 .mode-tab.is-active { background: var(--card); color: var(--ink); box-shadow: 0 4px 10px -6px rgba(21,36,63,.35); }
 
@@ -165,13 +148,6 @@ main { padding: 0 16px 42px; }
 .r-kyoto, .dl-kyoto { --reg-bg: #E4F3EC; --reg-ink: #0E7351; --reg-dot: #2EAF86; }
 .r-hakata, .dl-hakata { --reg-bg: #E5EFFB; --reg-ink: #1B5A9F; --reg-dot: #4C8DD9; }
 .r-hokkaido, .dl-hokkaido { --reg-bg: #EFE8FB; --reg-ink: #5B3A9E; --reg-dot: #8B63D8; }
-@media (prefers-color-scheme: dark) {
-  .r-osaka, .dl-osaka { --reg-bg: #3A2519; --reg-ink: #FFAF85; }
-  .r-kyoto, .dl-kyoto { --reg-bg: #1B2E27; --reg-ink: #7CDDB7; }
-  .r-hakata, .dl-hakata { --reg-bg: #1A2838; --reg-ink: #90C1F5; }
-  .r-hokkaido, .dl-hokkaido { --reg-bg: #2A2142; --reg-ink: #C4AAFF; }
-}
-
 /* ───────── Tint helper ───────── */
 .tint-sand { background: var(--sand); }
 .tint-sky { background: var(--sky); }
@@ -213,9 +189,6 @@ main { padding: 0 16px 42px; }
 .act-soft { background: var(--accent-soft); color: var(--accent-d); }
 .lock-row { margin-top: 11px; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: linear-gradient(120deg, #FFF3D8, #FFE9C2); border: 1px dashed #E2B65C; border-radius: 14px; padding: 11px 12px; min-height: 46px; font-size: 12.5px; font-weight: 800; color: #6E4202; text-align: left; line-height: 1.3; }
 .lock-arrow { font-size: 16px; line-height: 1; }
-@media (prefers-color-scheme: dark) {
-  .lock-row { background: linear-gradient(120deg, #38290E, #33240C); color: #F1C46C; border-color: #6B4F1B; }
-}
 .surv-card.is-locked { cursor: pointer; }
 .surv-card.is-locked .kana-line, .surv-card.is-locked .phonetic, .surv-card.is-locked .tip-box p { filter: blur(4.5px); opacity: .62; user-select: none; pointer-events: none; }
 
@@ -240,7 +213,7 @@ main { padding: 0 16px 42px; }
 .kana-detail { margin: 6px 0 12px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 14px; box-shadow: var(--shadow-lift); position: relative; overflow: hidden; }
 .kana-detail::after { content: ""; position: absolute; right: -30px; bottom: -46px; width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle, rgba(255,94,26,.14) 0%, rgba(255,94,26,0) 70%); pointer-events: none; }
 .kd-main { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
-.kd-char { flex: none; width: 92px; height: 92px; border-radius: 24px; display: grid; place-items: center; font-size: 56px; line-height: 1; font-weight: 700; color: var(--accent-d); background: var(--accent-soft); border: 1px solid var(--accent-line); }
+.kd-char { flex: none; width: 92px; height: 92px; border-radius: 24px; overflow: hidden; white-space: nowrap; display: grid; place-items: center; font-size: 56px; line-height: 1; font-weight: 700; color: var(--accent-d); background: var(--accent-soft); border: 1px solid var(--accent-line); }
 .kd-info { min-width: 0; flex: 1; }
 .kd-script { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
 .kd-rom { font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -.01em; }
@@ -256,10 +229,10 @@ main { padding: 0 16px 42px; }
 .kana-sec-title { display: flex; align-items: baseline; gap: 6px; padding: 4px 4px 6px; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
 .kana-sec-title small { font-size: 11px; font-weight: 800; color: var(--ink-3); background: var(--chip-bg); padding: 1px 6px; border-radius: 999px; }
 .kana-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
-.kana-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 64px; padding: 6px 2px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--line); box-shadow: var(--shadow); transition: transform .12s, border-color .15s, background .15s; }
+.kana-tile { overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 64px; padding: 6px 2px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--line); box-shadow: var(--shadow); transition: transform .12s, border-color .15s, background .15s; }
 .kana-tile:active { transform: scale(.96); }
-.kt-char { font-size: 26px; line-height: 1.1; font-weight: 700; color: var(--ink); }
-.kt-rom { font-size: 11px; font-weight: 800; color: var(--accent-d); letter-spacing: .01em; line-height: 1.2; }
+.kt-char { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-align: center; font-size: 26px; line-height: 1.1; font-weight: 700; color: var(--ink); }
+.kt-rom { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; font-weight: 800; color: var(--accent-d); letter-spacing: .01em; line-height: 1.2; }
 .kana-tile.is-sel { background: var(--accent-soft); border-color: var(--accent); }
 .kana-tile.is-sel .kt-char { color: var(--accent-d); }
 .kana-foot { margin-top: 14px; padding: 10px 12px; background: var(--bg-2); border-radius: 14px; font-size: 12px; line-height: 1.5; color: var(--ink-2); font-weight: 600; }
@@ -524,7 +497,7 @@ body.phon-off .pat-romaji { display: none; }
   .phon-title { font-size: 13.5px; }
   .phon-sample { font-size: 12.5px; }
   .tabs-wrap { padding: 12px 28px 10px; }
-  .mode-tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; padding: 5px; border-radius: 18px; }
+  .mode-tabs { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; padding: 5px; border-radius: 18px; }
   .mode-tab { font-size: 12.5px; min-height: 48px; padding: 8px 4px; }
   main { padding: 0 28px 54px; }
   .panel-head { padding: 6px 4px 12px; }
@@ -577,11 +550,6 @@ body.phon-off .pat-romaji { display: none; }
 /* ───────── v1.3 · Nagoya / Hiroshima region tokens ───────── */
 .r-nagoya, .dl-nagoya { --reg-bg: #FFF1D4; --reg-ink: #85500A; --reg-dot: #E59A00; }
 .r-hiroshima, .dl-hiroshima { --reg-bg: #FDE7F0; --reg-ink: #A02F66; --reg-dot: #E0669A; }
-@media (prefers-color-scheme: dark) {
-  .r-nagoya, .dl-nagoya { --reg-bg: #33280F; --reg-ink: #F1C46C; }
-  .r-hiroshima, .dl-hiroshima { --reg-bg: #331E2A; --reg-ink: #F59DC3; }
-}
-
 /* ───────── v1.3 · Header global-search button ───────── */
 .search-top-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-d); border: 1.5px solid var(--accent-line); font-size: 12px; font-weight: 800; white-space: nowrap; line-height: 1; transition: transform .12s, background .15s; }
 .search-top-btn:active { transform: scale(.96); }
@@ -633,3 +601,49 @@ body.phon-off .gs-romaji { display: none; }
   .search-sheet { padding: 20px 24px 22px; }
   .gs-results { gap: 14px; }
 }
+
+/* ───────── v1.4 · Okinawa / Tohoku region tokens ───────── */
+.r-okinawa, .dl-okinawa { --reg-bg: #E0F4FA; --reg-ink: #0B6C8C; --reg-dot: #26B6D6; }
+.r-tohoku, .dl-tohoku { --reg-bg: #EAF4E4; --reg-ink: #3C6E2B; --reg-dot: #6DAE4C; }
+/* ───────── v1.4 · 10-tab grid & Places / J-Food cards ───────── */
+.mode-tab { min-height: 50px; }
+.pl-card, .jf-card { min-width: 0; }
+.pl-tagline { margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.45; }
+.pl-name, .jf-name { margin-top: 5px; }
+.pl-sec { margin-top: 9px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line-2); padding: 9px 11px 10px; }
+.pl-sec-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .07em; color: var(--ink-3); background: var(--chip-bg); padding: 2px 7px; border-radius: 6px; line-height: 1.4; margin-bottom: 3px; }
+.pl-text { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.55; }
+.pl-phrase { background: var(--accent-soft); border-color: var(--accent-line); }
+.pl-phrase .pl-sec-tag { background: var(--card); color: var(--accent-d); }
+.pl-phrase-jp { margin-top: 3px; font-size: 18px; font-weight: 800; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); word-break: normal; overflow-wrap: anywhere; }
+.pl-phrase-t { margin-top: 5px; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.pl-sec .actions { margin-top: 8px; }
+.pl-best { border-style: solid; }
+.jf-toppings { background: var(--mint); border-color: transparent; }
+.jf-toppings .pl-sec-tag { background: var(--card); color: var(--mint-ink); }
+.jf-check { background: var(--sand); border-color: var(--sand-line); }
+.jf-check .pl-sec-tag { background: var(--card); color: var(--sand-ink); }
+.jf-meta { margin-top: 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.jf-spice { display: inline-flex; align-items: center; gap: 5px; background: var(--chip-bg); border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 800; color: var(--ink-2); line-height: 1.2; }
+.jf-chili { letter-spacing: 1px; font-size: 12px; }
+.jf-allergen { font-size: 11.5px; font-weight: 700; color: var(--ink-2); line-height: 1.4; overflow-wrap: anywhere; }
+.jf-allergen-lbl { font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--ink-3); background: var(--chip-bg); padding: 2px 6px; border-radius: 6px; margin-right: 3px; white-space: nowrap; }
+.pl-card.is-locked, .jf-card.is-locked { cursor: pointer; }
+.pl-card.is-locked .pl-text, .pl-card.is-locked .pl-tagline, .pl-card.is-locked .pl-sec .kana-line,
+.pl-card.is-locked .pl-sec .phonetic, .pl-card.is-locked .pl-phrase-jp, .pl-card.is-locked .pl-phrase-t,
+.pl-card.is-locked .pl-sec .act, .pl-card.is-locked .tip-box p,
+.jf-card.is-locked .pl-text, .jf-card.is-locked .pl-tagline, .jf-card.is-locked .pl-sec .kana-line,
+.jf-card.is-locked .pl-sec .phonetic, .jf-card.is-locked .pl-phrase-jp, .jf-card.is-locked .pl-phrase-t,
+.jf-card.is-locked .pl-sec .act, .jf-card.is-locked .tip-box p, .jf-card.is-locked .jf-allergen { filter: blur(4.5px); opacity: .62; user-select: none; pointer-events: none; }
+.card-list > .pl-card { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+.card-list > .jf-card { content-visibility: auto; contain-intrinsic-size: auto 760px; }
+@media (min-width: 900px) {
+  .pl-card, .jf-card { padding: 16px 18px; }
+}
+/* v1.4 global search type badges */
+.gs-t-places .gs-type-badge { background: var(--sky); color: var(--sky-ink); }
+.gs-t-jfood .gs-type-badge { background: var(--sand); color: var(--sand-ink); }
+
+/* v1.4 · Auto-translate overflow harden */
+.jp-big, .pl-phrase-jp, .pat-formula, .pat-ex-jp, .gs-jp, .an-jp, .vb-jp, .cmp-jp, .kd-word b { overflow-wrap: anywhere; }
+.kd-char, .kt-char, .kana-tile, .kt-rom, .kd-rom { max-width: 100%; }

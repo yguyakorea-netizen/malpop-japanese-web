@@ -1,8 +1,9 @@
-/* MalPop Japanese v1.3 — app logic
+/* MalPop Japanese v1.4 — app logic
    Pure vanilla JS. No external requests, no CDN.
-   Data files: data-kana.js · data-survival.js · data-survival-pack2.js · data-survival-pack3.js (400 phrases)
-               · data-patterns.js · data-patterns-pack3.js (300 patterns) · data-dialects.js (160) · data-anime.js (100)
-               · data-vocab.js · data-vocab-pack2.js (1,000 words) · data-vibe.js (50 politeness trios) · data-rizz.js (30 flirting/compliment lines)
+   Data files: data-kana.js · data-survival.js · pack2 · pack3 · pack4 (600 phrases)
+               · data-patterns.js · pack3 · pack4 (600 patterns) · data-dialects.js (260) · data-anime.js (100)
+               · data-vocab.js · pack2 · pack3 (1,500 words) · data-vibe.js (50 politeness trios) · data-rizz.js (30 flirting/compliment lines)
+               · data-places-20.js (20 places) · data-jfood-20.js (20 dishes)
    TTS: Web Speech API (ja-JP) with a safe silent fallback. */
 (function () {
   'use strict';
@@ -29,6 +30,7 @@
     vibeMode: 'slider', vibeCat: 'all', vibePage: 1, vibeSel: {}, vbSaved: {},
     rizzGroup: 'all', rizzPage: 1,
     dialRegion: 'all', dialOpen: null,
+    placesRegion: 'all', jfoodCat: 'all',
     saved: {},
     quest: { date: '', listen: 0, save: 0, quiz: 0, done: false },
     gsQuery: '',
@@ -51,11 +53,11 @@
   /* ═══════════════ i18n (4 learner UI languages) ═══════════════ */
   var I18N = {
     en: {
-      wpText: 'jp.malpop.com · v1.3',
+      wpText: 'jp.malpop.com · v1.4',
       langAria: 'Learner language',
       streakOne: '🔥 Day 1 streak', streakMany: '🔥 {n}-day streak',
       heroTitle: 'Speak real Japanese,<br>one pop at a time.',
-      heroSub: '{kana} kana · {voc} vocab · {vb} vibe · {rz} rizz · {surv} survival · {pat} patterns · {dial} dialects · {anime} anime vs real',
+      heroSub: '{kana} kana · {voc} vocab · {vb} vibe · {rz} rizz · {surv} survival · {pat} patterns · {dial} dialects · {anime} anime vs real · {pl} places · {jf} J-Food',
       phonTitle: 'Romaji', phonSample: '“sumimasen” style',
       tabKana: '🔤 Kana', tabPatterns: '🧩 Patterns ({pat})', tabSurvival: '🧳 Survival ({surv})', tabDialects: '🐙 Dialects ({dial})', tabAnime: '🎬 Anime vs Real ({anime})', tabQuiz: '🎮 Quiz · 5 LV',
       tabAria: 'Modes',
@@ -81,7 +83,7 @@
       starAria: 'Save phrase', starAriaOn: 'Remove from saved',
       catAllDesc: 'Every category in one list — filter by situation or search in your language.',
       catSavedDesc: 'Your starred phrases stay on this device (localStorage).',
-      dialTitle: 'Dialects — {dial} comparisons', dialSub: 'Tokyo Standard vs Osaka · Kyoto · Hakata · Hokkaido · Nagoya · Hiroshima. Same meaning, totally different vibe.',
+      dialTitle: 'Dialects — {dial} comparisons', dialSub: 'Tokyo Standard vs Osaka · Kyoto · Hakata · Hokkaido · Nagoya · Hiroshima · Okinawa · Tohoku. Same meaning, totally different vibe.',
       dialAll: 'All · {n}', dialTokyo: 'Tokyo Standard', dialMeaning: 'Meaning',
       dialEmpty: 'No comparisons in this region yet.',
       animeTitle: 'Anime vs Real Life — {anime} cards', animeSub: 'What anime characters say… and what Japanese people actually say. Original lines only.',
@@ -103,16 +105,16 @@
       patCount: '{n} patterns', patSearch: 'Search patterns, romaji or examples…', patSlot: 'SLOT', patEx: 'EXAMPLES',
       patAllDesc: 'Every level in one list — filter by level, or search the pattern, romaji, examples or your language.',
       patEmptySearch: 'No patterns match your search. Try another word.', patEmptyLevel: 'No patterns in this level yet.',
-      proNotePatterns: 'PRO patterns ({patP} of {pat}) unlock with MalPop Pro. {patS} SAMPLE patterns — 12 per level — are open now.',
-      proTitle: 'MalPop Pro', proSub: 'Unlock every PRO word, phrase, pattern, dialect card, anime-vs-real card, vibe set and rizz line.',
+      proNotePatterns: 'PRO patterns ({patP} of {pat}) unlock with MalPop Pro. {patS} SAMPLE patterns — 16 per level — are open now.',
+      proTitle: 'MalPop Pro', proSub: 'Unlock every PRO word, phrase, pattern, dialect card, anime-vs-real card, vibe set, rizz line, place and J-Food card.',
       priceMonthly: 'Monthly', priceMonthlySub: 'Cancel anytime', priceYearly: 'Yearly', priceYearlySub: '7-day trial at launch · $4.17/mo', saveBadge: 'SAVE 40%', priceLifetime: 'Launch Lifetime', priceLifetimeSub: 'Launch price · keep forever',
       perMo: '/mo', perYr: '/yr', once: 'once',
       proCta: 'Pro opens at Google Play launch', proFine: 'This web preview is open to browse. Pro unlocks with Google Play billing when the app launches.',
       proNoteGeneric: 'PRO items unlock with MalPop Pro at launch. Everything marked SAMPLE is yours to explore now.',
-      proNoteSurvival: 'PRO phrases ({survP} of {surv}) unlock with MalPop Pro. {survS} SAMPLE phrases — 10 in every category — are open now.',
+      proNoteSurvival: 'PRO phrases ({survP} of {surv}) unlock with MalPop Pro. {survS} SAMPLE phrases — 14 in every category — are open now.',
       proNoteDialects: 'PRO dialect cards ({dialP} of {dial}) unlock with MalPop Pro. {dialS} SAMPLE cards — 5 per region — are open now.',
       proNoteAnime: 'PRO anime-vs-real cards ({animeP} of {anime}) unlock with MalPop Pro. The {animeS} cards marked SAMPLE are open now.',
-      proNoteVocab: 'PRO words ({vocP} of {voc}) unlock with MalPop Pro. {vocS} SAMPLE words — 10 per category — are open now.',
+      proNoteVocab: 'PRO words ({vocP} of {voc}) unlock with MalPop Pro. {vocS} SAMPLE words — 15 per category — are open now.',
       proNoteVibe: 'PRO vibe sets ({vbP} of {vb}) unlock with MalPop Pro. {vbS} SAMPLE sets — the first in every category — are open now.',
       proNoteRizz: 'PRO rizz lines ({rzP} of {rz}) unlock with MalPop Pro. {rzS} SAMPLE lines — 2 per vibe — are open now.',
       qaUnlock: 'QA preview: unlock everything on this device', qaLock: 'QA preview: lock again',
@@ -120,17 +122,17 @@
       soonToast: 'Pro opens at launch — enjoy the SAMPLE items for now.',
       close: 'Close',
       footTerms: 'Terms: educational preview. SAMPLE items are open to browse; PRO items unlock with MalPop Pro. All phrases are original content, not copied from textbooks, anime or any publisher.',
-      footPrivacy: 'Privacy Policy', footContact: 'Contact', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.3',
+      footPrivacy: 'Privacy Policy', footContact: 'Contact', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.4',
       ttsUnsupported: 'Speech is not available on this browser — read the romaji aloud instead.',
       questTitle: '🔥 Daily 3-Min Quest', questAria: 'Daily 3-minute quest', questProgress: '{n} / 3 done',
       questListen: 'Listen 3 times', questSave: 'Save 1 bookmark', questQuiz: 'Finish 1 quiz',
       questDone: 'Quest complete! 🎉 Come back tomorrow.',
-      tabVocab: '📚 Vocab ({voc})', tabVibe: '🌡️ Vibe ({vb})',
-      vocTitle: 'Vocab — {voc} essential words', vocSub: '10 categories × 100 high-frequency words. Tap 🔊 to hear the word, then the example phrase at 1.0x or 0.8x. ⭐ saves for later.',
+      tabVocab: '📚 Vocab ({voc})', tabVibe: '🌡️ Vibe ({vb})', tabPlaces: '🗾 Places ({pl})', tabJfood: '🍜 J-Food ({jf})',
+      vocTitle: 'Vocab — {voc} essential words', vocSub: '10 categories × 150 high-frequency words. Tap 🔊 to hear the word, then the example phrase at 1.0x or 0.8x. ⭐ saves for later.',
       vocSearch: 'Search Japanese, kana, romaji or your language…', vocAll: 'All · {n}', vocSaved: '⭐ Saved · {n}',
       vocCount: '{n} words', vocCountOne: '1 word', vocExLabel: 'EXAMPLE',
       vocEmptySearch: 'No words match your search. Try another word.', vocEmptySaved: 'No saved words yet — tap ⭐ on any word to keep it here.', vocEmptyCat: 'No words in this category yet.',
-      proNoteVocab: 'PRO words ({vocP} of {voc}) unlock with MalPop Pro. {vocS} SAMPLE words — 10 per category — are open now.',
+      proNoteVocab: 'PRO words ({vocP} of {voc}) unlock with MalPop Pro. {vocS} SAMPLE words — 15 per category — are open now.',
       vibeTitle: 'Vibe Slider — {vb} politeness trios', vibeSub: 'One situation at three social temperatures: casual → polite → keigo. Drag the slider and hear the difference.',
       vibeSegAria: 'Vibe section', vibeSegSlider: '🌡️ Slider · {vb}', vibeSegRizz: '💘 Rizz · {rz}',
       vibeCount: '{n} situations', vibeCountOne: '1 situation', vibeEmpty: 'No situations in this category yet.',
@@ -143,19 +145,27 @@
       proNoteRizz: 'PRO rizz lines ({rzP} of {rz}) unlock with MalPop Pro. {rzS} SAMPLE lines — 2 per vibe — are open now.',
       loop3: '🔁 3x', loop3Aria: 'Play 3 times: 1.0x, 0.8x, 1.0x', loopStopAria: 'Stop repeat',
       gsBtn: 'Search', gsOpenAria: 'Search all words and phrases', gsTitle: 'Search everything',
-      gsHint: 'One search across Vocab · Survival · Patterns · Dialects · Anime vs Real · Vibe · Rizz.',
+      gsHint: 'One search across Vocab · Survival · Patterns · Dialects · Anime vs Real · Vibe · Rizz · Places · J-Food.',
       gsPlaceholder: 'Japanese, romaji, kana or your language…', gsTip: 'Tap 🔊 1.0x / 🐢 0.8x to hear it',
       gsEmpty: 'Type a word in Japanese, romaji, kana or English.', gsNoResults: 'No matches for “{q}”. Try a shorter word.',
       gsCount: '{n} matches', gsCountOne: '1 match', gsJump: 'Open in tab →',
-      gsTypeVocab: 'Vocab', gsTypeSurvival: 'Survival', gsTypePatterns: 'Patterns', gsTypeDialects: 'Dialects', gsTypeAnime: 'Anime vs Real', gsTypeVibe: 'Vibe Slider', gsTypeRizz: 'Rizz',
+      gsTypeVocab: 'Vocab', gsTypeSurvival: 'Survival', gsTypePatterns: 'Patterns', gsTypeDialects: 'Dialects', gsTypeAnime: 'Anime vs Real', gsTypeVibe: 'Vibe Slider', gsTypeRizz: 'Rizz', gsTypePlaces: 'Places', gsTypeJfood: 'J-Food',
       gsMore: '+{n} more in this tab — open a result or try a narrower search',
+      placesTitle: 'Japan Top 20 Must-See Places', placesSub: 'Tokyo · Kyoto · Osaka · Fukuoka · Hokkaido · Okinawa · Day Trips. 4-language summary, a local phrase you can actually use, and transit tips.',
+      placesAll: 'All · {n}', placesCount: '{n} places', placesCountOne: '1 place', placesEmpty: 'No places in this region yet.',
+      placesSummary: 'OVERVIEW', placesPhrase: 'LOCAL PHRASE', placesTransit: 'GETTING THERE', placesBest: 'BEST TIME',
+      jfoodTitle: 'J-Food 20 — Must-Eat Dishes & How to Order', jfoodSub: 'Ramen · Sushi · Okonomiyaki · Yakitori · Udon · Tonkatsu · Izakaya and more. Order phrase, toppings, allergy/spice check and eating tips in 4 languages.',
+      jfoodAll: 'All · {n}', jfoodCount: '{n} dishes', jfoodCountOne: '1 dish', jfoodEmpty: 'No dishes in this category yet.',
+      jfoodOrder: 'HOW TO ORDER', jfoodToppings: 'TOPPINGS & EXTRAS', jfoodCheck: 'ALLERGY & SPICE CHECK', jfoodTip: 'HOW TO EAT', jfoodSpice: 'Spice', jfoodAllergens: 'ALLERGENS',
+      proNotePlaces: 'PRO places ({plP} of {pl}) unlock with MalPop Pro. {plS} SAMPLE places are open now.',
+      proNoteJfood: 'PRO dishes ({jfP} of {jf}) unlock with MalPop Pro. {jfS} SAMPLE dishes are open now.',
     },
     ko: {
-      wpText: 'jp.malpop.com · v1.3',
+      wpText: 'jp.malpop.com · v1.4',
       langAria: '학습 언어',
       streakOne: '🔥 1일 연속', streakMany: '🔥 {n}일 연속',
       heroTitle: '진짜 일본어를,<br>한 음씩.',
-      heroSub: '가나 {kana}자 · 단어 {voc}개 · 말투 {vb} · 리즈 {rz} · 생존 {surv}문장 · 패턴 {pat}개 · 방언 {dial} · 애니 vs 현실 {anime}',
+      heroSub: '가나 {kana}자 · 단어 {voc}개 · 말투 {vb} · 리즈 {rz} · 생존 {surv}문장 · 패턴 {pat}개 · 방언 {dial} · 애니 vs 현실 {anime} · 명소 {pl}곳 · J-푸드 {jf}',
       phonTitle: '로마자', phonSample: '‘스미마셍’ 표기',
       tabKana: '🔤 가나', tabPatterns: '🧩 패턴 ({pat})', tabSurvival: '🧳 생존 회화 ({surv})', tabDialects: '🐙 방언 ({dial})', tabAnime: '🎬 애니 vs 현실 ({anime})', tabQuiz: '🎮 퀴즈 · 5단계',
       tabAria: '모드',
@@ -181,7 +191,7 @@
       starAria: '문장 저장', starAriaOn: '저장 취소',
       catAllDesc: '모든 카테고리를 한 목록에 — 상황별 필터나 내 언어로 검색해 보세요.',
       catSavedDesc: '⭐ 저장한 문장은 이 기기에만 보관돼요(localStorage).',
-      dialTitle: '방언 비교 — {dial}가지', dialSub: '도쿄 표준어 vs 오사카 · 교토 · 하카타 · 홋카이도 · 나고야 · 히로시마. 같은 뜻, 완전히 다른 분위기.',
+      dialTitle: '방언 비교 — {dial}가지', dialSub: '도쿄 표준어 vs 오사카 · 교토 · 하카타 · 홋카이도 · 나고야 · 히로시마 · 오키나와 · 도호쿠. 같은 뜻, 완전히 다른 분위기.',
       dialAll: '전체 · {n}', dialTokyo: '도쿄 표준어', dialMeaning: '뜻',
       dialEmpty: '이 지역의 비교가 아직 없어요.',
       animeTitle: '애니 vs 현실 — {anime}장', animeSub: '애니 캐릭터의 말투… 그리고 일본인이 실제로 하는 말. 모든 대사는 오리지널이에요.',
@@ -203,16 +213,16 @@
       patCount: '{n}개 패턴', patSearch: '패턴·로마자·예문 검색…', patSlot: '빈칸', patEx: '예문',
       patAllDesc: '모든 레벨을 한 목록에 — 레벨별로 거르거나 패턴·로마자·예문·내 언어로 검색하세요.',
       patEmptySearch: '검색 결과가 없어요. 다른 단어로 찾아보세요.', patEmptyLevel: '이 레벨에는 아직 패턴이 없어요.',
-      proNotePatterns: 'PRO 패턴({pat}개 중 {patP}개)은 MalPop Pro로 열려요. SAMPLE {patS}개(레벨마다 12개)는 지금 열려 있어요.',
-      proTitle: 'MalPop Pro', proSub: '모든 PRO 단어, 문장, 패턴, 방언 카드, 애니 vs 현실 카드, 말투 세트, 리즈 멘트를 열어요.',
+      proNotePatterns: 'PRO 패턴({pat}개 중 {patP}개)은 MalPop Pro로 열려요. SAMPLE {patS}개(레벨마다 16개)는 지금 열려 있어요.',
+      proTitle: 'MalPop Pro', proSub: '모든 PRO 단어, 문장, 패턴, 방언 카드, 애니 vs 현실 카드, 말투 세트, 리즈 멘트, 명소와 J-푸드 카드를 열어요.',
       priceMonthly: '월간', priceMonthlySub: '언제든 해지', priceYearly: '연간', priceYearlySub: '출시 시 7일 체험 · 월 $4.17', saveBadge: '40% 할인', priceLifetime: '출시 평생권', priceLifetimeSub: '출시가 · 영구 소장',
       perMo: '/월', perYr: '/년', once: '1회',
       proCta: 'Pro는 Google Play 출시와 함께 열려요', proFine: '이 웹 미리보기는 자유롭게 둘러볼 수 있어요. 앱 출시 시 Google Play 결제로 Pro가 열립니다.',
       proNoteGeneric: 'PRO 항목은 출시 시 MalPop Pro로 열려요. SAMPLE 표시된 내용은 지금 바로 볼 수 있어요.',
-      proNoteSurvival: 'PRO 문장({surv}개 중 {survP}개)은 MalPop Pro로 열려요. SAMPLE {survS}개(카테고리마다 10개)는 지금 열려 있어요.',
+      proNoteSurvival: 'PRO 문장({surv}개 중 {survP}개)은 MalPop Pro로 열려요. SAMPLE {survS}개(카테고리마다 14개)는 지금 열려 있어요.',
       proNoteDialects: 'PRO 방언 카드({dial}개 중 {dialP}개)는 MalPop Pro로 열려요. SAMPLE {dialS}개(지역마다 5개)는 지금 열려 있어요.',
       proNoteAnime: 'PRO 애니 vs 현실 카드({anime}개 중 {animeP}개)는 MalPop Pro로 열려요. SAMPLE 표시가 붙은 {animeS}개 카드는 지금 열려 있어요.',
-      proNoteVocab: 'PRO 단어({voc}개 중 {vocP}개)는 MalPop Pro로 열려요. SAMPLE {vocS}개(카테고리마다 10개)는 지금 열려 있어요.',
+      proNoteVocab: 'PRO 단어({voc}개 중 {vocP}개)는 MalPop Pro로 열려요. SAMPLE {vocS}개(카테고리마다 15개)는 지금 열려 있어요.',
       proNoteVibe: 'PRO 말투 세트({vb}개 중 {vbP}개)는 MalPop Pro로 열려요. SAMPLE {vbS}개(카테고리마다 첫 상황)는 지금 열려 있어요.',
       proNoteRizz: 'PRO 멘트({rz}개 중 {rzP}개)는 MalPop Pro로 열려요. SAMPLE {rzS}개(분위기마다 2개)는 지금 열려 있어요.',
       qaUnlock: 'QA 미리보기: 이 기기에서 전부 잠금 해제', qaLock: 'QA 미리보기: 다시 잠금',
@@ -220,17 +230,17 @@
       soonToast: 'Pro는 출시와 함께 열려요 — 지금은 SAMPLE 항목을 즐겨 주세요.',
       close: '닫기',
       footTerms: '약관: 교육용 미리보기입니다. SAMPLE 항목은 누구나 볼 수 있고 PRO 항목은 MalPop Pro로 열려요. 모든 문장은 직접 만든 오리지널 콘텐츠이며 교재·애니·출판사의 글을 복제하지 않았어요.',
-      footPrivacy: '개인정보처리방침', footContact: '문의', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.3',
+      footPrivacy: '개인정보처리방침', footContact: '문의', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.4',
       ttsUnsupported: '이 브라우저에서는 음성 재생이 안 돼요 — 로마자를 소리 내어 읽어 보세요.',
       questTitle: '🔥 오늘의 3분 퀘스트', questAria: '오늘의 3분 퀘스트', questProgress: '{n} / 3 완료',
       questListen: '3번 듣기', questSave: '북마크 1개 저장', questQuiz: '퀴즈 1개 완료',
       questDone: '퀘스트 완료! 🎉 내일 또 만나요.',
-      tabVocab: '📚 단어 ({voc})', tabVibe: '🌡️ 말투 ({vb})',
-      vocTitle: '단어장 — 필수 일본어 {voc}개', vocSub: '10개 카테고리 × 100개 고빈도 단어. 🔊로 단어를 듣고 예문을 1.0x·0.8x로 들어 보세요. ⭐는 저장.',
+      tabVocab: '📚 단어 ({voc})', tabVibe: '🌡️ 말투 ({vb})', tabPlaces: '🗾 명소 ({pl})', tabJfood: '🍜 J-푸드 ({jf})',
+      vocTitle: '단어장 — 필수 일본어 {voc}개', vocSub: '10개 카테고리 × 150개 고빈도 단어. 🔊로 단어를 듣고 예문을 1.0x·0.8x로 들어 보세요. ⭐는 저장.',
       vocSearch: '일본어·가나·로마자·내 언어로 검색…', vocAll: '전체 · {n}', vocSaved: '⭐ 저장 · {n}',
       vocCount: '{n}개 단어', vocCountOne: '1개 단어', vocExLabel: '예문',
       vocEmptySearch: '검색 결과가 없어요. 다른 단어로 찾아보세요.', vocEmptySaved: '저장한 단어가 아직 없어요 — 단어의 ⭐를 누르면 여기에 모여요.', vocEmptyCat: '이 카테고리에는 아직 단어가 없어요.',
-      proNoteVocab: 'PRO 단어({voc}개 중 {vocP}개)는 MalPop Pro로 열려요. SAMPLE {vocS}개(카테고리마다 10개)는 지금 열려 있어요.',
+      proNoteVocab: 'PRO 단어({voc}개 중 {vocP}개)는 MalPop Pro로 열려요. SAMPLE {vocS}개(카테고리마다 15개)는 지금 열려 있어요.',
       vibeTitle: '말투 슬라이더 — {vb}개 3단계 세트', vibeSub: '한 상황을 세 가지 온도로: 반말 → 정중 → 격식. 슬라이더를 움직이며 차이를 들어 보세요.',
       vibeSegAria: '말투 섹션', vibeSegSlider: '🌡️ 슬라이더 · {vb}', vibeSegRizz: '💘 리즈 · {rz}',
       vibeCount: '{n}개 상황', vibeCountOne: '1개 상황', vibeEmpty: '이 카테고리에는 아직 상황이 없어요.',
@@ -243,19 +253,27 @@
       proNoteRizz: 'PRO 멘트({rz}개 중 {rzP}개)는 MalPop Pro로 열려요. SAMPLE {rzS}개(분위기마다 2개)는 지금 열려 있어요.',
       loop3: '🔁 3회', loop3Aria: '3번 연속 듣기: 1.0x, 0.8x, 1.0x', loopStopAria: '반복 정지',
       gsBtn: '단어 찾기', gsOpenAria: '모든 단어와 문장 검색', gsTitle: '전체 검색',
-      gsHint: '단어 · 생존 회화 · 패턴 · 방언 · 애니 vs 현실 · 말투 · 리즈를 한 번에 검색해요.',
+      gsHint: '단어 · 생존 회화 · 패턴 · 방언 · 애니 vs 현실 · 말투 · 리즈 · 명소 · J-푸드를 한 번에 검색해요.',
       gsPlaceholder: '일본어·로마자·가나·내 언어로 검색…', gsTip: '🔊 1.0x / 🐢 0.8x를 누르면 들려요',
       gsEmpty: '일본어·로마자·가나·한국어로 단어를 입력해 보세요.', gsNoResults: '“{q}” 검색 결과가 없어요. 짧은 단어로 다시 검색해 보세요.',
       gsCount: '{n}개 결과', gsCountOne: '1개 결과', gsJump: '탭에서 열기 →',
-      gsTypeVocab: '단어', gsTypeSurvival: '생존 회화', gsTypePatterns: '패턴', gsTypeDialects: '방언', gsTypeAnime: '애니 vs 현실', gsTypeVibe: '말투 슬라이더', gsTypeRizz: '리즈',
+      gsTypeVocab: '단어', gsTypeSurvival: '생존 회화', gsTypePatterns: '패턴', gsTypeDialects: '방언', gsTypeAnime: '애니 vs 현실', gsTypeVibe: '말투 슬라이더', gsTypeRizz: '리즈', gsTypePlaces: '명소', gsTypeJfood: 'J-푸드',
       gsMore: '이 탭에 {n}개 더 있어요 — 결과를 열거나 검색어를 좁혀 보세요',
+      placesTitle: '일본 필수 명소 TOP 20', placesSub: '도쿄 · 교토 · 오사카 · 후쿠오카 · 홋카이도 · 오키나와 · 근교 여행. 4개 언어 요약, 현지에서 바로 쓰는 한마디, 이동 팁까지.',
+      placesAll: '전체 · {n}', placesCount: '{n}곳', placesCountOne: '1곳', placesEmpty: '이 지역에는 아직 명소가 없어요.',
+      placesSummary: '요약', placesPhrase: '현지 실전 한마디', placesTransit: '이동 팁', placesBest: '추천 시간',
+      jfoodTitle: 'J-푸드 20 — 꼭 먹어야 할 일본 음식과 주문법', jfoodSub: '라멘 · 스시 · 오코노미야키 · 야키토리 · 우동 · 돈카츠 · 이자카야 등. 주문법, 토핑, 알레르기·매운맛 체크, 먹는 법을 4개 언어로.',
+      jfoodAll: '전체 · {n}', jfoodCount: '{n}가지', jfoodCountOne: '1가지', jfoodEmpty: '이 분류에는 아직 음식이 없어요.',
+      jfoodOrder: '주문법', jfoodToppings: '토핑·추가', jfoodCheck: '알레르기·매운맛 체크', jfoodTip: '먹는 법', jfoodSpice: '매운맛', jfoodAllergens: '알레르기',
+      proNotePlaces: 'PRO 명소({pl}곳 중 {plP}곳)는 MalPop Pro로 열려요. SAMPLE {plS}곳은 지금 열려 있어요.',
+      proNoteJfood: 'PRO 음식({jf}개 중 {jfP}개)은 MalPop Pro로 열려요. SAMPLE {jfS}개는 지금 열려 있어요.',
     },
     es: {
-      wpText: 'jp.malpop.com · v1.3',
+      wpText: 'jp.malpop.com · v1.4',
       langAria: 'Idioma de estudio',
       streakOne: '🔥 Racha de 1 día', streakMany: '🔥 Racha de {n} días',
       heroTitle: 'Habla japonés de verdad,<br>pop a pop.',
-      heroSub: '{kana} kana · {voc} vocabulario · {vb} vibe · {rz} rizz · {surv} de supervivencia · {pat} patrones · {dial} dialectos · {anime} anime vs realidad',
+      heroSub: '{kana} kana · {voc} vocabulario · {vb} vibe · {rz} rizz · {surv} de supervivencia · {pat} patrones · {dial} dialectos · {anime} anime vs realidad · {pl} lugares · {jf} J-Food',
       phonTitle: 'Romaji', phonSample: 'estilo «sumimasen»',
       tabKana: '🔤 Kana', tabPatterns: '🧩 Patrones ({pat})', tabSurvival: '🧳 Supervivencia ({surv})', tabDialects: '🐙 Dialectos ({dial})', tabAnime: '🎬 Anime vs Real ({anime})', tabQuiz: '🎮 Quiz · 5 LV',
       tabAria: 'Modos',
@@ -281,7 +299,7 @@
       starAria: 'Guardar frase', starAriaOn: 'Quitar de guardadas',
       catAllDesc: 'Todas las categorías en una lista: filtra por situación o busca en tu idioma.',
       catSavedDesc: 'Tus frases marcadas se quedan en este dispositivo (localStorage).',
-      dialTitle: 'Dialectos — {dial} comparaciones', dialSub: 'Japonés estándar de Tokio vs Osaka · Kioto · Hakata · Hokkaido · Nagoya · Hiroshima. Mismo significado, otra vibra.',
+      dialTitle: 'Dialectos — {dial} comparaciones', dialSub: 'Japonés estándar de Tokio vs Osaka · Kioto · Hakata · Hokkaido · Nagoya · Hiroshima · Okinawa · Tohoku. Mismo significado, otra vibra.',
       dialAll: 'Todos · {n}', dialTokyo: 'Estándar de Tokio', dialMeaning: 'Significado',
       dialEmpty: 'Aún no hay comparaciones en esta región.',
       animeTitle: 'Anime vs vida real — {anime} tarjetas', animeSub: 'Lo que dicen los personajes de anime… y lo que dicen de verdad los japoneses. Frases originales.',
@@ -303,16 +321,16 @@
       patCount: '{n} patrones', patSearch: 'Busca patrones, romaji o ejemplos…', patSlot: 'RANURA', patEx: 'EJEMPLOS',
       patAllDesc: 'Todos los niveles en una lista: filtra por nivel o busca el patrón, romaji, ejemplos o tu idioma.',
       patEmptySearch: 'Ningún patrón coincide con tu búsqueda. Prueba otra palabra.', patEmptyLevel: 'Todavía no hay patrones en este nivel.',
-      proNotePatterns: 'Los patrones PRO ({patP} de {pat}) se desbloquean con MalPop Pro. {patS} patrones SAMPLE — 12 por nivel — ya están abiertos.',
-      proTitle: 'MalPop Pro', proSub: 'Desbloquea cada palabra, frase, patrón, tarjeta de dialecto, anime-vs-real, trío de vibe y frase de rizz PRO.',
+      proNotePatterns: 'Los patrones PRO ({patP} de {pat}) se desbloquean con MalPop Pro. {patS} patrones SAMPLE — 16 por nivel — ya están abiertos.',
+      proTitle: 'MalPop Pro', proSub: 'Desbloquea cada palabra, frase, patrón, tarjeta de dialecto, anime-vs-real, trío de vibe, frase de rizz y tarjeta de lugar y J-Food PRO.',
       priceMonthly: 'Mensual', priceMonthlySub: 'Cancela cuando quieras', priceYearly: 'Anual', priceYearlySub: 'Prueba de 7 días al lanzarse · $4.17/mes', saveBadge: 'AHORRA 40%', priceLifetime: 'Vitalicio de lanzamiento', priceLifetimeSub: 'Precio de lanzamiento · para siempre',
       perMo: '/mes', perYr: '/año', once: 'único',
       proCta: 'Pro abre con el lanzamiento en Google Play', proFine: 'Esta vista previa web es libre de explorar. Pro se desbloquea con la facturación de Google Play cuando salga la app.',
       proNoteGeneric: 'Los elementos PRO se desbloquean con MalPop Pro al lanzarse. Todo lo marcado como SAMPLE ya es tuyo.',
-      proNoteSurvival: 'Las frases PRO ({survP} de {surv}) se desbloquean con MalPop Pro. {survS} frases SAMPLE — 10 por categoría — ya están abiertas.',
+      proNoteSurvival: 'Las frases PRO ({survP} de {surv}) se desbloquean con MalPop Pro. {survS} frases SAMPLE — 14 por categoría — ya están abiertas.',
       proNoteDialects: 'Las tarjetas de dialecto PRO ({dialP} de {dial}) se desbloquean con MalPop Pro. {dialS} SAMPLE — 5 por región — ya están abiertas.',
       proNoteAnime: 'Las tarjetas anime-vs-real PRO ({animeP} de {anime}) se desbloquean con MalPop Pro. Las {animeS} tarjetas marcadas SAMPLE ya están abiertas.',
-      proNoteVocab: 'Las palabras PRO ({vocP} de {voc}) se desbloquean con MalPop Pro. {vocS} palabras SAMPLE — 10 por categoría — ya están abiertas.',
+      proNoteVocab: 'Las palabras PRO ({vocP} de {voc}) se desbloquean con MalPop Pro. {vocS} palabras SAMPLE — 15 por categoría — ya están abiertas.',
       proNoteVibe: 'Los tríos PRO ({vbP} de {vb}) se desbloquean con MalPop Pro. {vbS} SAMPLE — el primero de cada categoría — ya están abiertos.',
       proNoteRizz: 'Las frases PRO ({rzP} de {rz}) se desbloquean con MalPop Pro. {rzS} SAMPLE — 2 por vibra — ya están abiertas.',
       qaUnlock: 'Vista previa QA: desbloquear todo en este dispositivo', qaLock: 'Vista previa QA: bloquear de nuevo',
@@ -320,17 +338,17 @@
       soonToast: 'Pro abre en el lanzamiento: disfruta por ahora de los elementos SAMPLE.',
       close: 'Cerrar',
       footTerms: 'Términos: vista previa educativa. Los elementos SAMPLE son de acceso libre; los PRO se desbloquean con MalPop Pro. Todas las frases son contenido original, no copiado de libros, anime ni editoriales.',
-      footPrivacy: 'Política de privacidad', footContact: 'Contacto', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.3',
+      footPrivacy: 'Política de privacidad', footContact: 'Contacto', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.4',
       ttsUnsupported: 'La voz no está disponible en este navegador: lee el romaji en voz alta.',
       questTitle: '🔥 Misión diaria de 3 min', questAria: 'Misión diaria de 3 minutos', questProgress: '{n} / 3 hechas',
       questListen: 'Escuchar 3 veces', questSave: 'Guardar 1 favorito', questQuiz: 'Completar 1 quiz',
       questDone: '¡Misión completada! 🎉 Vuelve mañana.',
-      tabVocab: '📚 Vocab ({voc})', tabVibe: '🌡️ Vibe ({vb})',
-      vocTitle: 'Vocab — {voc} palabras esenciales', vocSub: '10 categorías × 100 palabras frecuentes. Toca 🔊 para oír la palabra y la frase de ejemplo a 1.0x o 0.8x. ⭐ guarda para después.',
+      tabVocab: '📚 Vocab ({voc})', tabVibe: '🌡️ Vibe ({vb})', tabPlaces: '🗾 Lugares ({pl})', tabJfood: '🍜 J-Food ({jf})',
+      vocTitle: 'Vocab — {voc} palabras esenciales', vocSub: '10 categorías × 150 palabras frecuentes. Toca 🔊 para oír la palabra y la frase de ejemplo a 1.0x o 0.8x. ⭐ guarda para después.',
       vocSearch: 'Busca en japonés, kana, romaji o tu idioma…', vocAll: 'Todas · {n}', vocSaved: '⭐ Guardadas · {n}',
       vocCount: '{n} palabras', vocCountOne: '1 palabra', vocExLabel: 'EJEMPLO',
       vocEmptySearch: 'Ninguna palabra coincide con tu búsqueda. Prueba otra.', vocEmptySaved: 'Aún no tienes palabras guardadas: toca ⭐ en cualquier palabra.', vocEmptyCat: 'Todavía no hay palabras en esta categoría.',
-      proNoteVocab: 'Las palabras PRO ({vocP} de {voc}) se desbloquean con MalPop Pro. {vocS} palabras SAMPLE — 10 por categoría — ya están abiertas.',
+      proNoteVocab: 'Las palabras PRO ({vocP} de {voc}) se desbloquean con MalPop Pro. {vocS} palabras SAMPLE — 15 por categoría — ya están abiertas.',
       vibeTitle: 'Vibe Slider — {vb} tríos de cortesía', vibeSub: 'Una situación en tres temperaturas sociales: informal → cortés → keigo. Desliza y escucha la diferencia.',
       vibeSegAria: 'Sección vibe', vibeSegSlider: '🌡️ Deslizador · {vb}', vibeSegRizz: '💘 Rizz · {rz}',
       vibeCount: '{n} situaciones', vibeCountOne: '1 situación', vibeEmpty: 'Aún no hay situaciones en esta categoría.',
@@ -343,19 +361,27 @@
       proNoteRizz: 'Las frases PRO ({rzP} de {rz}) se desbloquean con MalPop Pro. {rzS} SAMPLE — 2 por vibra — ya están abiertas.',
       loop3: '🔁 3x', loop3Aria: 'Reproducir 3 veces: 1.0x, 0.8x, 1.0x', loopStopAria: 'Detener repetición',
       gsBtn: 'Buscar', gsOpenAria: 'Buscar todas las palabras y frases', gsTitle: 'Buscar en todo',
-      gsHint: 'Una búsqueda en Vocab · Supervivencia · Patrones · Dialectos · Anime vs Real · Vibe · Rizz.',
+      gsHint: 'Una búsqueda en Vocab · Supervivencia · Patrones · Dialectos · Anime vs Real · Vibe · Rizz · Lugares · J-Food.',
       gsPlaceholder: 'Japonés, romaji, kana o tu idioma…', gsTip: 'Toca 🔊 1.0x / 🐢 0.8x para oírlo',
       gsEmpty: 'Escribe una palabra en japonés, romaji, kana o español.', gsNoResults: 'No hay resultados para «{q}». Prueba con una palabra más corta.',
       gsCount: '{n} resultados', gsCountOne: '1 resultado', gsJump: 'Abrir en pestaña →',
-      gsTypeVocab: 'Vocab', gsTypeSurvival: 'Supervivencia', gsTypePatterns: 'Patrones', gsTypeDialects: 'Dialectos', gsTypeAnime: 'Anime vs Real', gsTypeVibe: 'Vibe Slider', gsTypeRizz: 'Rizz',
+      gsTypeVocab: 'Vocab', gsTypeSurvival: 'Supervivencia', gsTypePatterns: 'Patrones', gsTypeDialects: 'Dialectos', gsTypeAnime: 'Anime vs Real', gsTypeVibe: 'Vibe Slider', gsTypeRizz: 'Rizz', gsTypePlaces: 'Lugares', gsTypeJfood: 'J-Food',
       gsMore: '+{n} más en esta pestaña — abre un resultado o busca de nuevo',
+      placesTitle: '20 lugares imprescindibles de Japón', placesSub: 'Tokio · Kioto · Osaka · Fukuoka · Hokkaido · Okinawa · Excursiones. Resumen en 4 idiomas, una frase local que puedes usar y consejos de transporte.',
+      placesAll: 'Todos · {n}', placesCount: '{n} lugares', placesCountOne: '1 lugar', placesEmpty: 'Aún no hay lugares en esta región.',
+      placesSummary: 'RESUMEN', placesPhrase: 'FRASE LOCAL', placesTransit: 'CÓMO LLEGAR', placesBest: 'MEJOR MOMENTO',
+      jfoodTitle: 'J-Food 20 — platos imprescindibles y cómo pedirlos', jfoodSub: 'Ramen · Sushi · Okonomiyaki · Yakitori · Udon · Tonkatsu · Izakaya y más. Frase para pedir, toppings, control de alérgenos y picante, y cómo comerlo en 4 idiomas.',
+      jfoodAll: 'Todos · {n}', jfoodCount: '{n} platos', jfoodCountOne: '1 plato', jfoodEmpty: 'Aún no hay platos en esta categoría.',
+      jfoodOrder: 'CÓMO PEDIR', jfoodToppings: 'TOPPINGS Y EXTRAS', jfoodCheck: 'ALÉRGENOS Y PICANTE', jfoodTip: 'CÓMO COMERLO', jfoodSpice: 'Picante', jfoodAllergens: 'ALÉRGENOS',
+      proNotePlaces: 'Los lugares PRO ({plP} de {pl}) se desbloquean con MalPop Pro. {plS} lugares SAMPLE ya están abiertos.',
+      proNoteJfood: 'Los platos PRO ({jfP} de {jf}) se desbloquean con MalPop Pro. {jfS} platos SAMPLE ya están abiertos.',
     },
     zh: {
-      wpText: 'jp.malpop.com · v1.3',
+      wpText: 'jp.malpop.com · v1.4',
       langAria: '學習語言',
       streakOne: '🔥 連續 1 天', streakMany: '🔥 連續 {n} 天',
       heroTitle: '開口說真正的日語，<br>一次一個音。',
-      heroSub: '假名 {kana} 個 · 單字 {voc} 個 · 語氣 {vb} 組 · 撩人金句 {rz} 句 · 旅遊生存 {surv} 句 · 句型 {pat} 個 · 方言 {dial} · 動漫 vs 現實 {anime}',
+      heroSub: '假名 {kana} 個 · 單字 {voc} 個 · 語氣 {vb} 組 · 撩人金句 {rz} 句 · 旅遊生存 {surv} 句 · 句型 {pat} 個 · 方言 {dial} · 動漫 vs 現實 {anime} · 景點 {pl} 處 · 日式美食 {jf}',
       phonTitle: '羅馬拼音', phonSample: '「sumimasen」式標音',
       tabKana: '🔤 五十音', tabPatterns: '🧩 句型 ({pat})', tabSurvival: '🧳 旅遊生存 ({surv})', tabDialects: '🐙 方言 ({dial})', tabAnime: '🎬 動漫 vs 現實 ({anime})', tabQuiz: '🎮 測驗 · 5級',
       tabAria: '模式',
@@ -381,7 +407,7 @@
       starAria: '收藏句子', starAriaOn: '取消收藏',
       catAllDesc: '所有分類都在同一份清單 — 可用情境篩選，或用你的語言搜尋。',
       catSavedDesc: '⭐ 收藏的句子只存在這台裝置（localStorage）。',
-      dialTitle: '方言比較 — {dial} 組', dialSub: '東京標準語 vs 大阪 · 京都 · 博多 · 北海道 · 名古屋 · 廣島。同樣的意思，完全不同的語氣。',
+      dialTitle: '方言比較 — {dial} 組', dialSub: '東京標準語 vs 大阪 · 京都 · 博多 · 北海道 · 名古屋 · 廣島 · 沖繩 · 東北。同樣的意思，完全不同的語氣。',
       dialAll: '全部 · {n}', dialTokyo: '東京標準語', dialMeaning: '意思',
       dialEmpty: '這個地區還沒有比較卡。',
       animeTitle: '動漫 vs 現實 — {anime} 張卡', animeSub: '動漫角色會這樣說…現實中的日本人其實這樣說。全部為原創台詞。',
@@ -403,16 +429,16 @@
       patCount: '{n} 個句型', patSearch: '搜尋句型、羅馬拼音或例句…', patSlot: '空格', patEx: '例句',
       patAllDesc: '所有等級都在同一份清單 — 可用等級篩選，或搜尋句型、羅馬拼音、例句與你的語言。',
       patEmptySearch: '找不到符合的句型，換個關鍵字試試。', patEmptyLevel: '這個等級還沒有句型。',
-      proNotePatterns: 'PRO 句型（{pat} 個中的 {patP} 個）以 MalPop Pro 解鎖。SAMPLE {patS} 個（每級 12 個）現在就開放。',
-      proTitle: 'MalPop Pro', proSub: '解鎖所有 PRO 單字、句子、句型、方言卡、動漫 vs 現實卡、語氣組與撩人金句。',
+      proNotePatterns: 'PRO 句型（{pat} 個中的 {patP} 個）以 MalPop Pro 解鎖。SAMPLE {patS} 個（每級 16 個）現在就開放。',
+      proTitle: 'MalPop Pro', proSub: '解鎖所有 PRO 單字、句子、句型、方言卡、動漫 vs 現實卡、語氣組、撩人金句、景點與日式美食卡。',
       priceMonthly: '月繳', priceMonthlySub: '隨時可取消', priceYearly: '年繳', priceYearlySub: '上市時 7 天試用 · 每月 $4.17', saveBadge: '省 40%', priceLifetime: '上市終身版', priceLifetimeSub: '上市價 · 永久擁有',
       perMo: '/月', perYr: '/年', once: '一次',
       proCta: 'Pro 將隨 Google Play 上市開放', proFine: '這個網頁預覽可自由瀏覽。App 上市後將透過 Google Play 結帳開放 Pro。',
       proNoteGeneric: 'PRO 內容會在上市時以 MalPop Pro 解鎖。標示 SAMPLE 的內容現在就能看。',
-      proNoteSurvival: 'PRO 句子（{surv} 句中的 {survP} 句）以 MalPop Pro 解鎖。SAMPLE {survS} 句（每個分類 10 句）現在就開放。',
+      proNoteSurvival: 'PRO 句子（{surv} 句中的 {survP} 句）以 MalPop Pro 解鎖。SAMPLE {survS} 句（每個分類 14 句）現在就開放。',
       proNoteDialects: 'PRO 方言卡（{dial} 張中的 {dialP} 張）以 MalPop Pro 解鎖。SAMPLE {dialS} 張（每個地區 5 張）現在就開放。',
       proNoteAnime: 'PRO 動漫 vs 現實卡（{anime} 張中的 {animeP} 張）以 MalPop Pro 解鎖。標示 SAMPLE 的 {animeS} 張現在就開放。',
-      proNoteVocab: 'PRO 單字（{voc} 個中的 {vocP} 個）以 MalPop Pro 解鎖。SAMPLE {vocS} 個（每個分類 10 個）現在就開放。',
+      proNoteVocab: 'PRO 單字（{voc} 個中的 {vocP} 個）以 MalPop Pro 解鎖。SAMPLE {vocS} 個（每個分類 15 個）現在就開放。',
       proNoteVibe: 'PRO 語氣組（{vb} 組中的 {vbP} 組）以 MalPop Pro 解鎖。SAMPLE {vbS} 組（每個分類的第一個）現在就開放。',
       proNoteRizz: 'PRO 金句（{rz} 句中的 {rzP} 句）以 MalPop Pro 解鎖。SAMPLE {rzS} 句（每種風格 2 句）現在就開放。',
       qaUnlock: 'QA 預覽：在這台裝置解鎖全部內容', qaLock: 'QA 預覽：重新上鎖',
@@ -420,17 +446,17 @@
       soonToast: 'Pro 將在上市時開放 — 現在先享受 SAMPLE 內容吧。',
       close: '關閉',
       footTerms: '條款：教育用途預覽。SAMPLE 內容可自由瀏覽，PRO 內容以 MalPop Pro 解鎖。所有句子皆為原創內容，未複製任何教材、動漫或出版社的文字。',
-      footPrivacy: '隱私權政策', footContact: '聯絡我們', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.3',
+      footPrivacy: '隱私權政策', footContact: '聯絡我們', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.4',
       ttsUnsupported: '這個瀏覽器無法播放語音 — 請試著把羅馬拼音念出來。',
       questTitle: '🔥 每日 3 分鐘任務', questAria: '每日 3 分鐘任務', questProgress: '{n} / 3 完成',
       questListen: '聽 3 次', questSave: '收藏 1 個單字', questQuiz: '完成 1 次測驗',
       questDone: '任務完成！🎉 明天再來。',
-      tabVocab: '📚 單字 ({voc})', tabVibe: '🌡️ 語氣 ({vb})',
-      vocTitle: '單字庫 — 必備日語 {voc} 字', vocSub: '10 個分類 × 100 個高頻字。點 🔊 聽單字，再用 1.0x／0.8x 聽例句。⭐ 可以收藏。',
+      tabVocab: '📚 單字 ({voc})', tabVibe: '🌡️ 語氣 ({vb})', tabPlaces: '🗾 景點 ({pl})', tabJfood: '🍜 日式美食 ({jf})',
+      vocTitle: '單字庫 — 必備日語 {voc} 字', vocSub: '10 個分類 × 150 個高頻字。點 🔊 聽單字，再用 1.0x／0.8x 聽例句。⭐ 可以收藏。',
       vocSearch: '搜尋日文、假名、羅馬拼音或你的語言…', vocAll: '全部 · {n}', vocSaved: '⭐ 已收藏 · {n}',
       vocCount: '{n} 個單字', vocCountOne: '1 個單字', vocExLabel: '例句',
       vocEmptySearch: '找不到符合的單字，換個關鍵字試試。', vocEmptySaved: '還沒有收藏的單字 — 點單字上的 ⭐ 就會出現在這裡。', vocEmptyCat: '這個分類還沒有單字。',
-      proNoteVocab: 'PRO 單字（{voc} 個中的 {vocP} 個）以 MalPop Pro 解鎖。SAMPLE {vocS} 個（每個分類 10 個）現在就開放。',
+      proNoteVocab: 'PRO 單字（{voc} 個中的 {vocP} 個）以 MalPop Pro 解鎖。SAMPLE {vocS} 個（每個分類 15 個）現在就開放。',
       vibeTitle: '語氣滑桿 — {vb} 組禮貌程度', vibeSub: '同一情境的三種社交溫度：常體 → 禮貌 → 敬語。拖動滑桿聽聽差別。',
       vibeSegAria: '語氣區', vibeSegSlider: '🌡️ 滑桿 · {vb}', vibeSegRizz: '💘 撩人金句 · {rz}',
       vibeCount: '{n} 個情境', vibeCountOne: '1 個情境', vibeEmpty: '這個分類還沒有情境。',
@@ -443,12 +469,20 @@
       proNoteRizz: 'PRO 金句（{rz} 句中的 {rzP} 句）以 MalPop Pro 解鎖。SAMPLE {rzS} 句（每種風格 2 句）現在就開放。',
       loop3: '🔁 3次', loop3Aria: '連播 3 次：1.0x、0.8x、1.0x', loopStopAria: '停止重播',
       gsBtn: '搜尋', gsOpenAria: '搜尋所有單字與句子', gsTitle: '全域搜尋',
-      gsHint: '一次搜尋單字 · 旅遊生存 · 句型 · 方言 · 動漫 vs 現實 · 語氣 · 撩人金句。',
+      gsHint: '一次搜尋單字 · 旅遊生存 · 句型 · 方言 · 動漫 vs 現實 · 語氣 · 撩人金句 · 景點 · 日式美食。',
       gsPlaceholder: '日文、羅馬拼音、假名或你的語言…', gsTip: '點 🔊 1.0x／🐢 0.8x 就能聽',
       gsEmpty: '輸入日文、羅馬拼音、假名或中文單字試試。', gsNoResults: '找不到「{q}」的結果，換短一點的詞試試。',
       gsCount: '{n} 個結果', gsCountOne: '1 個結果', gsJump: '在分頁打開 →',
-      gsTypeVocab: '單字庫', gsTypeSurvival: '旅遊生存', gsTypePatterns: '核心句型', gsTypeDialects: '方言', gsTypeAnime: '動漫 vs 現實', gsTypeVibe: '語氣滑桿', gsTypeRizz: '撩人金句',
+      gsTypeVocab: '單字庫', gsTypeSurvival: '旅遊生存', gsTypePatterns: '核心句型', gsTypeDialects: '方言', gsTypeAnime: '動漫 vs 現實', gsTypeVibe: '語氣滑桿', gsTypeRizz: '撩人金句', gsTypePlaces: '景點', gsTypeJfood: '日式美食',
       gsMore: '這個分頁還有 {n} 個 — 打開結果或再搜尋',
+      placesTitle: '日本必去景點 TOP 20', placesSub: '東京 · 京都 · 大阪 · 福岡 · 北海道 · 沖繩 · 近郊一日遊。4 種語言摘要、當地實用一句話與交通小撇步。',
+      placesAll: '全部 · {n}', placesCount: '{n} 處', placesCountOne: '1 處', placesEmpty: '這個地區還沒有景點。',
+      placesSummary: '摘要', placesPhrase: '當地實用一句話', placesTransit: '交通方式', placesBest: '最佳時機',
+      jfoodTitle: 'J-Food 20 — 必吃日本美食與點餐法', jfoodSub: '拉麵 · 壽司 · 大阪燒 · 烤雞串 · 烏龍麵 · 炸豬排 · 居酒屋等。點餐句、配料、過敏與辣度確認、吃法，4 種語言一次看。',
+      jfoodAll: '全部 · {n}', jfoodCount: '{n} 道', jfoodCountOne: '1 道', jfoodEmpty: '這個分類還沒有美食。',
+      jfoodOrder: '點餐說法', jfoodToppings: '配料與加料', jfoodCheck: '過敏與辣度確認', jfoodTip: '怎麼吃', jfoodSpice: '辣度', jfoodAllergens: '過敏原',
+      proNotePlaces: 'PRO 景點（{pl} 處中的 {plP} 處）以 MalPop Pro 解鎖。SAMPLE {plS} 處現在就開放。',
+      proNoteJfood: 'PRO 美食（{jf} 道中的 {jfP} 道）以 MalPop Pro 解鎖。SAMPLE {jfS} 道現在就開放。',
     }
   };
 
@@ -485,6 +519,7 @@
   function dataCounts() {
     var k = kanaData(), s = survival().items, p = patternData().items, d = dialectData().items, a = animeData().items;
     var v = vocabData().items, vb = vibeData().items, rz = rizzData().items;
+    var pl = placesData().items, jf = jfoodData().items;
     return {
       kana: k.hiragana.length + k.katakana.length, hira: k.hiragana.length, kata: k.katakana.length,
       surv: s.length, survS: tierCount(s), survP: s.length - tierCount(s),
@@ -493,12 +528,14 @@
       anime: a.length, animeS: tierCount(a), animeP: a.length - tierCount(a),
       voc: v.length, vocS: tierCount(v), vocP: v.length - tierCount(v),
       vb: vb.length, vbS: tierCount(vb), vbP: vb.length - tierCount(vb),
-      rz: rz.length, rzS: tierCount(rz), rzP: rz.length - tierCount(rz)
+      rz: rz.length, rzS: tierCount(rz), rzP: rz.length - tierCount(rz),
+      pl: pl.length, plS: tierCount(pl), plP: pl.length - tierCount(pl),
+      jf: jf.length, jfS: tierCount(jf), jfP: jf.length - tierCount(jf)
     };
   }
   function fmtCounts(str) {
     var c = dataCounts();
-    return String(str).replace(/\{(kana|hira|kata|surv|survS|survP|pat|patS|patP|dial|dialS|dialP|anime|animeS|animeP|voc|vocS|vocP|vb|vbS|vbP|rz|rzS|rzP)\}/g, function (m, k) { return c[k] != null ? String(c[k]).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : m; });
+    return String(str).replace(/\{(kana|hira|kata|surv|survS|survP|pat|patS|patP|dial|dialS|dialP|anime|animeS|animeP|voc|vocS|vocP|vb|vbS|vbP|rz|rzS|rzP|pl|plS|plP|jf|jfS|jfP)\}/g, function (m, k) { return c[k] != null ? String(c[k]).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : m; });
   }
 
   var survCache = null;
@@ -537,6 +574,10 @@
   function patLevel(id) { var r = null; patternData().levels.forEach(function (c) { if (c.id === id) r = c; }); return r; }
   function dialectData() { return window.MALPOP_JP_DIALECTS || { regions: [], items: [] }; }
   function animeData() { return window.MALPOP_JP_ANIME || { items: [] }; }
+  function placesData() { return window.MALPOP_JP_PLACES || { regions: [], items: [] }; }
+  function jfoodData() { return window.MALPOP_JP_JFOOD || { categories: [], items: [] }; }
+  function placeRegion(id) { var r = null; placesData().regions.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+  function jfoodCat(id) { var r = null; jfoodData().categories.forEach(function (x) { if (x.id === id) r = x; }); return r; }
 
   var vocCache = null;
   function vocabData() {
@@ -806,6 +847,8 @@
     renderVibe();
     renderDialects();
     renderAnime();
+    renderPlaces();
+    renderJfood();
     if (!$('#proModal').hidden) updateProView();
   }
 
@@ -838,7 +881,7 @@
   }
 
   /* ═══════════════ Tabs ═══════════════ */
-  var TAB_IDS = ['kana', 'vocab', 'vibe', 'patterns', 'survival', 'dialects', 'anime', 'quiz'];
+  var TAB_IDS = ['kana', 'vocab', 'vibe', 'patterns', 'survival', 'dialects', 'anime', 'places', 'jfood', 'quiz'];
   function renderTab(tab, force) {
     if (tab === 'kana') renderKana();
     else if (tab === 'vocab') renderVocab();
@@ -847,6 +890,8 @@
     else if (tab === 'survival') renderSurv();
     else if (tab === 'dialects') renderDialects();
     else if (tab === 'anime') renderAnime();
+    else if (tab === 'places') renderPlaces();
+    else if (tab === 'jfood') renderJfood();
     else if (tab === 'quiz') renderQuiz();
   }
   function selectTab(tab) {
@@ -890,8 +935,8 @@
       html += '<div class="kana-sec"><h3 class="kana-sec-title"><span>' + esc(t(labelKey)) + '</span><small>' + rows.length + '</small></h3><div class="kana-grid">';
       rows.forEach(function (it) {
         var on = state.kanaSel === it.id;
-        html += '<button class="kana-tile' + (on ? ' is-sel' : '') + '" type="button" data-kana="' + it.id + '" aria-pressed="' + on + '" lang="ja">' +
-          '<span class="kt-char">' + esc(it.kana) + '</span><span class="kt-rom">' + esc(it.romaji) + '</span></button>';
+        html += '<button class="kana-tile notranslate' + (on ? ' is-sel' : '') + '" type="button" data-kana="' + it.id + '" aria-pressed="' + on + '" lang="ja" translate="no">' +
+          '<span class="kt-char notranslate" translate="no">' + esc(it.kana) + '</span><span class="kt-rom notranslate" translate="no">' + esc(it.romaji) + '</span></button>';
       });
       html += '</div></div>';
     }
@@ -907,11 +952,11 @@
     state.kanaSel = it.id;
     box.innerHTML =
       '<div class="kd-main">' +
-        '<div class="kd-char" lang="ja">' + esc(it.kana) + '</div>' +
+        '<div class="kd-char notranslate" translate="no" lang="ja">' + esc(it.kana) + '</div>' +
         '<div class="kd-info">' +
           '<span class="kd-script">' + esc(t(it.script === 'hira' ? 'kanaScriptHira' : 'kanaScriptKata')) + '</span>' +
-          '<div class="kd-rom">' + esc(it.romaji) + '</div>' +
-          '<div class="kd-word"><span class="kd-word-lbl">' + esc(t('kanaSample')) + '</span> <b lang="ja">' + esc(it.word) + '</b> <span class="kd-word-rom">' + esc(it.wordRomaji) + '</span> <span class="kd-word-eq">=</span> <span class="kd-word-mean">' + esc(pick(it.meaning)) + '</span></div>' +
+          '<div class="kd-rom notranslate" translate="no">' + esc(it.romaji) + '</div>' +
+          '<div class="kd-word"><span class="kd-word-lbl">' + esc(t('kanaSample')) + '</span> <b class="notranslate" translate="no" lang="ja">' + esc(it.word) + '</b> <span class="kd-word-rom notranslate" translate="no">' + esc(it.wordRomaji) + '</span> <span class="kd-word-eq">=</span> <span class="kd-word-mean">' + esc(pick(it.meaning)) + '</span></div>' +
           '<div class="kd-acts">' +
             '<button class="act act-primary" type="button" data-speak="' + esc(it.kana) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('kanaListen')) + '</button>' +
             '<button class="act act-soft" type="button" data-speak="' + esc(it.kana) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('kanaSlow')) + '</button>' +
@@ -1301,7 +1346,190 @@
     if (count) count.textContent = fmt('survCount', { n: list.length });
   }
 
-  /* ═══════════════ VOCAB (500) ═══════════════ */
+
+  /* ═══════════════ 🗾 JAPAN TOP 20 PLACES (v1.4) ═══════════════ */
+  function placesFiltered() {
+    var items = placesData().items;
+    if (state.placesRegion === 'all') return items;
+    return items.filter(function (it) { return it.region === state.placesRegion; });
+  }
+  function renderPlacesPills() {
+    var box = $('#placePills');
+    if (!box) return;
+    var items = placesData().items;
+    var html = '<button class="pill' + (state.placesRegion === 'all' ? ' is-active' : '') + '" type="button" data-place-region="all">' + esc(fmt('placesAll', { n: items.length })) + '</button>';
+    placesData().regions.forEach(function (r) {
+      var n = items.filter(function (it) { return it.region === r.id; }).length;
+      html += '<button class="pill' + (state.placesRegion === r.id ? ' is-active' : '') + '" type="button" data-place-region="' + esc(r.id) + '">' + esc(r.icon + ' ' + pick(r.name)) + ' · ' + n + '</button>';
+    });
+    box.innerHTML = html;
+  }
+  function renderPlacesBanner() {
+    var el = $('#placeBanner');
+    if (!el) return;
+    el.hidden = false; el.className = 'cat-banner';
+    if (state.placesRegion === 'all') {
+      el.innerHTML = '<span class="cat-ico tint-coral">🗾</span><div class="cat-txt"><b>' + esc(t('placesTitle')) + '</b><small>' + esc(t('placesSub')) + '</small></div>';
+      return;
+    }
+    var r = placeRegion(state.placesRegion);
+    if (!r) { el.hidden = true; return; }
+    var n = placesData().items.filter(function (it) { return it.region === r.id; }).length;
+    el.innerHTML = '<span class="cat-ico tint-' + esc(r.tint || 'coral') + '">' + esc(r.icon) + '</span><div class="cat-txt"><b>' + esc(pick(r.name)) + '</b><small>' + esc(t('placesSub')) + '</small></div><span class="cat-n">' + n + '</span>';
+  }
+  function placeCard(it) {
+    var locked = it.tier === 'pro' && !isPro();
+    var r = placeRegion(it.region);
+    var ph = it.phrase;
+    return '<article class="card pl-card' + (locked ? ' is-locked' : '') + '" data-id="' + esc(it.id) + '">' +
+      '<div class="card-top">' +
+        '<span class="chip pat-num">#' + esc(it.rank) + '</span>' +
+        (r ? '<span class="chip region-chip">' + esc(r.icon + ' ' + pick(r.name)) + '</span>' : '') +
+        (it.tier === 'sample' ? '<span class="sample-badge">' + esc(t('sample')) + '</span>' : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
+      '</div>' +
+      '<div class="jp-row">' +
+        '<div class="jp-main">' +
+          '<div class="jp-big" lang="ja">' + esc(it.jp) + '</div>' +
+          '<div class="kana-line" lang="ja">' + esc(it.kana) + '</div>' +
+          '<div class="phonetic">' + esc(it.romaji) + '</div>' +
+        '</div>' +
+        '<button class="speak-big" type="button" data-speak="' + esc(ph.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
+      '</div>' +
+      '<div class="meaning pl-name">' + esc(pick(it.name)) + '</div>' +
+      '<div class="pl-tagline">' + esc(pick(it.tagline)) + '</div>' +
+      '<div class="pl-sec"><div class="pl-sec-tag">' + esc(t('placesSummary')) + '</div><p class="pl-text">' + esc(pick(it.summary)) + '</p></div>' +
+      '<div class="pl-sec pl-phrase">' +
+        '<div class="pl-sec-tag">' + esc(t('placesPhrase')) + '</div>' +
+        '<div class="pl-phrase-jp" lang="ja">' + esc(ph.jp) + '</div>' +
+        '<div class="kana-line" lang="ja">' + esc(ph.kana) + '</div>' +
+        '<div class="phonetic">' + esc(ph.romaji) + '</div>' +
+        '<div class="pl-phrase-t">' + esc(pick(ph.t)) + '</div>' +
+        '<div class="actions">' +
+          '<button class="act act-primary" type="button" data-speak="' + esc(ph.jp) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
+          '<button class="act act-soft" type="button" data-speak="' + esc(ph.jp) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
+          '<button class="act act-loop" type="button" data-loop3="' + esc(ph.jp) + '" aria-label="' + esc(t('loop3Aria')) + '">' + esc(t('loop3')) + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tip-box"><span class="tip-tag">' + esc(t('placesTransit')) + '</span><p>' + esc(pick(it.transit)) + '</p></div>' +
+      '<div class="tip-box pl-best"><span class="tip-tag">' + esc(t('placesBest')) + '</span><p>' + esc(pick(it.bestTime)) + '</p></div>' +
+      (locked ? '<button class="lock-row" type="button" data-pro="places">' + esc(t('survLock')) + ' <span class="lock-arrow">›</span></button>' : '') +
+    '</article>';
+  }
+  function renderPlaces() {
+    if (!$('#placeList')) return;
+    renderPlacesPills();
+    renderPlacesBanner();
+    var list = placesFiltered();
+    var all = placesData().items, s = tierCount(all);
+    var count = $('#placeCount'), hint = $('#placeHint');
+    if (hint) hint.textContent = fmt('metaHint', { s: s, p: all.length - s });
+    if (count) count.textContent = list.length === 1 ? t('placesCountOne') : fmt('placesCount', { n: list.length });
+    $('#placeList').innerHTML = list.map(placeCard).join('');
+    var empty = $('#placeEmpty');
+    if (empty) empty.hidden = list.length > 0;
+  }
+
+  /* ═══════════════ 🍜 J-FOOD 20 (v1.4) ═══════════════ */
+  function jfoodFiltered() {
+    var items = jfoodData().items;
+    if (state.jfoodCat === 'all') return items;
+    return items.filter(function (it) { return it.category === state.jfoodCat; });
+  }
+  function renderJfoodPills() {
+    var box = $('#jfoodPills');
+    if (!box) return;
+    var items = jfoodData().items;
+    var html = '<button class="pill' + (state.jfoodCat === 'all' ? ' is-active' : '') + '" type="button" data-jfood-cat="all">' + esc(fmt('jfoodAll', { n: items.length })) + '</button>';
+    jfoodData().categories.forEach(function (c) {
+      var n = items.filter(function (it) { return it.category === c.id; }).length;
+      html += '<button class="pill' + (state.jfoodCat === c.id ? ' is-active' : '') + '" type="button" data-jfood-cat="' + esc(c.id) + '">' + esc(c.icon + ' ' + pick(c.name)) + ' · ' + n + '</button>';
+    });
+    box.innerHTML = html;
+  }
+  function renderJfoodBanner() {
+    var el = $('#jfoodBanner');
+    if (!el) return;
+    el.hidden = false; el.className = 'cat-banner';
+    if (state.jfoodCat === 'all') {
+      el.innerHTML = '<span class="cat-ico tint-coral">🍜</span><div class="cat-txt"><b>' + esc(t('jfoodTitle')) + '</b><small>' + esc(t('jfoodSub')) + '</small></div>';
+      return;
+    }
+    var c = jfoodCat(state.jfoodCat);
+    if (!c) { el.hidden = true; return; }
+    var n = jfoodData().items.filter(function (it) { return it.category === c.id; }).length;
+    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'coral') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pick(c.name)) + '</b><small>' + esc(t('jfoodSub')) + '</small></div><span class="cat-n">' + n + '</span>';
+  }
+  function jfoodSpiceHtml(n) {
+    var lvl = Math.max(0, Math.min(3, Number(n) || 0));
+    var out = '<span class="jf-spice-lbl">' + esc(t('jfoodSpice')) + ' ' + lvl + '/3</span><span class="jf-chili" aria-hidden="true">';
+    for (var i = 0; i < 3; i++) out += (i < lvl ? '🌶️' : '·');
+    out += '</span>';
+    return out;
+  }
+  function jfoodCard(it) {
+    var locked = it.tier === 'pro' && !isPro();
+    var c = jfoodCat(it.category);
+    var nm = it.name, od = it.order, ck = it.check;
+    return '<article class="card jf-card' + (locked ? ' is-locked' : '') + '" data-id="' + esc(it.id) + '">' +
+      '<div class="card-top">' +
+        '<span class="chip pat-num">#' + esc(it.rank) + '</span>' +
+        (c ? '<span class="chip region-chip">' + esc(c.icon + ' ' + pick(c.name)) + '</span>' : '') +
+        (it.tier === 'sample' ? '<span class="sample-badge">' + esc(t('sample')) + '</span>' : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
+      '</div>' +
+      '<div class="jp-row">' +
+        '<div class="jp-main">' +
+          '<div class="jp-big" lang="ja">' + esc(nm.jp) + '</div>' +
+          '<div class="kana-line" lang="ja">' + esc(nm.kana) + '</div>' +
+          '<div class="phonetic">' + esc(nm.romaji) + '</div>' +
+        '</div>' +
+        '<button class="speak-big" type="button" data-speak="' + esc(od.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
+      '</div>' +
+      '<div class="meaning jf-name">' + esc(pick(nm.t)) + '</div>' +
+      '<div class="pl-tagline">' + esc(pick(it.tagline)) + '</div>' +
+      '<div class="pl-sec jf-block">' +
+        '<div class="pl-sec-tag">' + esc(t('jfoodOrder')) + '</div>' +
+        '<div class="pl-phrase-jp" lang="ja">' + esc(od.jp) + '</div>' +
+        '<div class="kana-line" lang="ja">' + esc(od.kana) + '</div>' +
+        '<div class="phonetic">' + esc(od.romaji) + '</div>' +
+        '<div class="pl-phrase-t">' + esc(pick(od.t)) + '</div>' +
+        '<div class="actions">' +
+          '<button class="act act-primary" type="button" data-speak="' + esc(od.jp) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
+          '<button class="act act-soft" type="button" data-speak="' + esc(od.jp) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
+          '<button class="act act-loop" type="button" data-loop3="' + esc(od.jp) + '" aria-label="' + esc(t('loop3Aria')) + '">' + esc(t('loop3')) + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pl-sec jf-toppings"><div class="pl-sec-tag">' + esc(t('jfoodToppings')) + '</div><p class="pl-text">' + esc(pick(it.toppings)) + '</p></div>' +
+      '<div class="pl-sec jf-block jf-check">' +
+        '<div class="pl-sec-tag">' + esc(t('jfoodCheck')) + '</div>' +
+        '<div class="pl-phrase-jp" lang="ja">' + esc(ck.jp) + '</div>' +
+        '<div class="kana-line" lang="ja">' + esc(ck.kana) + '</div>' +
+        '<div class="phonetic">' + esc(ck.romaji) + '</div>' +
+        '<div class="pl-phrase-t">' + esc(pick(ck.t)) + '</div>' +
+        '<div class="actions">' +
+          '<button class="act act-primary" type="button" data-speak="' + esc(ck.jp) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
+          '<button class="act act-soft" type="button" data-speak="' + esc(ck.jp) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="jf-meta"><div class="jf-spice">' + jfoodSpiceHtml(it.spice) + '</div><div class="jf-allergen"><span class="jf-allergen-lbl">' + esc(t('jfoodAllergens')) + '</span> ' + esc(pick(it.allergens)) + '</div></div>' +
+      '<div class="tip-box"><span class="tip-tag">' + esc(t('jfoodTip')) + '</span><p>' + esc(pick(it.tip)) + '</p></div>' +
+      (locked ? '<button class="lock-row" type="button" data-pro="jfood">' + esc(t('survLock')) + ' <span class="lock-arrow">›</span></button>' : '') +
+    '</article>';
+  }
+  function renderJfood() {
+    if (!$('#jfoodList')) return;
+    renderJfoodPills();
+    renderJfoodBanner();
+    var list = jfoodFiltered();
+    var all = jfoodData().items, s = tierCount(all);
+    var count = $('#jfoodCount'), hint = $('#jfoodHint');
+    if (hint) hint.textContent = fmt('metaHint', { s: s, p: all.length - s });
+    if (count) count.textContent = list.length === 1 ? t('jfoodCountOne') : fmt('jfoodCount', { n: list.length });
+    $('#jfoodList').innerHTML = list.map(jfoodCard).join('');
+    var empty = $('#jfoodEmpty');
+    if (empty) empty.hidden = list.length > 0;
+  }
+
+  /* ═══════════════ VOCAB (1,500) ═══════════════ */
   function loadVocSaved() {
     var arr = [];
     try { arr = JSON.parse(store.get(LS.vocSaved) || '[]') || []; } catch (e) {}
@@ -1949,9 +2177,9 @@
 
 
   /* ═══════════════ 🔍 Global instant search (all tabs) ═══════════════ */
-  var GS_ORDER = ['vocab', 'survival', 'patterns', 'dialects', 'anime', 'vibe', 'rizz'];
-  var GS_LABEL = { vocab: 'gsTypeVocab', survival: 'gsTypeSurvival', patterns: 'gsTypePatterns', dialects: 'gsTypeDialects', anime: 'gsTypeAnime', vibe: 'gsTypeVibe', rizz: 'gsTypeRizz' };
-  var GS_ICON = { vocab: '📚', survival: '🧳', patterns: '🧩', dialects: '🐙', anime: '🎬', vibe: '🌡️', rizz: '💘' };
+  var GS_ORDER = ['vocab', 'survival', 'patterns', 'dialects', 'anime', 'vibe', 'rizz', 'places', 'jfood'];
+  var GS_LABEL = { vocab: 'gsTypeVocab', survival: 'gsTypeSurvival', patterns: 'gsTypePatterns', dialects: 'gsTypeDialects', anime: 'gsTypeAnime', vibe: 'gsTypeVibe', rizz: 'gsTypeRizz', places: 'gsTypePlaces', jfood: 'gsTypeJfood' };
+  var GS_ICON = { vocab: '📚', survival: '🧳', patterns: '🧩', dialects: '🐙', anime: '🎬', vibe: '🌡️', rizz: '💘', places: '🗾', jfood: '🍜' };
   var GS_LIMIT = 6;
   var gsCache = null;
 
@@ -2006,6 +2234,19 @@
       out.push({ type: 'rizz', id: it.id, badge: g ? g.icon + ' ' + pick(g.name) : '',
         jp: it.jp, kana: it.kana, romaji: it.romaji, meaning: pick(it.t), sub: pick(it.tip), speak: it.jp,
         hay: [it.jp, it.kana, it.romaji, gsAll4(it.t), gsAll4(it.tip), g ? gsAll4(g.name) : ''].join(' ') });
+    });
+    placesData().items.forEach(function (it) {
+      var reg = placeRegion(it.region);
+      out.push({ type: 'places', id: it.id, badge: reg ? reg.icon + ' ' + pick(reg.name) : '',
+        jp: it.jp, kana: it.kana, romaji: it.romaji, meaning: pick(it.name),
+        sub: pick(it.tagline) + ' — ' + it.phrase.jp, speak: it.phrase.jp,
+        hay: [it.jp, it.kana, it.romaji, gsAll4(it.name), gsAll4(it.tagline), gsAll4(it.summary), it.phrase.jp, it.phrase.kana, it.phrase.romaji, gsAll4(it.phrase.t), gsAll4(it.transit), gsAll4(it.bestTime), reg ? gsAll4(reg.name) : ''].join(' ') });
+    });
+    jfoodData().items.forEach(function (it) {
+      var c = jfoodCat(it.category);
+      out.push({ type: 'jfood', id: it.id, badge: c ? c.icon + ' ' + pick(c.name) : '',
+        jp: it.name.jp, kana: it.name.kana, romaji: it.name.romaji, meaning: pick(it.name.t), sub: pick(it.tagline), speak: it.order.jp,
+        hay: [it.name.jp, it.name.kana, it.name.romaji, gsAll4(it.name.t), gsAll4(it.tagline), it.order.jp, it.order.kana, it.order.romaji, gsAll4(it.order.t), gsAll4(it.toppings), it.check.jp, it.check.kana, it.check.romaji, gsAll4(it.check.t), gsAll4(it.tip), gsAll4(it.allergens), c ? gsAll4(c.name) : ''].join(' ') });
     });
     out.forEach(function (it) { it.nhay = norm(it.hay); });
     gsCache = out;
@@ -2125,6 +2366,12 @@
       var i5 = 0; rizzData().items.forEach(function (x, k) { if (x.id === id) i5 = k; });
       state.rizzPage = Math.floor(i5 / RZ_PAGE) + 1;
       selectTab('vibe'); sel = '.rz-card[data-id="' + id + '"]';
+    } else if (type === 'places') {
+      state.placesRegion = 'all';
+      selectTab('places'); sel = '.pl-card[data-id="' + id + '"]';
+    } else if (type === 'jfood') {
+      state.jfoodCat = 'all';
+      selectTab('jfood'); sel = '.jf-card[data-id="' + id + '"]';
     }
     if (!sel) return;
     window.setTimeout(function () {
@@ -2137,7 +2384,7 @@
 
   /* ═══════════════ Pro modal & toast ═══════════════ */
   var proReason = null;
-  var REASON_KEY = { survival: 'proNoteSurvival', patterns: 'proNotePatterns', dialects: 'proNoteDialects', anime: 'proNoteAnime', vocab: 'proNoteVocab', vibe: 'proNoteVibe', rizz: 'proNoteRizz', quiz: 'proNoteQuiz', generic: 'proNoteGeneric' };
+  var REASON_KEY = { survival: 'proNoteSurvival', patterns: 'proNotePatterns', dialects: 'proNoteDialects', anime: 'proNoteAnime', vocab: 'proNoteVocab', vibe: 'proNoteVibe', rizz: 'proNoteRizz', places: 'proNotePlaces', jfood: 'proNoteJfood', quiz: 'proNoteQuiz', generic: 'proNoteGeneric' };
   function updateProView() {
     var note = $('#proNote');
     if (note) note.textContent = t(REASON_KEY[proReason] || 'proNoteGeneric');
@@ -2291,6 +2538,15 @@
     if (vbl && !tgt.closest('button') && !tgt.closest('input')) { openPro('vibe'); return; }
     var rzl = tgt.closest('.rz-card.is-locked');
     if (rzl && !tgt.closest('button')) { openPro('rizz'); return; }
+    // Places region pills / J-Food category pills
+    var plr = tgt.closest('[data-place-region]');
+    if (plr) { state.placesRegion = plr.getAttribute('data-place-region'); renderPlaces(); return; }
+    var jfc = tgt.closest('[data-jfood-cat]');
+    if (jfc) { state.jfoodCat = jfc.getAttribute('data-jfood-cat'); renderJfood(); return; }
+    var plcard = tgt.closest('.pl-card.is-locked');
+    if (plcard && !tgt.closest('button')) { openPro('places'); return; }
+    var jfcard = tgt.closest('.jf-card.is-locked');
+    if (jfcard && !tgt.closest('button')) { openPro('jfood'); return; }
     // Pattern level pills
     var pp = tgt.closest('[data-pat-level]');
     if (pp) {
@@ -2424,6 +2680,27 @@
     document.body.classList.toggle('phon-off', !state.phon);
   }
 
+  /* ═══════════════ Auto-translate guard (v1.4) ═══════════════ */
+  function markNoTranslate(root) {
+    var scope = root || document;
+    var els = scope.querySelectorAll('[lang="ja"], .phonetic, .kt-rom, .kd-rom, .kd-word-rom, .pat-romaji, .cmp-kana, .gs-kana, .kana-tile, .kd-char, .kt-char, .pat-formula, .jp-big, .kana-line');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.classList.contains('notranslate')) el.classList.add('notranslate');
+      if (el.getAttribute('translate') !== 'no') el.setAttribute('translate', 'no');
+    }
+  }
+  function initNoTranslateGuard() {
+    markNoTranslate(document);
+    if (typeof MutationObserver === 'undefined') return;
+    var pending = null;
+    var mo = new MutationObserver(function () {
+      if (pending) return;
+      pending = requestAnimationFrame(function () { pending = null; markNoTranslate(document); });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
   /* ═══════════════ Init ═══════════════ */
   function init() {
     // restore settings
@@ -2450,6 +2727,7 @@
     loadQuest();
     renderQuest();
 
+    initNoTranslateGuard();
     document.addEventListener('click', onDocClick);
     document.addEventListener('input', onDocInput);
     document.addEventListener('keydown', onDocKey);
@@ -2474,6 +2752,9 @@
     openPro: openPro,
     startQuiz: startQuiz,
     patternData: patternData,
+    placesData: placesData,
+    jfoodData: jfoodData,
+    dataCounts: dataCounts,
     vocabData: vocabData,
     vibeData: vibeData,
     rizzData: rizzData,
