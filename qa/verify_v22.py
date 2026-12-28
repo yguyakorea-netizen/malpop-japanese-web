@@ -967,7 +967,8 @@ def main():
                 # Dialects 300 — Kyoto #55
                 page.locator('#modeTabs [data-tab="dialects"]').click(); page.wait_for_timeout(450)
                 page.locator('#dialPills .pill[data-dial-region="kyoto"]').click(); page.wait_for_timeout(350)
-                page.evaluate('''() => { const c = document.querySelector('#dialList .cmp-card[data-dial="dl-kyoto-55"]'); c.querySelector('.cmp-head').click(); c.scrollIntoView({ block: 'start' }); const tw = document.querySelector('.tabs-wrap'); const h = tw ? tw.getBoundingClientRect().height : 0; window.scrollBy(0, -(h + 8)); }'''); page.wait_for_timeout(350)
+                page.locator('#dialList .cmp-card[data-dial="dl-kyoto-55"] .cmp-head').click(); page.wait_for_timeout(300)
+                page.evaluate('''() => { const tw = document.querySelector('.tabs-wrap'); const h = tw ? tw.getBoundingClientRect().height : 0; const c = document.querySelector('#dialList .cmp-card[data-dial="dl-kyoto-55"]'); c.scrollIntoView({ block: 'start' }); window.scrollBy(0, -(h + 8)); }'''); page.wait_for_timeout(350)
                 s_dial = os.path.join(LIVE_SHOTS, 'dial300.png'); page.screenshot(path=s_dial)
                 # Vibe Lab Quiz (pool = all 100)
                 page.locator('#modeTabs [data-tab="vibe"]').click(); page.wait_for_timeout(250)
@@ -991,11 +992,11 @@ def main():
                 from PIL import Image, ImageDraw, ImageFont
                 try:
                     font = ImageFont.truetype('/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf', 26)
-                    font_s = ImageFont.truetype('/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf', 18)
+                    font_s = ImageFont.truetype('/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf', 17)
                 except Exception:
                     font = ImageFont.load_default(); font_s = font
-                cells = [('TOP · 14 tabs · v2.2 · Vibe (100) · Dialects (300)', s_top), ('🌡️ Vibe Slider 100 · new Boss & Workplace · Lv 3 Keigo', s_vibe), ('🐙 Dialects 300 · Kyoto #55 · よろしゅうお願いします', s_dial),
-                         ('🌡️ Vibe Lab Quiz · pool 100', s_quiz), ('🔍 Search 8,000 · すんまへん → Kyoto', s_gs)]
+                cells = [('TOP · v2.2 · 14 tabs', s_top), ('Vibe 100 · Boss · Lv 3', s_vibe), ('Dialects 300 · Kyoto #55', s_dial),
+                         ('Vibe Lab Quiz · 100', s_quiz), ('Search 8,000 · すんまへん', s_gs)]
                 cw = 360
                 tiles = []
                 for cap, path in cells:
