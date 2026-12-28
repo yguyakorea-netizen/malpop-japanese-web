@@ -10,6 +10,7 @@
    v2.2: 🌡️ Vibe Slider 50 → 100 (+50 original trios · 10 new categories · data-vibe-pack2.js · 20 SAMPLE / 80 PRO) · 🐙 Dialects 260 → 300 (+40 · 5 per region) · global search 8,000 items
    v2.3: 🔗 Glue Words 100 (connectors · adverbs · particles · fillers · casual↔polite pairs · data-connectors-100.js · 15 SAMPLE / 85 PRO) · global search 8,100 items · 15 tabs
    v2.4: 📚 Vocab 3,000 → 4,000 (+1,000 · 10 new categories · data-vocab-pack7.js) · 🧳 Survival 600 → 1,000 (+400 · data-survival-pack5.js · 8 categories) · 🎬 Anime vs Real 100 → 300 (+200) · 🐙 Dialects 300 → 500 (+200) · 🔗 Glue Words 100 → 200 (+100) · global search 10,000 items · 1만 클럽
+   v2.5: 📚 Vocab 4,000 → 5,000 (+1,000 · 10 new categories × 100 · data-vocab-ext1k.js lazily loaded · 10 UI-language meanings) · 🃏 3D swipe flashcard (3D flip · swipe ←/→ → SRS · shuffle · auto-play · N/M progress · category filter) · global search 11,000 items
    TTS: Web Speech API (ja-JP) with a safe silent fallback. */
 (function () {
   'use strict';
@@ -2736,6 +2737,13 @@
     I18N[l].proNoteConnectors = (I18N[l].glueProNoteT || '') + ' ' + (I18N[l].glueProNoteS || '');
   });
 
+  /* ═══════════════ v2.5 i18n — 📚 Vocab 5,000 · 🃏 3D swipe flashcard (10 UI languages) ═══════════════ */
+  var I18N_V25 = {"en":{"wpText":"jp.malpop.com · v2.5","footCopy":"© 2026 Onvia Trading Inc. · MalPop Japanese v2.5","vocSub":"30 categories · {voc} high-frequency words. Tap 🔊 to hear the word, then the example at 1.0x or 0.8x. ⭐ saves · 🃏 flips into 3D flashcards.","vocModeList":"📋 List","vocModeFlash":"🃏 Flashcard","vocFlashConfused":"Still confused","vocFlashGotIt":"Got it!","vocFlashSwipeHint":"← Still confused · Got it! →","vocFlashSwipeAria":"Swipe the card left for Still confused, right for Got it — or use the ← → keys","vocFlashShuffle":"🔀 Shuffle","vocFlashAuto":"▶ Auto-play","vocFlashAutoStop":"⏸ Stop auto-play","vocFlashProgAria":"Card progress","vocFlashToolsAria":"Flashcard tools","vocFlashAddedSrs":"Added to Review Notebook — see you again tomorrow.","vocFlashGotItToast":"Got it! Next card →","vocFlashFlipHint":"Tap to flip","vocFlashPrev":"Previous card","vocFlashNext":"Next card","vocViewAria":"Vocabulary view"},"ko":{"wpText":"jp.malpop.com · v2.5","footCopy":"© 2026 Onvia Trading Inc. · MalPop Japanese v2.5","vocSub":"30개 카테고리 · 고빈도 단어 {voc}개. 🔊로 단어를 듣고 예문을 1.0x·0.8x로 들어 보세요. ⭐ 저장 · 🃏 3D 플래시카드.","vocModeList":"📋 목록","vocModeFlash":"🃏 플래시카드","vocFlashConfused":"아직 헷갈려","vocFlashGotIt":"외웠어!","vocFlashSwipeHint":"← 아직 헷갈려 · 외웠어! →","vocFlashSwipeAria":"카드를 왼쪽으로 밀면 아직 헷갈려, 오른쪽으로 밀면 외웠어로 넘어가요 — ← → 키도 돼요","vocFlashShuffle":"🔀 셔플","vocFlashAuto":"▶ 자동 재생","vocFlashAutoStop":"⏸ 자동 재생 멈춤","vocFlashProgAria":"카드 진행","vocFlashToolsAria":"플래시카드 도구","vocFlashAddedSrs":"복습 노트북에 담았어요 — 내일 다시 만나요.","vocFlashGotItToast":"외웠어! 다음 카드 →","vocFlashFlipHint":"탭해서 뒤집기","vocFlashPrev":"이전 카드","vocFlashNext":"다음 카드","vocViewAria":"단어장 보기"},"zh":{"wpText":"jp.malpop.com · v2.5","footCopy":"© 2026 Onvia Trading Inc. · MalPop Japanese v2.5","vocSub":"30 個分類 · {voc} 個高頻字。點 🔊 聽單字，再用 1.0x／0.8x 聽例句。⭐ 收藏 · 🃏 切換 3D 單字卡。","vocModeList":"📋 列表","vocModeFlash":"🃏 單字卡","vocFlashConfused":"還不太熟","vocFlashGotIt":"記住了！","vocFlashSwipeHint":"← 還不太熟 · 記住了！ →","vocFlashSwipeAria":"卡片向左滑是「還不太熟」，向右滑是「記住了！」— 也可用 ← → 鍵操作","vocFlashShuffle":"🔀 隨機排序","vocFlashAuto":"▶ 自動播放","vocFlashAutoStop":"⏸ 停止自動播放","vocFlashProgAria":"卡片進度","vocFlashToolsAria":"單字卡工具","vocFlashAddedSrs":"已加入複習筆記本 — 明天再見一次。","vocFlashGotItToast":"記住了！下一張 →","vocFlashFlipHint":"點一下翻面","vocFlashPrev":"上一張","vocFlashNext":"下一張","vocViewAria":"單字庫檢視"},"es":{"wpText":"jp.malpop.com · v2.5","footCopy":"© 2026 Onvia Trading Inc. · MalPop Japanese v2.5","vocSub":"30 categorías · {voc} palabras frecuentes. Toca 🔊 para oír la palabra y el ejemplo a 1.0x o 0.8x. ⭐ guarda · 🃏 tarjetas 3D.","vocModeList":"📋 Lista","vocModeFlash":"🃏 Tarjeta","vocFlashConfused":"Aún dudo","vocFlashGotIt":"¡Lo sé!","vocFlashSwipeHint":"← Aún dudo · ¡Lo sé! →","vocFlashSwipeAria":"Desliza la tarjeta a la izquierda para «Aún dudo» y a la derecha para «¡Lo sé!» — también puedes usar ← →","vocFlashShuffle":"🔀 Mezclar","vocFlashAuto":"▶ Reproducción auto","vocFlashAutoStop":"⏸ Detener auto","vocFlashProgAria":"Progreso de tarjetas","vocFlashToolsAria":"Herramientas de tarjetas","vocFlashAddedSrs":"Añadida al cuaderno de repaso — nos vemos mañana.","vocFlashGotItToast":"¡Lo sé! Siguiente tarjeta →","vocFlashFlipHint":"Toca para girar","vocFlashPrev":"Tarjeta anterior","vocFlashNext":"Tarjeta siguiente","vocViewAria":"Vista de vocabulario"},"vi":{"wpText":"jp.malpop.com · v2.5","footCopy":"© 2026 Onvia Trading Inc. · MalPop Japanese v2.5","vocSub":"30 chủ đề · {voc} từ thường gặp. Chạm 🔊 để nghe từ, rồi nghe câu ví dụ ở 1.0x hoặc 0.8x. ⭐ lưu · 🃏 thẻ 3D.","vocModeList":"📋 Danh sách","vocModeFlash":"🃏 Thẻ nhớ","vocFlashConfused":"Còn phân vân","vocFlashGotIt":"Đã thuộc!","vocFlashSwipeHint":"← Còn phân vân · Đã thuộc! →","vocFlashSwipeAria":"Vuốt thẻ sang trái nếu còn phân vân, sang phải nếu đã thuộc — hoặc dùng phím ← →","vocFlashShuffle":"🔀 Xáo trộn","vocFlashAuto":"▶ Tự động phát","vocFlashAutoStop":"⏸ Dừng tự động","vocFlashProgAria":"Tiến độ thẻ","vocFlashToolsAria":"Công cụ thẻ nhớ","vocFlashAddedSrs":"Đã vào Sổ ôn tập — mai gặp lại nhé.","vocFlashGotItToast":"Đã thuộc! Thẻ tiếp theo →","vocFlashFlipHint":"Chạm để lật","vocFlashPrev":"Thẻ trước","vocFlashNext":"Thẻ tiếp","vocViewAria":"Chế độ xem từ vựng"},"th":{"wpText":"jp.malpop.com · v2.5","footCopy":"© 2026 Onvia Trading Inc. · MalPop Japanese v2.5","vocSub":"30 หมวด · {voc} คำที่ใช้บ่อย แตะ 🔊 เพื่อฟังคำ แล้วฟังประโยคตัวอย่างที่ 1.0x หรือ 0.8x ⭐ บันทึก · 🃏 บัตรคำ 3D","vocModeList":"📋 รายการ","vocModeFlash":"🃏 แฟลชการ์ด","vocFlashConfused":"ยังไม่แน่ใจ","vocFlashGotIt":"จำได้แล้ว!","vocFlashSwipeHint":"← ยังไม่แน่ใจ · จำได้แล้ว! →","vocFlashSwipeAria":"ปัดการ์ดไปทางซ้ายสำหรับยังไม่แน่ใจ ไปทางขวาสำหรับจำได้แล้ว — หรือใช้ปุ่ม ← →","vocFlashShuffle":"🔀 สุ่ม","vocFlashAuto":"▶ เล่นอัตโนมัติ","vocFlashAutoStop":"⏸ หยุดเล่นอัตโนมัติ","vocFlashProgAria":"ความคืบหน้าการ์ด","vocFlashToolsAria":"เครื่องมือแฟลชการ์ด","vocFlashAddedSrs":"เพิ่มในสมุดทบทวนแล้ว — เจอกันพรุ่งนี้","vocFlashGotItToast":"จำได้แล้ว! การ์ดถัดไป →","vocFlashFlipHint":"แตะเพื่อพลิก","vocFlashPrev":"การ์ดก่อนหน้า","vocFlashNext":"การ์ดถัดไป","vocViewAria":"มุมมองคำศัพท์"},"fr":{"wpText":"jp.malpop.com · v2.5","footCopy":"© 2026 Onvia Trading Inc. · MalPop Japanese v2.5","vocSub":"30 catégories · {voc} mots fréquents. Touchez 🔊 pour entendre le mot, puis l’exemple à 1.0x ou 0.8x. ⭐ garde · 🃏 cartes 3D.","vocModeList":"📋 Liste","vocModeFlash":"🃏 Flashcard","vocFlashConfused":"Encore hésitant","vocFlashGotIt":"C’est acquis !","vocFlashSwipeHint":"← Encore hésitant · C’est acquis ! →","vocFlashSwipeAria":"Glisse la carte à gauche pour Encore hésitant, à droite pour C’est acquis ! — ou utilise les touches ← →","vocFlashShuffle":"🔀 Mélanger","vocFlashAuto":"▶ Lecture auto","vocFlashAutoStop":"⏸ Arrêter l’auto","vocFlashProgAria":"Progression des cartes","vocFlashToolsAria":"Outils de cartes","vocFlashAddedSrs":"Ajouté au carnet de révision — à demain.","vocFlashGotItToast":"C’est acquis ! Carte suivante →","vocFlashFlipHint":"Appuie pour retourner","vocFlashPrev":"Carte précédente","vocFlashNext":"Carte suivante","vocViewAria":"Vue du vocabulaire"},"de":{"wpText":"jp.malpop.com · v2.5","footCopy":"© 2026 Onvia Trading Inc. · MalPop Japanese v2.5","vocSub":"30 Kategorien · {voc} häufige Wörter. Tippe 🔊 für das Wort und höre dann den Beispielsatz bei 1.0x oder 0.8x. ⭐ speichert · 🃏 3D-Karteikarten.","vocModeList":"📋 Liste","vocModeFlash":"🃏 Karteikarte","vocFlashConfused":"Noch unsicher","vocFlashGotIt":"Gelernt!","vocFlashSwipeHint":"← Noch unsicher · Gelernt! →","vocFlashSwipeAria":"Wische die Karte links für Noch unsicher, rechts für Gelernt — oder nutze ← →","vocFlashShuffle":"🔀 Mischen","vocFlashAuto":"▶ Autoplay","vocFlashAutoStop":"⏸ Autoplay stoppen","vocFlashProgAria":"Kartenfortschritt","vocFlashToolsAria":"Karteikarten-Werkzeuge","vocFlashAddedSrs":"Zum Wiederholungsheft hinzugefügt — bis morgen.","vocFlashGotItToast":"Gelernt! Nächste Karte →","vocFlashFlipHint":"Tippen zum Umdrehen","vocFlashPrev":"Vorherige Karte","vocFlashNext":"Nächste Karte","vocViewAria":"Wortschatz-Ansicht"},"id":{"wpText":"jp.malpop.com · v2.5","footCopy":"© 2026 Onvia Trading Inc. · MalPop Japanese v2.5","vocSub":"30 kategori · {voc} kata yang sering dipakai. Ketuk 🔊 untuk mendengar katanya, lalu contohnya di 1.0x atau 0.8x. ⭐ simpan · 🃏 kartu flash 3D.","vocModeList":"📋 Daftar","vocModeFlash":"🃏 Kartu Flash","vocFlashConfused":"Masih bingung","vocFlashGotIt":"Sudah hafal!","vocFlashSwipeHint":"← Masih bingung · Sudah hafal! →","vocFlashSwipeAria":"Geser kartu ke kiri untuk Masih bingung, ke kanan untuk Sudah hafal — atau pakai tombol ← →","vocFlashShuffle":"🔀 Acak","vocFlashAuto":"▶ Putar otomatis","vocFlashAutoStop":"⏸ Hentikan otomatis","vocFlashProgAria":"Kemajuan kartu","vocFlashToolsAria":"Alat kartu flash","vocFlashAddedSrs":"Masuk Buku Ulasan — ketemu lagi besok.","vocFlashGotItToast":"Sudah hafal! Kartu berikutnya →","vocFlashFlipHint":"Ketuk untuk membalik","vocFlashPrev":"Kartu sebelumnya","vocFlashNext":"Kartu berikutnya","vocViewAria":"Tampilan kosakata"},"pt":{"wpText":"jp.malpop.com · v2.5","footCopy":"© 2026 Onvia Trading Inc. · MalPop Japanese v2.5","vocSub":"30 categorias · {voc} palavras frequentes. Toque em 🔊 para ouvir a palavra e depois o exemplo em 1.0x ou 0.8x. ⭐ guarda · 🃏 cartões 3D.","vocModeList":"📋 Lista","vocModeFlash":"🃏 Cartão Flash","vocFlashConfused":"Ainda confuso","vocFlashGotIt":"Decorei!","vocFlashSwipeHint":"← Ainda confuso · Decorei! →","vocFlashSwipeAria":"Deslize o cartão para a esquerda para Ainda confuso e para a direita para Decorei — ou use ← →","vocFlashShuffle":"🔀 Embaralhar","vocFlashAuto":"▶ Reprodução automática","vocFlashAutoStop":"⏸ Parar automático","vocFlashProgAria":"Progresso dos cartões","vocFlashToolsAria":"Ferramentas de cartões","vocFlashAddedSrs":"Adicionado ao caderno de revisão — até amanhã.","vocFlashGotItToast":"Decorei! Próximo cartão →","vocFlashFlipHint":"Toque para virar","vocFlashPrev":"Cartão anterior","vocFlashNext":"Próximo cartão","vocViewAria":"Visualização do vocabulário"}};
+  LANGS.forEach(function (l) {
+    if (!I18N_V25[l]) return;
+    Object.keys(I18N_V25[l]).forEach(function (k) { I18N[l][k] = I18N_V25[l][k]; });
+  });
+
   function t(key) {
     var d = I18N[state.lang] || I18N.en;
     var v = d[key] != null ? d[key] : (I18N.en[key] != null ? I18N.en[key] : key);
@@ -2851,6 +2859,32 @@
     return vocCache;
   }
   function vocCat(id) { var r = null; vocabData().cats.forEach(function (c) { if (c.id === id) r = c; }); return r; }
+  /* 🃏 v2.5 — data-vocab-ext1k.js (Vocab 4,000 → 5,000, +10 categories × 100): lazy-loaded the first time the Vocab tab or 🔍 search needs it. */
+  var vocExtLoading = false, vocExtWaiters = [];
+  function vocExtLoaded() {
+    var ps = window.MALPOP_JP_VOCAB_PACKS || [];
+    for (var i = 0; i < ps.length; i++) if (ps[i] && ps[i].packId === 'ext1k-1000') return true;
+    return false;
+  }
+  function ensureVocabExt(cb) {
+    if (vocExtLoaded()) { if (cb) cb(); return; }
+    if (cb) vocExtWaiters.push(cb);
+    if (vocExtLoading) return;
+    vocExtLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-vocab-ext1k.js'; sc.async = true;
+    sc.onload = function () {
+      vocExtLoading = false;
+      vocCache = null; gsCache = null; srsPoolCache = {};
+      parityAfterLoad();
+      var ws = vocExtWaiters; vocExtWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[vocab-ext]', e); } });
+      if (state.tab === 'vocab') renderVocab();
+      if (state.tab === 'review') { try { renderReview(); } catch (e) {} }
+    };
+    sc.onerror = function () { vocExtLoading = false; console.error('MalPop Japanese: data-vocab-ext1k.js failed to load'); };
+    document.head.appendChild(sc);
+  }
   var vbCache = null;
   function vibeData() {
     if (vbCache) return vbCache;
@@ -3132,6 +3166,7 @@
     if (tab === 'humor') { if (humReady()) return cb(); ensureHumor(cb); return; }
     if (tab === 'literal') { if (litReady()) return cb(); ensureLiteral(cb); return; }
     if (tab === 'connectors') { if (glueReady()) return cb(); ensureConnectors(cb); return; }
+    if (tab === 'vocab') { if (vocExtLoaded()) return cb(); ensureVocabExt(cb); return; }
     cb();
   }
 
@@ -3566,7 +3601,7 @@
   var TAB_IDS = ['kana', 'vocab', 'vibe', 'patterns', 'survival', 'dialects', 'anime', 'places', 'jfood', 'business', 'humor', 'literal', 'connectors', 'quiz', 'review'];
   function renderTab(tab, force) {
     if (tab === 'kana') renderKana();
-    else if (tab === 'vocab') renderVocab();
+    else if (tab === 'vocab') { if (!vocExtLoaded()) ensureVocabExt(); renderVocab(); }
     else if (tab === 'vibe') renderVibe();
     else if (tab === 'patterns') renderPatterns();
     else if (tab === 'survival') renderSurv();
@@ -4327,18 +4362,36 @@
   function renderVocab() {
     if (!$('#vocList')) return;
     renderVocPills();
-    renderVocBanner();
+    var isFlash = (vocMode === 'flash');
     var list = vocFiltered();
     var box = $('#vocList'), empty = $('#vocEmpty'), more = $('#vocMore'), count = $('#vocCount'), hint = $('#vocHint');
     var all = vocabData().items, sCount = tierCount(all);
     if (hint) hint.textContent = fmt('metaHint', { s: sCount, p: all.length - sCount });
     if (count) count.textContent = list.length === 1 ? t('vocCountOne') : fmt('vocCount', { n: list.length });
+    $$('#vocModeRow .voc-mode').forEach(function (b) {
+      var on = b.getAttribute('data-voc-mode') === vocMode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     var clr = $('#vocSearchClear');
     if (state.vocQuery.trim()) {
       var inp = $('#vocSearch');
       if (inp && inp.value !== state.vocQuery) inp.value = state.vocQuery;
       if (clr) clr.hidden = false;
     } else if (clr && document.activeElement !== $('#vocSearch')) { clr.hidden = true; }
+    var fw = $('#vocFlashWrap'), banner = $('#vocBanner');
+    if (isFlash) {
+      if (banner) banner.hidden = true;
+      if (box) box.hidden = true;
+      if (empty) empty.hidden = true;
+      if (more) more.hidden = true;
+      if (fw) fw.hidden = false;
+      renderVocFlash(list);
+      return;
+    }
+    if (fw) fw.hidden = true;
+    if (box) box.hidden = false;
+    renderVocBanner();
     var show = list.slice(0, state.vocPage * VOC_PAGE);
     box.innerHTML = show.map(vocCard).join('');
     if (!list.length) {
@@ -4350,6 +4403,287 @@
       if (left > 0) { more.hidden = false; more.textContent = fmt('survMore', { n: left }); }
       else more.hidden = true;
     }
+  }
+
+  /* ═══════════════ 🃏 Vocab 3D swipe flashcard (v2.5) — 3D flip · swipe ←/→ · shuffle · auto-play · N / M progress · category filter ═══════════════
+     · 3D flip: .vcf-inner rotates rotateY(180deg) (CSS perspective + backface-visibility) on tap / Space.
+     · Swipe: pointer drag — left = "Still confused" → auto-registers vocab:<id> in the 🔁 Review Notebook (SRS, due tomorrow),
+       right = "Got it!" → next card. Keyboard ← / → do the same, Space flips.
+     · Shuffle: seeded Fisher–Yates order over the active filter (category pill + search box).
+     · Auto-play: ja-JP TTS 1.0x word → flips to the meaning → next card (🎧 Hands-Free opens the continuous player on the same filter).
+     · Progress bar N / M over the filtered deck. */
+  var VOC_SWIPE_THRESHOLD = 46;
+  var VOC_FLASH_AUTO_GAP = 1500;
+  var vocMode = 'list';
+  var vocFlashIdx = 0;
+  var vocFlipped = false;
+  var vocFlashShuffle = false, vocFlashShuffleSeed = 0, vocFlashOrder = null;
+  var vocFlashAuto = false, vocFlashAutoTimer = null, vocFlashAutoToken = 0;
+  var vocSwipe = null, vocSwipeBusy = false;
+
+  function vocShuffleOrder(n, seedExtra) {
+    var a = new Array(n), i, j, tmp;
+    for (i = 0; i < n; i++) a[i] = i;
+    var seed = ((n * 7919) + (seedExtra || 0) * 104729 + 12345) >>> 0;
+    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    for (i = n - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); tmp = a[i]; a[i] = a[j]; a[j] = tmp; }
+    return a;
+  }
+  function vocFlashItems() {
+    var base = vocFiltered();
+    if (!vocFlashShuffle || base.length < 2) return base;
+    if (!vocFlashOrder || vocFlashOrder.length !== base.length) vocFlashOrder = vocShuffleOrder(base.length, vocFlashShuffleSeed);
+    var out = new Array(base.length);
+    for (var i = 0; i < base.length; i++) out[i] = base[vocFlashOrder[i]];
+    return out;
+  }
+  function paintVocFlashTools() {
+    var sh = $('#vocFlashShuffle'), au = $('#vocFlashAuto');
+    if (sh) { sh.classList.toggle('is-on', vocFlashShuffle); sh.setAttribute('aria-pressed', vocFlashShuffle ? 'true' : 'false'); }
+    if (au) {
+      au.classList.toggle('is-on', vocFlashAuto);
+      au.setAttribute('aria-pressed', vocFlashAuto ? 'true' : 'false');
+      var lbl = au.querySelector('.vcf-tool-lbl');
+      if (lbl) lbl.textContent = vocFlashAuto ? t('vocFlashAutoStop') : t('vocFlashAuto');
+    }
+  }
+  function stopVocFlashAuto() {
+    if (vocFlashAutoTimer) { try { window.clearTimeout(vocFlashAutoTimer); } catch (e) {} vocFlashAutoTimer = null; }
+    if (vocFlashAuto) { vocFlashAuto = false; vocFlashAutoToken++; }
+    paintVocFlashTools();
+  }
+  function scheduleVocFlashAutoNext(token) {
+    if (vocFlashAutoTimer) { try { window.clearTimeout(vocFlashAutoTimer); } catch (e) {} vocFlashAutoTimer = null; }
+    vocFlashAutoTimer = window.setTimeout(function () {
+      vocFlashAutoTimer = null;
+      if (!vocFlashAuto || token !== vocFlashAutoToken) return;
+      var items = vocFlashItems();
+      if (!items.length) { stopVocFlashAuto(); return; }
+      vocFlashIdx = (vocFlashIdx + 1) % items.length;
+      vocFlashAutoToken++;
+      renderVocFlash(items);
+      vocFlashAutoRun(vocFlashAutoToken);
+    }, VOC_FLASH_AUTO_GAP);
+  }
+  function vocFlashSpeakAuto(text, rate, cb) {
+    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') { window.setTimeout(function () { cb('error'); }, 40); return; }
+    try {
+      if (jaVoice == null) loadVoices();
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(String(text));
+      u.lang = 'ja-JP'; u.rate = rate || 1; u.pitch = 1;
+      if (jaVoice) u.voice = jaVoice;
+      var done = false, fb = null;
+      function fin(res) { if (done) return; done = true; if (fb) { try { window.clearTimeout(fb); } catch (e) {} } if (cb) cb(res || 'done'); }
+      u.onend = function () { fin('done'); };
+      u.onerror = function () { fin('error'); };
+      window.speechSynthesis.speak(u);
+      var est = Math.min(15000, 900 + String(text).length * 240 / (rate || 1));
+      fb = window.setTimeout(function () { fin('done'); }, est);
+      questStep('listen');
+    } catch (e) { window.setTimeout(function () { cb('error'); }, 50); }
+  }
+  function vocFlashAutoRun(token) {
+    if (!vocFlashAuto || token !== vocFlashAutoToken) return;
+    var items = vocFlashItems();
+    if (!items.length) { stopVocFlashAuto(); return; }
+    if (vocFlashIdx >= items.length) vocFlashIdx = 0;
+    var it = items[vocFlashIdx];
+    if (!it) { stopVocFlashAuto(); return; }
+    vocFlashSpeakAuto(it.jp, 1, function () {
+      if (!vocFlashAuto || token !== vocFlashAutoToken) return;
+      var el = $('#vocFlash');
+      if (el && !vocFlipped) { vocFlipped = true; el.classList.add('is-flipped'); el.setAttribute('aria-pressed', 'true'); }
+      scheduleVocFlashAutoNext(token);
+    });
+  }
+  function toggleVocFlashAuto() {
+    if (vocFlashAuto) { stopVocFlashAuto(); return; }
+    if (vocMode !== 'flash') setVocabMode('flash');
+    var items = vocFlashItems();
+    if (!items.length) return;
+    vocFlashAuto = true;
+    vocFlashAutoToken++;
+    paintVocFlashTools();
+    vocFlashAutoRun(vocFlashAutoToken);
+  }
+  function toggleVocFlashShuffle() {
+    var wasAuto = vocFlashAuto;
+    if (vocFlashAuto) stopVocFlashAuto();
+    vocFlashShuffle = !vocFlashShuffle;
+    vocFlashShuffleSeed++;
+    vocFlashOrder = null;
+    vocFlashIdx = 0;
+    renderVocFlash();
+    paintVocFlashTools();
+    if (wasAuto) toggleVocFlashAuto();
+  }
+  function clearVocFlashDrag() {
+    var el = $('#vocFlash');
+    if (!el) return;
+    el.style.transform = '';
+    el.classList.remove('is-dragging', 'swipe-left', 'swipe-right');
+  }
+  function setVocFlashDrag(dx) {
+    var el = $('#vocFlash');
+    if (!el) return;
+    var rot = Math.max(-10, Math.min(10, dx / 14));
+    el.style.transform = 'translateX(' + Math.round(dx) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+    el.classList.add('is-dragging');
+    el.classList.toggle('swipe-left', dx < -14);
+    el.classList.toggle('swipe-right', dx > 14);
+  }
+  function vocFlashSwipe(dir) {
+    if (vocSwipeBusy) return;
+    var items = vocFlashItems();
+    if (!items.length) return;
+    if (vocFlashIdx >= items.length) vocFlashIdx = 0;
+    var it = items[vocFlashIdx];
+    if (!it) return;
+    if (vocFlashAuto) stopVocFlashAuto();
+    if (dir === 'left') {
+      /* 👈 "Still confused" → auto-register in the 🔁 Review Notebook (SRS 1·3·7·14·30) */
+      srsAdd('vocab:' + it.id, true);
+      showToast(t('vocFlashAddedSrs'));
+    } else {
+      /* 👉 "Got it!" → next card */
+      showToast(t('vocFlashGotItToast'));
+    }
+    var el = $('#vocFlash');
+    vocSwipeBusy = true;
+    if (el) {
+      el.classList.remove('is-dragging', 'swipe-left', 'swipe-right');
+      el.style.transform = '';
+      el.classList.add(dir === 'left' ? 'is-out-left' : 'is-out-right');
+    }
+    window.setTimeout(function () {
+      vocSwipeBusy = false;
+      var list = vocFlashItems();
+      if (!list.length) return;
+      vocFlashIdx = (vocFlashIdx + 1) % list.length;
+      renderVocFlash(list);
+    }, 170);
+  }
+  function bindVocFlashGestures() {
+    var scene = $('#vocFlashScene');
+    if (!scene || scene.getAttribute('data-gestures-bound') === '1') return;
+    scene.setAttribute('data-gestures-bound', '1');
+    scene.addEventListener('pointerdown', function (ev) {
+      if (vocMode !== 'flash') return;
+      if (ev.target instanceof Element && ev.target.closest('button, [data-speak]')) return;
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      if (!$('#vocFlash')) return;
+      vocSwipe = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, dx: 0, dy: 0, moved: false, captured: false };
+    });
+    scene.addEventListener('pointermove', function (ev) {
+      if (!vocSwipe || vocSwipe.id !== ev.pointerId) return;
+      var dx = ev.clientX - vocSwipe.x0, dy = ev.clientY - vocSwipe.y0;
+      vocSwipe.dx = dx; vocSwipe.dy = dy;
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) vocSwipe.moved = true;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        if (ev.cancelable) ev.preventDefault();
+        if (!vocSwipe.captured) { vocSwipe.captured = true; try { scene.setPointerCapture(ev.pointerId); } catch (e) {} }
+        setVocFlashDrag(dx);
+      }
+    });
+    function endSwipe(ev) {
+      if (!vocSwipe || (ev && vocSwipe.id !== ev.pointerId)) return;
+      var sw = vocSwipe; vocSwipe = null;
+      if (sw.captured) { try { scene.releasePointerCapture(sw.id); } catch (e) {} }
+      if (Math.abs(sw.dx) >= VOC_SWIPE_THRESHOLD && Math.abs(sw.dx) > Math.abs(sw.dy)) {
+        vocFlashSwipe(sw.dx < 0 ? 'left' : 'right');
+      } else {
+        clearVocFlashDrag();
+      }
+    }
+    scene.addEventListener('pointerup', endSwipe);
+    scene.addEventListener('pointercancel', function () { vocSwipe = null; clearVocFlashDrag(); });
+  }
+  function vocFlashNums(it) { return String(it.id || '').split('-').pop(); }
+  function renderVocFlash(items) {
+    items = items || vocFlashItems();
+    var scene = $('#vocFlashScene'), acts = $('#vocFlashActs'), cnt = $('#vocFlashCount');
+    paintVocFlashTools();
+    bindVocFlashGestures();
+    if (!scene) return;
+    if (!items.length) {
+      if (cnt) cnt.textContent = '0 / 0';
+      scene.innerHTML = '<div class="empty">' + esc(state.vocCat === 'saved' && !state.vocQuery.trim() ? t('vocEmptySaved') : state.vocQuery.trim() ? t('vocEmptySearch') : t('vocEmptyCat')) + '</div>';
+      if (acts) acts.innerHTML = '';
+      var pg0 = $('#vocFlashProg'), fl0 = $('#vocFlashProgFill');
+      if (pg0) { pg0.setAttribute('aria-valuemax', 0); pg0.setAttribute('aria-valuenow', 0); }
+      if (fl0) fl0.style.width = '0%';
+      var pv0 = $('#vocFlashPrev'), nx0 = $('#vocFlashNext');
+      if (pv0) pv0.disabled = true;
+      if (nx0) nx0.disabled = true;
+      return;
+    }
+    if (vocFlashIdx >= items.length) vocFlashIdx = 0;
+    if (vocFlashIdx < 0) vocFlashIdx = items.length - 1;
+    var it = items[vocFlashIdx];
+    var c = vocCat(it.cat);
+    var saved = !!state.vocSaved[it.id];
+    var srsOn = !!state.srs['vocab:' + it.id];
+    var pro = it.tier === 'pro' && !isPro();
+    vocFlipped = false;
+    if (cnt) cnt.textContent = (vocFlashIdx + 1) + ' / ' + items.length;
+    var prog = $('#vocFlashProg'), fill = $('#vocFlashProgFill');
+    if (prog) { prog.setAttribute('aria-valuemax', items.length); prog.setAttribute('aria-valuenow', vocFlashIdx + 1); }
+    if (fill) fill.style.width = (Math.round(((vocFlashIdx + 1) / items.length) * 10000) / 100) + '%';
+    var pv = $('#vocFlashPrev'), nx = $('#vocFlashNext');
+    if (pv) pv.disabled = false;
+    if (nx) nx.disabled = false;
+    var front = '<span class="vcf-tag">' + esc((c ? c.icon + ' ' + pick(c.name) : '') + ' · #' + vocFlashNums(it)) + '</span>' +
+      (it.tier === 'sample' ? '<span class="sample-badge">' + esc(t('sample')) + '</span>' : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
+      '<span class="vcf-jp notranslate" translate="no" lang="ja">' + esc(it.jp) + '</span>' +
+      '<span class="vcf-kana notranslate" translate="no" lang="ja">' + esc(it.kana) + '</span>' +
+      '<span class="vcf-rom phonetic">' + esc(it.romaji) + '</span>' +
+      '<button class="vcf-tts" type="button" data-speak="' + esc(it.jp) + '" data-rate="1" aria-label="' + esc(t('listen') + ': ' + it.jp) + '">🔊</button>' +
+      '<span class="vcf-hint">' + esc(t('vocFlashFlipHint')) + '</span>';
+    var back = '<span class="vcf-phon notranslate" translate="no" lang="ja">' + esc(it.kana) + '</span>' +
+      '<span class="vcf-mean">' + esc(pick(it.t)) + '</span>' +
+      '<span class="vcf-ex-jp notranslate" translate="no" lang="ja">' + esc(it.ex.jp) + '</span>' +
+      '<span class="vcf-ex-kana notranslate" translate="no" lang="ja">' + esc(it.ex.kana) + '</span>' +
+      '<span class="vcf-ex-rom phonetic">' + esc(it.ex.romaji) + '</span>' +
+      '<span class="vcf-ex-mean">' + esc(pick(it.ex.t)) + '</span>' +
+      (pro ? '<button class="lock-row" type="button" data-pro="vocab">' + esc(t('survLock')) + ' <span class="lock-arrow">›</span></button>' : '');
+    scene.innerHTML = '<div class="vcf-card" id="vocFlash" data-voc-flip="' + esc(it.id) + '" role="button" tabindex="0" aria-pressed="false" aria-label="' + esc(t('vocFlashFlipHint') + ': ' + it.jp) + '">' +
+      '<span class="vcf-swipe-tag vcf-swipe-tag-l" aria-hidden="true">← ' + esc(t('vocFlashConfused')) + '</span>' +
+      '<span class="vcf-swipe-tag vcf-swipe-tag-r" aria-hidden="true">' + esc(t('vocFlashGotIt')) + ' →</span>' +
+      '<div class="vcf-inner">' +
+        '<div class="vcf-face vcf-front">' + front + '</div>' +
+        '<div class="vcf-face vcf-back">' + back + '</div>' +
+      '</div>' +
+    '</div>';
+    if (acts) {
+      acts.innerHTML =
+        '<button class="act act-primary" type="button" data-speak="' + esc(it.ex.jp) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
+        '<button class="act act-soft" type="button" data-speak="' + esc(it.ex.jp) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
+        '<button class="act act-loop" type="button" data-loop3="' + esc(it.ex.jp) + '" aria-label="' + esc(t('loop3Aria') + ': ' + it.ex.jp) + '">' + esc(t('loop3')) + '</button>' +
+        '<button class="vcf-ico vcf-srs' + (srsOn ? ' is-on' : '') + '" type="button" data-srs-add="vocab:' + esc(it.id) + '" aria-pressed="' + srsOn + '" aria-label="' + esc(t('rvAddAria')) + '">🔁</button>' +
+        '<button class="vcf-ico vcf-star' + (saved ? ' is-on' : '') + '" type="button" data-voc-star="' + esc(it.id) + '" aria-pressed="' + saved + '" aria-label="' + esc(saved ? t('starAriaOn') : t('starAria')) + '">' + (saved ? '★' : '☆') + '</button>';
+    }
+  }
+  function setVocabMode(mode) {
+    var next = (mode === 'flash') ? 'flash' : 'list';
+    if (next !== 'flash' && vocFlashAuto) stopVocFlashAuto();
+    vocMode = next;
+    renderVocab();
+  }
+  function flipVocFlash() {
+    var el = $('#vocFlash');
+    if (!el) return;
+    if (vocFlashAuto) stopVocFlashAuto();
+    vocFlipped = !vocFlipped;
+    el.classList.toggle('is-flipped', vocFlipped);
+    el.setAttribute('aria-pressed', vocFlipped ? 'true' : 'false');
+  }
+  function stepVocFlash(delta) {
+    if (vocFlashAuto) stopVocFlashAuto();
+    var items = vocFlashItems();
+    if (!items.length) return;
+    vocFlashIdx = (vocFlashIdx + delta + items.length) % items.length;
+    renderVocFlash(items);
   }
 
   /* ═══════════════ VIBE SLIDER (50) + RIZZ (30) ═══════════════ */
@@ -5657,7 +5991,7 @@
   }
   function openGlobalSearch() {
     var m = $('#searchModal'); if (!m) return;
-    try { ensurePatternsExt(); ensureBusiness(); ensureHumor(); ensureLiteral(); ensureConnectors(); } catch (e) { console.warn('[search]', e); }
+    try { ensurePatternsExt(); ensureBusiness(); ensureHumor(); ensureLiteral(); ensureConnectors(); ensureVocabExt(); } catch (e) { console.warn('[search]', e); }
     m.hidden = false; document.body.classList.add('modal-open');
     var inp = $('#gSearchInput');
     if (inp) {
@@ -5864,11 +6198,21 @@
     }
 
     // Vocab pills / search clear / show more / bookmark / locked card
+    var vmode = tgt.closest('[data-voc-mode]');
+    if (vmode) { setVocabMode(vmode.getAttribute('data-voc-mode')); return; }
+    if (tgt.closest('#vocFlashPrev')) { stepVocFlash(-1); return; }
+    if (tgt.closest('#vocFlashNext')) { stepVocFlash(1); return; }
+    if (tgt.closest('#vocFlashShuffle')) { toggleVocFlashShuffle(); return; }
+    if (tgt.closest('#vocFlashAuto')) { toggleVocFlashAuto(); return; }
+    if (tgt.closest('#vocFlashHf')) { hfOpen(); return; }
     var vcp = tgt.closest('[data-voc-cat]');
-    if (vcp) { state.vocCat = vcp.getAttribute('data-voc-cat'); state.vocPage = 1; renderVocab(); return; }
+    if (vcp) { if (vocFlashAuto) stopVocFlashAuto(); state.vocCat = vcp.getAttribute('data-voc-cat'); state.vocPage = 1; vocFlashIdx = 0; vocFlashOrder = null; renderVocab(); return; }
     if (tgt.closest('#vocMore')) { state.vocPage++; renderVocab(); return; }
+    var vflip = tgt.closest('[data-voc-flip]');
+    if (vflip && !tgt.closest('button')) { flipVocFlash(); return; }
     if (tgt.closest('#vocSearchClear')) {
       state.vocQuery = ''; state.vocPage = 1;
+      if (vocFlashAuto) stopVocFlashAuto(); vocFlashIdx = 0; vocFlashOrder = null;
       var vinp = $('#vocSearch'); if (vinp) { vinp.value = ''; vinp.focus(); }
       renderVocab();
       var vclr = $('#vocSearchClear'); if (vclr) vclr.hidden = true;
@@ -6113,6 +6457,7 @@
     if (tgt && tgt.id === 'vocSearch') {
       state.vocQuery = tgt.value || '';
       state.vocPage = 1;
+      if (vocFlashAuto) stopVocFlashAuto(); vocFlashIdx = 0; vocFlashOrder = null;
       renderVocab();
     }
     if (tgt && tgt.getAttribute && tgt.getAttribute('data-vb-range')) {
@@ -6126,6 +6471,17 @@
       var sm = $('#searchModal');
       if (sm && !sm.hidden) { closeGlobalSearch(); return; }
       if (loop.active) stopLoop(); closePro();
+    }
+    /* 🃏 v2.5 — Vocab flashcard keyboard: ← Still confused · → Got it! · Space flips */
+    if (state.tab === 'vocab' && vocMode === 'flash' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); vocFlashSwipe('left'); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); vocFlashSwipe('right'); return; }
+      if (e.key === ' ' || e.key === 'Spacebar' || e.code === 'Space') {
+        if (ae && ae.tagName === 'BUTTON') return;
+        e.preventDefault(); flipVocFlash(); return;
+      }
     }
   }
   function onPhon() {
@@ -6496,6 +6852,7 @@
     window.setTimeout(function () {
       try { ensurePatternsExt(); } catch (e) {}
       try { ensureBusiness(); ensureHumor(); ensureLiteral(); ensureConnectors(); } catch (e) {}
+      try { ensureVocabExt(); } catch (e) {}
     }, 900);
   }
 
@@ -6521,6 +6878,9 @@
     vocabData: vocabData,
     businessData: function () { return BZ; }, humorData: function () { return HM; }, literalData: function () { return LT; }, connectorsData: function () { return GL; },
     ensureBusiness: ensureBusiness, ensureHumor: ensureHumor, ensureLiteral: ensureLiteral, ensureConnectors: ensureConnectors, ensurePatternsExt: ensurePatternsExt,
+    ensureVocabExt: ensureVocabExt, vocExtLoaded: vocExtLoaded, setVocabMode: setVocabMode, vocFlashItems: vocFlashItems, flipVocFlash: flipVocFlash, stepVocFlash: stepVocFlash,
+    toggleVocFlashShuffle: toggleVocFlashShuffle, toggleVocFlashAuto: toggleVocFlashAuto, vocFlashSwipe: vocFlashSwipe, stopVocFlashAuto: stopVocFlashAuto,
+    _vocFlash: function () { return { mode: vocMode, idx: vocFlashIdx, flipped: vocFlipped, shuffle: vocFlashShuffle, auto: vocFlashAuto, count: vocFlashItems().length }; },
     renderBusiness: renderBusiness, renderHumor: renderHumor, renderLiteral: renderLiteral, renderConnectors: renderConnectors, glueSavedCount: glueSavedCount,
     setPro: setPro,
     I18N: I18N, LANGS: LANGS, TAB_IDS: TAB_IDS,
