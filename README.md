@@ -1,30 +1,31 @@
-# MalPop Japanese v2.3 — web app (jp.malpop.com)
+# MalPop Japanese v2.4 — web app (jp.malpop.com)
 
-> Status: **v2.3 LIVE** — https://jp.malpop.com/ · GitHub Pages (`main` branch, `/` root) · HTTPS enforced (Let's Encrypt) · repo https://github.com/yguyakorea-netizen/malpop-japanese-web
+> Status: **v2.4 LIVE** — https://jp.malpop.com/ · GitHub Pages (`main` branch, `/` root) · HTTPS enforced (Let's Encrypt) · repo https://github.com/yguyakorea-netizen/malpop-japanese-web
 
 A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, no CDN, no external requests) for **English · 한국어 · 繁體中文 · Español · Tiếng Việt · ไทย · Français · Deutsch · Bahasa Indonesia · Português** learners (10 UI languages; card meanings fall back to English when a translation is not available). Warm cream MalPop theme only (`color-scheme: light only`), `notranslate` protected Japanese, and a `← MalPop` link back to https://malpop.com/.
 
-## What's inside (v2.3)
+## What's inside (v2.4)
 
 | Tab | Data | Count |
 | --- | --- | --- |
 | 🔤 Kana | `data-kana.js` | 92 (46 hiragana + 46 katakana) |
-| 📚 Vocab | `data-vocab.js` + pack2…pack6 | **3,000** (10 categories × 300; 300 SAMPLE / 2,700 PRO) |
+| 📚 Vocab | `data-vocab.js` + pack2…pack7 | **4,000** (10 base categories × 300 + 10 new categories × 100 via `data-vocab-pack7.js`; 350 SAMPLE / 3,650 PRO) |
 | 🌡️ Vibe + 💘 Love & Rizz + 🌡️ Vibe Lab Quiz | `data-vibe.js` + `data-vibe-pack2.js` · `data-rizz.js` | **100 trios** (20 categories × 5 · 20 SAMPLE / 80 PRO · 0 duplicates) · **200 Love & Rizz lines** (5 categories × 40 · 20 SAMPLE / 180 PRO · LG) · 3-way temperature quiz built on all 100 |
 | 🧩 Patterns | `data-patterns.js` + pack3 + pack4 + pack5 + `data-patterns-ext2k.js` | **3,000** (1,000 base + 2,000 v2.0; Beginner 1,334 · Travel & Daily 733 · Polite & Natural 933; 60 SAMPLE / 2,940 PRO; 0 duplicates; v2.0 items carry 10-language meaning · note · example) |
-| 🧳 Survival | `data-survival.js` + pack2 + pack3 + pack4 | 600 (84 SAMPLE / 516 PRO) + 🚨 emergency `tel:` bar + 🎟️ Klook booking banner |
-| 🐙 Dialects | `data-dialects.js` | **300** (40 SAMPLE / 260 PRO · 0 duplicates) — Osaka 75 · Kyoto 55 · Hakata 50 · Hokkaido 40 · Nagoya 25 · Hiroshima 25 · Okinawa 15 · Tohoku 15 |
-| 🎬 Anime vs Real | `data-anime.js` | 100 |
+| 🧳 Survival | `data-survival.js` + pack2 + pack3 + pack4 + pack5 | **1,000** (9 categories · 116 SAMPLE / 884 PRO) + 🚨 emergency `tel:` bar + 🎟️ Klook booking banner |
+| 🐙 Dialects | `data-dialects.js` | **500** (40 SAMPLE / 460 PRO · 0 duplicates) — Osaka 100 · Kyoto 80 · Hakata 75 · Hokkaido 65 · Nagoya 50 · Hiroshima 50 · Okinawa 40 · Tohoku 40 |
+| 🎬 Anime vs Real | `data-anime.js` | **300** (20 SAMPLE / 280 PRO · +200 v2.4) |
 | 🗾 Places | `data-places-30.js` | 30 across 11 regions — 5 SAMPLE / 25 PRO + 🎟️ Klook banner |
 | 🍜 J-Food | `data-jfood-30.js` | 30 dishes across 8 categories — 4 SAMPLE / 26 PRO + 🎟️ Klook banner |
 | 💼 **Business Japanese** | `data-business-140.js` (lazy) | **140** lines · 5 categories × 28 (email · meetings & reports · schedules & refusals · negotiation & requests · titles & honorifics) · 20 SAMPLE / 120 PRO |
 | 😂 **Humor & Hidden Meaning** | `data-humor-300.js` (lazy) | **300** lines · 6 categories × 50 (soft no · irony · banter · kuuki · idiom · social) · 30 SAMPLE / 270 PRO — literal meaning · what they really mean · kuuki point |
 | 🔄 **Literal vs Natural** | `data-literal-200.js` (lazy) | **200** pairs · 5 categories × 40 (grammar · honorifics · word order · vocabulary · idioms) · 20 SAMPLE / 180 PRO — ❌ awkward literal → ✅ natural + one-line why |
-| 🔗 **Glue Words** | **`data-connectors-100.js`** (lazy) | **100** glue words · 5 categories × 20 (🔗 connectors · ✨ adverbs · 🏷️ particles · 🗣️ fillers · ⚖️ casual ↔ polite pairs) · 15 SAMPLE / 85 PRO — one-line plain meaning + one real example · ⭐ bookmark + 🔁 SRS |
+| 🔗 **Glue Words** | **`data-connectors-100.js`** (lazy) | **200** glue words · 5 categories × 40 (🔗 connectors · ✨ adverbs · 🏷️ particles · 🗣️ fillers · ⚖️ casual ↔ polite pairs) · 15 SAMPLE / 185 PRO — one-line plain meaning + one real example · ⭐ bookmark + 🔁 SRS |
 | 🎮 Quiz · 5 LV | kana · survival · dialects · anime · dining | 5 levels × 8 questions |
 | 🔁 Review | `localStorage: malpop_jp_srs_v1` | **Review Notebook (SRS)** — 1 · 3 · 7 · 14 · 30-day boxes |
 
-- **🔗 Glue Words 100 (v2.3)** — `data-connectors-100.js` (`window.MALPOP_JP_CONNECTORS`, lazy-loaded) · 5 categories × 20 = **100**, ids `cn-001…cn-100` · **15 SAMPLE / 85 PRO** (first 3 in every category) · 0 duplicates:
+- **🆕 v2.4 · 1만 클럽 (Global search 10,000)** — 📚 **Vocab 3,000 → 4,000** (+1,000 · 10 new categories × 100 · `data-vocab-pack7.js`: Everyday Life · Travel · Business · SNS & Tech · K/J Beauty · Love & Feelings · Medical & Pharmacy · Culture & Holidays · Verbs & Adjectives · Idioms; 50 SAMPLE / 950 PRO) · 🧳 **Survival 600 → 1,000** (+400 · 8 categories × 50 · `data-survival-pack5.js`: Airport & Immigration · Hotel · Dining · Convenience Store & Shopping · Trains & Shinkansen · Hospital & Pharmacy · Phone & Reservation · Emergency; 32 SAMPLE / 368 PRO · +3 new categories airport 🛫 · clinic 🏥 · reserve 📞) · 🎬 **Anime vs Real 100 → 300** (+200 all PRO) · 🐙 **Dialects 300 → 500** (+200 all PRO · +25 per region) · 🔗 **Glue Words 100 → 200** (+100 all PRO · +20 per category) · **0 duplicates · 100% original**.
+- **🔗 Glue Words 200 (v2.4)** — `data-connectors-100.js` (`window.MALPOP_JP_CONNECTORS`, lazy-loaded) · 5 categories × 40 = **200**, ids `cn-001…cn-200` · **15 SAMPLE / 185 PRO** (first 3 in every category) · 0 duplicates:
   - 🔗 **Connectors (접속사)** — ですけど · でも · だから · それに · ところで · つまり · というか · じゃあ · しかし · それで · それでは · けれども · なぜなら · また · さらに · ただ · むしろ · したがって · 一方で · それとも
   - ✨ **Adverbs (부사)** — やっぱり · ちょっと · すごく · だいたい · ぜんぜん · めちゃくちゃ · とりあえず · せっかく · いつも · すぐ · もう · まだ · たぶん · きっと · ゆっくり · はっきり · たまに · だんだん · 本当に · 全部
   - 🏷️ **Particles (조사)** — は · が · を · に · で · へ · から · まで · と · も · ね · よ · の · や · か · より · など · しか · ばかり · って
@@ -38,7 +39,7 @@ A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, 
 - **🎧 Hands-Free continuous listening (v2.1)** — the `🎧 Hands-Free` button sits in the 🔥 Daily 3-Min Quest bar. It reads the active tab's sentences in the current filter order (Vocab · Vibe / Love & Rizz · Patterns · Survival · Dialects · Anime vs Real · Places · J-Food · Business · Humor · Natural · Glue Words; Kana · Quiz · Review fall back to Survival) as a fixed bottom mini player (`◀ Prev · ▶/⏸ Play/Pause · Next ▶ · speed 1.0x/0.8x · ✕ Close`). Flow per line: **Japanese 1.0x → 0.8s pause → meaning in the UI language (English fallback) → 0.8s pause → Japanese slow 0.8x → next line automatically**. Non-Pro: **3 lines a day preview** (`localStorage malpop_jp_hf_day_v1`) then the Pro modal opens; Pro: endless continuous listening. Zero running cost — rides the existing Web Speech TTS (no MP3, no API).
 - **💘 Love & Rizz 200 (v2.1, LG)** — 5 categories × 40 (Cute Compliments · Crush & Butterflies · Flirting · Confession & Sincerity · Date & Couple), 20 SAMPLE / 180 PRO, 0 duplicates, 0 adult wording. Lives in the Vibe tab's third segment (`💘 Love & Rizz · 200`).
 - **🎟️ Klook affiliate booking banner (v2.1)** — `🎟️ Book on Klook ↗` (`https://saleinfo.co.kr/rO5HgH`, `target="_blank" rel="noopener noreferrer sponsored" data-affiliate="klook"`) at the top of **Places 30 · J-Food 30 · Survival**, with a localized affiliate notice at the bottom of each of the three panels (10 UI languages).
-- **v2.0 parity expansion** — 💼 Business 140 · 😂 Humor 300 · 🔄 Literal vs Natural 200 · 🧩 Patterns 1,000 → **3,000** · 🔍 global search 5,100 → 7,740 → 7,910 → 8,000 → **8,100 items (v2.3)** (3,000 vocab + 600 survival + 3,000 patterns + 300 dialects + 100 anime + 100 vibe + 200 Love & Rizz + 30 places + 30 J-Food + 140 business + 300 humor + 200 natural + 100 glue words). Lazy data files are injected as `<script>` on first need and prefetched ~0.9 s after first paint.
+- **v2.0 parity expansion** — 💼 Business 140 · 😂 Humor 300 · 🔄 Literal vs Natural 200 · 🧩 Patterns 1,000 → **3,000** · 🔍 global search 5,100 → 7,740 → 7,910 → 8,000 → **8,100 items (v2.3)** (3,000 vocab + 600 survival + 3,000 patterns + 300 dialects + 100 anime + 100 vibe + 200 Love & Rizz + 30 places + 30 J-Food + 140 business + 300 humor + 200 natural + 100 glue words → **10,000 items (v2.4)**: 4,000 vocab + 1,000 survival + 3,000 patterns + 500 dialects + 300 anime + 100 vibe + 200 Love & Rizz + 30 places + 30 J-Food + 140 business + 300 humor + 200 natural + 200 glue words). Lazy data files are injected as `<script>` on first need and prefetched ~0.9 s after first paint.
 - **🔍 Global instant search** — one index over every tab, 10-language haystack, tap to jump to the card.
 - **🔁 Review Notebook (SRS 1·3·7·14·30)** — wrong quiz answers, wrong Vibe Lab Quiz answers and any card you mark with 🔁 are saved automatically. Free plan: 10 reviews a day; Pro: unlimited.
 - **🌡️ Vibe Lab Quiz** — 3rd segment of the Vibe tab.
@@ -57,14 +58,15 @@ A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, 
 | `data-business-140.js` · `data-humor-300.js` · `data-literal-200.js` · **`data-connectors-100.js`** · `data-patterns-ext2k.js` | Lazy-loaded content (not script-tagged in index.html) |
 | `assets/` | Mascot, logo, favicon, PWA icons, OG card |
 | `privacy.html` · `sitemap.xml` · `robots.txt` · `CNAME` | Privacy (10 langs), SEO, domain `jp.malpop.com` |
-| `manifest.json` · `capacitor.config.json` · `package.json` | PWA manifest · Capacitor 6 Android-ready config · version 2.3.0 |
-| `qa/verify_v23.py` | **Current QA** — 🔗 Glue Words 100 · v2.3 full regression (local / live + proof screenshot) |
+| `manifest.json` · `capacitor.config.json` · `package.json` | PWA manifest · Capacitor 6 Android-ready config · version 2.4.0 |
+| `qa/verify_v24.py` | **Current QA** — v2.4 1만 클럽 (Vocab 4,000 · Survival 1,000 · Anime 300 · Dialects 500 · Glue 200 · search 10,000) full regression (local / live + proof screenshot) |
+| `qa/verify_v23.py` | Archived v2.3 QA — 🔗 Glue Words 100 |
 | `qa/verify_v22.py` · `qa/verify_v21.py` · `qa/verify_v2.py` · `qa/verify_site.py` · `qa/verify_live.py` · `qa/verify_10langs.py` | Archived v2.2 / v2.1 / v2.0 / v1.5 QA snapshots (kept for history; superseded by `verify_v23.py`) |
 
-## QA (v2.3)
+## QA (v2.4)
 
 ```bash
-python3 qa/verify_v23.py --target local        # v2.3 + full regression (390×844 + 1280×900)
-python3 qa/verify_v23.py --target live         # same against https://jp.malpop.com/ + live proof screenshot
-                                               # → /workspace/downloads/malpop-jp-connectors-live-2026-12-28.png
+python3 qa/verify_v24.py --target local        # v2.4 + full regression (390×844 + 1280×900)
+python3 qa/verify_v24.py --target live         # same against https://jp.malpop.com/ + live proof screenshot
+                                               # → /workspace/downloads/malpop-jp-10k-live-2026-12-28.png
 ```

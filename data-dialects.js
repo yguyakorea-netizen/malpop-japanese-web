@@ -1,11 +1,11 @@
-/* MalPop Japanese — Dialect comparisons: Tokyo Standard vs Osaka (75) · Kyoto (55) · Hakata (50) · Hokkaido (40) · Nagoya (25) · Hiroshima (25) · Okinawa (15) · Tohoku (15) = 300 (v2.2 · +40).
+/* MalPop Japanese — Dialect comparisons (v2.4): Tokyo Standard vs Osaka (100) · Kyoto (80) · Hakata (75) · Hokkaido (65) · Nagoya (50) · Hiroshima (50) · Okinawa (40) · Tohoku (40) = 500 (+200).
    100% original; every line has EN / KO / ES / zh-TW meaning + vibe note. */
 window.MALPOP_JP_DIALECTS = {
  "version": 1,
  "counts": {
-  "total": 300,
+  "total": 500,
   "sample": 40,
-  "pro": 260
+  "pro": 460
  },
  "regions": [
   {
@@ -10043,6 +10043,6606 @@ window.MALPOP_JP_DIALECTS = {
     "ko": "〜っちゃ는 부드러운 정정에 붙는 도호쿠식 어미예요.",
     "es": "〜っちゃ marca una corrección suave: el «¿sabes?» de Tohoku.",
     "zh": "〜っちゃ 用於溫和更正，是東北式的語尾。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-76",
+   "region": "osaka",
+   "scene": {
+    "en": "I messed up",
+    "ko": "내가 망쳤어",
+    "es": "me equivoqué",
+    "zh": "我搞砸了"
+   },
+   "tokyo": {
+    "jp": "失敗してしまった",
+    "kana": "しっぱいしてしまった",
+    "romaji": "shippai shite shimatta"
+   },
+   "dialect": {
+    "jp": "しもた",
+    "kana": "しもた",
+    "romaji": "shimota"
+   },
+   "meaning": {
+    "en": "I messed up",
+    "ko": "내가 망쳤어",
+    "es": "me equivoqué",
+    "zh": "我搞砸了"
+   },
+   "note": {
+    "en": "「しまった」が「しもた」になる、大阪の定番の後悔のひとこと。Kansai's go-to word for \"oops\".",
+    "ko": "「しまた」が「しもた」になり、大阪の定番の後悔のひととと。。간사이에서는 \"앗\"을 뜻하는 말입니다.",
+    "es": "「しまった」が「しもた」になる、大阪の定番の後悔のひとこと.La palabra de Kansai para \"ups\".",
+    "zh": "「しまった」が「しもた」になる、大阪の定番の替換のひとこと。關西的常用字「哎呀」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-77",
+   "region": "osaka",
+   "scene": {
+    "en": "Are you there?",
+    "ko": "여보세요?",
+    "es": "¿Está ahí?",
+    "zh": "你在嗎？"
+   },
+   "tokyo": {
+    "jp": "いる？",
+    "kana": "いる？",
+    "romaji": "iru?"
+   },
+   "dialect": {
+    "jp": "おる？",
+    "kana": "おる？",
+    "romaji": "oru?"
+   },
+   "meaning": {
+    "en": "Are you there?",
+    "ko": "여보세요?",
+    "es": "¿Está ahí?",
+    "zh": "你在嗎？"
+   },
+   "note": {
+    "en": "Kansai uses おる instead of いる for people and animals.",
+    "ko": "간사이 지방에서는 사람이나 동물에 대해 いRU 대신 あり를 사용합니다.",
+    "es": "Kansai usa おる en lugar de いる para personas y animales.",
+    "zh": "關西用おる代替いる來表示人和動物。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-78",
+   "region": "osaka",
+   "scene": {
+    "en": "So, that's why",
+    "ko": "그래서, 그렇기 때문에",
+    "es": "Entonces, es por eso",
+    "zh": "所以，這就是為什麼"
+   },
+   "tokyo": {
+    "jp": "だから",
+    "kana": "だから",
+    "romaji": "da kara"
+   },
+   "dialect": {
+    "jp": "せやさかい",
+    "kana": "せやさかい",
+    "romaji": "seyasakai"
+   },
+   "meaning": {
+    "en": "So, that's why",
+    "ko": "그래서, 그렇기 때문에",
+    "es": "Entonces, es por eso",
+    "zh": "所以，這就是為什麼"
+   },
+   "note": {
+    "en": "「だから」の関西版。理由を強めに押し出すときによく使う。",
+    "ko": "「다로부터」の関西版。",
+    "es": "「だから」の関西版。理由を強めに押し出すときによく使う.",
+    "zh": "「だから」の關西版。理由を強めに押し出すときによく使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-79",
+   "region": "osaka",
+   "scene": {
+    "en": "Oh no, what a mess",
+    "ko": "아 안돼, 정말 엉망이야",
+    "es": "Ay no, que desastre",
+    "zh": "喔不，真是一團糟"
+   },
+   "tokyo": {
+    "jp": "大変だ",
+    "kana": "たいへんだ",
+    "romaji": "taihen da"
+   },
+   "dialect": {
+    "jp": "えらいこっちゃ",
+    "kana": "えらいこっちゃ",
+    "romaji": "eraikotcha"
+   },
+   "meaning": {
+    "en": "Oh no, what a mess",
+    "ko": "아 안돼, 정말 엉망이야",
+    "es": "Ay no, que desastre",
+    "zh": "喔不，真是一團糟"
+   },
+   "note": {
+    "en": "「大変なことになった」を短くした、驚きとあきらめが混ざった言い方。",
+    "ko": "「大変なとになた」を短kuした、驚ikiとあkirag めが混ざた言い方。",
+    "es": "「大変なことになった」を短くした、驚きとあきらめが混ざった言い方.",
+    "zh": "「大変なことになった」を短くした、驚きとあきらめが混ざった言い方方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-80",
+   "region": "osaka",
+   "scene": {
+    "en": "What's your problem?",
+    "ko": "당신의 문제는 무엇입니까?",
+    "es": "¿Cuál es tu problema?",
+    "zh": "你有什麼問題嗎？"
+   },
+   "tokyo": {
+    "jp": "何なんだ",
+    "kana": "なになんだ",
+    "romaji": "nani na n da"
+   },
+   "dialect": {
+    "jp": "なんやねん",
+    "kana": "なんやねん",
+    "romaji": "nanyanen"
+   },
+   "meaning": {
+    "en": "What's your problem?",
+    "ko": "당신의 문제는 무엇입니까?",
+    "es": "¿Cuál es tu problema?",
+    "zh": "你有什麼問題嗎？"
+   },
+   "note": {
+    "en": "つっこみの定番。驚きや不満をユーモラスにぶつける。",
+    "ko": "つたんとりの定番。驚木や不満を유모라스にぶつけり。",
+    "es": "つっこみの定番。驚きや不満をユーモラスにぶつける。",
+    "zh": "つっこみの定番。驚きや不満をユーモrasuにぶつける。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-81",
+   "region": "osaka",
+   "scene": {
+    "en": "Pointless / trivial",
+    "ko": "무의미한/사소한",
+    "es": "Inútil / trivial",
+    "zh": "無意義/瑣碎"
+   },
+   "tokyo": {
+    "jp": "つまらない",
+    "kana": "つまらない",
+    "romaji": "tsumaranai"
+   },
+   "dialect": {
+    "jp": "しょうもない",
+    "kana": "しょうもない",
+    "romaji": "shoumonai"
+   },
+   "meaning": {
+    "en": "Pointless / trivial",
+    "ko": "무의미한/사소한",
+    "es": "Inútil / trivial",
+    "zh": "無意義/瑣碎"
+   },
+   "note": {
+    "en": "「くだらない」「しょーもない」は、つまらないものや雑なものを軽く評する言葉。",
+    "ko": "「쿠다라나이」 「しょ-もない」は、つままないものや雑なものを軽KU評suru言葉。",
+    "es": "「くだらない」「しょーもない」は、つまらないものや雑なものを軽く評する言葉.",
+    "zh": "「くだらない」「しょーもない」は、つまらないものや雑なものあいものや雑なもの肕脨ゕ評さ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-82",
+   "region": "osaka",
+   "scene": {
+    "en": "It's okay / it doesn't matter",
+    "ko": "괜찮아 / 상관없어",
+    "es": "Está bien / no importa",
+    "zh": "沒關係/沒關係"
+   },
+   "tokyo": {
+    "jp": "構わない",
+    "kana": "かまわない",
+    "romaji": "kamawanai"
+   },
+   "dialect": {
+    "jp": "かめへん",
+    "kana": "かめへん",
+    "romaji": "kamehen"
+   },
+   "meaning": {
+    "en": "It's okay / it doesn't matter",
+    "ko": "괜찮아 / 상관없어",
+    "es": "Está bien / no importa",
+    "zh": "沒關係/沒關係"
+   },
+   "note": {
+    "en": "「かまへん」がなまった形。許可や気にしない気持ちを表す。",
+    "ko": "「카마베응」은 다른 형태입니다.",
+    "es": "「かまへん」がなまった形。許可や気にしない気持ちを表す。",
+    "zh": "「かまへん」がなまった形。許可や気にしない気持ちを表す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-83",
+   "region": "osaka",
+   "scene": {
+    "en": "An impatient person",
+    "ko": "참을성이 없는 사람",
+    "es": "una persona impaciente",
+    "zh": "一個沒有耐心的人"
+   },
+   "tokyo": {
+    "jp": "せっかちな人",
+    "kana": "せっかちなひと",
+    "romaji": "sekkachi na hito"
+   },
+   "dialect": {
+    "jp": "いらち",
+    "kana": "いらち",
+    "romaji": "irachi"
+   },
+   "meaning": {
+    "en": "An impatient person",
+    "ko": "참을성이 없는 사람",
+    "es": "una persona impaciente",
+    "zh": "一個沒有耐心的人"
+   },
+   "note": {
+    "en": "じっと待てない、気の短い人を指す関西の言葉。",
+    "ko": "じたと待てない、気の短い人を指su関西の言葉。",
+    "es": "じっと待てない、気の短い人を指す関西の言葉.",
+    "zh": "じっと待てない、気の短い人を指す關西の言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-84",
+   "region": "osaka",
+   "scene": {
+    "en": "A beauty",
+    "ko": "미인",
+    "es": "una belleza",
+    "zh": "一個美女"
+   },
+   "tokyo": {
+    "jp": "美人",
+    "kana": "びじん",
+    "romaji": "bijin"
+   },
+   "dialect": {
+    "jp": "べっぴんさん",
+    "kana": "べっぴんさん",
+    "romaji": "beppinsan"
+   },
+   "meaning": {
+    "en": "A beauty",
+    "ko": "미인",
+    "es": "una belleza",
+    "zh": "一個美女"
+   },
+   "note": {
+    "en": "「別品」とも書かれる、美女をほめる関西の言い方。",
+    "ko": "「別품」이라고 하면 、美女をほめuru関西の言い方입니다.",
+    "es": "「別品」とも書かれる、美女をほめる関西の言い方.",
+    "zh": "「別品」とも書かれる、美女をほめる關西の言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-85",
+   "region": "osaka",
+   "scene": {
+    "en": "To smack",
+    "ko": "때리기 위해",
+    "es": "golpear",
+    "zh": "打"
+   },
+   "tokyo": {
+    "jp": "たたく",
+    "kana": "たたく",
+    "romaji": "tataku"
+   },
+   "dialect": {
+    "jp": "しばく",
+    "kana": "しばく",
+    "romaji": "shibaku"
+   },
+   "meaning": {
+    "en": "To smack",
+    "ko": "때리기 위해",
+    "es": "golpear",
+    "zh": "打"
+   },
+   "note": {
+    "en": "強めの口語。冗談でも使い方に注意。",
+    "ko": "強めの말을 합니다.",
+    "es": "強めの口語。冗談でも使い方に注意。",
+    "zh": "強めの口語。冗長的談でも使い方に注意。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-86",
+   "region": "osaka",
+   "scene": {
+    "en": "To bonk / hit",
+    "ko": "부딪히다 / 때리다",
+    "es": "Golpear/golpear",
+    "zh": "撞到/撞到"
+   },
+   "tokyo": {
+    "jp": "ぶつ",
+    "kana": "ぶつ",
+    "romaji": "butsu"
+   },
+   "dialect": {
+    "jp": "どつく",
+    "kana": "どつく",
+    "romaji": "dotsuku"
+   },
+   "meaning": {
+    "en": "To bonk / hit",
+    "ko": "부딪히다 / 때리다",
+    "es": "Golpear/golpear",
+    "zh": "撞到/撞到"
+   },
+   "note": {
+    "en": "「どつく」は関西でよく聞く「殴る・ぶつ」の俗語。",
+    "ko": "「どつKU」は関西ДよKU聞ku 「殴RU・ぶつ」の俗語。",
+    "es": "「どつく」は関西でよく聞く「殴る・ぶつ」の俗語.",
+    "zh": "「どつく」は關西でよく聞く「毆る・ぶつ」の俗語。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-87",
+   "region": "osaka",
+   "scene": {
+    "en": "Plenty / a lot",
+    "ko": "많다/많다",
+    "es": "mucho / mucho",
+    "zh": "很多/很多"
+   },
+   "tokyo": {
+    "jp": "たくさん",
+    "kana": "たくさん",
+    "romaji": "takusan"
+   },
+   "dialect": {
+    "jp": "ぎょうさん",
+    "kana": "ぎょうさん",
+    "romaji": "gyousan"
+   },
+   "meaning": {
+    "en": "Plenty / a lot",
+    "ko": "많다/많다",
+    "es": "mucho / mucho",
+    "zh": "很多/很多"
+   },
+   "note": {
+    "en": "「仰山」と書き、「ようけ」と同じく「たくさん」の意味。",
+    "ko": "「仰山」と書木、「よуけ」と同じku「たkusan」の의미。",
+    "es": "「仰山」と書き、「ようけ」と同じく「たくさん」の意味.",
+    "zh": "「仰山」と書き、「ようけ」と同じく「たくさん」の意思。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-88",
+   "region": "osaka",
+   "scene": {
+    "en": "Cold (Kansai slang)",
+    "ko": "감기(간사이 속어)",
+    "es": "Frío (argot de Kansai)",
+    "zh": "寒冷（關西俚語）"
+   },
+   "tokyo": {
+    "jp": "寒い",
+    "kana": "さむい",
+    "romaji": "samui"
+   },
+   "dialect": {
+    "jp": "さぶい",
+    "kana": "さぶい",
+    "romaji": "sabui"
+   },
+   "meaning": {
+    "en": "Cold (Kansai slang)",
+    "ko": "감기(간사이 속어)",
+    "es": "Frío (argot de Kansai)",
+    "zh": "寒冷（關西俚語）"
+   },
+   "note": {
+    "en": "「寒い」が「さぶい」に。冬のあいさつに便利。",
+    "ko": "「寒い」が「しぶい」に。冬のあいしつに便利。",
+    "es": "「寒い」が「さぶい」に。冬のあいさつに便利。",
+    "zh": "「寒い」が「さぶい」に。冬のあいさつに便利。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-89",
+   "region": "osaka",
+   "scene": {
+    "en": "To fool around",
+    "ko": "바보짓하다",
+    "es": "para perder el tiempo",
+    "zh": "去鬼混"
+   },
+   "tokyo": {
+    "jp": "ふざける",
+    "kana": "ふざける",
+    "romaji": "fuzakeru"
+   },
+   "dialect": {
+    "jp": "ほたえる",
+    "kana": "ほたえる",
+    "romaji": "hotaeru"
+   },
+   "meaning": {
+    "en": "To fool around",
+    "ko": "바보짓하다",
+    "es": "para perder el tiempo",
+    "zh": "去鬼混"
+   },
+   "note": {
+    "en": "はしゃいで騒ぐこと。関西の日常語。",
+    "ko": "はしゃしゃいた騒ぐと。関西の日常언어。",
+    "es": "はしゃいで騒ぐこと。関西の日常語。",
+    "zh": "はしゃいで騒ぐこと。關西の日常語。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-90",
+   "region": "osaka",
+   "scene": {
+    "en": "To throw away",
+    "ko": "버리다",
+    "es": "tirar",
+    "zh": "丟掉"
+   },
+   "tokyo": {
+    "jp": "捨てる",
+    "kana": "すてる",
+    "romaji": "suteru"
+   },
+   "dialect": {
+    "jp": "ほかす",
+    "kana": "ほかす",
+    "romaji": "hokasu"
+   },
+   "meaning": {
+    "en": "To throw away",
+    "ko": "버리다",
+    "es": "tirar",
+    "zh": "丟掉"
+   },
+   "note": {
+    "en": "ゴミを「ほかす」は関西の定番。",
+    "ko": "고미を「ほ카스」は関西の定番。",
+    "es": "ゴミを「ほかす」は関西の定番.",
+    "zh": "ゴミを「ほかす」は關西の定番。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-91",
+   "region": "osaka",
+   "scene": {
+    "en": "A prankster",
+    "ko": "장난꾸러기",
+    "es": "un bromista",
+    "zh": "惡作劇者"
+   },
+   "tokyo": {
+    "jp": "お調子者",
+    "kana": "おちょうししゃ",
+    "romaji": "ochoushi sha"
+   },
+   "dialect": {
+    "jp": "いちびり",
+    "kana": "いちびり",
+    "romaji": "ichibiri"
+   },
+   "meaning": {
+    "en": "A prankster",
+    "ko": "장난꾸러기",
+    "es": "un bromista",
+    "zh": "惡作劇者"
+   },
+   "note": {
+    "en": "ふざけて場を盛り上げる人。ちょっと困った存在にも使う。",
+    "ko": "ふざけて場を盛り上げuru人。ちょと困た存inにも使우。",
+    "es": "ふざけて場を盛り上げる人。ちょっと困った存在にも使う。",
+    "zh": "ふざけて場を盛り上げる人。ちょっと困った存在にも使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-92",
+   "region": "osaka",
+   "scene": {
+    "en": "Hurry / quickly",
+    "ko": "서둘러/빨리",
+    "es": "Date prisa / rápido",
+    "zh": "快點/快點"
+   },
+   "tokyo": {
+    "jp": "早く",
+    "kana": "はやく",
+    "romaji": "hayaku"
+   },
+   "dialect": {
+    "jp": "はよ",
+    "kana": "はよ",
+    "romaji": "hayo"
+   },
+   "meaning": {
+    "en": "Hurry / quickly",
+    "ko": "서둘러/빨리",
+    "es": "Date prisa / rápido",
+    "zh": "快點/快點"
+   },
+   "note": {
+    "en": "「早く」の短縮形。親しい相手への声かけに。",
+    "ko": "「早九」の短縮 모양입니다.",
+    "es": "「早く」の短縮形。親しい相手への声かけに。",
+    "zh": "「早く」の短縮形。親しい相手への聲かけに。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-93",
+   "region": "osaka",
+   "scene": {
+    "en": "Harsh / crazy intense",
+    "ko": "가혹한 / 미친 듯이 강렬한",
+    "es": "Duro / loco intenso",
+    "zh": "嚴酷/瘋狂激烈"
+   },
+   "tokyo": {
+    "jp": "ひどい",
+    "kana": "ひどい",
+    "romaji": "hidoi"
+   },
+   "dialect": {
+    "jp": "えぐい",
+    "kana": "えぐい",
+    "romaji": "egui"
+   },
+   "meaning": {
+    "en": "Harsh / crazy intense",
+    "ko": "가혹한 / 미친 듯이 강렬한",
+    "es": "Duro / loco intenso",
+    "zh": "嚴酷/瘋狂激烈"
+   },
+   "note": {
+    "en": "程度がすごいことを表す関西の若者言葉。",
+    "ko": "정도가 정말 좋습니다.",
+    "es": "程度がすごいことを表す関西の若者言葉.",
+    "zh": "程度がすごいことを表す關西の若者言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-94",
+   "region": "osaka",
+   "scene": {
+    "en": "I can't handle it",
+    "ko": "나는 그것을 감당할 수 없다",
+    "es": "no puedo manejarlo",
+    "zh": "我應付不了"
+   },
+   "tokyo": {
+    "jp": "かなわない",
+    "kana": "かなわない",
+    "romaji": "kanawanai"
+   },
+   "dialect": {
+    "jp": "かなわん",
+    "kana": "かなわん",
+    "romaji": "kanawan"
+   },
+   "meaning": {
+    "en": "I can't handle it",
+    "ko": "나는 그것을 감당할 수 없다",
+    "es": "no puedo manejarlo",
+    "zh": "我應付不了"
+   },
+   "note": {
+    "en": "「手に負えない」「閉口する」気持ちを表す。",
+    "ko": "「핸드니負えない」 「閉呂り」気持ちを表su。",
+    "es": "「手に負えない」「閉口する」気持ちを表す.",
+    "zh": "「手に負えない」「閉口する」気持ちを表す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-95",
+   "region": "osaka",
+   "scene": {
+    "en": "Stingy / petty",
+    "ko": "인색하다/사소하다",
+    "es": "Tacaño / mezquino",
+    "zh": "吝嗇/小氣"
+   },
+   "tokyo": {
+    "jp": "けちな",
+    "kana": "けちな",
+    "romaji": "kechi na"
+   },
+   "dialect": {
+    "jp": "せこい",
+    "kana": "せこい",
+    "romaji": "sekoi"
+   },
+   "meaning": {
+    "en": "Stingy / petty",
+    "ko": "인색하다/사소하다",
+    "es": "Tacaño / mezquino",
+    "zh": "吝嗇/小氣"
+   },
+   "note": {
+    "en": "細かいことにこだわってケチな様子を指す。",
+    "ko": "細kaiとにとだわたたてケCHIな様子を指su。",
+    "es": "細かいことにこだわってケチな様子を指す.",
+    "zh": "細かいことにこだわってケチな様子を指す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-96",
+   "region": "osaka",
+   "scene": {
+    "en": "I don't know, but…",
+    "ko": "나는 모른다. 그러나…",
+    "es": "No lo sé, pero...",
+    "zh": "我不知道，但是…"
+   },
+   "tokyo": {
+    "jp": "分からないけど",
+    "kana": "わからないけど",
+    "romaji": "wakaranai kedo"
+   },
+   "dialect": {
+    "jp": "知らんけど",
+    "kana": "しらんけど",
+    "romaji": "shirankedo"
+   },
+   "meaning": {
+    "en": "I don't know, but…",
+    "ko": "나는 모른다. 그러나…",
+    "es": "No lo sé, pero...",
+    "zh": "我不知道，但是…"
+   },
+   "note": {
+    "en": "断言したあとに「知らんけど」を付けて責任をぼかす関西の口ぐせ。",
+    "ko": "断言したあとに「지라응けど」を付けて責任をぼkaisu関西の口ぐせ。",
+    "es": "断言したあとに「知らんけど」を付けて責任をぼかす関西の口ぐせ.",
+    "zh": "斷言したあとに「知らんけど」を付けて責任をぼかす關西の口ぐせ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-97",
+   "region": "osaka",
+   "scene": {
+    "en": "Right? / I bet",
+    "ko": "그렇죠? / 장담하는데",
+    "es": "¿Verdad? / apuesto",
+    "zh": "對嗎？ / 我打賭"
+   },
+   "tokyo": {
+    "jp": "そうだよね",
+    "kana": "そうだよね",
+    "romaji": "sou da yo ne"
+   },
+   "dialect": {
+    "jp": "せやろ？",
+    "kana": "せやろ？",
+    "romaji": "seyaro?"
+   },
+   "meaning": {
+    "en": "Right? / I bet",
+    "ko": "그렇죠? / 장담하는데",
+    "es": "¿Verdad? / apuesto",
+    "zh": "對嗎？ / 我打賭"
+   },
+   "note": {
+    "en": "「そうだろ？」がなまった形。同意を求めるときに。",
+    "ko": "「そуだろ?」는 나마타형입니다. 같은 뜻입니다.",
+    "es": "「そうだろ？」がなまった形。同意を求めるときに。",
+    "zh": "「そうだろ？」がなまった形。同意を求めるときに。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-98",
+   "region": "osaka",
+   "scene": {
+    "en": "I can't manage it",
+    "ko": "관리할 수가 없어",
+    "es": "no puedo manejarlo",
+    "zh": "我無法管理它"
+   },
+   "tokyo": {
+    "jp": "できない",
+    "kana": "できない",
+    "romaji": "dekinai"
+   },
+   "dialect": {
+    "jp": "ようせん",
+    "kana": "ようせん",
+    "romaji": "yousen"
+   },
+   "meaning": {
+    "en": "I can't manage it",
+    "ko": "관리할 수가 없어",
+    "es": "no puedo manejarlo",
+    "zh": "我無法管理它"
+   },
+   "note": {
+    "en": "「よう～せん」で「とてもできない」の意味。",
+    "ko": "「よу~せん」데 「とてもせない」の의의상。",
+    "es": "「よう～せん」で「とてもできない」の意味.",
+    "zh": "「よう～せん」で「とてもできない」の意思。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-99",
+   "region": "osaka",
+   "scene": {
+    "en": "Super (old Kansai slang)",
+    "ko": "슈퍼(옛 간사이 속어)",
+    "es": "Super (antigua jerga de Kansai)",
+    "zh": "超級（舊關西俚語）"
+   },
+   "tokyo": {
+    "jp": "とても",
+    "kana": "とても",
+    "romaji": "totemo"
+   },
+   "dialect": {
+    "jp": "ごっつ",
+    "kana": "ごっつ",
+    "romaji": "gottsu"
+   },
+   "meaning": {
+    "en": "Super (old Kansai slang)",
+    "ko": "슈퍼(옛 간사이 속어)",
+    "es": "Super (antigua jerga de Kansai)",
+    "zh": "超級（舊關西俚語）"
+   },
+   "note": {
+    "en": "古い関西の強調語。「ごっつい」は「すごく」の意味。",
+    "ko": "낡은関西の強調언어。 「ごたつい」は「suごku」の意味。",
+    "es": "古い関西の強調語。「ごっつい」は「すごく」の意味.",
+    "zh": "古い關西の強調語。 「ごっつい」は「すごく」の意思。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-osaka-100",
+   "region": "osaka",
+   "scene": {
+    "en": "I can't take it anymore",
+    "ko": "더 이상 참을 수 없어",
+    "es": "no puedo soportarlo más",
+    "zh": "我再也受不了了"
+   },
+   "tokyo": {
+    "jp": "やってられない",
+    "kana": "やってられない",
+    "romaji": "yatterarenai"
+   },
+   "dialect": {
+    "jp": "やってられへん",
+    "kana": "やってられへん",
+    "romaji": "yatterarehen"
+   },
+   "meaning": {
+    "en": "I can't take it anymore",
+    "ko": "더 이상 참을 수 없어",
+    "es": "no puedo soportarlo más",
+    "zh": "我再也受不了了"
+   },
+   "note": {
+    "en": "「やっていられない」の関西形。あきらめや不満をこめて。",
+    "ko": "「ややていたれない」の関西 모양입니다.",
+    "es": "「やっていられない」の関西形。あきらめや不満をこめて。",
+    "zh": "「やっていられない」の關西形。あきらめや不満をこめて。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-56",
+   "region": "kyoto",
+   "scene": {
+    "en": "is / am (Kyoto polite copula)",
+    "ko": "is / am (교토 공대어)",
+    "es": "es / soy (cópula educada de Kioto)",
+    "zh": "is / am（京都禮貌係詞）"
+   },
+   "tokyo": {
+    "jp": "だ",
+    "kana": "だ",
+    "romaji": "da"
+   },
+   "dialect": {
+    "jp": "どす",
+    "kana": "どす",
+    "romaji": "dosu"
+   },
+   "meaning": {
+    "en": "is / am (Kyoto polite copula)",
+    "ko": "is / am (교토 공대어)",
+    "es": "es / soy (cópula educada de Kioto)",
+    "zh": "is / am（京都禮貌係詞）"
+   },
+   "note": {
+    "en": "「です」の京都版。やわらかく上品な響きになる。",
+    "ko": "「데스」の京city版。やわりなiku上productな響kiになり。",
+    "es": "「です」の京都版。やわらかく上品な響きになる.",
+    "zh": "「です」の京都版。やわらかく上品な響きになる。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-57",
+   "region": "kyoto",
+   "scene": {
+    "en": "isn't it? (Kyoto ending)",
+    "ko": "그렇지 않나요? (교토 엔딩)",
+    "es": "¿no es así? (final de Kioto)",
+    "zh": "不是嗎？ （京都結局）"
+   },
+   "tokyo": {
+    "jp": "ですね",
+    "kana": "ですね",
+    "romaji": "desu ne"
+   },
+   "dialect": {
+    "jp": "どすえ",
+    "kana": "どすえ",
+    "romaji": "dosue"
+   },
+   "meaning": {
+    "en": "isn't it? (Kyoto ending)",
+    "ko": "그렇지 않나요? (교토 엔딩)",
+    "es": "¿no es así? (final de Kioto)",
+    "zh": "不是嗎？ （京都結局）"
+   },
+   "note": {
+    "en": "文末に付けて「～ですね」とやわらかく確認する京都の言い方。",
+    "ko": "文末に付けて「~やね」とやわまなiku確認suり京都の言い方。",
+    "es": "文末に付けて「～ですね」とやわらかく確認する京都の言い方.",
+    "zh": "文末に付けて「～ですね」とやわらかく確認する京都の言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-58",
+   "region": "kyoto",
+   "scene": {
+    "en": "is / am (Kyoto polite, softer)",
+    "ko": "is / am (교토 공손함, 부드러움)",
+    "es": "is / am (Kyoto educado, más suave)",
+    "zh": "is / am（京都有禮貌，更柔和）"
+   },
+   "tokyo": {
+    "jp": "です",
+    "kana": "です",
+    "romaji": "desu"
+   },
+   "dialect": {
+    "jp": "おす",
+    "kana": "おす",
+    "romaji": "osu"
+   },
+   "meaning": {
+    "en": "is / am (Kyoto polite, softer)",
+    "ko": "is / am (교토 공손함, 부드러움)",
+    "es": "is / am (Kyoto educado, más suave)",
+    "zh": "is / am（京都有禮貌，更柔和）"
+   },
+   "note": {
+    "en": "「おます」の短い形で、丁寧だが少し親しみがある。",
+    "ko": "「일본어」의 형태로、丁寧だが少し親しまがあり。",
+    "es": "「おます」の短い形で、丁寧だが少し親しみがある.",
+    "zh": "「おます」の短い形で、丁寧だが少し親しみがある。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-59",
+   "region": "kyoto",
+   "scene": {
+    "en": "Good morning (Kyoto)",
+    "ko": "좋은 아침입니다(교토)",
+    "es": "Buenos días (Kioto)",
+    "zh": "早安（京都）"
+   },
+   "tokyo": {
+    "jp": "おはよう",
+    "kana": "おはよう",
+    "romaji": "ohayou"
+   },
+   "dialect": {
+    "jp": "おはようおす",
+    "kana": "おはようおす",
+    "romaji": "ohayouosu"
+   },
+   "meaning": {
+    "en": "Good morning (Kyoto)",
+    "ko": "좋은 아침입니다(교토)",
+    "es": "Buenos días (Kioto)",
+    "zh": "早安（京都）"
+   },
+   "note": {
+    "en": "京都の上品な朝のあいさつ。",
+    "ko": "쿄토의 고급품은 朝のあいいつ입니다.",
+    "es": "京都の上品な朝のあいさつ.",
+    "zh": "京都の上品な朝のあいさつ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-60",
+   "region": "kyoto",
+   "scene": {
+    "en": "Good night (Kyoto)",
+    "ko": "잘자요(교토)",
+    "es": "Buenas noches (Kioto)",
+    "zh": "晚安（京都）"
+   },
+   "tokyo": {
+    "jp": "おやすみ",
+    "kana": "おやすみ",
+    "romaji": "oyasumi"
+   },
+   "dialect": {
+    "jp": "おやすみやす",
+    "kana": "おやすみやす",
+    "romaji": "oyasumiyasu"
+   },
+   "meaning": {
+    "en": "Good night (Kyoto)",
+    "ko": "잘자요(교토)",
+    "es": "Buenas noches (Kioto)",
+    "zh": "晚安（京都）"
+   },
+   "note": {
+    "en": "「やす」を付けるのが京都らしいやわらかい言い方。",
+    "ko": "「やlus」を付けuruのが京city는 しいやわない言い方입니다.",
+    "es": "「やす」を付けるのが京都らしいやわらかい言い方.",
+    "zh": "「やす」を付けるのが京都らしいやわらかい言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-61",
+   "region": "kyoto",
+   "scene": {
+    "en": "Thanks for your hard work (Kyoto)",
+    "ko": "수고해 주셔서 감사합니다(교토)",
+    "es": "Gracias por tu arduo trabajo (Kyoto)",
+    "zh": "感謝您的辛勤工作（京都）"
+   },
+   "tokyo": {
+    "jp": "お疲れさま",
+    "kana": "おつかれさま",
+    "romaji": "otsukare sama"
+   },
+   "dialect": {
+    "jp": "おつかれさまどす",
+    "kana": "おつかれさまどす",
+    "romaji": "otsukaresamadosu"
+   },
+   "meaning": {
+    "en": "Thanks for your hard work (Kyoto)",
+    "ko": "수고해 주셔서 감사합니다(교토)",
+    "es": "Gracias por tu arduo trabajo (Kyoto)",
+    "zh": "感謝您的辛勤工作（京都）"
+   },
+   "note": {
+    "en": "「どす」を使った京都流のお疲れさま。",
+    "ko": "「どс」を使た京city流の 大疲れしま。",
+    "es": "「どす」を使った京都流のお疲れさま.",
+    "zh": "「どす」を使った京都流のお疲れさま。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-62",
+   "region": "kyoto",
+   "scene": {
+    "en": "All right / okay (Kyoto)",
+    "ko": "알았어 / 알았어 (교토)",
+    "es": "Está bien / está bien (Kioto)",
+    "zh": "好吧/好吧（京都）"
+   },
+   "tokyo": {
+    "jp": "よし",
+    "kana": "よし",
+    "romaji": "yoshi"
+   },
+   "dialect": {
+    "jp": "よろしゅう",
+    "kana": "よろしゅう",
+    "romaji": "yoroshuu"
+   },
+   "meaning": {
+    "en": "All right / okay (Kyoto)",
+    "ko": "알았어 / 알았어 (교토)",
+    "es": "Está bien / está bien (Kioto)",
+    "zh": "好吧/好吧（京都）"
+   },
+   "note": {
+    "en": "「よろしい」の京都形。返事としても使える。",
+    "ko": "「よろしい」의 교토형입니다.",
+    "es": "「よろしい」の京都形。返事としても使える。",
+    "zh": "「よろしい」の京都形。返事としても使える。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-63",
+   "region": "kyoto",
+   "scene": {
+    "en": "I'm tired (Kyoto)",
+    "ko": "피곤해요 (교토)",
+    "es": "Estoy cansado (Kioto)",
+    "zh": "我累了（京都）"
+   },
+   "tokyo": {
+    "jp": "疲れた",
+    "kana": "つかれた",
+    "romaji": "tsukareta"
+   },
+   "dialect": {
+    "jp": "しんどおす",
+    "kana": "しんどおす",
+    "romaji": "shindoosu"
+   },
+   "meaning": {
+    "en": "I'm tired (Kyoto)",
+    "ko": "피곤해요 (교토)",
+    "es": "Estoy cansado (Kioto)",
+    "zh": "我累了（京都）"
+   },
+   "note": {
+    "en": "「しんどいです」の京都版。",
+    "ko": "「しんどい입니다」の京city版。",
+    "es": "「しんどいです」の京都版.",
+    "zh": "「しんどいです」の京都版。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-64",
+   "region": "kyoto",
+   "scene": {
+    "en": "Why? (Kyoto)",
+    "ko": "왜요? (교토)",
+    "es": "¿Por qué? (Kioto)",
+    "zh": "為什麼？ （京都）"
+   },
+   "tokyo": {
+    "jp": "どうして",
+    "kana": "どうして",
+    "romaji": "dou shite"
+   },
+   "dialect": {
+    "jp": "なんでえ",
+    "kana": "なんでえ",
+    "romaji": "nandee"
+   },
+   "meaning": {
+    "en": "Why? (Kyoto)",
+    "ko": "왜요? (교토)",
+    "es": "¿Por qué? (Kioto)",
+    "zh": "為什麼？ （京都）"
+   },
+   "note": {
+    "en": "語尾を伸ばすのが京都らしい。",
+    "ko": "话尾を伸ばしのが京としい。",
+    "es": "語尾を伸ばすのが京都らしい.",
+    "zh": "語尾を伸ばすのが京都らしい。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-65",
+   "region": "kyoto",
+   "scene": {
+    "en": "What is it? (Kyoto)",
+    "ko": "그것은 무엇입니까? (교토)",
+    "es": "¿Qué es? (Kioto)",
+    "zh": "它是什麼？ （京都）"
+   },
+   "tokyo": {
+    "jp": "何ですか",
+    "kana": "なにですか",
+    "romaji": "nani desu ka"
+   },
+   "dialect": {
+    "jp": "なにどす？",
+    "kana": "なにどす？",
+    "romaji": "nanidosu?"
+   },
+   "meaning": {
+    "en": "What is it? (Kyoto)",
+    "ko": "그것은 무엇입니까? (교토)",
+    "es": "¿Qué es? (Kioto)",
+    "zh": "它是什麼？ （京都）"
+   },
+   "note": {
+    "en": "「何ですか」の京都版。やわらかい質問。",
+    "ko": "「何데스카」の京city版。やわりkai質問。",
+    "es": "「何ですか」の京都版。やわらかい質問.",
+    "zh": "「何ですか」の京都版。やわらかい質問。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-66",
+   "region": "kyoto",
+   "scene": {
+    "en": "How is it? (Kyoto)",
+    "ko": "어때요? (교토)",
+    "es": "¿Cómo es? (Kioto)",
+    "zh": "怎麼樣？ （京都）"
+   },
+   "tokyo": {
+    "jp": "どうですか",
+    "kana": "どうですか",
+    "romaji": "dou desu ka"
+   },
+   "dialect": {
+    "jp": "どないどす？",
+    "kana": "どないどす？",
+    "romaji": "donaidosu?"
+   },
+   "meaning": {
+    "en": "How is it? (Kyoto)",
+    "ko": "어때요? (교토)",
+    "es": "¿Cómo es? (Kioto)",
+    "zh": "怎麼樣？ （京都）"
+   },
+   "note": {
+    "en": "「どうですか」の京都流。",
+    "ko": "「도우데스카」の京都流。",
+    "es": "「どうですか」の京都流.",
+    "zh": "「どうですか」の京都流。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-67",
+   "region": "kyoto",
+   "scene": {
+    "en": "Tea (Kyoto word)",
+    "ko": "차(교토어)",
+    "es": "Té (palabra de Kioto)",
+    "zh": "茶（京都詞）"
+   },
+   "tokyo": {
+    "jp": "お茶",
+    "kana": "おちゃ",
+    "romaji": "ocha"
+   },
+   "dialect": {
+    "jp": "おぶ",
+    "kana": "おぶ",
+    "romaji": "obu"
+   },
+   "meaning": {
+    "en": "Tea (Kyoto word)",
+    "ko": "차(교토어)",
+    "es": "Té (palabra de Kioto)",
+    "zh": "茶（京都詞）"
+   },
+   "note": {
+    "en": "京都の古い言葉でお茶のこと。お店でも聞くことがある。",
+    "ko": "쿄토의 고대 이야기는 찻집에 있습니다.",
+    "es": "京都の古い言葉でお茶のこと。お店でも聞くことがある。",
+    "zh": "京都の古い言葉でお茶のこと。お店でも聞くことがある。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-68",
+   "region": "kyoto",
+   "scene": {
+    "en": "Warm and cozy",
+    "ko": "따뜻하고 아늑한",
+    "es": "Cálido y acogedor",
+    "zh": "溫馨舒適"
+   },
+   "tokyo": {
+    "jp": "ほっこり",
+    "kana": "ほっこり",
+    "romaji": "hokkori"
+   },
+   "dialect": {
+    "jp": "ほっこり",
+    "kana": "ほっこり",
+    "romaji": "hokkori"
+   },
+   "meaning": {
+    "en": "Warm and cozy",
+    "ko": "따뜻하고 아늑한",
+    "es": "Cálido y acogedor",
+    "zh": "溫馨舒適"
+   },
+   "note": {
+    "en": "京都生まれの言葉で、心が温まる様子を表す。",
+    "ko": "쿄토생마레의 설명에는 心が温まり様子を表su。",
+    "es": "京都生まれの言葉で、心が温まる様子を表す.",
+    "zh": "京都生まれの言葉で、心が溫まる様子を表す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-69",
+   "region": "kyoto",
+   "scene": {
+    "en": "It doesn't matter (Kyoto)",
+    "ko": "상관없어 (교토)",
+    "es": "No importa (Kioto)",
+    "zh": "沒關係（京都）"
+   },
+   "tokyo": {
+    "jp": "構いません",
+    "kana": "かまいません",
+    "romaji": "kamaimasen"
+   },
+   "dialect": {
+    "jp": "かましまへん",
+    "kana": "かましまへん",
+    "romaji": "kamashimahen"
+   },
+   "meaning": {
+    "en": "It doesn't matter (Kyoto)",
+    "ko": "상관없어 (교토)",
+    "es": "No importa (Kioto)",
+    "zh": "沒關係（京都）"
+   },
+   "note": {
+    "en": "「かまいません」の京都版。",
+    "ko": "「카마이마せん」の京city版。",
+    "es": "「かまいません」の京都版.",
+    "zh": "「かまいません」の京都版。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-70",
+   "region": "kyoto",
+   "scene": {
+    "en": "No good / mustn't (Kyoto)",
+    "ko": "좋지 않다 / 하지 말아야 한다 (교토)",
+    "es": "No es bueno / no debe (Kioto)",
+    "zh": "不好/不可以（京都）"
+   },
+   "tokyo": {
+    "jp": "いけません",
+    "kana": "いけません",
+    "romaji": "ikemasen"
+   },
+   "dialect": {
+    "jp": "いけまへん",
+    "kana": "いけまへん",
+    "romaji": "ikemahen"
+   },
+   "meaning": {
+    "en": "No good / mustn't (Kyoto)",
+    "ko": "좋지 않다 / 하지 말아야 한다 (교토)",
+    "es": "No es bueno / no debe (Kioto)",
+    "zh": "不好/不可以（京都）"
+   },
+   "note": {
+    "en": "「いけません」の京都形。",
+    "ko": "「いけません」의 교토형입니다.",
+    "es": "「いけません」の京都形.",
+    "zh": "「いけません」の京都形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-71",
+   "region": "kyoto",
+   "scene": {
+    "en": "Strange / odd (Kyoto)",
+    "ko": "이상한 / 이상한 (교토)",
+    "es": "Extraño / impar (Kioto)",
+    "zh": "奇怪/奇怪（京都）"
+   },
+   "tokyo": {
+    "jp": "変な",
+    "kana": "へんな",
+    "romaji": "hen na"
+   },
+   "dialect": {
+    "jp": "けったいな",
+    "kana": "けったいな",
+    "romaji": "kettaina"
+   },
+   "meaning": {
+    "en": "Strange / odd (Kyoto)",
+    "ko": "이상한 / 이상한 (교토)",
+    "es": "Extraño / impar (Kioto)",
+    "zh": "奇怪/奇怪（京都）"
+   },
+   "note": {
+    "en": "「おかしな」「奇妙な」を表す関西の言葉。",
+    "ko": "「오카시나」 「奇妙な」を表su関西の言葉.",
+    "es": "「おかしな」「奇妙な」を表す関西の言葉.",
+    "zh": "「おかしな」奇妙「な」を表す關西の言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-72",
+   "region": "kyoto",
+   "scene": {
+    "en": "To buy (Kansai 買うて)",
+    "ko": "사다(Kansai 買上て)",
+    "es": "Comprar (Kansai 買うて)",
+    "zh": "購買（關西買うて）"
+   },
+   "tokyo": {
+    "jp": "買って",
+    "kana": "かって",
+    "romaji": "katte"
+   },
+   "dialect": {
+    "jp": "こうて",
+    "kana": "こうて",
+    "romaji": "koute"
+   },
+   "meaning": {
+    "en": "To buy (Kansai 買うて)",
+    "ko": "사다(Kansai 買上て)",
+    "es": "Comprar (Kansai 買うて)",
+    "zh": "購買（關西買うて）"
+   },
+   "note": {
+    "en": "「買って」の関西形。京都でも日常的に使う。",
+    "ko": "「買たて」の関西形。 쿄토에서는 日常的に使。",
+    "es": "「買って」の関西形。京都でも日常的に使う。",
+    "zh": "「買って」の關西形。京都でも日常的に使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-73",
+   "region": "kyoto",
+   "scene": {
+    "en": "is not here (Kyoto)",
+    "ko": "여기 없어 (교토)",
+    "es": "no está aquí (Kyoto)",
+    "zh": "不在這裡（京都）"
+   },
+   "tokyo": {
+    "jp": "いない",
+    "kana": "いない",
+    "romaji": "inai"
+   },
+   "dialect": {
+    "jp": "おへん",
+    "kana": "おへん",
+    "romaji": "ohen"
+   },
+   "meaning": {
+    "en": "is not here (Kyoto)",
+    "ko": "여기 없어 (교토)",
+    "es": "no está aquí (Kyoto)",
+    "zh": "不在這裡（京都）"
+   },
+   "note": {
+    "en": "「いない」の丁寧な京都形。「おらへん」とも言う。",
+    "ko": "「いない」の丁寧な쿄도시형。 「あたへん」とも言。",
+    "es": "「いない」の丁寧な京都形。「おらへん」とも言う。",
+    "zh": "「いない」の丁寧な京都形。 「おらへん」とも言う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-74",
+   "region": "kyoto",
+   "scene": {
+    "en": "Please (Kyoto)",
+    "ko": "부탁해요(교토)",
+    "es": "Por favor (Kioto)",
+    "zh": "請（京都）"
+   },
+   "tokyo": {
+    "jp": "お願いします",
+    "kana": "おねがいします",
+    "romaji": "onegai shimasu"
+   },
+   "dialect": {
+    "jp": "お願いどす",
+    "kana": "おねがいどす",
+    "romaji": "onegaidosu"
+   },
+   "meaning": {
+    "en": "Please (Kyoto)",
+    "ko": "부탁해요(교토)",
+    "es": "Por favor (Kioto)",
+    "zh": "請（京都）"
+   },
+   "note": {
+    "en": "「お願いします」の京都版。",
+    "ko": "「일본어는 마스」の京city版。",
+    "es": "「お願いします」の京都版.",
+    "zh": "「お願いします」の京都版。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-75",
+   "region": "kyoto",
+   "scene": {
+    "en": "Thank you (Kyoto)",
+    "ko": "감사합니다(교토)",
+    "es": "Gracias (Kioto)",
+    "zh": "謝謝（京都）"
+   },
+   "tokyo": {
+    "jp": "ありがとう",
+    "kana": "ありがとう",
+    "romaji": "arigatou"
+   },
+   "dialect": {
+    "jp": "ありがとうどす",
+    "kana": "ありがとうどす",
+    "romaji": "arigatoudosu"
+   },
+   "meaning": {
+    "en": "Thank you (Kyoto)",
+    "ko": "감사합니다(교토)",
+    "es": "Gracias (Kioto)",
+    "zh": "謝謝（京都）"
+   },
+   "note": {
+    "en": "京都らしい「どす」の付いたお礼。",
+    "ko": "京cityしい「どし」の付いたたいり礼。",
+    "es": "京都らしい「どす」の付いたお礼.",
+    "zh": "京都らしい「どす」の付いたお禮。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-76",
+   "region": "kyoto",
+   "scene": {
+    "en": "Difficult (Kyoto pronunciation)",
+    "ko": "어렵다 (교토발음)",
+    "es": "Difícil (pronunciación de Kioto)",
+    "zh": "困難（京都發音）"
+   },
+   "tokyo": {
+    "jp": "難しい",
+    "kana": "むずかしい",
+    "romaji": "muzukashii"
+   },
+   "dialect": {
+    "jp": "むつかしい",
+    "kana": "むつかしい",
+    "romaji": "mutsukashii"
+   },
+   "meaning": {
+    "en": "Difficult (Kyoto pronunciation)",
+    "ko": "어렵다 (교토발음)",
+    "es": "Difícil (pronunciación de Kioto)",
+    "zh": "困難（京都發音）"
+   },
+   "note": {
+    "en": "「難しい」の京都なまり。",
+    "ko": "「難しい」の京都なまり。",
+    "es": "「難しい」の京都なまり.",
+    "zh": "「難しい」の京都なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-77",
+   "region": "kyoto",
+   "scene": {
+    "en": "You (Kansai 自分)",
+    "ko": "당신(간사이 自分)",
+    "es": "Tú (Kansai 自分)",
+    "zh": "你（關西自分）"
+   },
+   "tokyo": {
+    "jp": "あなた",
+    "kana": "あなた",
+    "romaji": "anata"
+   },
+   "dialect": {
+    "jp": "自分",
+    "kana": "じぶん",
+    "romaji": "jibun"
+   },
+   "meaning": {
+    "en": "You (Kansai 自分)",
+    "ko": "당신(간사이 自分)",
+    "es": "Tú (Kansai 自分)",
+    "zh": "你（關西自分）"
+   },
+   "note": {
+    "en": "関西では「自分」が「あなた」の意味で使われることがある。",
+    "ko": "関西 De は 「自分」が「あなた」の意味多使われuruとがあり。",
+    "es": "関西では「自分」が「あなた」の意味で使われることがある.",
+    "zh": "關西では「自分」が「あなた」の意思是で使われることがある。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-78",
+   "region": "kyoto",
+   "scene": {
+    "en": "Please come (Kyoto honorific invitation)",
+    "ko": "꼭 와주세요(교토 경의의 초대)",
+    "es": "Por favor, ven (invitación honorífica de Kioto)",
+    "zh": "請來（京都榮譽邀請）"
+   },
+   "tokyo": {
+    "jp": "お越しください",
+    "kana": "おこしください",
+    "romaji": "okoshi kudasai"
+   },
+   "dialect": {
+    "jp": "おこしなはれ",
+    "kana": "おこしなはれ",
+    "romaji": "okoshinahare"
+   },
+   "meaning": {
+    "en": "Please come (Kyoto honorific invitation)",
+    "ko": "꼭 와주세요(교토 경의의 초대)",
+    "es": "Por favor, ven (invitación honorífica de Kioto)",
+    "zh": "請來（京都榮譽邀請）"
+   },
+   "note": {
+    "en": "「おいでください」の京都風のていねいな言い方。",
+    "ko": "「いねいな言い方」은 교토풍의 いねいな言い方입니다.",
+    "es": "「おいでください」の京都風のていねいな言い方.",
+    "zh": "「おいでください」の京都風のていねいな言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-79",
+   "region": "kyoto",
+   "scene": {
+    "en": "Come this way (Kyoto)",
+    "ko": "이쪽으로 오세요(교토)",
+    "es": "Ven por aquí (Kioto)",
+    "zh": "这边走（京都）"
+   },
+   "tokyo": {
+    "jp": "こちらへおいで",
+    "kana": "こちらへおいで",
+    "romaji": "kochira e oide"
+   },
+   "dialect": {
+    "jp": "こっちおいでやす",
+    "kana": "こっちおいでやす",
+    "romaji": "kotchioideyasu"
+   },
+   "meaning": {
+    "en": "Come this way (Kyoto)",
+    "ko": "이쪽으로 오세요(교토)",
+    "es": "Ven por aquí (Kioto)",
+    "zh": "这边走（京都）"
+   },
+   "note": {
+    "en": "「おいでやす」の付いた親しみのある呼びかけ。",
+    "ko": "「일본어」の付いた親しまのあり呼びなけ。",
+    "es": "「おいでやす」の付いた親しみのある呼びかけ.",
+    "zh": "「おいでやす」の付いた親しみのある呼びかけ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-kyoto-80",
+   "region": "kyoto",
+   "scene": {
+    "en": "It's delicious (Kyoto)",
+    "ko": "맛있어요 (교토)",
+    "es": "Está delicioso (Kioto)",
+    "zh": "很好吃（京都）"
+   },
+   "tokyo": {
+    "jp": "美味しい",
+    "kana": "おいしい",
+    "romaji": "oishii"
+   },
+   "dialect": {
+    "jp": "おいしおす",
+    "kana": "おいしおす",
+    "romaji": "oishiosu"
+   },
+   "meaning": {
+    "en": "It's delicious (Kyoto)",
+    "ko": "맛있어요 (교토)",
+    "es": "Está delicioso (Kioto)",
+    "zh": "很好吃（京都）"
+   },
+   "note": {
+    "en": "「おいしいです」の京都版。",
+    "ko": "「 いいしい 입니다 」の京city版。",
+    "es": "「おいしいです」の京都版.",
+    "zh": "「おいしいです」の京都版。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-51",
+   "region": "hakata",
+   "scene": {
+    "en": "Extremely (Hakata)",
+    "ko": "익스트림(하카타)",
+    "es": "Extremadamente (Hakata)",
+    "zh": "极（博多）"
+   },
+   "tokyo": {
+    "jp": "とても",
+    "kana": "とても",
+    "romaji": "totemo"
+   },
+   "dialect": {
+    "jp": "がばい",
+    "kana": "がばい",
+    "romaji": "gabai"
+   },
+   "meaning": {
+    "en": "Extremely (Hakata)",
+    "ko": "익스트림(하카타)",
+    "es": "Extremadamente (Hakata)",
+    "zh": "极（博多）"
+   },
+   "note": {
+    "en": "「ばり」と同じく「とても」の意味。佐賀・福岡でよく聞く。",
+    "ko": "「ばり」と同じku 「とても」の意味。佐賀・福岡多よiku聞iku。",
+    "es": "「ばり」と同じく「とても」の意味。佐賀・福岡でよく聞く。",
+    "zh": "「ばり」と同じく「とても」の意思。佐賀・福岡でよく聞く。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-52",
+   "region": "hakata",
+   "scene": {
+    "en": "Super (Hakata slang)",
+    "ko": "슈퍼 (하카타 속어)",
+    "es": "Súper (jerga Hakata)",
+    "zh": "超级（博多俚语）"
+   },
+   "tokyo": {
+    "jp": "超",
+    "kana": "ちょう",
+    "romaji": "chou"
+   },
+   "dialect": {
+    "jp": "ちかっぱ",
+    "kana": "ちかっぱ",
+    "romaji": "chikappa"
+   },
+   "meaning": {
+    "en": "Super (Hakata slang)",
+    "ko": "슈퍼 (하카타 속어)",
+    "es": "Súper (jerga Hakata)",
+    "zh": "超级（博多俚语）"
+   },
+   "note": {
+    "en": "若者を中心に使う博多の強調語。「ちかっぱうまか」のように使う。",
+    "ko": "若者を中心に使у博多の強調語。 「ちkai た た ま ま 」 のよ に 使 。",
+    "es": "若者を中心に使う博多の強調語。「ちかっぱうまか」のように使う.",
+    "zh": "若者を中心に使う博多の強調語。 「ちかっぱうまか」のように使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-53",
+   "region": "hakata",
+   "scene": {
+    "en": "Pointless (Hakata)",
+    "ko": "무의미한 (하카타)",
+    "es": "Sin sentido (Hakata)",
+    "zh": "无意义（博多）"
+   },
+   "tokyo": {
+    "jp": "くだらない",
+    "kana": "くだらない",
+    "romaji": "kudaranai"
+   },
+   "dialect": {
+    "jp": "しょーもなか",
+    "kana": "しょうもなか",
+    "romaji": "shoumonaka"
+   },
+   "meaning": {
+    "en": "Pointless (Hakata)",
+    "ko": "무의미한 (하카타)",
+    "es": "Sin sentido (Hakata)",
+    "zh": "无意义（博多）"
+   },
+   "note": {
+    "en": "「しょうもない」の博多形。",
+    "ko": "「しょょもない」의 다양한 형태입니다.",
+    "es": "「しょうもない」の博多形.",
+    "zh": "「しょうもない」の博多形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-54",
+   "region": "hakata",
+   "scene": {
+    "en": "That's right (Hakata)",
+    "ko": "그렇죠(하카타)",
+    "es": "Así es (Hakata)",
+    "zh": "没错（博多）"
+   },
+   "tokyo": {
+    "jp": "そうだよね",
+    "kana": "そうだよね",
+    "romaji": "sou da yo ne"
+   },
+   "dialect": {
+    "jp": "そらそーたい",
+    "kana": "そらそうたい",
+    "romaji": "sorasoutai"
+   },
+   "meaning": {
+    "en": "That's right (Hakata)",
+    "ko": "그렇죠(하카타)",
+    "es": "Así es (Hakata)",
+    "zh": "没错（博多）"
+   },
+   "note": {
+    "en": "「そりゃそうだ」を「たい」でやわらげた博多らしい相づち。",
+    "ko": "「そりゃそUだ」を「たい」Дやわりげた博多多しい恥ち。",
+    "es": "「そりゃそうだ」を「たい」でやわらげた博多らしい相づち.",
+    "zh": "「そりゃそうだ」を「たい」でやわらげた博多らしい相づち。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-55",
+   "region": "hakata",
+   "scene": {
+    "en": "What happened? (Hakata)",
+    "ko": "무슨 일이 일어났나요? (하카타)",
+    "es": "¿Qué pasó? (Hakata)",
+    "zh": "發生了什麼事？ (博多)"
+   },
+   "tokyo": {
+    "jp": "どうしたと？",
+    "kana": "どうしたと？",
+    "romaji": "dou shita to?"
+   },
+   "dialect": {
+    "jp": "どげんなったと？",
+    "kana": "どげんなったと？",
+    "romaji": "dogennattato?"
+   },
+   "meaning": {
+    "en": "What happened? (Hakata)",
+    "ko": "무슨 일이 일어났나요? (하카타)",
+    "es": "¿Qué pasó? (Hakata)",
+    "zh": "發生了什麼事？ (博多)"
+   },
+   "note": {
+    "en": "「どうなったの？」の博多形。",
+    "ko": "「どуなたの?」の博다형입니다.",
+    "es": "「どうなったの？」の博多形.",
+    "zh": "「どうなったの？」の博多形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-56",
+   "region": "hakata",
+   "scene": {
+    "en": "What shall we do? (Hakata)",
+    "ko": "우리는 무엇을 해야 합니까? (하카타)",
+    "es": "¿Qué haremos? (Hakata)",
+    "zh": "我們該怎麼辦？ (博多)"
+   },
+   "tokyo": {
+    "jp": "どうしよう",
+    "kana": "どうしよう",
+    "romaji": "dou shiyou"
+   },
+   "dialect": {
+    "jp": "どうしょーと？",
+    "kana": "どうしょうと？",
+    "romaji": "doushouto?"
+   },
+   "meaning": {
+    "en": "What shall we do? (Hakata)",
+    "ko": "우리는 무엇을 해야 합니까? (하카타)",
+    "es": "¿Qué haremos? (Hakata)",
+    "zh": "我們該怎麼辦？ (博多)"
+   },
+   "note": {
+    "en": "困ったときの博多の口ぐせ。",
+    "ko": "困たととりの博多の口ぐせ。",
+    "es": "困ったときの博多の口ぐせ.",
+    "zh": "困ったときの博多の口ぐせ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-57",
+   "region": "hakata",
+   "scene": {
+    "en": "To be flustered (Hakata)",
+    "ko": "당황하다 (하카타)",
+    "es": "Estar nervioso (Hakata)",
+    "zh": "心慌意乱（博多）"
+   },
+   "tokyo": {
+    "jp": "うろたえる",
+    "kana": "うろたえる",
+    "romaji": "urotaeru"
+   },
+   "dialect": {
+    "jp": "まこつ",
+    "kana": "まこつ",
+    "romaji": "makotsu"
+   },
+   "meaning": {
+    "en": "To be flustered (Hakata)",
+    "ko": "당황하다 (하카타)",
+    "es": "Estar nervioso (Hakata)",
+    "zh": "心慌意乱（博多）"
+   },
+   "note": {
+    "en": "思いがけないことにあわてる様子。",
+    "ko": "思いがけないとにあわてuru様子。",
+    "es": "思いがけないことにあわてる様子.",
+    "zh": "思いがけないことにあわてる様子。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-58",
+   "region": "hakata",
+   "scene": {
+    "en": "It's fine, it's fine (Hakata)",
+    "ko": "괜찮아 괜찮아 (하카타)",
+    "es": "Está bien, está bien (Hakata)",
+    "zh": "沒關係，沒關係（博多）"
+   },
+   "tokyo": {
+    "jp": "いいよいいよ",
+    "kana": "いいよいいよ",
+    "romaji": "ii yo ii yo"
+   },
+   "dialect": {
+    "jp": "よかよか",
+    "kana": "よかよか",
+    "romaji": "yokayoka"
+   },
+   "meaning": {
+    "en": "It's fine, it's fine (Hakata)",
+    "ko": "괜찮아 괜찮아 (하카타)",
+    "es": "Está bien, está bien (Hakata)",
+    "zh": "沒關係，沒關係（博多）"
+   },
+   "note": {
+    "en": "「よか」を重ねて気軽にOKを伝える。",
+    "ko": "「よKA」を重ねて気軽にOKを伝えり。",
+    "es": "「よか」を重ねて気軽にOKを伝える.",
+    "zh": "「よか」を重ねて気軽にOKを伝える。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-59",
+   "region": "hakata",
+   "scene": {
+    "en": "Please come (Hakata)",
+    "ko": "꼭 와주세요(하카타)",
+    "es": "Por favor ven (Hakata)",
+    "zh": "请来（博多）"
+   },
+   "tokyo": {
+    "jp": "来てください",
+    "kana": "きてください",
+    "romaji": "kite kudasai"
+   },
+   "dialect": {
+    "jp": "おいでんしゃい",
+    "kana": "おいでんしゃい",
+    "romaji": "oidenshai"
+   },
+   "meaning": {
+    "en": "Please come (Hakata)",
+    "ko": "꼭 와주세요(하카타)",
+    "es": "Por favor ven (Hakata)",
+    "zh": "请来（博多）"
+   },
+   "note": {
+    "en": "「おいでください」の博多らしい言い方。",
+    "ko": "「일본어보다 더 맛있어요」の博多多しい言い方.",
+    "es": "「おいでください」の博多らしい言い方.",
+    "zh": "「おいでください」の博多らしい言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-60",
+   "region": "hakata",
+   "scene": {
+    "en": "Please go (Hakata)",
+    "ko": "꼭 가주세요(하카타)",
+    "es": "Por favor ve (Hakata)",
+    "zh": "请走（博多）"
+   },
+   "tokyo": {
+    "jp": "行ってください",
+    "kana": "いってください",
+    "romaji": "itte kudasai"
+   },
+   "dialect": {
+    "jp": "いっちょって",
+    "kana": "いっちょって",
+    "romaji": "itchotte"
+   },
+   "meaning": {
+    "en": "Please go (Hakata)",
+    "ko": "꼭 가주세요(하카타)",
+    "es": "Por favor ve (Hakata)",
+    "zh": "请走（博多）"
+   },
+   "note": {
+    "en": "「行って」の博多形。見送るときに使う。",
+    "ko": "「行たて」の博다양한 모양입니다.",
+    "es": "「行って」の博多形。見送るときに使う。",
+    "zh": "「行って」の博多形。參見送るときに使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-61",
+   "region": "hakata",
+   "scene": {
+    "en": "Super pretty (Hakata)",
+    "ko": "엄청 예쁘다(하카타)",
+    "es": "Súper bonita (Hakata)",
+    "zh": "超级漂亮（博多）"
+   },
+   "tokyo": {
+    "jp": "とてもきれいだ",
+    "kana": "とてもきれいだ",
+    "romaji": "totemo kirei da"
+   },
+   "dialect": {
+    "jp": "ばりきれいか",
+    "kana": "ばりきれいか",
+    "romaji": "barikireika"
+   },
+   "meaning": {
+    "en": "Super pretty (Hakata)",
+    "ko": "엄청 예쁘다(하카타)",
+    "es": "Súper bonita (Hakata)",
+    "zh": "超级漂亮（博多）"
+   },
+   "note": {
+    "en": "「ばり」＋形容詞で「すごく～」を表す。",
+    "ko": "「ばり」＋형容詞DER 「suごku~」を表su。",
+    "es": "「ばり」＋形容詞で「すごく～」を表す.",
+    "zh": "「ばり」＋形容詞で「すごく～」を表す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-62",
+   "region": "hakata",
+   "scene": {
+    "en": "A trend-chaser",
+    "ko": "트렌드를 쫓는 사람",
+    "es": "Un cazador de tendencias",
+    "zh": "潮流追逐者"
+   },
+   "tokyo": {
+    "jp": "流行を追う人",
+    "kana": "りゅうこうをおうひと",
+    "romaji": "ryuukou o ou hito"
+   },
+   "dialect": {
+    "jp": "わさもん",
+    "kana": "わさもん",
+    "romaji": "wasamon"
+   },
+   "meaning": {
+    "en": "A trend-chaser",
+    "ko": "트렌드를 쫓는 사람",
+    "es": "Un cazador de tendencias",
+    "zh": "潮流追逐者"
+   },
+   "note": {
+    "en": "「わさっとる」＝そわそわする、が語源とも。新しいものに飛びつく人。",
+    "ko": "「わしとり」=そわそわしが、が话源とも。 새로운 것도 없습니다 に飛びつku人 .",
+    "es": "「わさっとる」＝そわそわする、が語源とも。新しいものに飛びつく人.",
+    "zh": "「わさっとる」＝そわそわする、が語源とも。新しいものに飛びつく人。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-63",
+   "region": "hakata",
+   "scene": {
+    "en": "To put away (Kyushu)",
+    "ko": "버리다 (큐슈)",
+    "es": "Guardar (Kyushu)",
+    "zh": "收起（九州）"
+   },
+   "tokyo": {
+    "jp": "片付ける",
+    "kana": "かたづける",
+    "romaji": "katazukeru"
+   },
+   "dialect": {
+    "jp": "なおす",
+    "kana": "なおす",
+    "romaji": "naosu"
+   },
+   "meaning": {
+    "en": "To put away (Kyushu)",
+    "ko": "버리다 (큐슈)",
+    "es": "Guardar (Kyushu)",
+    "zh": "收起（九州）"
+   },
+   "note": {
+    "en": "九州では「直す」を「片付ける」の意味でよく使う。",
+    "ko": "九州 Deは「直su」を「分付けuru」の意味によKU使。",
+    "es": "九州では「直す」を「片付ける」の意味でよく使う.",
+    "zh": "九州では「直す」を「片付ける」の意思是でよく使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-64",
+   "region": "hakata",
+   "scene": {
+    "en": "To injure (Kyushu)",
+    "ko": "상처를 입히다 (큐슈)",
+    "es": "Herir (Kyushu)",
+    "zh": "伤害（九州）"
+   },
+   "tokyo": {
+    "jp": "怪我をする",
+    "kana": "けがをする",
+    "romaji": "kega o suru"
+   },
+   "dialect": {
+    "jp": "こわす",
+    "kana": "こわす",
+    "romaji": "kowasu"
+   },
+   "meaning": {
+    "en": "To injure (Kyushu)",
+    "ko": "상처를 입히다 (큐슈)",
+    "es": "Herir (Kyushu)",
+    "zh": "伤害（九州）"
+   },
+   "note": {
+    "en": "九州では「壊す」を体を痛める意味で使う。",
+    "ko": "九州 De は 「壊 し」を体を痛め り 의의 있는 味下 使 。",
+    "es": "九州では「壊す」を体を痛める意味で使う.",
+    "zh": "九州では「壊す」を體を痛める的意思是で使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-65",
+   "region": "hakata",
+   "scene": {
+    "en": "Warm (Kyushu)",
+    "ko": "따뜻함(규슈)",
+    "es": "Cálido (Kyushu)",
+    "zh": "溫暖（九州）"
+   },
+   "tokyo": {
+    "jp": "暖かい",
+    "kana": "あたたかい",
+    "romaji": "atatakai"
+   },
+   "dialect": {
+    "jp": "ぬくい",
+    "kana": "ぬくい",
+    "romaji": "nukui"
+   },
+   "meaning": {
+    "en": "Warm (Kyushu)",
+    "ko": "따뜻함(규슈)",
+    "es": "Cálido (Kyushu)",
+    "zh": "溫暖（九州）"
+   },
+   "note": {
+    "en": "「暖かい」の九州なまり。",
+    "ko": "「暖kai」の九州なまり。",
+    "es": "「暖かい」の九州なまり.",
+    "zh": "「暖かい」の九州なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-66",
+   "region": "hakata",
+   "scene": {
+    "en": "Scary (Hakata)",
+    "ko": "무서운 (하카타)",
+    "es": "Aterrador (Hakata)",
+    "zh": "可怕（博多）"
+   },
+   "tokyo": {
+    "jp": "怖い",
+    "kana": "こわい",
+    "romaji": "kowai"
+   },
+   "dialect": {
+    "jp": "おとろしい",
+    "kana": "おとろしい",
+    "romaji": "otoroshii"
+   },
+   "meaning": {
+    "en": "Scary (Hakata)",
+    "ko": "무서운 (하카타)",
+    "es": "Aterrador (Hakata)",
+    "zh": "可怕（博多）"
+   },
+   "note": {
+    "en": "「恐ろしい」がなまった形。",
+    "ko": "「恐ろしい」는 나마타형입니다.",
+    "es": "「恐ろしい」がなまった形.",
+    "zh": "「恐ろしい」がなまった形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-67",
+   "region": "hakata",
+   "scene": {
+    "en": "Noisy / bothersome (Hakata)",
+    "ko": "시끄럽다/귀찮다(하카타)",
+    "es": "Ruidoso / molesto (Hakata)",
+    "zh": "吵鬧/煩人（博多）"
+   },
+   "tokyo": {
+    "jp": "うるさい",
+    "kana": "うるさい",
+    "romaji": "urusai"
+   },
+   "dialect": {
+    "jp": "しゃーしい",
+    "kana": "しゃーしい",
+    "romaji": "shaashii"
+   },
+   "meaning": {
+    "en": "Noisy / bothersome (Hakata)",
+    "ko": "시끄럽다/귀찮다(하카타)",
+    "es": "Ruidoso / molesto (Hakata)",
+    "zh": "吵鬧/煩人（博多）"
+   },
+   "note": {
+    "en": "「やかましい」に近い、ちょっとうるさい様子。",
+    "ko": "「やkaましい」に近い, ちょとしい様子。",
+    "es": "「やかましい」に近い、ちょっとうるさい様子.",
+    "zh": "「やかましい」に近い、ちょっとうるさい様子。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-68",
+   "region": "hakata",
+   "scene": {
+    "en": "Stingy (Hakata)",
+    "ko": "인색 (하카타)",
+    "es": "Tacaño (Hakata)",
+    "zh": "小氣（博多）"
+   },
+   "tokyo": {
+    "jp": "けちな",
+    "kana": "けちな",
+    "romaji": "kechi na"
+   },
+   "dialect": {
+    "jp": "しこい",
+    "kana": "しこい",
+    "romaji": "shikoi"
+   },
+   "meaning": {
+    "en": "Stingy (Hakata)",
+    "ko": "인색 (하카타)",
+    "es": "Tacaño (Hakata)",
+    "zh": "小氣（博多）"
+   },
+   "note": {
+    "en": "「せこい」と同じく、細かい・ケチな様子。",
+    "ko": "「せとい」는 같은 じku, 細kai・ケ치나様子입니다.",
+    "es": "「せこい」と同じく、細かい・ケチな様子.",
+    "zh": "「せこい」と同じく、细かい・ケチな様子。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-69",
+   "region": "hakata",
+   "scene": {
+    "en": "We need to hurry (Hakata)",
+    "ko": "서둘러야 해 (하카타)",
+    "es": "Tenemos que darnos prisa (Hakata)",
+    "zh": "我們得快點（博多）"
+   },
+   "tokyo": {
+    "jp": "早くしないと",
+    "kana": "はやくしないと",
+    "romaji": "hayaku shinai to"
+   },
+   "dialect": {
+    "jp": "はよせんと",
+    "kana": "はよせんと",
+    "romaji": "hayosento"
+   },
+   "meaning": {
+    "en": "We need to hurry (Hakata)",
+    "ko": "서둘러야 해 (하카타)",
+    "es": "Tenemos que darnos prisa (Hakata)",
+    "zh": "我們得快點（博多）"
+   },
+   "note": {
+    "en": "「早くしないと」の博多形。",
+    "ko": "「早kuしないと」의 博다형입니다.",
+    "es": "「早くしないと」の博多形.",
+    "zh": "「早くしないと」の博多形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-70",
+   "region": "hakata",
+   "scene": {
+    "en": "Super funny (Hakata)",
+    "ko": "매우 재미있다(하카타)",
+    "es": "Súper divertido (Hakata)",
+    "zh": "超搞笑（博多）"
+   },
+   "tokyo": {
+    "jp": "とても面白い",
+    "kana": "とてもおもしろい",
+    "romaji": "totemo omoshiroi"
+   },
+   "dialect": {
+    "jp": "ばりおもしろか",
+    "kana": "ばりおもしろか",
+    "romaji": "bariomoshiroka"
+   },
+   "meaning": {
+    "en": "Super funny (Hakata)",
+    "ko": "매우 재미있다(하카타)",
+    "es": "Súper divertido (Hakata)",
+    "zh": "超搞笑（博多）"
+   },
+   "note": {
+    "en": "「ばり」＋「おもしろい」の博多形。",
+    "ko": "「ばり」＋「あもしろい」の博다형.",
+    "es": "「ばり」＋「おもしろい」の博多形.",
+    "zh": "「ばり」＋「おもしろい」の博多形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-71",
+   "region": "hakata",
+   "scene": {
+    "en": "Please go home soon (Hakata)",
+    "ko": "빨리 집에 가세요 (하카타)",
+    "es": "Por favor vete a casa pronto (Hakata)",
+    "zh": "請盡快回家（博多）"
+   },
+   "tokyo": {
+    "jp": "早く帰りなさい",
+    "kana": "はやくかえりなさい",
+    "romaji": "hayaku kaeri nasai"
+   },
+   "dialect": {
+    "jp": "はよ帰んしゃい",
+    "kana": "はよかえんしゃい",
+    "romaji": "hayokaenshai"
+   },
+   "meaning": {
+    "en": "Please go home soon (Hakata)",
+    "ko": "빨리 집에 가세요 (하카타)",
+    "es": "Por favor vete a casa pronto (Hakata)",
+    "zh": "請盡快回家（博多）"
+   },
+   "note": {
+    "en": "「～んしゃい」は「～なさい」の博多らしい言い方。",
+    "ko": "「~んしゃい」は 「~なしい」の博多多しい言い方。",
+    "es": "「～んしゃい」は「～なさい」の博多らしい言い方.",
+    "zh": "「～んしゃい」は「～なさい」の博多らしい言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-72",
+   "region": "hakata",
+   "scene": {
+    "en": "Please stay and relax (Hakata)",
+    "ko": "머물면서 편히 쉬세요(하카타)",
+    "es": "Por favor quédate y relájate (Hakata)",
+    "zh": "請留下來放鬆一下（博多）"
+   },
+   "tokyo": {
+    "jp": "ゆっくりしていって",
+    "kana": "ゆっくりしていって",
+    "romaji": "yukkuri shite itte"
+   },
+   "dialect": {
+    "jp": "ゆっくりしていきんしゃい",
+    "kana": "ゆっくりしていきんしゃい",
+    "romaji": "yukkurishiteikinshai"
+   },
+   "meaning": {
+    "en": "Please stay and relax (Hakata)",
+    "ko": "머물면서 편히 쉬세요(하카타)",
+    "es": "Por favor quédate y relájate (Hakata)",
+    "zh": "請留下來放鬆一下（博多）"
+   },
+   "note": {
+    "en": "客をやさしく見送る博多の言葉。",
+    "ko": "더 많은 이야기를 해보세요.",
+    "es": "客をやさしく見送る博多の言葉.",
+    "zh": "客をやさしく見送る博多の言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-73",
+   "region": "hakata",
+   "scene": {
+    "en": "Pull yourself together (Hakata)",
+    "ko": "힘내세요 (하카타)",
+    "es": "Tranquilízate (Hakata)",
+    "zh": "振作起來（博多）"
+   },
+   "tokyo": {
+    "jp": "しっかりしなさい",
+    "kana": "しっかりしなさい",
+    "romaji": "shikkari shi nasai"
+   },
+   "dialect": {
+    "jp": "しゃきっとせんね",
+    "kana": "しゃきっとせんね",
+    "romaji": "shakittosenne"
+   },
+   "meaning": {
+    "en": "Pull yourself together (Hakata)",
+    "ko": "힘내세요 (하카타)",
+    "es": "Tranquilízate (Hakata)",
+    "zh": "振作起來（博多）"
+   },
+   "note": {
+    "en": "「しゃきっと」＋「せんね」で元気づける。",
+    "ko": "「しゃりと」＋「せんね」と気づけり。",
+    "es": "「しゃきっと」＋「せんね」で元気づける.",
+    "zh": "「しゃきっと」＋「せんね」で元気づける。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-74",
+   "region": "hakata",
+   "scene": {
+    "en": "Super cute (Hakata)",
+    "ko": "너무 귀여워요 (하카타)",
+    "es": "Súper lindo (Hakata)",
+    "zh": "超可愛（博多）"
+   },
+   "tokyo": {
+    "jp": "すごくかわいい",
+    "kana": "すごくかわいい",
+    "romaji": "sugoku kawaii"
+   },
+   "dialect": {
+    "jp": "ばりかわいか",
+    "kana": "ばりかわいか",
+    "romaji": "barikawaika"
+   },
+   "meaning": {
+    "en": "Super cute (Hakata)",
+    "ko": "너무 귀여워요 (하카타)",
+    "es": "Súper lindo (Hakata)",
+    "zh": "超可愛（博多）"
+   },
+   "note": {
+    "en": "「かわいい」の博多形「かわいか」に「ばり」を付けた形。",
+    "ko": "「카와이이」の博다형 「카와이카」에 「바리」を付けた형.",
+    "es": "「かわいい」の博多形「かわいか」に「ばり」を付けた形.",
+    "zh": "「かわいい」の博多形「かわいか」に「ばり」を付けた形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hakata-75",
+   "region": "hakata",
+   "scene": {
+    "en": "Here, please take it (Hakata)",
+    "ko": "자, 받아주세요(하카타)",
+    "es": "Toma, por favor tómalo (Hakata)",
+    "zh": "在這裡，請收下（博多）"
+   },
+   "tokyo": {
+    "jp": "これ、どうぞ",
+    "kana": "これ、どうぞ",
+    "romaji": "kore, douzo"
+   },
+   "dialect": {
+    "jp": "こりゃ、よかたい",
+    "kana": "こりゃ、よかたい",
+    "romaji": "korya,yokatai"
+   },
+   "meaning": {
+    "en": "Here, please take it (Hakata)",
+    "ko": "자, 받아주세요(하카타)",
+    "es": "Toma, por favor tómalo (Hakata)",
+    "zh": "在這裡，請收下（博多）"
+   },
+   "note": {
+    "en": "「よかたい」は「いいよ」の意味。気軽に何かを勧めるときに。",
+    "ko": "「よkataい」は 「いいよ」の意味。",
+    "es": "「よかたい」は「いいよ」の意味。気軽に何かを勧めるときに。",
+    "zh": "「よかたい」は「いいよ」の意思。櫗軽に何かを勧めるときに。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-41",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Uncomfortable / awkward",
+    "ko": "불편하다 / 어색하다",
+    "es": "Incómodo/incómodo",
+    "zh": "不舒服/尷尬"
+   },
+   "tokyo": {
+    "jp": "違和感がある",
+    "kana": "いわかんがある",
+    "romaji": "iwa kan ga aru"
+   },
+   "dialect": {
+    "jp": "いずい",
+    "kana": "いずい",
+    "romaji": "izui"
+   },
+   "meaning": {
+    "en": "Uncomfortable / awkward",
+    "ko": "불편하다 / 어색하다",
+    "es": "Incómodo/incómodo",
+    "zh": "不舒服/尷尬"
+   },
+   "note": {
+    "en": "服や体の違和感、気まずさを表す道産子言葉。",
+    "ko": "服や体の違화感、気まずしを表su道産子言葉。",
+    "es": "服や体の違和感、気まずさを表す道産子言葉.",
+    "zh": "服や体の违和感、気まずさを表す道产子言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-42",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Small (Hokkaido)",
+    "ko": "소(홋카이도)",
+    "es": "Pequeño (Hokkaidō)",
+    "zh": "小（北海道）"
+   },
+   "tokyo": {
+    "jp": "小さい",
+    "kana": "ちいさい",
+    "romaji": "chiisai"
+   },
+   "dialect": {
+    "jp": "こまい",
+    "kana": "こまい",
+    "romaji": "komai"
+   },
+   "meaning": {
+    "en": "Small (Hokkaido)",
+    "ko": "소(홋카이도)",
+    "es": "Pequeño (Hokkaidō)",
+    "zh": "小（北海道）"
+   },
+   "note": {
+    "en": "「細かい」「小さい」を表す。",
+    "ko": "「細kaい」 「작은 い」を表su。",
+    "es": "「細かい」「小さい」を表す.",
+    "zh": "「細かい」「小さい」を表す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-43",
+   "region": "hokkaido",
+   "scene": {
+    "en": "To stick (Hokkaido)",
+    "ko": "붙이다(홋카이도)",
+    "es": "Permanecer (Hokkaido)",
+    "zh": "黏（北海道）"
+   },
+   "tokyo": {
+    "jp": "くっつく",
+    "kana": "くっつく",
+    "romaji": "kuttsuku"
+   },
+   "dialect": {
+    "jp": "ねっぱる",
+    "kana": "ねっぱる",
+    "romaji": "nepparu"
+   },
+   "meaning": {
+    "en": "To stick (Hokkaido)",
+    "ko": "붙이다(홋카이도)",
+    "es": "Permanecer (Hokkaido)",
+    "zh": "黏（北海道）"
+   },
+   "note": {
+    "en": "テープや雪がくっつく様子に使う。",
+    "ko": "테이프や雪がkuttingつku様子に使우。",
+    "es": "テープや雪がくっつく様子に使う.",
+    "zh": "テープや雪がくっつく様子に使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-44",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Tough / not easy (Hokkaido)",
+    "ko": "힘들다 / 쉽지 않다 (홋카이도)",
+    "es": "Difícil/no fácil (Hokkaido)",
+    "zh": "艱難/不容易（北海道）"
+   },
+   "tokyo": {
+    "jp": "つらい",
+    "kana": "つらい",
+    "romaji": "tsurai"
+   },
+   "dialect": {
+    "jp": "ゆるくない",
+    "kana": "ゆるくない",
+    "romaji": "yurukunai"
+   },
+   "meaning": {
+    "en": "Tough / not easy (Hokkaido)",
+    "ko": "힘들다 / 쉽지 않다 (홋카이도)",
+    "es": "Difícil/no fácil (Hokkaido)",
+    "zh": "艱難/不容易（北海道）"
+   },
+   "note": {
+    "en": "「大変だ」「きつい」の意味で使う。",
+    "ko": "「大変だ」「木つい」の의의의味にだだ。",
+    "es": "「大変だ」「きつい」の意味で使う.",
+    "zh": "「大変だ」「きつい」の意思是で使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-45",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Tired (Hokkaido)",
+    "ko": "피곤함 (홋카이도)",
+    "es": "Cansado (Hokkaido)",
+    "zh": "累了（北海道）"
+   },
+   "tokyo": {
+    "jp": "疲れた",
+    "kana": "つかれた",
+    "romaji": "tsukareta"
+   },
+   "dialect": {
+    "jp": "こわい",
+    "kana": "こわい",
+    "romaji": "kowai"
+   },
+   "meaning": {
+    "en": "Tired (Hokkaido)",
+    "ko": "피곤함 (홋카이도)",
+    "es": "Cansado (Hokkaido)",
+    "zh": "累了（北海道）"
+   },
+   "note": {
+    "en": "「今日はこわい」で「今日は疲れた」の意味。",
+    "ko": "「今日はとわい」데 「今日は疲れた」の意味。",
+    "es": "「今日はこわい」で「今日は疲れた」の意味.",
+    "zh": "「今日はこわい」で「今日は疲れた」の意思。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-46",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Good evening (Hokkaido)",
+    "ko": "안녕하십니까(홋카이도)",
+    "es": "Buenas noches (Hokkaido)",
+    "zh": "晚上好（北海道）"
+   },
+   "tokyo": {
+    "jp": "こんばんは",
+    "kana": "こんばんは",
+    "romaji": "konbanwa"
+   },
+   "dialect": {
+    "jp": "おばんです",
+    "kana": "おばんです",
+    "romaji": "obandesu"
+   },
+   "meaning": {
+    "en": "Good evening (Hokkaido)",
+    "ko": "안녕하십니까(홋카이도)",
+    "es": "Buenas noches (Hokkaido)",
+    "zh": "晚上好（北海道）"
+   },
+   "note": {
+    "en": "夕方からの道産子のあいさつ。",
+    "ko": "夕方 の 道産子 の あい つ .",
+    "es": "夕方からの道産子のあいさつ.",
+    "zh": "夕方からの道産子のあいさつ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-47",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Hokkaido native",
+    "ko": "홋카이도 출신",
+    "es": "Nativo de Hokkaido",
+    "zh": "北海道本地人"
+   },
+   "tokyo": {
+    "jp": "北海道出身",
+    "kana": "ほっかいどうしゅっしん",
+    "romaji": "hokkaidou shusshin"
+   },
+   "dialect": {
+    "jp": "どさんこ",
+    "kana": "どさんこ",
+    "romaji": "dosanko"
+   },
+   "meaning": {
+    "en": "Hokkaido native",
+    "ko": "홋카이도 출신",
+    "es": "Nativo de Hokkaido",
+    "zh": "北海道本地人"
+   },
+   "note": {
+    "en": "「道産子」と書く、北海道生まれの人や北海道産の馬のこと。",
+    "ko": "「道産子」는 북해도생마레노인(北海道生まれの人や)으로 기록됩니다.",
+    "es": "「道産子」と書く、北海道生まれの人や北海道産の馬のこと.",
+    "zh": "「道產子」と書く、北海道生まれの人や北海道產の馬のこと。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-48",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Huge (Hokkaido)",
+    "ko": "거대한 (홋카이도)",
+    "es": "Enorme (Hokkaido)",
+    "zh": "巨大（北海道）"
+   },
+   "tokyo": {
+    "jp": "大きい",
+    "kana": "おおきい",
+    "romaji": "ookii"
+   },
+   "dialect": {
+    "jp": "でっかい",
+    "kana": "でっかい",
+    "romaji": "dekkai"
+   },
+   "meaning": {
+    "en": "Huge (Hokkaido)",
+    "ko": "거대한 (홋카이도)",
+    "es": "Enorme (Hokkaido)",
+    "zh": "巨大（北海道）"
+   },
+   "note": {
+    "en": "「でかい」を強めた北海道らしい言い方。",
+    "ko": "「데카이」を強めた북해도로 しい言い方。",
+    "es": "「でかい」を強めた北海道らしい言い方.",
+    "zh": "「でかい」を強めた北海道らしい言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-49",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Let's go (Hokkaido)",
+    "ko": "가자 (홋카이도)",
+    "es": "Vamos (Hokkaido)",
+    "zh": "出发吧（北海道）"
+   },
+   "tokyo": {
+    "jp": "行こう",
+    "kana": "いこう",
+    "romaji": "ikou"
+   },
+   "dialect": {
+    "jp": "行くべさ",
+    "kana": "いくべさ",
+    "romaji": "ikubesa"
+   },
+   "meaning": {
+    "en": "Let's go (Hokkaido)",
+    "ko": "가자 (홋카이도)",
+    "es": "Vamos (Hokkaido)",
+    "zh": "出发吧（北海道）"
+   },
+   "note": {
+    "en": "「～べさ」は北海道らしい誘いの形。",
+    "ko": "「~べし」(は北海道)는 しい誘い의 모양입니다.",
+    "es": "「～べさ」は北海道らしい誘いの形.",
+    "zh": "「～べさ」は北海道らしい誘いの形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-50",
+   "region": "hokkaido",
+   "scene": {
+    "en": "It's fine (Hokkaido)",
+    "ko": "괜찮아요 (홋카이도)",
+    "es": "Está bien (Hokkaido)",
+    "zh": "没关系（北海道）"
+   },
+   "tokyo": {
+    "jp": "いいよ",
+    "kana": "いいよ",
+    "romaji": "ii yo"
+   },
+   "dialect": {
+    "jp": "いいべさ",
+    "kana": "いいべさ",
+    "romaji": "iibesa"
+   },
+   "meaning": {
+    "en": "It's fine (Hokkaido)",
+    "ko": "괜찮아요 (홋카이도)",
+    "es": "Está bien (Hokkaido)",
+    "zh": "没关系（北海道）"
+   },
+   "note": {
+    "en": "「いいよ」をやわらかく伝える道産子言葉。",
+    "ko": "「いいよ」をやわりなiku伝えuru道産子言葉。",
+    "es": "「いいよ」をやわらかく伝える道産子言葉.",
+    "zh": "「いいよ」をやわらかく伝える道產子言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-51",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Please wait (Hokkaido)",
+    "ko": "기다려주세요 (홋카이도)",
+    "es": "Por favor espera (Hokkaido)",
+    "zh": "请稍候（北海道）"
+   },
+   "tokyo": {
+    "jp": "待ってください",
+    "kana": "まってください",
+    "romaji": "matte kudasai"
+   },
+   "dialect": {
+    "jp": "待ってくれろ",
+    "kana": "まってくれろ",
+    "romaji": "mattekurero"
+   },
+   "meaning": {
+    "en": "Please wait (Hokkaido)",
+    "ko": "기다려주세요 (홋카이도)",
+    "es": "Por favor espera (Hokkaido)",
+    "zh": "请稍候（北海道）"
+   },
+   "note": {
+    "en": "「～くれろ」は北海道らしい依頼の言い方。",
+    "ko": "「~kuれろ」は북해도로 しい依頼の言い方。",
+    "es": "「～くれろ」は北海道らしい依頼の言い方.",
+    "zh": "「～くれろ」は北海道らしい依頼の言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-52",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Did you eat? (Hokkaido)",
+    "ko": "식사하셨나요? (홋카이도)",
+    "es": "¿Comiste? (Hokkaidō)",
+    "zh": "你吃飯了嗎？ （北海道）"
+   },
+   "tokyo": {
+    "jp": "ご飯食べた？",
+    "kana": "ごはんたべた？",
+    "romaji": "gohan tabeta?"
+   },
+   "dialect": {
+    "jp": "めし食ったか？",
+    "kana": "めしくったか？",
+    "romaji": "meshikuttaka?"
+   },
+   "meaning": {
+    "en": "Did you eat? (Hokkaido)",
+    "ko": "식사하셨나요? (홋카이도)",
+    "es": "¿Comiste? (Hokkaidō)",
+    "zh": "你吃飯了嗎？ （北海道）"
+   },
+   "note": {
+    "en": "家族や友達を気遣う気さくな聞き方。",
+    "ko": "家族や友達を気遣 気 し iku な 聞 ki 方 .",
+    "es": "家族や友達を気遣う気さくな聞き方.",
+    "zh": "家族や友達を気遣う気さくな聞き方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-53",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Super tasty (Hokkaido)",
+    "ko": "엄청 맛있어요 (홋카이도)",
+    "es": "Súper sabroso (Hokkaido)",
+    "zh": "超好吃（北海道）"
+   },
+   "tokyo": {
+    "jp": "すごくおいしい",
+    "kana": "すごくおいしい",
+    "romaji": "sugoku oishii"
+   },
+   "dialect": {
+    "jp": "なまらうまい",
+    "kana": "なまらうまい",
+    "romaji": "namaraumai"
+   },
+   "meaning": {
+    "en": "Super tasty (Hokkaido)",
+    "ko": "엄청 맛있어요 (홋카이도)",
+    "es": "Súper sabroso (Hokkaido)",
+    "zh": "超好吃（北海道）"
+   },
+   "note": {
+    "en": "「なまら」は北海道の若者語で「とても」。",
+    "ko": "「나마라」は北海道の若者语と「とても」。",
+    "es": "「なまら」は北海道の若者語で「とても」.",
+    "zh": "「なまら」は北海道の若者語で「とても」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-54",
+   "region": "hokkaido",
+   "scene": {
+    "en": "You're coming, right? (Hokkaido)",
+    "ko": "당신이 오는 거죠, 그렇죠? (홋카이도)",
+    "es": "Vas a venir, ¿verdad? (Hokkaidō)",
+    "zh": "你來了，對嗎？ （北海道）"
+   },
+   "tokyo": {
+    "jp": "来るでしょう？",
+    "kana": "くるでしょう？",
+    "romaji": "kuru deshou?"
+   },
+   "dialect": {
+    "jp": "来るっしょ？",
+    "kana": "くるっしょ？",
+    "romaji": "kurussho?"
+   },
+   "meaning": {
+    "en": "You're coming, right? (Hokkaido)",
+    "ko": "당신이 오는 거죠, 그렇죠? (홋카이도)",
+    "es": "Vas a venir, ¿verdad? (Hokkaidō)",
+    "zh": "你來了，對嗎？ （北海道）"
+   },
+   "note": {
+    "en": "「～っしょ」は北海道らしい確認の語尾。",
+    "ko": "「~しょ」は북해도라쉬이確認の認尾。",
+    "es": "「～っしょ」は北海道らしい確認の語尾.",
+    "zh": "「～っしょ」は北海道らしい確認語尾。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-55",
+   "region": "hokkaido",
+   "scene": {
+    "en": "What are you doing? (Hokkaido)",
+    "ko": "뭐하는 거야? (홋카이도)",
+    "es": "¿Qué estás haciendo? (Hokkaidō)",
+    "zh": "你在做什麼？ （北海道）"
+   },
+   "tokyo": {
+    "jp": "何してるの？",
+    "kana": "なにしてるの？",
+    "romaji": "nani shiteru no?"
+   },
+   "dialect": {
+    "jp": "なにすっと？",
+    "kana": "なにすっと？",
+    "romaji": "nanisutto?"
+   },
+   "meaning": {
+    "en": "What are you doing? (Hokkaido)",
+    "ko": "뭐하는 거야? (홋카이도)",
+    "es": "¿Qué estás haciendo? (Hokkaidō)",
+    "zh": "你在做什麼？ （北海道）"
+   },
+   "note": {
+    "en": "「何をしているの？」の道産子なまり。",
+    "ko": "「何をしていの？」の道産子なまり。",
+    "es": "「何をしているの？」の道産子なまり.",
+    "zh": "「何をしているの？」の道產子なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-56",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Take this with you (Hokkaido)",
+    "ko": "이것을 가지고 가세요(홋카이도)",
+    "es": "Lleva esto contigo (Hokkaido)",
+    "zh": "隨身攜帶（北海道）"
+   },
+   "tokyo": {
+    "jp": "これ持ってって",
+    "kana": "これもってって",
+    "romaji": "kore mottette"
+   },
+   "dialect": {
+    "jp": "持ってけれ",
+    "kana": "もってけれ",
+    "romaji": "mottekere"
+   },
+   "meaning": {
+    "en": "Take this with you (Hokkaido)",
+    "ko": "이것을 가지고 가세요(홋카이도)",
+    "es": "Lleva esto contigo (Hokkaido)",
+    "zh": "隨身攜帶（北海道）"
+   },
+   "note": {
+    "en": "「～けれ」は「～なさい」に近い北海道の依頼。",
+    "ko": "「~けれ」は「~なれい」に近い북해도의依頼。",
+    "es": "「～けれ」は「～なさい」に近い北海道の依頼.",
+    "zh": "「～けれ」は「～なさい」に近い北海道の依頼。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-57",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Let's head home soon (Hokkaido)",
+    "ko": "빨리 집에 가자 (홋카이도)",
+    "es": "Volvamos a casa pronto (Hokkaido)",
+    "zh": "我們快點回家吧（北海道）"
+   },
+   "tokyo": {
+    "jp": "そろそろ帰ろう",
+    "kana": "そろそろかえろう",
+    "romaji": "sorosoro kaerou"
+   },
+   "dialect": {
+    "jp": "そろそろ帰るべ",
+    "kana": "そろそろかえるべ",
+    "romaji": "sorosorokaerube"
+   },
+   "meaning": {
+    "en": "Let's head home soon (Hokkaido)",
+    "ko": "빨리 집에 가자 (홋카이도)",
+    "es": "Volvamos a casa pronto (Hokkaido)",
+    "zh": "我們快點回家吧（北海道）"
+   },
+   "note": {
+    "en": "「～べ」で誘いを表す。",
+    "ko": "「~べ」은 を表su입니다.",
+    "es": "「～べ」で誘いを表す.",
+    "zh": "「～べ」で誘いを表す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-58",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Need to shovel snow (Hokkaido)",
+    "ko": "눈을 치워야 해요 (홋카이도)",
+    "es": "Necesidad de palear nieve (Hokkaido)",
+    "zh": "Need to shovel snow (Hokkaido)"
+   },
+   "tokyo": {
+    "jp": "雪かきをしないと",
+    "kana": "ゆきかきをしないと",
+    "romaji": "yukikaki o shinai to"
+   },
+   "dialect": {
+    "jp": "雪かきせんと",
+    "kana": "ゆきかきせんと",
+    "romaji": "yukikakisento"
+   },
+   "meaning": {
+    "en": "Need to shovel snow (Hokkaido)",
+    "ko": "눈을 치워야 해요 (홋카이도)",
+    "es": "Necesidad de palear nieve (Hokkaido)",
+    "zh": "Need to shovel snow (Hokkaido)"
+   },
+   "note": {
+    "en": "「せんと」は「しないと」。雪国ならではの一言。",
+    "ko": "「せんと」は「しないと」。雪國なしとはの一言。",
+    "es": "「せんと」は「しないと」。雪国ならではの一言。",
+    "zh": "「せんと」は「しないと」。雪國ならではの一言。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-59",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Well then, see you (Hokkaido)",
+    "ko": "그럼 또 만나요(홋카이도)",
+    "es": "Bueno entonces nos vemos (Hokkaido)",
+    "zh": "那麼，再見（北海道）"
+   },
+   "tokyo": {
+    "jp": "それじゃあまた",
+    "kana": "それじゃあまた",
+    "romaji": "sore jaa mata"
+   },
+   "dialect": {
+    "jp": "したっけね",
+    "kana": "したっけね",
+    "romaji": "shitakkene"
+   },
+   "meaning": {
+    "en": "Well then, see you (Hokkaido)",
+    "ko": "그럼 또 만나요(홋카이도)",
+    "es": "Bueno entonces nos vemos (Hokkaido)",
+    "zh": "那麼，再見（北海道）"
+   },
+   "note": {
+    "en": "「したっけ」に「ね」を付けた、北海道らしい別れのあいさつ。",
+    "ko": "「したたけ」に「ね」を付けた、북해도라しい別れのあいしつ。",
+    "es": "「したっけ」に「ね」を付けた、北海道らしい別れのあいさつ.",
+    "zh": "「したっけ」に「ね」を付けた、北海道らしい別れのあいさつ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-60",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Thanks (Hokkaido)",
+    "ko": "감사합니다(홋카이도)",
+    "es": "Gracias (Hokkaido)",
+    "zh": "谢谢（北海道）"
+   },
+   "tokyo": {
+    "jp": "ありがとう",
+    "kana": "ありがとう",
+    "romaji": "arigatou"
+   },
+   "dialect": {
+    "jp": "ありがとね",
+    "kana": "ありがとね",
+    "romaji": "arigatone"
+   },
+   "meaning": {
+    "en": "Thanks (Hokkaido)",
+    "ko": "감사합니다(홋카이도)",
+    "es": "Gracias (Hokkaido)",
+    "zh": "谢谢（北海道）"
+   },
+   "note": {
+    "en": "「ね」を付けてやわらかくお礼を伝える。",
+    "ko": "「ね」を付けてやわりなiku たぼを伝えり。",
+    "es": "「ね」を付けてやわらかくお礼を伝える.",
+    "zh": "「ね」を付けてやわらかくお禮を伝える。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-61",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Super interesting (Hokkaido)",
+    "ko": "매우 흥미롭다(홋카이도)",
+    "es": "Súper interesante (Hokkaido)",
+    "zh": "超有趣（北海道）"
+   },
+   "tokyo": {
+    "jp": "すごく面白い",
+    "kana": "すごくおもしろい",
+    "romaji": "sugoku omoshiroi"
+   },
+   "dialect": {
+    "jp": "なまらおもしろい",
+    "kana": "なまらおもしろい",
+    "romaji": "namaraomoshiroi"
+   },
+   "meaning": {
+    "en": "Super interesting (Hokkaido)",
+    "ko": "매우 흥미롭다(홋카이도)",
+    "es": "Súper interesante (Hokkaido)",
+    "zh": "超有趣（北海道）"
+   },
+   "note": {
+    "en": "「なまら」を使った褒め言葉。",
+    "ko": "「나마라」を使た褒め言葉。",
+    "es": "「なまら」を使った褒め言葉.",
+    "zh": "「なまら」を使った褒め言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-62",
+   "region": "hokkaido",
+   "scene": {
+    "en": "I'll come again (Hokkaido)",
+    "ko": "또 올게요 (홋카이도)",
+    "es": "Volveré (Hokkaido)",
+    "zh": "我還會再來的（北海道）"
+   },
+   "tokyo": {
+    "jp": "また来るね",
+    "kana": "またくるね",
+    "romaji": "mata kuru ne"
+   },
+   "dialect": {
+    "jp": "また来るべ",
+    "kana": "またくるべ",
+    "romaji": "matakurube"
+   },
+   "meaning": {
+    "en": "I'll come again (Hokkaido)",
+    "ko": "또 올게요 (홋카이도)",
+    "es": "Volveré (Hokkaido)",
+    "zh": "我還會再來的（北海道）"
+   },
+   "note": {
+    "en": "「～べ」で自分の予定を伝える。",
+    "ko": "「~베」를 선택하는 것이 좋습니다.",
+    "es": "「～べ」で自分の予定を伝える.",
+    "zh": "「～べ」で自分の予定を伝える。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-63",
+   "region": "hokkaido",
+   "scene": {
+    "en": "To go (Hokkaido)",
+    "ko": "가다(홋카이도)",
+    "es": "Ir (Hokkaido)",
+    "zh": "To go (Hokkaido)"
+   },
+   "tokyo": {
+    "jp": "行く",
+    "kana": "いく",
+    "romaji": "iku"
+   },
+   "dialect": {
+    "jp": "行ぐ",
+    "kana": "ぎょうぐ",
+    "romaji": "gyougu"
+   },
+   "meaning": {
+    "en": "To go (Hokkaido)",
+    "ko": "가다(홋카이도)",
+    "es": "Ir (Hokkaido)",
+    "zh": "To go (Hokkaido)"
+   },
+   "note": {
+    "en": "北海道では「行く」が「行ぐ」に聞こえることがある。",
+    "ko": "北海道下は「行乐」が「行ぐ」に聞koえuruとがあり。",
+    "es": "北海道では「行く」が「行ぐ」に聞こえることがある.",
+    "zh": "北海道では「行く」が「行ぐ」に闻こえることがある。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-64",
+   "region": "hokkaido",
+   "scene": {
+    "en": "To do one's best (Hokkaido)",
+    "ko": "최선을 다하다 (홋카이도)",
+    "es": "Hacer lo mejor que uno pueda (Hokkaido)",
+    "zh": "盡力而為（北海道）"
+   },
+   "tokyo": {
+    "jp": "頑張る",
+    "kana": "がんばる",
+    "romaji": "ganbaru"
+   },
+   "dialect": {
+    "jp": "けっぱる",
+    "kana": "けっぱる",
+    "romaji": "kepparu"
+   },
+   "meaning": {
+    "en": "To do one's best (Hokkaido)",
+    "ko": "최선을 다하다 (홋카이도)",
+    "es": "Hacer lo mejor que uno pueda (Hokkaido)",
+    "zh": "盡力而為（北海道）"
+   },
+   "note": {
+    "en": "「頑張る」の北海道なまり。",
+    "ko": "「頑張RU」の北海道なまり。",
+    "es": "「頑張る」の北海道なまり.",
+    "zh": "「頑張る」の北海道なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hokkaido-65",
+   "region": "hokkaido",
+   "scene": {
+    "en": "Childish and innocent (Hokkaido)",
+    "ko": "유치하고 순진한 (홋카이도)",
+    "es": "Infantil e inocente (Hokkaido)",
+    "zh": "童心未泯（北海道）"
+   },
+   "tokyo": {
+    "jp": "あどけない",
+    "kana": "あどけない",
+    "romaji": "adokenai"
+   },
+   "dialect": {
+    "jp": "おぼこい",
+    "kana": "おぼこい",
+    "romaji": "obokoi"
+   },
+   "meaning": {
+    "en": "Childish and innocent (Hokkaido)",
+    "ko": "유치하고 순진한 (홋카이도)",
+    "es": "Infantil e inocente (Hokkaido)",
+    "zh": "童心未泯（北海道）"
+   },
+   "note": {
+    "en": "「おぼこい」は幼くあどけない様子を表す。",
+    "ko": "「일본어」는 あどけない様子を表su。",
+    "es": "「おぼこい」は幼くあどけない様子を表す.",
+    "zh": "「おぼこい」は幼くあどけない様子を表す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-26",
+   "region": "nagoya",
+   "scene": {
+    "en": "Bicycle (Nagoya)",
+    "ko": "자전거(나고야)",
+    "es": "Bicicleta (Nagoya)",
+    "zh": "Bicycle (Nagoya)"
+   },
+   "tokyo": {
+    "jp": "自転車",
+    "kana": "じてんしゃ",
+    "romaji": "jiten sha"
+   },
+   "dialect": {
+    "jp": "けった",
+    "kana": "けった",
+    "romaji": "ketta"
+   },
+   "meaning": {
+    "en": "Bicycle (Nagoya)",
+    "ko": "자전거(나고야)",
+    "es": "Bicicleta (Nagoya)",
+    "zh": "Bicycle (Nagoya)"
+   },
+   "note": {
+    "en": "名古屋では自転車を「けった」と呼ぶ。",
+    "ko": "名古屋dedは自転車を「けた」と呼ぶ。",
+    "es": "名古屋では自転車を「けった」と呼ぶ.",
+    "zh": "名古屋では自転车を「けった」と呼ぶ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-27",
+   "region": "nagoya",
+   "scene": {
+    "en": "Wasteful (Nagoya)",
+    "ko": "낭비(나고야)",
+    "es": "Desperdiciador (Nagoya)",
+    "zh": "Wasteful (Nagoya)"
+   },
+   "tokyo": {
+    "jp": "もったいない",
+    "kana": "もったいない",
+    "romaji": "mottai nai"
+   },
+   "dialect": {
+    "jp": "もったない",
+    "kana": "もったない",
+    "romaji": "mottanai"
+   },
+   "meaning": {
+    "en": "Wasteful (Nagoya)",
+    "ko": "낭비(나고야)",
+    "es": "Desperdiciador (Nagoya)",
+    "zh": "Wasteful (Nagoya)"
+   },
+   "note": {
+    "en": "「もったいない」が縮まった名古屋の言い方。",
+    "ko": "「もたいない」는 故屋の言い方입니다.",
+    "es": "「もったいない」が縮まった名古屋の言い方.",
+    "zh": "「もったいない」が缩まった名古屋の言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-28",
+   "region": "nagoya",
+   "scene": {
+    "en": "Very (Nagoya)",
+    "ko": "매우(나고야)",
+    "es": "Muy (Nagoya)",
+    "zh": "Very (Nagoya)"
+   },
+   "tokyo": {
+    "jp": "とても",
+    "kana": "とても",
+    "romaji": "totemo"
+   },
+   "dialect": {
+    "jp": "でら",
+    "kana": "でら",
+    "romaji": "dera"
+   },
+   "meaning": {
+    "en": "Very (Nagoya)",
+    "ko": "매우(나고야)",
+    "es": "Muy (Nagoya)",
+    "zh": "Very (Nagoya)"
+   },
+   "note": {
+    "en": "名古屋の強調語。「でらうまい」で「すごくおいしい」。",
+    "ko": "名古屋の強調調調調調調調調調調調調調調調調調 。 「 り ま い 」 し ご iku いしい 」 입니다.",
+    "es": "名古屋の強調語。「でらうまい」で「すごくおいしい」.",
+    "zh": "名古屋の强调语。 「でらうまい」で「すごくおいしい」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-29",
+   "region": "nagoya",
+   "scene": {
+    "en": "Extremely (Nagoya)",
+    "ko": "극도로(나고야)",
+    "es": "Extremadamente (Nagoya)",
+    "zh": "Extremely (Nagoya)"
+   },
+   "tokyo": {
+    "jp": "すごく",
+    "kana": "すごく",
+    "romaji": "sugoku"
+   },
+   "dialect": {
+    "jp": "どえりゃあ",
+    "kana": "どえりゃあ",
+    "romaji": "doeryaa"
+   },
+   "meaning": {
+    "en": "Extremely (Nagoya)",
+    "ko": "극도로(나고야)",
+    "es": "Extremadamente (Nagoya)",
+    "zh": "Extremely (Nagoya)"
+   },
+   "note": {
+    "en": "「どえらい」の名古屋なまり。",
+    "ko": "「どえりい」의 명곡屋なまり。",
+    "es": "「どえらい」の名古屋なまり.",
+    "zh": "「どえらい」の名古屋なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-30",
+   "region": "nagoya",
+   "scene": {
+    "en": "isn't it (Nagoya ending)",
+    "ko": "그렇지 않나요 (나고야 엔딩)",
+    "es": "¿No es así (final de Nagoya)",
+    "zh": "isn't it (Nagoya ending)"
+   },
+   "tokyo": {
+    "jp": "だよね",
+    "kana": "だよね",
+    "romaji": "da yo ne"
+   },
+   "dialect": {
+    "jp": "なも",
+    "kana": "なも",
+    "romaji": "namo"
+   },
+   "meaning": {
+    "en": "isn't it (Nagoya ending)",
+    "ko": "그렇지 않나요 (나고야 엔딩)",
+    "es": "¿No es así (final de Nagoya)",
+    "zh": "isn't it (Nagoya ending)"
+   },
+   "note": {
+    "en": "文末に付ける名古屋らしいやわらかい語尾。",
+    "ko": "文末に付けuru名古屋りしいやわない언어尾.",
+    "es": "文末に付ける名古屋らしいやわらかい語尾.",
+    "zh": "文末に付ける名古屋らしいやわらかい语尾。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-31",
+   "region": "nagoya",
+   "scene": {
+    "en": "Must do (Nagoya)",
+    "ko": "꼭 해야 할 일 (나고야)",
+    "es": "Debe hacer (Nagoya)",
+    "zh": "Must do (Nagoya)"
+   },
+   "tokyo": {
+    "jp": "しなければ",
+    "kana": "しなければ",
+    "romaji": "shinakereba"
+   },
+   "dialect": {
+    "jp": "せなかん",
+    "kana": "せなかん",
+    "romaji": "senakan"
+   },
+   "meaning": {
+    "en": "Must do (Nagoya)",
+    "ko": "꼭 해야 할 일 (나고야)",
+    "es": "Debe hacer (Nagoya)",
+    "zh": "Must do (Nagoya)"
+   },
+   "note": {
+    "en": "「～せなかん」で「～しなければ」の意味。",
+    "ko": "「~せななん」데 「~しなければ」の意味。",
+    "es": "「～せなかん」で「～しなければ」の意味.",
+    "zh": "「～せなかん」で「～しなければ」の意思。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-32",
+   "region": "nagoya",
+   "scene": {
+    "en": "Please do it (Nagoya)",
+    "ko": "꼭 해주세요(나고야)",
+    "es": "Por favor hazlo (Nagoya)",
+    "zh": "請這樣做（名古屋）"
+   },
+   "tokyo": {
+    "jp": "してください",
+    "kana": "してください",
+    "romaji": "shite kudasai"
+   },
+   "dialect": {
+    "jp": "してちょ",
+    "kana": "してちょ",
+    "romaji": "shitecho"
+   },
+   "meaning": {
+    "en": "Please do it (Nagoya)",
+    "ko": "꼭 해주세요(나고야)",
+    "es": "Por favor hazlo (Nagoya)",
+    "zh": "請這樣做（名古屋）"
+   },
+   "note": {
+    "en": "「～してちょ」は名古屋の親しみやすい依頼。",
+    "ko": "「~してちょ」は名古屋の親ししやsure依頼。",
+    "es": "「～してちょ」は名古屋の親しみやすい依頼.",
+    "zh": "「～してちょ」は名古屋の亲しみやすい依頼。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-33",
+   "region": "nagoya",
+   "scene": {
+    "en": "Because (Nagoya)",
+    "ko": "왜냐하면 (나고야)",
+    "es": "Porque (Nagoya)",
+    "zh": "Because (Nagoya)"
+   },
+   "tokyo": {
+    "jp": "だから",
+    "kana": "だから",
+    "romaji": "da kara"
+   },
+   "dialect": {
+    "jp": "だもんで",
+    "kana": "だもんで",
+    "romaji": "damonde"
+   },
+   "meaning": {
+    "en": "Because (Nagoya)",
+    "ko": "왜냐하면 (나고야)",
+    "es": "Porque (Nagoya)",
+    "zh": "Because (Nagoya)"
+   },
+   "note": {
+    "en": "「～だから」をやわらくつなぐ名古屋の接続詞。",
+    "ko": "「~다부터」をやわりkuつなぐ名古屋の接続詞。",
+    "es": "「～だから」をやわらくつなぐ名古屋の接続詞.",
+    "zh": "「～だから」をやわらくつなぐ名古屋の接続词。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-34",
+   "region": "nagoya",
+   "scene": {
+    "en": "Last place (Nagoya kids' slang)",
+    "ko": "마지막 장소(나고야 어린이 속어)",
+    "es": "Último lugar (jerga infantil de Nagoya)",
+    "zh": "最後名（名古屋兒童俚語）"
+   },
+   "tokyo": {
+    "jp": "最下位",
+    "kana": "さいかい",
+    "romaji": "saikai"
+   },
+   "dialect": {
+    "jp": "どべ",
+    "kana": "どべ",
+    "romaji": "dobe"
+   },
+   "meaning": {
+    "en": "Last place (Nagoya kids' slang)",
+    "ko": "마지막 장소(나고야 어린이 속어)",
+    "es": "Último lugar (jerga infantil de Nagoya)",
+    "zh": "最後名（名古屋兒童俚語）"
+   },
+   "note": {
+    "en": "子どもの遊びで一番ビリを「どべ」と呼ぶ。",
+    "ko": "子どもの遊びADE 一番비리を「どべ」と呼ぶ。",
+    "es": "子どもの遊びで一番ビリを「どべ」と呼ぶ.",
+    "zh": "子どもの游びで一番ビriを「どべ」と呼ぶ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-35",
+   "region": "nagoya",
+   "scene": {
+    "en": "Fried shrimp (Nagoya pronunciation)",
+    "ko": "새우튀김(나고야 발음)",
+    "es": "Camarones fritos (pronunciación de Nagoya)",
+    "zh": "炸蝦（名古屋發音）"
+   },
+   "tokyo": {
+    "jp": "エビフライ",
+    "kana": "えびふらい",
+    "romaji": "ebi furai"
+   },
+   "dialect": {
+    "jp": "えびふりゃあ",
+    "kana": "えびふりゃあ",
+    "romaji": "ebifuryaa"
+   },
+   "meaning": {
+    "en": "Fried shrimp (Nagoya pronunciation)",
+    "ko": "새우튀김(나고야 발음)",
+    "es": "Camarones fritos (pronunciación de Nagoya)",
+    "zh": "炸蝦（名古屋發音）"
+   },
+   "note": {
+    "en": "名古屋の名物を名古屋なまりで言った愛嬌ある形。",
+    "ko": "유명인의 이름은 유명한 고대인의 이름을 따서 만든 것입니다.",
+    "es": "名古屋の名物を名古屋なまりで言った愛嬌ある形.",
+    "zh": "名古屋の名物を名古屋なまりで言った爱娇ある形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-36",
+   "region": "nagoya",
+   "scene": {
+    "en": "you know (Nagoya ending)",
+    "ko": "있잖아 (나고야 엔딩)",
+    "es": "ya sabes (final de Nagoya)",
+    "zh": "you know (Nagoya ending)"
+   },
+   "tokyo": {
+    "jp": "だよね",
+    "kana": "だよね",
+    "romaji": "da yo ne"
+   },
+   "dialect": {
+    "jp": "だでよ",
+    "kana": "だでよ",
+    "romaji": "dadeyo"
+   },
+   "meaning": {
+    "en": "you know (Nagoya ending)",
+    "ko": "있잖아 (나고야 엔딩)",
+    "es": "ya sabes (final de Nagoya)",
+    "zh": "you know (Nagoya ending)"
+   },
+   "note": {
+    "en": "文末に付けて相手に確認する名古屋の語尾。",
+    "ko": "文末に付けて 確認 는 유명한 故屋の誾 입니다.",
+    "es": "文末に付けて相手に確認する名古屋の語尾.",
+    "zh": "文末に付けて相手に确认する名古屋の语尾。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-37",
+   "region": "nagoya",
+   "scene": {
+    "en": "Look! (Nagoya)",
+    "ko": "보세요! (나고야)",
+    "es": "¡Mira! (Nagoya)",
+    "zh": "看！ (名古屋)"
+   },
+   "tokyo": {
+    "jp": "見て",
+    "kana": "みて",
+    "romaji": "mite"
+   },
+   "dialect": {
+    "jp": "みゃー",
+    "kana": "みゃー",
+    "romaji": "myaa"
+   },
+   "meaning": {
+    "en": "Look! (Nagoya)",
+    "ko": "보세요! (나고야)",
+    "es": "¡Mira! (Nagoya)",
+    "zh": "看！ (名古屋)"
+   },
+   "note": {
+    "en": "「見なさい」の名古屋なまり。",
+    "ko": "「見なsai」의 이름은 古屋なまり입니다.",
+    "es": "「見なさい」の名古屋なまり.",
+    "zh": "「見なさい」の名古屋なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-38",
+   "region": "nagoya",
+   "scene": {
+    "en": "Yesterday (Nagoya)",
+    "ko": "어제(나고야)",
+    "es": "Ayer (Nagoya)",
+    "zh": "昨天（名古屋）"
+   },
+   "tokyo": {
+    "jp": "昨日",
+    "kana": "きのう",
+    "romaji": "kinou"
+   },
+   "dialect": {
+    "jp": "きんのう",
+    "kana": "きんのう",
+    "romaji": "kinnou"
+   },
+   "meaning": {
+    "en": "Yesterday (Nagoya)",
+    "ko": "어제(나고야)",
+    "es": "Ayer (Nagoya)",
+    "zh": "昨天（名古屋）"
+   },
+   "note": {
+    "en": "「きのう」が「きんのう」になる。",
+    "ko": "「키노우」는 「킨노우」에 가깝습니다.",
+    "es": "「きのう」が「きんのう」になる.",
+    "zh": "「きのう」が「きんのう」になる。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-39",
+   "region": "nagoya",
+   "scene": {
+    "en": "You (Nagoya)",
+    "ko": "당신(나고야)",
+    "es": "Tú (Nagoya)",
+    "zh": "你（名古屋）"
+   },
+   "tokyo": {
+    "jp": "あなた",
+    "kana": "あなた",
+    "romaji": "anata"
+   },
+   "dialect": {
+    "jp": "おまはん",
+    "kana": "おまはん",
+    "romaji": "omahan"
+   },
+   "meaning": {
+    "en": "You (Nagoya)",
+    "ko": "당신(나고야)",
+    "es": "Tú (Nagoya)",
+    "zh": "你（名古屋）"
+   },
+   "note": {
+    "en": "「おまえさん」がなまった、少し親しみのある言い方。",
+    "ko": "「일본어」がなまた, 少し親ししまた、あuru言い方。",
+    "es": "「おまえさん」がなまった、少し親しみのある言い方.",
+    "zh": "「おまえさん」がなまった、少し亲しみのある言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-40",
+   "region": "nagoya",
+   "scene": {
+    "en": "No good (Nagoya)",
+    "ko": "안돼 (나고야)",
+    "es": "No es bueno (Nagoya)",
+    "zh": "不好（名古屋）"
+   },
+   "tokyo": {
+    "jp": "だめ",
+    "kana": "だめ",
+    "romaji": "dame"
+   },
+   "dialect": {
+    "jp": "だちかん",
+    "kana": "だちかん",
+    "romaji": "dachikan"
+   },
+   "meaning": {
+    "en": "No good (Nagoya)",
+    "ko": "안돼 (나고야)",
+    "es": "No es bueno (Nagoya)",
+    "zh": "不好（名古屋）"
+   },
+   "note": {
+    "en": "「いけない」「だめ」の名古屋なまり。",
+    "ko": "「いけない」「だめ」の名古屋なまり。",
+    "es": "「いけない」「だめ」の名古屋なまり.",
+    "zh": "「いけない」「だめ」の名古屋なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-41",
+   "region": "nagoya",
+   "scene": {
+    "en": "Isn't it fine! (Aichi festival cry)",
+    "ko": "괜찮지 않나요! (아이치 축제의 외침)",
+    "es": "¿No está bien? (Grito del festival de Aichi)",
+    "zh": "不是很好嗎！ （愛知祭哭聲）"
+   },
+   "tokyo": {
+    "jp": "いいじゃないか",
+    "kana": "いいじゃないか",
+    "romaji": "ii ja nai ka"
+   },
+   "dialect": {
+    "jp": "ええじゃないか",
+    "kana": "ええじゃないか",
+    "romaji": "eejanaika"
+   },
+   "meaning": {
+    "en": "Isn't it fine! (Aichi festival cry)",
+    "ko": "괜찮지 않나요! (아이치 축제의 외침)",
+    "es": "¿No está bien? (Grito del festival de Aichi)",
+    "zh": "不是很好嗎！ （愛知祭哭聲）"
+   },
+   "note": {
+    "en": "「いいじゃないか」の名古屋なまり。",
+    "ko": "「いいじゃないな」の名古屋なまり。",
+    "es": "「いいじゃないか」の名古屋なまり.",
+    "zh": "「いいじゃないか」の名古屋なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-42",
+   "region": "nagoya",
+   "scene": {
+    "en": "Please come again (Nagoya)",
+    "ko": "또 와주세요(나고야)",
+    "es": "Por favor vuelve otra vez (Nagoya)",
+    "zh": "請再來（名古屋）"
+   },
+   "tokyo": {
+    "jp": "また来てください",
+    "kana": "またきてください",
+    "romaji": "mata kite kudasai"
+   },
+   "dialect": {
+    "jp": "またおいでん",
+    "kana": "またおいでん",
+    "romaji": "mataoiden"
+   },
+   "meaning": {
+    "en": "Please come again (Nagoya)",
+    "ko": "또 와주세요(나고야)",
+    "es": "Por favor vuelve otra vez (Nagoya)",
+    "zh": "請再來（名古屋）"
+   },
+   "note": {
+    "en": "「おいでん」を付けた名古屋らしい見送り。",
+    "ko": "「일본어」を付けたなな古屋りしい見送り。",
+    "es": "「おいでん」を付けた名古屋らしい見送り.",
+    "zh": "「おいでん」を付けた名古屋らしい見送り。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-43",
+   "region": "nagoya",
+   "scene": {
+    "en": "Well then, see you (Nagoya)",
+    "ko": "그럼 또 만나요(나고야)",
+    "es": "Bueno entonces nos vemos (Nagoya)",
+    "zh": "那麼，再見（名古屋）"
+   },
+   "tokyo": {
+    "jp": "じゃあね",
+    "kana": "じゃあね",
+    "romaji": "jaa ne"
+   },
+   "dialect": {
+    "jp": "ほんじゃーね",
+    "kana": "ほんじゃーね",
+    "romaji": "honjaane"
+   },
+   "meaning": {
+    "en": "Well then, see you (Nagoya)",
+    "ko": "그럼 또 만나요(나고야)",
+    "es": "Bueno entonces nos vemos (Nagoya)",
+    "zh": "那麼，再見（名古屋）"
+   },
+   "note": {
+    "en": "別れ際の気さくなあいさつ。",
+    "ko": "정말 맛있습니다.",
+    "es": "別れ際の気さくなあいさつ.",
+    "zh": "別れ際の気さくなあいさつ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-44",
+   "region": "nagoya",
+   "scene": {
+    "en": "Super good (Nagoya)",
+    "ko": "매우 좋음(나고야)",
+    "es": "Súper bueno (Nagoya)",
+    "zh": "超好（名古屋）"
+   },
+   "tokyo": {
+    "jp": "すごくいい",
+    "kana": "すごくいい",
+    "romaji": "sugoku ii"
+   },
+   "dialect": {
+    "jp": "でらええ",
+    "kana": "でらええ",
+    "romaji": "deraee"
+   },
+   "meaning": {
+    "en": "Super good (Nagoya)",
+    "ko": "매우 좋음(나고야)",
+    "es": "Súper bueno (Nagoya)",
+    "zh": "超好（名古屋）"
+   },
+   "note": {
+    "en": "「でら」＋「ええ」の名古屋流の褒め方。",
+    "ko": "「그리고라」＋「ええ」の名古屋流の褒め方.",
+    "es": "「でら」＋「ええ」の名古屋流の褒め方.",
+    "zh": "「でら」＋「ええ」の名古屋流の褒め方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-45",
+   "region": "nagoya",
+   "scene": {
+    "en": "Shall we have tea? (Nagoya)",
+    "ko": "우리 차 마실까? (나고야)",
+    "es": "¿Tomamos té? (Nagoya)",
+    "zh": "我們喝茶嗎？ (名古屋)"
+   },
+   "tokyo": {
+    "jp": "お茶でもどう？",
+    "kana": "おちゃでもどう？",
+    "romaji": "ocha de mo dou?"
+   },
+   "dialect": {
+    "jp": "お茶しょまいか",
+    "kana": "おちゃしょまいか",
+    "romaji": "ochashomaika"
+   },
+   "meaning": {
+    "en": "Shall we have tea? (Nagoya)",
+    "ko": "우리 차 마실까? (나고야)",
+    "es": "¿Tomamos té? (Nagoya)",
+    "zh": "我們喝茶嗎？ (名古屋)"
+   },
+   "note": {
+    "en": "「～しょまいか」は「～しようか」の名古屋なまり。",
+    "ko": "「~しょまいな」は 「~しよуkai」のname 故屋なまり。",
+    "es": "「～しょまいか」は「～しようか」の名古屋なまり.",
+    "zh": "「～しょまいか」は「～しようか」の名古屋なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-46",
+   "region": "nagoya",
+   "scene": {
+    "en": "Shall we eat? (Nagoya)",
+    "ko": "우리 먹을까요? (나고야)",
+    "es": "¿Comemos? (Nagoya)",
+    "zh": "我們吃飯吧？ (名古屋)"
+   },
+   "tokyo": {
+    "jp": "ご飯食べようか",
+    "kana": "ごはんたべようか",
+    "romaji": "gohan tabeyou ka"
+   },
+   "dialect": {
+    "jp": "ごはん食べよまいか",
+    "kana": "ごはんたべよまいか",
+    "romaji": "gohantabeyomaika"
+   },
+   "meaning": {
+    "en": "Shall we eat? (Nagoya)",
+    "ko": "우리 먹을까요? (나고야)",
+    "es": "¿Comemos? (Nagoya)",
+    "zh": "我們吃飯吧？ (名古屋)"
+   },
+   "note": {
+    "en": "「～よまいか」で気軽に誘う。",
+    "ko": "「~よまいいな」と気軽に詘。",
+    "es": "「～よまいか」で気軽に誘う.",
+    "zh": "「～よまいか」で気軽に誘う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-47",
+   "region": "nagoya",
+   "scene": {
+    "en": "Wait a moment (Nagoya)",
+    "ko": "잠깐만요 (나고야)",
+    "es": "Espera un momento (Nagoya)",
+    "zh": "稍等一下（名古屋）"
+   },
+   "tokyo": {
+    "jp": "ちょっと待って",
+    "kana": "ちょっとまって",
+    "romaji": "chotto matte"
+   },
+   "dialect": {
+    "jp": "ちょっと待ってちょ",
+    "kana": "ちょっとまってちょ",
+    "romaji": "chottomattecho"
+   },
+   "meaning": {
+    "en": "Wait a moment (Nagoya)",
+    "ko": "잠깐만요 (나고야)",
+    "es": "Espera un momento (Nagoya)",
+    "zh": "稍等一下（名古屋）"
+   },
+   "note": {
+    "en": "「～ちょ」を付けてやわらかく頼む。",
+    "ko": "「~ちょ」を付けてやわりなiku頼む。",
+    "es": "「～ちょ」を付けてやわらかく頼む.",
+    "zh": "「～ちょ」を付けてやわらかく頼む。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-48",
+   "region": "nagoya",
+   "scene": {
+    "en": "Must go soon (Nagoya)",
+    "ko": "빨리 가야 해 (나고야)",
+    "es": "Debe irse pronto (Nagoya)",
+    "zh": "必須盡快去（名古屋）"
+   },
+   "tokyo": {
+    "jp": "早く行かないと",
+    "kana": "はやくいかないと",
+    "romaji": "hayaku ikanai to"
+   },
+   "dialect": {
+    "jp": "はよ行かなかん",
+    "kana": "はよぎょうかなかん",
+    "romaji": "hayogyoukanakan"
+   },
+   "meaning": {
+    "en": "Must go soon (Nagoya)",
+    "ko": "빨리 가야 해 (나고야)",
+    "es": "Debe irse pronto (Nagoya)",
+    "zh": "必須盡快去（名古屋）"
+   },
+   "note": {
+    "en": "「～なかん」は名古屋の「～なければ」。",
+    "ko": "「~なkanん」はnam古屋の「~なければ」。",
+    "es": "「～なかん」は名古屋の「～なければ」.",
+    "zh": "「～なかん」は名古屋の「～なければ」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-49",
+   "region": "nagoya",
+   "scene": {
+    "en": "Super cold, isn't it (Nagoya)",
+    "ko": "완전 춥지 않나요 (나고야)",
+    "es": "Súper frío, ¿no? (Nagoya)",
+    "zh": "超冷吧（名古屋）"
+   },
+   "tokyo": {
+    "jp": "すごく寒いね",
+    "kana": "すごくさむいね",
+    "romaji": "sugoku samui ne"
+   },
+   "dialect": {
+    "jp": "どえりゃあ寒いね",
+    "kana": "どえりゃあさむいね",
+    "romaji": "doeryaasamuine"
+   },
+   "meaning": {
+    "en": "Super cold, isn't it (Nagoya)",
+    "ko": "완전 춥지 않나요 (나고야)",
+    "es": "Súper frío, ¿no? (Nagoya)",
+    "zh": "超冷吧（名古屋）"
+   },
+   "note": {
+    "en": "「どえりゃあ」を使った冬のあいさつ。",
+    "ko": "「どえりゃあ」を使た冬のあいしつ。",
+    "es": "「どえりゃあ」を使った冬のあいさつ.",
+    "zh": "「どえりゃあ」を使った冬のあいさつ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-nagoya-50",
+   "region": "nagoya",
+   "scene": {
+    "en": "That's enough, okay? (Nagoya)",
+    "ko": "그거면 충분해, 알았지? (나고야)",
+    "es": "Ya es suficiente, ¿vale? (Nagoya)",
+    "zh": "這就夠了，好嗎？ (名古屋)"
+   },
+   "tokyo": {
+    "jp": "もういいよね",
+    "kana": "もういいよね",
+    "romaji": "mou ii yo ne"
+   },
+   "dialect": {
+    "jp": "もうええがね",
+    "kana": "もうええがね",
+    "romaji": "moueegane"
+   },
+   "meaning": {
+    "en": "That's enough, okay? (Nagoya)",
+    "ko": "그거면 충분해, 알았지? (나고야)",
+    "es": "Ya es suficiente, ¿vale? (Nagoya)",
+    "zh": "這就夠了，好嗎？ (名古屋)"
+   },
+   "note": {
+    "en": "「ええがね」でやわらかく確認する。",
+    "ko": "「ええがね」りやわまりなiku確認しり。",
+    "es": "「ええがね」でやわらかく確認する.",
+    "zh": "「ええがね」でやわらかく確認する。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-26",
+   "region": "hiroshima",
+   "scene": {
+    "en": "To touch (Hiroshima)",
+    "ko": "만지다(히로시마)",
+    "es": "Tocar (Hiroshima)",
+    "zh": "觸摸（廣島）"
+   },
+   "tokyo": {
+    "jp": "触る",
+    "kana": "さわる",
+    "romaji": "sawaru"
+   },
+   "dialect": {
+    "jp": "いらう",
+    "kana": "いらう",
+    "romaji": "irau"
+   },
+   "meaning": {
+    "en": "To touch (Hiroshima)",
+    "ko": "만지다(히로시마)",
+    "es": "Tocar (Hiroshima)",
+    "zh": "觸摸（廣島）"
+   },
+   "note": {
+    "en": "「触る」「いじる」を表す広島の言葉。",
+    "ko": "「触uru」「いじuru」を表su広島の言葉。",
+    "es": "「触る」「いじる」を表す広島の言葉.",
+    "zh": "「觸る」「いじる」を表す広島の言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-27",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Please do (Hiroshima)",
+    "ko": "해주세요(히로시마)",
+    "es": "Por favor hazlo (Hiroshima)",
+    "zh": "請這樣做（廣島）"
+   },
+   "tokyo": {
+    "jp": "してください",
+    "kana": "してください",
+    "romaji": "shite kudasai"
+   },
+   "dialect": {
+    "jp": "しんさい",
+    "kana": "しんさい",
+    "romaji": "shinsai"
+   },
+   "meaning": {
+    "en": "Please do (Hiroshima)",
+    "ko": "해주세요(히로시마)",
+    "es": "Por favor hazlo (Hiroshima)",
+    "zh": "請這樣做（廣島）"
+   },
+   "note": {
+    "en": "「～しんさい」は「～してください」の広島形。",
+    "ko": "「~しんだしい」は 「~してだしい」の広島형입니다.",
+    "es": "「～しんさい」は「～してください」の広島形.",
+    "zh": "「～しんさい」は「～してください」の広島形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-28",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Tasty (Hiroshima)",
+    "ko": "맛있다 (히로시마)",
+    "es": "Sabroso (Hiroshima)",
+    "zh": "美味（廣島）"
+   },
+   "tokyo": {
+    "jp": "おいしい",
+    "kana": "おいしい",
+    "romaji": "oishii"
+   },
+   "dialect": {
+    "jp": "んまい",
+    "kana": "んまい",
+    "romaji": "nmai"
+   },
+   "meaning": {
+    "en": "Tasty (Hiroshima)",
+    "ko": "맛있다 (히로시마)",
+    "es": "Sabroso (Hiroshima)",
+    "zh": "美味（廣島）"
+   },
+   "note": {
+    "en": "「うまい」が「んまい」に聞こえる。",
+    "ko": "「우마이」가 「응마이」に聞koえuru。",
+    "es": "「うまい」が「んまい」に聞こえる.",
+    "zh": "「うまい」が「んまい」に聞こえる。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-29",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Very (Hiroshima)",
+    "ko": "매우(히로시마)",
+    "es": "Muy (Hiroshima)",
+    "zh": "非常（廣島）"
+   },
+   "tokyo": {
+    "jp": "とても",
+    "kana": "とても",
+    "romaji": "totemo"
+   },
+   "dialect": {
+    "jp": "ぼっけえ",
+    "kana": "ぼっけえ",
+    "romaji": "bokkee"
+   },
+   "meaning": {
+    "en": "Very (Hiroshima)",
+    "ko": "매우(히로시마)",
+    "es": "Muy (Hiroshima)",
+    "zh": "非常（廣島）"
+   },
+   "note": {
+    "en": "「すごく」を表す広島・岡山の言葉。",
+    "ko": "「스ごKU」を表su広島・岡山の言葉。",
+    "es": "「すごく」を表す広島・岡山の言葉.",
+    "zh": "「すごく」を表す広島・岡山の言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-30",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Thank you (Hiroshima)",
+    "ko": "감사합니다(히로시마)",
+    "es": "Gracias (Hiroshima)",
+    "zh": "謝謝（廣島）"
+   },
+   "tokyo": {
+    "jp": "ありがとう",
+    "kana": "ありがとう",
+    "romaji": "arigatou"
+   },
+   "dialect": {
+    "jp": "だんだん",
+    "kana": "だんだん",
+    "romaji": "dandan"
+   },
+   "meaning": {
+    "en": "Thank you (Hiroshima)",
+    "ko": "감사합니다(히로시마)",
+    "es": "Gracias (Hiroshima)",
+    "zh": "謝謝（廣島）"
+   },
+   "note": {
+    "en": "広島・島根で使われる「ありがとう」の方言。",
+    "ko": "広島・島根ded使われRU「ありがとу」の方言。",
+    "es": "広島・島根で使われる「ありがとう」の方言.",
+    "zh": "広島・島根で使われる「ありがとう」の方言。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-31",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Sorry (Hiroshima)",
+    "ko": "죄송합니다 (히로시마)",
+    "es": "Lo siento (Hiroshima)",
+    "zh": "對不起（廣島）"
+   },
+   "tokyo": {
+    "jp": "ごめんね",
+    "kana": "ごめんね",
+    "romaji": "gomen ne"
+   },
+   "dialect": {
+    "jp": "ごめんけえ",
+    "kana": "ごめんけえ",
+    "romaji": "gomenkee"
+   },
+   "meaning": {
+    "en": "Sorry (Hiroshima)",
+    "ko": "죄송합니다 (히로시마)",
+    "es": "Lo siento (Hiroshima)",
+    "zh": "對不起（廣島）"
+   },
+   "note": {
+    "en": "「けえ」を付けてやわらかく謝る。",
+    "ko": "「けえ」を付けてやわまりましたりましたり。",
+    "es": "「けえ」を付けてやわらかく謝る.",
+    "zh": "「けえ」を付けてやわらかく謝る。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-32",
+   "region": "hiroshima",
+   "scene": {
+    "en": "What are you doing? (Hiroshima)",
+    "ko": "뭐하는 거야? (히로시마)",
+    "es": "¿Qué estás haciendo? (Hiroshima)",
+    "zh": "你在做什麼？ （廣島）"
+   },
+   "tokyo": {
+    "jp": "何してるの？",
+    "kana": "なにしてるの？",
+    "romaji": "nani shiteru no?"
+   },
+   "dialect": {
+    "jp": "何しよるん？",
+    "kana": "なにしよるん？",
+    "romaji": "nanishiyorun?"
+   },
+   "meaning": {
+    "en": "What are you doing? (Hiroshima)",
+    "ko": "뭐하는 거야? (히로시마)",
+    "es": "¿Qué estás haciendo? (Hiroshima)",
+    "zh": "你在做什麼？ （廣島）"
+   },
+   "note": {
+    "en": "「～しよる」は広島らしい進行形。",
+    "ko": "「~しよuru」は広島는 しい進行形입니다.",
+    "es": "「～しよる」は広島らしい進行形.",
+    "zh": "「～しよる」は広島らしい進行形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-33",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Are you there? (Hiroshima)",
+    "ko": "거기 있나요? (히로시마)",
+    "es": "¿Estás ahí? (Hiroshima)",
+    "zh": "你在嗎？ （广岛）"
+   },
+   "tokyo": {
+    "jp": "いる？",
+    "kana": "いる？",
+    "romaji": "iru?"
+   },
+   "dialect": {
+    "jp": "おるん？",
+    "kana": "おるん？",
+    "romaji": "orun?"
+   },
+   "meaning": {
+    "en": "Are you there? (Hiroshima)",
+    "ko": "거기 있나요? (히로시마)",
+    "es": "¿Estás ahí? (Hiroshima)",
+    "zh": "你在嗎？ （广岛）"
+   },
+   "note": {
+    "en": "「おる」に「ん？」を付けた気軽な確認。",
+    "ko": "「일본어」에 「응?」を付けた気軽な確認。",
+    "es": "「おる」に「ん？」を付けた気軽な確認.",
+    "zh": "「おる」に「ん？」を付けた櫗軽な確認。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-34",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Please eat (Hiroshima)",
+    "ko": "먹어주세요(히로시마)",
+    "es": "Por favor come (Hiroshima)",
+    "zh": "请吃饭（广岛）"
+   },
+   "tokyo": {
+    "jp": "食べてください",
+    "kana": "たべてください",
+    "romaji": "tabete kudasai"
+   },
+   "dialect": {
+    "jp": "食べんさい",
+    "kana": "たべんさい",
+    "romaji": "tabensai"
+   },
+   "meaning": {
+    "en": "Please eat (Hiroshima)",
+    "ko": "먹어주세요(히로시마)",
+    "es": "Por favor come (Hiroshima)",
+    "zh": "请吃饭（广岛）"
+   },
+   "note": {
+    "en": "「～んさい」は「～なさい」の広島形。",
+    "ko": "「~응사이」は 「~나사이」の広島형.",
+    "es": "「～んさい」は「～なさい」の広島形.",
+    "zh": "「～んさい」は「～なさい」の広島形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-35",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Please come (Hiroshima)",
+    "ko": "꼭 와주세요(히로시마)",
+    "es": "Por favor ven (Hiroshima)",
+    "zh": "請來（廣島）"
+   },
+   "tokyo": {
+    "jp": "来てください",
+    "kana": "きてください",
+    "romaji": "kite kudasai"
+   },
+   "dialect": {
+    "jp": "来んさい",
+    "kana": "きんさい",
+    "romaji": "kinsai"
+   },
+   "meaning": {
+    "en": "Please come (Hiroshima)",
+    "ko": "꼭 와주세요(히로시마)",
+    "es": "Por favor ven (Hiroshima)",
+    "zh": "請來（廣島）"
+   },
+   "note": {
+    "en": "「～んさい」を使った招きの言葉。",
+    "ko": "「~응사이」を使た招木の言葉.",
+    "es": "「～んさい」を使った招きの言葉.",
+    "zh": "「～んさい」を使った招きの言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-36",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Hurry up (Hiroshima)",
+    "ko": "서둘러요 (히로시마)",
+    "es": "Date prisa (Hiroshima)",
+    "zh": "快点（广岛）"
+   },
+   "tokyo": {
+    "jp": "早くしなさい",
+    "kana": "はやくしなさい",
+    "romaji": "hayaku shi nasai"
+   },
+   "dialect": {
+    "jp": "はよしんさい",
+    "kana": "はよしんさい",
+    "romaji": "hayoshinsai"
+   },
+   "meaning": {
+    "en": "Hurry up (Hiroshima)",
+    "ko": "서둘러요 (히로시마)",
+    "es": "Date prisa (Hiroshima)",
+    "zh": "快点（广岛）"
+   },
+   "note": {
+    "en": "「はよ」＋「しんさい」で急かす。",
+    "ko": "「はよ」＋「しんよい」と急kasu。",
+    "es": "「はよ」＋「しんさい」で急かす.",
+    "zh": "「はよ」＋「しんさい」で急かす。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-37",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Stop it (Hiroshima)",
+    "ko": "그만해(히로시마)",
+    "es": "Basta (Hiroshima)",
+    "zh": "停止吧（广岛）"
+   },
+   "tokyo": {
+    "jp": "やめなさい",
+    "kana": "やめなさい",
+    "romaji": "yame nasai"
+   },
+   "dialect": {
+    "jp": "やめんさい",
+    "kana": "やめんさい",
+    "romaji": "yamensai"
+   },
+   "meaning": {
+    "en": "Stop it (Hiroshima)",
+    "ko": "그만해(히로시마)",
+    "es": "Basta (Hiroshima)",
+    "zh": "停止吧（广岛）"
+   },
+   "note": {
+    "en": "「～んさい」を使ったやわらかい制止。",
+    "ko": "「~응사이」を使たやわない 제조를 합니다.",
+    "es": "「～んさい」を使ったやわらかい制止.",
+    "zh": "「～んさい」を使ったやわらかい制止。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-38",
+   "region": "hiroshima",
+   "scene": {
+    "en": "We (Hiroshima)",
+    "ko": "우리(히로시마)",
+    "es": "Nosotros (Hiroshima)",
+    "zh": "我們（廣島）"
+   },
+   "tokyo": {
+    "jp": "私たち",
+    "kana": "わたしたち",
+    "romaji": "watashi tachi"
+   },
+   "dialect": {
+    "jp": "わしら",
+    "kana": "わしら",
+    "romaji": "washira"
+   },
+   "meaning": {
+    "en": "We (Hiroshima)",
+    "ko": "우리(히로시마)",
+    "es": "Nosotros (Hiroshima)",
+    "zh": "我們（廣島）"
+   },
+   "note": {
+    "en": "「わしら」は広島でよく聞く一人称の複数形。",
+    "ko": "「わしな」は広島島데요구쿠일인류의 모양.",
+    "es": "「わしら」は広島でよく聞く一人称の複数形.",
+    "zh": "「わしら」は広島でよく聞く一人稱の複數形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-39",
+   "region": "hiroshima",
+   "scene": {
+    "en": "You (Hiroshima)",
+    "ko": "당신(히로시마)",
+    "es": "Tú (Hiroshima)",
+    "zh": "你（广岛）"
+   },
+   "tokyo": {
+    "jp": "君",
+    "kana": "きみ",
+    "romaji": "kimi"
+   },
+   "dialect": {
+    "jp": "おんし",
+    "kana": "おんし",
+    "romaji": "onshi"
+   },
+   "meaning": {
+    "en": "You (Hiroshima)",
+    "ko": "당신(히로시마)",
+    "es": "Tú (Hiroshima)",
+    "zh": "你（广岛）"
+   },
+   "note": {
+    "en": "親しみをこめた「あなた」の広島なまり。",
+    "ko": "親しをとめた「あなた」の広島なまり。",
+    "es": "親しみをこめた「あなた」の広島なまり.",
+    "zh": "親しみをこめた「あなた」の広島なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-40",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Eat plenty (Hiroshima)",
+    "ko": "많이 먹어라(히로시마)",
+    "es": "Come mucho (Hiroshima)",
+    "zh": "多吃（廣島）"
+   },
+   "tokyo": {
+    "jp": "たくさん食べてね",
+    "kana": "たくさんたべてね",
+    "romaji": "takusan tabete ne"
+   },
+   "dialect": {
+    "jp": "ようけ食べんさい",
+    "kana": "ようけたべんさい",
+    "romaji": "youketabensai"
+   },
+   "meaning": {
+    "en": "Eat plenty (Hiroshima)",
+    "ko": "많이 먹어라(히로시마)",
+    "es": "Come mucho (Hiroshima)",
+    "zh": "多吃（廣島）"
+   },
+   "note": {
+    "en": "「ようけ」＋「食べんさい」の温かい勧め。",
+    "ko": "「よуけ」＋「식베응싸이」の温kai勧め。",
+    "es": "「ようけ」＋「食べんさい」の温かい勧め.",
+    "zh": "「ようけ」＋「食べんさい」の溫かい勧め。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-41",
+   "region": "hiroshima",
+   "scene": {
+    "en": "I'm glad you came (Hiroshima)",
+    "ko": "와줘서 기뻐요 (히로시마)",
+    "es": "Me alegro que hayas venido (Hiroshima)",
+    "zh": "很高興你來了（廣島）"
+   },
+   "tokyo": {
+    "jp": "よく来たね",
+    "kana": "よくきたね",
+    "romaji": "yoku kita ne"
+   },
+   "dialect": {
+    "jp": "よう来たね",
+    "kana": "ようきたね",
+    "romaji": "youkitane"
+   },
+   "meaning": {
+    "en": "I'm glad you came (Hiroshima)",
+    "ko": "와줘서 기뻐요 (히로시마)",
+    "es": "Me alegro que hayas venido (Hiroshima)",
+    "zh": "很高興你來了（廣島）"
+   },
+   "note": {
+    "en": "客を迎えるときの親しみのある一言。",
+    "ko": "客を迎えuruと木の親しましのあRU一言.",
+    "es": "客を迎えるときの親しみのある一言.",
+    "zh": "客を迎えるときの親しみのある一言。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-42",
+   "region": "hiroshima",
+   "scene": {
+    "en": "That's nice (Hiroshima)",
+    "ko": "좋네요 (히로시마)",
+    "es": "Eso es lindo (Hiroshima)",
+    "zh": "真好（广岛）"
+   },
+   "tokyo": {
+    "jp": "それはいいね",
+    "kana": "それはいいね",
+    "romaji": "sore wa ii ne"
+   },
+   "dialect": {
+    "jp": "そりゃええのう",
+    "kana": "そりゃええのう",
+    "romaji": "soryaeenou"
+   },
+   "meaning": {
+    "en": "That's nice (Hiroshima)",
+    "ko": "좋네요 (히로시마)",
+    "es": "Eso es lindo (Hiroshima)",
+    "zh": "真好（广岛）"
+   },
+   "note": {
+    "en": "「のう」を付けて感心や賛同を表す。",
+    "ko": "「のу」を付けて感心や賛同を表su。",
+    "es": "「のう」を付けて感心や賛同を表す.",
+    "zh": "「のう」を付けて感心や中間を表す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-43",
+   "region": "hiroshima",
+   "scene": {
+    "en": "No good (Hiroshima)",
+    "ko": "안돼 (히로시마)",
+    "es": "No es bueno (Hiroshima)",
+    "zh": "不好（广岛）"
+   },
+   "tokyo": {
+    "jp": "だめ",
+    "kana": "だめ",
+    "romaji": "dame"
+   },
+   "dialect": {
+    "jp": "いけん",
+    "kana": "いけん",
+    "romaji": "iken"
+   },
+   "meaning": {
+    "en": "No good (Hiroshima)",
+    "ko": "안돼 (히로시마)",
+    "es": "No es bueno (Hiroshima)",
+    "zh": "不好（广岛）"
+   },
+   "note": {
+    "en": "「いけない」が縮まった広島の言い方。",
+    "ko": "「いけない」が縮また広島の言い方。",
+    "es": "「いけない」が縮まった広島の言い方.",
+    "zh": "「いけない」が縮まった広島の言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-44",
+   "region": "hiroshima",
+   "scene": {
+    "en": "To sulk (Hiroshima)",
+    "ko": "부루퉁하다(히로시마)",
+    "es": "Estar de mal humor (Hiroshima)",
+    "zh": "生闷气（广岛）"
+   },
+   "tokyo": {
+    "jp": "ふてくされる",
+    "kana": "ふてくされる",
+    "romaji": "futekusareru"
+   },
+   "dialect": {
+    "jp": "はぶてる",
+    "kana": "はぶてる",
+    "romaji": "habuteru"
+   },
+   "meaning": {
+    "en": "To sulk (Hiroshima)",
+    "ko": "부루퉁하다(히로시마)",
+    "es": "Estar de mal humor (Hiroshima)",
+    "zh": "生闷气（广岛）"
+   },
+   "note": {
+    "en": "機嫌を損ねてむっつりする様子。",
+    "ko": "機嫌を損ねてむとつりsururu様子.",
+    "es": "機嫌を損ねてむっつりする様子.",
+    "zh": "機嫌を損ねてむっつりする様子。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-45",
+   "region": "hiroshima",
+   "scene": {
+    "en": "And then (Hiroshima)",
+    "ko": "그리고 (히로시마)",
+    "es": "Y luego (Hiroshima)",
+    "zh": "然後（廣島）"
+   },
+   "tokyo": {
+    "jp": "それで",
+    "kana": "それで",
+    "romaji": "sore de"
+   },
+   "dialect": {
+    "jp": "ほいで",
+    "kana": "ほいで",
+    "romaji": "hoide"
+   },
+   "meaning": {
+    "en": "And then (Hiroshima)",
+    "ko": "그리고 (히로시마)",
+    "es": "Y luego (Hiroshima)",
+    "zh": "然後（廣島）"
+   },
+   "note": {
+    "en": "話をつなぐ「それで」「そして」の広島形。",
+    "ko": "話をつなぐ「それと」「そして」の広島형입니다.",
+    "es": "話をつなぐ「それで」「そして」の広島形.",
+    "zh": "話をつなぐ「それで」「そして」の広島形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-46",
+   "region": "hiroshima",
+   "scene": {
+    "en": "Well then (Hiroshima)",
+    "ko": "그럼 (히로시마)",
+    "es": "Bueno entonces (Hiroshima)",
+    "zh": "那麼（廣島）"
+   },
+   "tokyo": {
+    "jp": "じゃあね",
+    "kana": "じゃあね",
+    "romaji": "jaa ne"
+   },
+   "dialect": {
+    "jp": "ほいでな",
+    "kana": "ほいでな",
+    "romaji": "hoidena"
+   },
+   "meaning": {
+    "en": "Well then (Hiroshima)",
+    "ko": "그럼 (히로시마)",
+    "es": "Bueno entonces (Hiroshima)",
+    "zh": "那麼（廣島）"
+   },
+   "note": {
+    "en": "別れ際に使う「ほいじゃあね」の短い形。",
+    "ko": "別れ際に使우 「ほいじゃあね」の短いshape.",
+    "es": "別れ際に使う「ほいじゃあね」の短い形.",
+    "zh": "另外れ際に使う「ほいじゃあね」の短い形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-47",
+   "region": "hiroshima",
+   "scene": {
+    "en": "So / such (Hiroshima)",
+    "ko": "그래서 / 그런 (히로시마)",
+    "es": "Entonces/tal (Hiroshima)",
+    "zh": "如此/如此（廣島）"
+   },
+   "tokyo": {
+    "jp": "そんな",
+    "kana": "そんな",
+    "romaji": "sonna"
+   },
+   "dialect": {
+    "jp": "そげえ",
+    "kana": "そげえ",
+    "romaji": "sogee"
+   },
+   "meaning": {
+    "en": "So / such (Hiroshima)",
+    "ko": "그래서 / 그런 (히로시마)",
+    "es": "Entonces/tal (Hiroshima)",
+    "zh": "如此/如此（廣島）"
+   },
+   "note": {
+    "en": "「そんな」「そういう」を表す。",
+    "ko": "「そんな」「そуいょ」を表su。",
+    "es": "「そんな」「そういう」を表す.",
+    "zh": "「そんな」「そういう」を表す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-48",
+   "region": "hiroshima",
+   "scene": {
+    "en": "This much (Hiroshima)",
+    "ko": "이 정도 (히로시마)",
+    "es": "Esto (Hiroshima)",
+    "zh": "就這麼多（廣島）"
+   },
+   "tokyo": {
+    "jp": "こんなに",
+    "kana": "こんなに",
+    "romaji": "konna ni"
+   },
+   "dialect": {
+    "jp": "こげえ",
+    "kana": "こげえ",
+    "romaji": "kogee"
+   },
+   "meaning": {
+    "en": "This much (Hiroshima)",
+    "ko": "이 정도 (히로시마)",
+    "es": "Esto (Hiroshima)",
+    "zh": "就這麼多（廣島）"
+   },
+   "note": {
+    "en": "「こんなに」を表す広島の言葉。",
+    "ko": "「konなに」を表su広島の言葉。",
+    "es": "「こんなに」を表す広島の言葉.",
+    "zh": "「こんなに」を表す広島の言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-49",
+   "region": "hiroshima",
+   "scene": {
+    "en": "How (Hiroshima)",
+    "ko": "어떻게(히로시마)",
+    "es": "Cómo (Hiroshima)",
+    "zh": "如何（廣島）"
+   },
+   "tokyo": {
+    "jp": "どう",
+    "kana": "どう",
+    "romaji": "dou"
+   },
+   "dialect": {
+    "jp": "どげえ",
+    "kana": "どげえ",
+    "romaji": "dogee"
+   },
+   "meaning": {
+    "en": "How (Hiroshima)",
+    "ko": "어떻게(히로시마)",
+    "es": "Cómo (Hiroshima)",
+    "zh": "如何（廣島）"
+   },
+   "note": {
+    "en": "「どう」「どんな」を表す。",
+    "ko": "「ど우」 「どんな」を表su。",
+    "es": "「どう」「どんな」を表す.",
+    "zh": "「どう」「どんな」を表す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-hiroshima-50",
+   "region": "hiroshima",
+   "scene": {
+    "en": "What is it? (Hiroshima)",
+    "ko": "그것은 무엇입니까? (히로시마)",
+    "es": "¿Qué es? (Hiroshima)",
+    "zh": "它是什麼？ （廣島）"
+   },
+   "tokyo": {
+    "jp": "何なの？",
+    "kana": "なになの？",
+    "romaji": "nani na no?"
+   },
+   "dialect": {
+    "jp": "なんなん",
+    "kana": "なんなん",
+    "romaji": "nannan"
+   },
+   "meaning": {
+    "en": "What is it? (Hiroshima)",
+    "ko": "그것은 무엇입니까? (히로시마)",
+    "es": "¿Qué es? (Hiroshima)",
+    "zh": "它是什麼？ （廣島）"
+   },
+   "note": {
+    "en": "「何なの？」の広島なまり。",
+    "ko": "「何なの?」の広島なまり。",
+    "es": "「何なの？」の広島なまり.",
+    "zh": "「何なの？」の広島なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-16",
+   "region": "okinawa",
+   "scene": {
+    "en": "Thank you (Okinawa)",
+    "ko": "감사합니다 (오키나와)",
+    "es": "Gracias (Okinawa)",
+    "zh": "謝謝（沖繩）"
+   },
+   "tokyo": {
+    "jp": "ありがとうございます",
+    "kana": "ありがとうございます",
+    "romaji": "arigatou gozaimasu"
+   },
+   "dialect": {
+    "jp": "すーじさびら",
+    "kana": "すーじさびら",
+    "romaji": "suujisabira"
+   },
+   "meaning": {
+    "en": "Thank you (Okinawa)",
+    "ko": "감사합니다 (오키나와)",
+    "es": "Gracias (Okinawa)",
+    "zh": "謝謝（沖繩）"
+   },
+   "note": {
+    "en": "「すーじ」は「ありがとう」の沖縄方言。",
+    "ko": "「수-じ」は「ありがとу」の沖縄方言。",
+    "es": "「すーじ」は「ありがとう」の沖縄方言.",
+    "zh": "「すーじ」は「ありがとう」の沖縄方言。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-17",
+   "region": "okinawa",
+   "scene": {
+    "en": "I'm sorry / Excuse me (Okinawa)",
+    "ko": "죄송합니다/실례합니다(오키나와)",
+    "es": "Lo siento / Disculpe (Okinawa)",
+    "zh": "I'm sorry / Excuse me (Okinawa)"
+   },
+   "tokyo": {
+    "jp": "すみません",
+    "kana": "すみません",
+    "romaji": "sumimasen"
+   },
+   "dialect": {
+    "jp": "ちゃーびらさい",
+    "kana": "ちゃーびらさい",
+    "romaji": "chaabirasai"
+   },
+   "meaning": {
+    "en": "I'm sorry / Excuse me (Okinawa)",
+    "ko": "죄송합니다/실례합니다(오키나와)",
+    "es": "Lo siento / Disculpe (Okinawa)",
+    "zh": "I'm sorry / Excuse me (Okinawa)"
+   },
+   "note": {
+    "en": "謝るときや声をかけるときの丁寧な言葉。",
+    "ko": "謝uruとkiや声をikaけuruとkiの丁寧な言葉。",
+    "es": "謝るときや声をかけるときの丁寧な言葉.",
+    "zh": "謝謝るときや聲をかけるときの丁寧な言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-18",
+   "region": "okinawa",
+   "scene": {
+    "en": "Thanks for the meal (Okinawa)",
+    "ko": "잘 먹었습니다(오키나와)",
+    "es": "Gracias por la comida (Okinawa)",
+    "zh": "Thanks for the meal (Okinawa)"
+   },
+   "tokyo": {
+    "jp": "ごちそうさまでした",
+    "kana": "ごちそうさまでした",
+    "romaji": "gochisou sama deshita"
+   },
+   "dialect": {
+    "jp": "ぐぶりーさびたん",
+    "kana": "ぐぶりーさびたん",
+    "romaji": "guburiisabitan"
+   },
+   "meaning": {
+    "en": "Thanks for the meal (Okinawa)",
+    "ko": "잘 먹었습니다(오키나와)",
+    "es": "Gracias por la comida (Okinawa)",
+    "zh": "Thanks for the meal (Okinawa)"
+   },
+   "note": {
+    "en": "食べ終わったあとの「ごちそうさま」に当たる言葉。",
+    "ko": "食베終わたあとの「ごちそしま」に当たuru言葉。",
+    "es": "食べ終わったあとの「ごちそうさま」に当たる言葉.",
+    "zh": "食べ終わったあとの「ごちそうさま」に當たる言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-19",
+   "region": "okinawa",
+   "scene": {
+    "en": "Once met, we are family (Okinawa)",
+    "ko": "만나면 가족이에요 (오키나와)",
+    "es": "Una vez conocidos, somos familia (Okinawa)",
+    "zh": "Once met, we are family (Okinawa)"
+   },
+   "tokyo": {
+    "jp": "一度会えばみな兄弟",
+    "kana": "いちどあえばみなきょうだい",
+    "romaji": "ichido ae bami na kyoudai"
+   },
+   "dialect": {
+    "jp": "いちゃりばちょーでー",
+    "kana": "いちゃりばちょーでー",
+    "romaji": "icharibachoodee"
+   },
+   "meaning": {
+    "en": "Once met, we are family (Okinawa)",
+    "ko": "만나면 가족이에요 (오키나와)",
+    "es": "Una vez conocidos, somos familia (Okinawa)",
+    "zh": "Once met, we are family (Okinawa)"
+   },
+   "note": {
+    "en": "沖縄の有名なことわざ。出会った人とはみな兄弟のように付き合う。",
+    "ko": "沖縄の有nameなななとわざ。 会た人とはumiな兄弟のよуに付ki付。",
+    "es": "沖縄の有名なことわざ。出会った人とはみな兄弟のように付き合う。",
+    "zh": "沖縄の有名なことわざ。出會った人とはみな兄弟のように付き合う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-20",
+   "region": "okinawa",
+   "scene": {
+    "en": "Mutual aid (Okinawa)",
+    "ko": "공제(오키나와)",
+    "es": "Ayuda mutua (Okinawa)",
+    "zh": "互助（沖繩）"
+   },
+   "tokyo": {
+    "jp": "助け合い",
+    "kana": "たすけあい",
+    "romaji": "tasukeai"
+   },
+   "dialect": {
+    "jp": "ゆいまーる",
+    "kana": "ゆいまーる",
+    "romaji": "yuimaaru"
+   },
+   "meaning": {
+    "en": "Mutual aid (Okinawa)",
+    "ko": "공제(오키나와)",
+    "es": "Ayuda mutua (Okinawa)",
+    "zh": "互助（沖繩）"
+   },
+   "note": {
+    "en": "「結い」と「回る」から来た、みんなで助け合う精神。",
+    "ko": "「結い」와 「回uru」로부터 来た, まんなと助け합우精神.",
+    "es": "「結い」と「回る」から来た、みんなで助け合う精神.",
+    "zh": "「い結」と「回る」から來た、みんなで助け合う精神。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-21",
+   "region": "okinawa",
+   "scene": {
+    "en": "Warm-heartedness (Okinawa)",
+    "ko": "따뜻한 마음(오키나와)",
+    "es": "Calidez (Okinawa)",
+    "zh": "Warm-heartedness (Okinawa)"
+   },
+   "tokyo": {
+    "jp": "心がこもっている",
+    "kana": "こころがこもっている",
+    "romaji": "kokoro ga komotte iru"
+   },
+   "dialect": {
+    "jp": "ちむぐくる",
+    "kana": "ちむぐくる",
+    "romaji": "chimugukuru"
+   },
+   "meaning": {
+    "en": "Warm-heartedness (Okinawa)",
+    "ko": "따뜻한 마음(오키나와)",
+    "es": "Calidez (Okinawa)",
+    "zh": "Warm-heartedness (Okinawa)"
+   },
+   "note": {
+    "en": "「ちむ」は肝・心、「ぐくる」は心。深い思いやりの意味。",
+    "ko": "「ちむ」は肝・心、「ぐkuuru」は心。深い思いやりの意味。",
+    "es": "「ちむ」は肝・心、「ぐくる」は心。深い思いやりの意味.",
+    "zh": "「ちむ」は肝・心、「ぐくる」は心。深い思いやりの意思。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-22",
+   "region": "okinawa",
+   "scene": {
+    "en": "I love you (Okinawa)",
+    "ko": "사랑해요(오키나와)",
+    "es": "Te amo (Okinawa)",
+    "zh": "我愛你（沖繩）"
+   },
+   "tokyo": {
+    "jp": "大好きだよ",
+    "kana": "だいすきだよ",
+    "romaji": "daisuki da yo"
+   },
+   "dialect": {
+    "jp": "かなさんどー",
+    "kana": "かなさんどう",
+    "romaji": "kanasandou"
+   },
+   "meaning": {
+    "en": "I love you (Okinawa)",
+    "ko": "사랑해요(오키나와)",
+    "es": "Te amo (Okinawa)",
+    "zh": "我愛你（沖繩）"
+   },
+   "note": {
+    "en": "「かなさん」＝愛しい、に「どー」を付けた愛情表現。",
+    "ko": "「가나씨」=愛しい、に「ど-」を付けた愛情表現。",
+    "es": "「かなさん」＝愛しい、に「どー」を付けた愛情表現.",
+    "zh": "「かなさん」＝愛しい、に「どー」を付けた愛情表現。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-23",
+   "region": "okinawa",
+   "scene": {
+    "en": "Hello everyone (Okinawa)",
+    "ko": "안녕하세요 여러분(오키나와)",
+    "es": "Hola a todos (Okinawa)",
+    "zh": "大家好（沖繩）"
+   },
+   "tokyo": {
+    "jp": "みなさん",
+    "kana": "みなさん",
+    "romaji": "mina san"
+   },
+   "dialect": {
+    "jp": "ぐすーよー",
+    "kana": "ぐすーよー",
+    "romaji": "gusuuyoo"
+   },
+   "meaning": {
+    "en": "Hello everyone (Okinawa)",
+    "ko": "안녕하세요 여러분(오키나와)",
+    "es": "Hola a todos (Okinawa)",
+    "zh": "大家好（沖繩）"
+   },
+   "note": {
+    "en": "みんなに向けての呼びかけやあいさつ。",
+    "ko": "まんなに向けての呼びakaけやあいしつ。",
+    "es": "みんなに向けての呼びかけやあいさつ.",
+    "zh": "みんなに向けての呼びかけやあいさつ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-24",
+   "region": "okinawa",
+   "scene": {
+    "en": "Hello (Okinawa polite)",
+    "ko": "안녕하세요(오키나와 정중)",
+    "es": "Hola (Okinawa educado)",
+    "zh": "你好（沖繩禮貌）"
+   },
+   "tokyo": {
+    "jp": "こんにちは",
+    "kana": "こんにちは",
+    "romaji": "konnichiwa"
+   },
+   "dialect": {
+    "jp": "ちゅーうがなびら",
+    "kana": "ちゅーうがなびら",
+    "romaji": "chuuuganabira"
+   },
+   "meaning": {
+    "en": "Hello (Okinawa polite)",
+    "ko": "안녕하세요(오키나와 정중)",
+    "es": "Hola (Okinawa educado)",
+    "zh": "你好（沖繩禮貌）"
+   },
+   "note": {
+    "en": "目上の人や初対面でも使えるていねいなあいさつ。",
+    "ko": "目上の人や初対면은 も使えuruていねいなあいしつ。",
+    "es": "目上の人や初対面でも使えるていねいなあいさつ.",
+    "zh": "目上の人や初対面でも使えるていねいなあいさつ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-25",
+   "region": "okinawa",
+   "scene": {
+    "en": "Grandma (Okinawa)",
+    "ko": "할머니 (오키나와)",
+    "es": "Abuela (Okinawa)",
+    "zh": "奶奶（沖繩）"
+   },
+   "tokyo": {
+    "jp": "おばあちゃん",
+    "kana": "おばあちゃん",
+    "romaji": "obaa chan"
+   },
+   "dialect": {
+    "jp": "おばぁ",
+    "kana": "おばぁ",
+    "romaji": "obaa"
+   },
+   "meaning": {
+    "en": "Grandma (Okinawa)",
+    "ko": "할머니 (오키나와)",
+    "es": "Abuela (Okinawa)",
+    "zh": "奶奶（沖繩）"
+   },
+   "note": {
+    "en": "沖縄ではお年寄りを「おじぃ」「おばぁ」と親しみをこめて呼ぶ。",
+    "ko": "沖縄dedは あ年寄りを 「 あ じ ぃ 」 「 ば ぁ 」 と 親し を ko め て 呼 ぶ 。",
+    "es": "沖縄ではお年寄りを「おじぃ」「おばぁ」と親しみをこめて呼ぶ.",
+    "zh": "沖縄ではお年寄りを「おじぃ」「おばぁ」と親しみをこめて呼ぶ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-26",
+   "region": "okinawa",
+   "scene": {
+    "en": "Children (Okinawa)",
+    "ko": "어린이(오키나와)",
+    "es": "Niños (Okinawa)",
+    "zh": "兒童（沖繩）"
+   },
+   "tokyo": {
+    "jp": "子どもたち",
+    "kana": "こどもたち",
+    "romaji": "kodomo tachi"
+   },
+   "dialect": {
+    "jp": "わらばー",
+    "kana": "わらばー",
+    "romaji": "warabaa"
+   },
+   "meaning": {
+    "en": "Children (Okinawa)",
+    "ko": "어린이(오키나와)",
+    "es": "Niños (Okinawa)",
+    "zh": "兒童（沖繩）"
+   },
+   "note": {
+    "en": "「わらべ」が変化した、子どもを指す言葉。",
+    "ko": "「하라베」が変化した、子どもを指su言葉。",
+    "es": "「わらべ」が変化した、子どもを指す言葉.",
+    "zh": "「わらべ」が変化した、子どもを指す言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-27",
+   "region": "okinawa",
+   "scene": {
+    "en": "Fisherfolk (Okinawa)",
+    "ko": "어부(오키나와)",
+    "es": "Pescadores (Okinawa)",
+    "zh": "漁民（沖繩）"
+   },
+   "tokyo": {
+    "jp": "海人",
+    "kana": "かいにん",
+    "romaji": "kainin"
+   },
+   "dialect": {
+    "jp": "うみんちゅ",
+    "kana": "うみんちゅ",
+    "romaji": "uminchu"
+   },
+   "meaning": {
+    "en": "Fisherfolk (Okinawa)",
+    "ko": "어부(오키나와)",
+    "es": "Pescadores (Okinawa)",
+    "zh": "漁民（沖繩）"
+   },
+   "note": {
+    "en": "「海の人」と書き、漁師や海に関わる人を指す。",
+    "ko": "「海の人」은 書木、漁師や海に関わuru人を指su。",
+    "es": "「海の人」と書き、漁師や海に関わる人を指す.",
+    "zh": "「海の人」と書き、漁師や海に關わる人を指す。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-28",
+   "region": "okinawa",
+   "scene": {
+    "en": "Okinawan native",
+    "ko": "오키나와 출신",
+    "es": "Nativo de Okinawa",
+    "zh": "Okinawan native"
+   },
+   "tokyo": {
+    "jp": "沖縄出身の人",
+    "kana": "おきなわしゅっしんのひと",
+    "romaji": "okinawa shusshin no hito"
+   },
+   "dialect": {
+    "jp": "うちなーんちゅ",
+    "kana": "うちなーんちゅ",
+    "romaji": "uchinaanchu"
+   },
+   "meaning": {
+    "en": "Okinawan native",
+    "ko": "오키나와 출신",
+    "es": "Nativo de Okinawa",
+    "zh": "Okinawan native"
+   },
+   "note": {
+    "en": "「うちなー」＝沖縄、「んちゅ」＝人。",
+    "ko": "「уちな-」=沖縄, 「んちゅ」=인.",
+    "es": "「うちなー」＝沖縄、「んちゅ」＝人.",
+    "zh": "「うちなー」＝沖縄、「んちゅ」＝人。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-29",
+   "region": "okinawa",
+   "scene": {
+    "en": "Okinawan language",
+    "ko": "오키나와어",
+    "es": "idioma de okinawa",
+    "zh": "沖繩語"
+   },
+   "tokyo": {
+    "jp": "島言葉",
+    "kana": "しまことば",
+    "romaji": "shimakotoba"
+   },
+   "dialect": {
+    "jp": "しまくとぅば",
+    "kana": "しまくとぅば",
+    "romaji": "shimakutuba"
+   },
+   "meaning": {
+    "en": "Okinawan language",
+    "ko": "오키나와어",
+    "es": "idioma de okinawa",
+    "zh": "沖繩語"
+   },
+   "note": {
+    "en": "沖縄の各地域に伝わる言葉のこと。",
+    "ko": "沖縄の各地域に伝わuru言葉のと。",
+    "es": "沖縄の各地域に伝わる言葉のこと.",
+    "zh": "沖縄の各地域に伝わる言葉のこと。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-30",
+   "region": "okinawa",
+   "scene": {
+    "en": "Comforting thing (Okinawa)",
+    "ko": "위안이 되는 것(오키나와)",
+    "es": "Cosa reconfortante (Okinawa)",
+    "zh": "安慰的事（沖繩）"
+   },
+   "tokyo": {
+    "jp": "命の薬",
+    "kana": "いのちのくすり",
+    "romaji": "inochi no kusuri"
+   },
+   "dialect": {
+    "jp": "ぬちぐすい",
+    "kana": "ぬちぐすい",
+    "romaji": "nuchigusui"
+   },
+   "meaning": {
+    "en": "Comforting thing (Okinawa)",
+    "ko": "위안이 되는 것(오키나와)",
+    "es": "Cosa reconfortante (Okinawa)",
+    "zh": "安慰的事（沖繩）"
+   },
+   "note": {
+    "en": "「命の薬」と書き、心を元気にしてくれる食べ物や人との時間のこと。",
+    "ko": "「命の薬」은 心を気にしてれ루 먹는 음식이나 사람과 같은 시간의 시간입니다.",
+    "es": "「命の薬」と書き、心を元気にしてくれる食べ物や人との時間のこと.",
+    "zh": "「命の薬」と書き、心を元気にしてくれる食べ物や人との時間のこと。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-31",
+   "region": "okinawa",
+   "scene": {
+    "en": "House (Okinawa)",
+    "ko": "주택(오키나와)",
+    "es": "Casa (Okinawa)",
+    "zh": "房子（沖繩）"
+   },
+   "tokyo": {
+    "jp": "家",
+    "kana": "いえ",
+    "romaji": "ie"
+   },
+   "dialect": {
+    "jp": "やー",
+    "kana": "やあ",
+    "romaji": "yaa"
+   },
+   "meaning": {
+    "en": "House (Okinawa)",
+    "ko": "주택(오키나와)",
+    "es": "Casa (Okinawa)",
+    "zh": "房子（沖繩）"
+   },
+   "note": {
+    "en": "「やー」は家の意味。名前の後ろに付けて「～の家」とも使う。",
+    "ko": "「やー」は家の意味。name前の後ろに付けて「~の家」とも使우。",
+    "es": "「やー」は家の意味。名前の後ろに付けて「～の家」とも使う.",
+    "zh": "「やー」は家の意思。名前の後ろに付けて「～の家」とも使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-32",
+   "region": "okinawa",
+   "scene": {
+    "en": "Beautiful (Okinawa)",
+    "ko": "아름다운 (오키나와)",
+    "es": "Hermosa (Okinawa)",
+    "zh": "美麗（沖繩）"
+   },
+   "tokyo": {
+    "jp": "美しい",
+    "kana": "うつくしい",
+    "romaji": "utsukushii"
+   },
+   "dialect": {
+    "jp": "ちゅら",
+    "kana": "ちゅら",
+    "romaji": "chura"
+   },
+   "meaning": {
+    "en": "Beautiful (Okinawa)",
+    "ko": "아름다운 (오키나와)",
+    "es": "Hermosa (Okinawa)",
+    "zh": "美麗（沖繩）"
+   },
+   "note": {
+    "en": "「ちゅらさん」などの「ちゅら」。",
+    "ko": "「치라씨」등의 「치라씨」。",
+    "es": "「ちゅらさん」などの「ちゅら」.",
+    "zh": "「ちゅらさん」などの「ちゅら」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-33",
+   "region": "okinawa",
+   "scene": {
+    "en": "Hello (Okinawa, women)",
+    "ko": "안녕하세요 (오키나와, 여성)",
+    "es": "Hola (Okinawa, mujeres)",
+    "zh": "你好（沖繩，女性）"
+   },
+   "tokyo": {
+    "jp": "こんにちは",
+    "kana": "こんにちは",
+    "romaji": "konnichiwa"
+   },
+   "dialect": {
+    "jp": "はいたい",
+    "kana": "はいたい",
+    "romaji": "haitai"
+   },
+   "meaning": {
+    "en": "Hello (Okinawa, women)",
+    "ko": "안녕하세요 (오키나와, 여성)",
+    "es": "Hola (Okinawa, mujeres)",
+    "zh": "你好（沖繩，女性）"
+   },
+   "note": {
+    "en": "女性同士が気軽に使う沖縄のあいさつ。",
+    "ko": "여성은 동질감을 느끼기 위해 노력합니다.",
+    "es": "女性同士が気軽に使う沖縄のあいさつ.",
+    "zh": "女同士が気軽に使う衝縄のあいさつ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-34",
+   "region": "okinawa",
+   "scene": {
+    "en": "Super (Okinawa)",
+    "ko": "슈퍼(오키나와)",
+    "es": "Súper (Okinawa)",
+    "zh": "Super (Okinawa)"
+   },
+   "tokyo": {
+    "jp": "とても",
+    "kana": "とても",
+    "romaji": "totemo"
+   },
+   "dialect": {
+    "jp": "でーじ",
+    "kana": "でーじ",
+    "romaji": "deeji"
+   },
+   "meaning": {
+    "en": "Super (Okinawa)",
+    "ko": "슈퍼(오키나와)",
+    "es": "Súper (Okinawa)",
+    "zh": "Super (Okinawa)"
+   },
+   "note": {
+    "en": "「でーじ暑い」のように程度を強める言葉。",
+    "ko": "「그것은 매우 유익하다」는 정도의 정도를 말하는 것입니다.",
+    "es": "「でーじ暑い」のように程度を強める言葉.",
+    "zh": "「でーじ暑い」のように程度を強める言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-35",
+   "region": "okinawa",
+   "scene": {
+    "en": "Very (Okinawa)",
+    "ko": "매우(오키나와)",
+    "es": "Muy (Okinawa)",
+    "zh": "非常（沖繩）"
+   },
+   "tokyo": {
+    "jp": "たくさん",
+    "kana": "たくさん",
+    "romaji": "takusan"
+   },
+   "dialect": {
+    "jp": "いっぺー",
+    "kana": "いっぺー",
+    "romaji": "ippee"
+   },
+   "meaning": {
+    "en": "Very (Okinawa)",
+    "ko": "매우(오키나와)",
+    "es": "Muy (Okinawa)",
+    "zh": "非常（沖繩）"
+   },
+   "note": {
+    "en": "「いっぺーおいしい」で「とてもおいしい」。",
+    "ko": "「いぺー いしい」데 「とても いしい」。",
+    "es": "「いっぺーいしい」で「とてもいしい」.",
+    "zh": "「いっぺーおいしい」で「とてもおいしい」。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-36",
+   "region": "okinawa",
+   "scene": {
+    "en": "Mainland Japan (Okinawa)",
+    "ko": "일본 본토(오키나와)",
+    "es": "Japón continental (Okinawa)",
+    "zh": "日本本土（沖繩）"
+   },
+   "tokyo": {
+    "jp": "本土",
+    "kana": "ほんど",
+    "romaji": "hondo"
+   },
+   "dialect": {
+    "jp": "やまとぅ",
+    "kana": "やまとぅ",
+    "romaji": "yamatu"
+   },
+   "meaning": {
+    "en": "Mainland Japan (Okinawa)",
+    "ko": "일본 본토(오키나와)",
+    "es": "Japón continental (Okinawa)",
+    "zh": "日本本土（沖繩）"
+   },
+   "note": {
+    "en": "沖縄から見た本州などの本土を指す言葉。",
+    "ko": "沖縄下見た本州などの本土を指su言葉。",
+    "es": "沖縄から見た本州などの本土を指す言葉.",
+    "zh": "沖縄から見た本州などの本土を指す言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-37",
+   "region": "okinawa",
+   "scene": {
+    "en": "Girl (Okinawa)",
+    "ko": "소녀(오키나와)",
+    "es": "Chica (Okinawa)",
+    "zh": "Girl (Okinawa)"
+   },
+   "tokyo": {
+    "jp": "女の子",
+    "kana": "おんなのこ",
+    "romaji": "onnanoko"
+   },
+   "dialect": {
+    "jp": "いなぐ",
+    "kana": "いなぐ",
+    "romaji": "inagu"
+   },
+   "meaning": {
+    "en": "Girl (Okinawa)",
+    "ko": "소녀(오키나와)",
+    "es": "Chica (Okinawa)",
+    "zh": "Girl (Okinawa)"
+   },
+   "note": {
+    "en": "女の人や女の子を指す言葉。",
+    "ko": "女の人や女の子を指su言葉.",
+    "es": "女の人や女の子を指す言葉.",
+    "zh": "女の人や女の子を指す言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-38",
+   "region": "okinawa",
+   "scene": {
+    "en": "Boy (Okinawa)",
+    "ko": "소년(오키나와)",
+    "es": "Chico (Okinawa)",
+    "zh": "男孩（沖繩）"
+   },
+   "tokyo": {
+    "jp": "男の子",
+    "kana": "おとこのこ",
+    "romaji": "otokonoko"
+   },
+   "dialect": {
+    "jp": "いきが",
+    "kana": "いきが",
+    "romaji": "ikiga"
+   },
+   "meaning": {
+    "en": "Boy (Okinawa)",
+    "ko": "소년(오키나와)",
+    "es": "Chico (Okinawa)",
+    "zh": "男孩（沖繩）"
+   },
+   "note": {
+    "en": "男の人や男の子を指す言葉。",
+    "ko": "男の人や男の子を指su言葉。",
+    "es": "男の人や男の子を指す言葉.",
+    "zh": "男の人や男の子を指す言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-39",
+   "region": "okinawa",
+   "scene": {
+    "en": "I (Okinawa)",
+    "ko": "나(오키나와)",
+    "es": "Yo (Okinawa)",
+    "zh": "I (Okinawa)"
+   },
+   "tokyo": {
+    "jp": "私",
+    "kana": "わたし",
+    "romaji": "watashi"
+   },
+   "dialect": {
+    "jp": "わん",
+    "kana": "わん",
+    "romaji": "wan"
+   },
+   "meaning": {
+    "en": "I (Okinawa)",
+    "ko": "나(오키나와)",
+    "es": "Yo (Okinawa)",
+    "zh": "I (Okinawa)"
+   },
+   "note": {
+    "en": "「わん」は沖縄の一人称。",
+    "ko": "「わん」は沖縄の一人称。",
+    "es": "「わん」は沖縄の一人称.",
+    "zh": "「わん」は沖縄の一人稱。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-okinawa-40",
+   "region": "okinawa",
+   "scene": {
+    "en": "Please come again (Okinawa)",
+    "ko": "또 와주세요(오키나와)",
+    "es": "Por favor vuelve (Okinawa)",
+    "zh": "請再來（沖繩）"
+   },
+   "tokyo": {
+    "jp": "また来てね",
+    "kana": "またきてね",
+    "romaji": "mata kite ne"
+   },
+   "dialect": {
+    "jp": "またやーさい",
+    "kana": "またやあさい",
+    "romaji": "matayaasai"
+   },
+   "meaning": {
+    "en": "Please come again (Okinawa)",
+    "ko": "또 와주세요(오키나와)",
+    "es": "Por favor vuelve (Okinawa)",
+    "zh": "請再來（沖繩）"
+   },
+   "note": {
+    "en": "「やーさい」は「おいで」の意味の沖縄の言葉。",
+    "ko": "「や- い 」は 「 い は 」 の意味の沖縄の言葉。",
+    "es": "「やーさい」は「おいで」の意味の沖縄の言葉.",
+    "zh": "「やーさい」は「おいで」の意思の沖縄の言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-16",
+   "region": "tohoku",
+   "scene": {
+    "en": "What's wrong? (Tohoku)",
+    "ko": "무슨 일이야? (도호쿠)",
+    "es": "¿Qué pasa? (Tohoku)",
+    "zh": "怎麼了？ (Tohoku)"
+   },
+   "tokyo": {
+    "jp": "どうしたの？",
+    "kana": "どうしたの？",
+    "romaji": "dou shita no?"
+   },
+   "dialect": {
+    "jp": "なじょしたの？",
+    "kana": "なじょしたの？",
+    "romaji": "najoshitano?"
+   },
+   "meaning": {
+    "en": "What's wrong? (Tohoku)",
+    "ko": "무슨 일이야? (도호쿠)",
+    "es": "¿Qué pasa? (Tohoku)",
+    "zh": "怎麼了？ (Tohoku)"
+   },
+   "note": {
+    "en": "「どうしたの？」の東北なまり。",
+    "ko": "「도우시타노?」の東北なまり。",
+    "es": "「どうしたの？」の東北なまり.",
+    "zh": "「どうしたの？」の東北なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-17",
+   "region": "tohoku",
+   "scene": {
+    "en": "Girl (Tohoku)",
+    "ko": "소녀(도호쿠)",
+    "es": "Chica (Tohoku)",
+    "zh": "女孩（東北部）"
+   },
+   "tokyo": {
+    "jp": "女の子",
+    "kana": "おんなのこ",
+    "romaji": "onnanoko"
+   },
+   "dialect": {
+    "jp": "おごしょ",
+    "kana": "おごしょ",
+    "romaji": "ogosho"
+   },
+   "meaning": {
+    "en": "Girl (Tohoku)",
+    "ko": "소녀(도호쿠)",
+    "es": "Chica (Tohoku)",
+    "zh": "女孩（東北部）"
+   },
+   "note": {
+    "en": "秋田などで女の子や女性を指す言葉。",
+    "ko": "秋田などと女の子や女性を指su言葉.",
+    "es": "秋田などで女の子や女性を指す言葉.",
+    "zh": "秋田などで女の子や女性を指す言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-18",
+   "region": "tohoku",
+   "scene": {
+    "en": "Mom (Tohoku)",
+    "ko": "엄마(도호쿠)",
+    "es": "Mamá (Tohoku)",
+    "zh": "媽媽（東北部）"
+   },
+   "tokyo": {
+    "jp": "お母さん",
+    "kana": "おははさん",
+    "romaji": "ohaha san"
+   },
+   "dialect": {
+    "jp": "かっちゃ",
+    "kana": "かっちゃ",
+    "romaji": "katcha"
+   },
+   "meaning": {
+    "en": "Mom (Tohoku)",
+    "ko": "엄마(도호쿠)",
+    "es": "Mamá (Tohoku)",
+    "zh": "媽媽（東北部）"
+   },
+   "note": {
+    "en": "東北の家庭でよく聞くお母さんの呼び方。",
+    "ko": "東北の家庭dedよku聞iku たじたんの呼び方.",
+    "es": "東北の家庭でよく聞くお母さんの呼び方.",
+    "zh": "東北の家庭でよく聞くお母さんの呼び方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-19",
+   "region": "tohoku",
+   "scene": {
+    "en": "A lot (Tohoku)",
+    "ko": "많이(도호쿠)",
+    "es": "Mucho (Tohoku)",
+    "zh": "很多（東北）"
+   },
+   "tokyo": {
+    "jp": "たくさん",
+    "kana": "たくさん",
+    "romaji": "takusan"
+   },
+   "dialect": {
+    "jp": "たんと",
+    "kana": "たんと",
+    "romaji": "tanto"
+   },
+   "meaning": {
+    "en": "A lot (Tohoku)",
+    "ko": "많이(도호쿠)",
+    "es": "Mucho (Tohoku)",
+    "zh": "很多（東北）"
+   },
+   "note": {
+    "en": "「たくさん」の東北なまり。「たんと食べれ」のように使う。",
+    "ko": "「타쿠씨응」の使なまり。 「타응토먹기れ」のよуに使우。",
+    "es": "「たくさん」の東北なまり。「たんと食べれ」のように使う。",
+    "zh": "「たくさん」の東北なまり。 「たんと食べれ」のように使う。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-20",
+   "region": "tohoku",
+   "scene": {
+    "en": "You (Tohoku)",
+    "ko": "당신(도호쿠)",
+    "es": "Tú (Tohoku)",
+    "zh": "你（東北）"
+   },
+   "tokyo": {
+    "jp": "あなた",
+    "kana": "あなた",
+    "romaji": "anata"
+   },
+   "dialect": {
+    "jp": "おめさん",
+    "kana": "おめさん",
+    "romaji": "omesan"
+   },
+   "meaning": {
+    "en": "You (Tohoku)",
+    "ko": "당신(도호쿠)",
+    "es": "Tú (Tohoku)",
+    "zh": "你（東北）"
+   },
+   "note": {
+    "en": "親しみをこめた「あなた」の東北なまり。",
+    "ko": "親しまをとめた「あなた」の동북나마리。",
+    "es": "親しみをこめた「あなた」の東北なまり.",
+    "zh": "親しみをこめた「あなた」の東北なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-21",
+   "region": "tohoku",
+   "scene": {
+    "en": "I (Tohoku)",
+    "ko": "나(도호쿠)",
+    "es": "Yo (Tohoku)",
+    "zh": "我（東北）"
+   },
+   "tokyo": {
+    "jp": "私",
+    "kana": "わたし",
+    "romaji": "watashi"
+   },
+   "dialect": {
+    "jp": "おら",
+    "kana": "おら",
+    "romaji": "ora"
+   },
+   "meaning": {
+    "en": "I (Tohoku)",
+    "ko": "나(도호쿠)",
+    "es": "Yo (Tohoku)",
+    "zh": "我（東北）"
+   },
+   "note": {
+    "en": "東北でよく聞く一人称。",
+    "ko": "동북데요구쿠일인종.",
+    "es": "東北でよく聞く一人称.",
+    "zh": "東北でよく聞く一人稱。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-22",
+   "region": "tohoku",
+   "scene": {
+    "en": "No worries (Tohoku)",
+    "ko": "걱정하지 마세요 (도호쿠)",
+    "es": "No te preocupes (Tohoku)",
+    "zh": "不用擔心（東北部）"
+   },
+   "tokyo": {
+    "jp": "大丈夫",
+    "kana": "だいじょうぶ",
+    "romaji": "daijoubu"
+   },
+   "dialect": {
+    "jp": "さすけね",
+    "kana": "さすけね",
+    "romaji": "sasukene"
+   },
+   "meaning": {
+    "en": "No worries (Tohoku)",
+    "ko": "걱정하지 마세요 (도호쿠)",
+    "es": "No te preocupes (Tohoku)",
+    "zh": "不用擔心（東北部）"
+   },
+   "note": {
+    "en": "「大丈夫」「気にしなくていい」の意味。",
+    "ko": "「大丈夫」 「気にしなikuていい」の意味。",
+    "es": "「大丈夫」「気にしなくていい」の意味.",
+    "zh": "「大丈夫」「気にしなくていい」の意思。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-23",
+   "region": "tohoku",
+   "scene": {
+    "en": "To chat away (Tohoku)",
+    "ko": "수다 떨기(도호쿠)",
+    "es": "Para charlar (Tohoku)",
+    "zh": "聊天（東北）"
+   },
+   "tokyo": {
+    "jp": "おしゃべりする",
+    "kana": "おしゃべりする",
+    "romaji": "oshaberi suru"
+   },
+   "dialect": {
+    "jp": "くっちゃべる",
+    "kana": "くっちゃべる",
+    "romaji": "kutchaberu"
+   },
+   "meaning": {
+    "en": "To chat away (Tohoku)",
+    "ko": "수다 떨기(도호쿠)",
+    "es": "Para charlar (Tohoku)",
+    "zh": "聊天（東北）"
+   },
+   "note": {
+    "en": "「しゃべる」をくだけた言い方にした東北の言葉。",
+    "ko": "「しゃべ루」をikuだけた言い방법으로 しただけた言葉。",
+    "es": "「しゃべる」をくだけた言い方にした東北の言葉.",
+    "zh": "「しゃべる」をくだけた言い方にした東北の言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-24",
+   "region": "tohoku",
+   "scene": {
+    "en": "Cold (Tohoku)",
+    "ko": "추위(도호쿠)",
+    "es": "Frío (Tohoku)",
+    "zh": "寒冷（東北）"
+   },
+   "tokyo": {
+    "jp": "冷たい",
+    "kana": "つめたい",
+    "romaji": "tsumetai"
+   },
+   "dialect": {
+    "jp": "つめえ",
+    "kana": "つめえ",
+    "romaji": "tsumee"
+   },
+   "meaning": {
+    "en": "Cold (Tohoku)",
+    "ko": "추위(도호쿠)",
+    "es": "Frío (Tohoku)",
+    "zh": "寒冷（東北）"
+   },
+   "note": {
+    "en": "「冷たい」の東北なまり。",
+    "ko": "「冷たい」の동북나마리。",
+    "es": "「冷たい」の東北なまり.",
+    "zh": "「冷たい」の東北なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-25",
+   "region": "tohoku",
+   "scene": {
+    "en": "Welcome (Tohoku)",
+    "ko": "어서 오세요(도호쿠)",
+    "es": "Bienvenido (Tohoku)",
+    "zh": "歡迎光臨（東北）"
+   },
+   "tokyo": {
+    "jp": "ようこそ",
+    "kana": "ようこそ",
+    "romaji": "you koso"
+   },
+   "dialect": {
+    "jp": "よぐ来た",
+    "kana": "よぐきた",
+    "romaji": "yogukita"
+   },
+   "meaning": {
+    "en": "Welcome (Tohoku)",
+    "ko": "어서 오세요(도호쿠)",
+    "es": "Bienvenido (Tohoku)",
+    "zh": "歡迎光臨（東北）"
+   },
+   "note": {
+    "en": "「よく来たね」の東北なまりで、客を迎える言葉。",
+    "ko": "「よKU来たね」の東北なまりり、客を迎えuru言葉。",
+    "es": "「よく来たね」の東北なまりで、客を迎える言葉.",
+    "zh": "「よく來たね」の東北なまりで、客を迎える言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-26",
+   "region": "tohoku",
+   "scene": {
+    "en": "It's okay (Tohoku)",
+    "ko": "괜찮아요 (도호쿠)",
+    "es": "Está bien (Tohoku)",
+    "zh": "沒關係（東北）"
+   },
+   "tokyo": {
+    "jp": "大丈夫だよ",
+    "kana": "だいじょうぶだよ",
+    "romaji": "daijoubu da yo"
+   },
+   "dialect": {
+    "jp": "だいじだ",
+    "kana": "だいじだ",
+    "romaji": "daijida"
+   },
+   "meaning": {
+    "en": "It's okay (Tohoku)",
+    "ko": "괜찮아요 (도호쿠)",
+    "es": "Está bien (Tohoku)",
+    "zh": "沒關係（東北）"
+   },
+   "note": {
+    "en": "「大丈夫だ」の東北なまり。",
+    "ko": "「大丈夫だ」の동북나마리。",
+    "es": "「大丈夫だ」の東北なまり.",
+    "zh": "「大丈夫だ」の東北なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-27",
+   "region": "tohoku",
+   "scene": {
+    "en": "To be wiped out (Tohoku)",
+    "ko": "전멸하다 (도호쿠)",
+    "es": "Ser aniquilado (Tohoku)",
+    "zh": "被消滅（東北部）"
+   },
+   "tokyo": {
+    "jp": "くたびれる",
+    "kana": "くたびれる",
+    "romaji": "kutabireru"
+   },
+   "dialect": {
+    "jp": "へばる",
+    "kana": "へばる",
+    "romaji": "hebaru"
+   },
+   "meaning": {
+    "en": "To be wiped out (Tohoku)",
+    "ko": "전멸하다 (도호쿠)",
+    "es": "Ser aniquilado (Tohoku)",
+    "zh": "被消滅（東北部）"
+   },
+   "note": {
+    "en": "「疲れて動けなくなる」の意味の東北の言葉。",
+    "ko": "「疲れて動けなikuなり」の意味の東北の言葉。",
+    "es": "「疲れて動けなくなる」の意味の東北の言葉.",
+    "zh": "「疲れて動けなくなる」の意思の東北の言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-28",
+   "region": "tohoku",
+   "scene": {
+    "en": "Heave-ho (Tohoku)",
+    "ko": "히브호(도호쿠)",
+    "es": "Heave-ho (Tohoku)",
+    "zh": "海夫浩（東北）"
+   },
+   "tokyo": {
+    "jp": "よいしょ",
+    "kana": "よいしょ",
+    "romaji": "yoisho"
+   },
+   "dialect": {
+    "jp": "どっこいしょ",
+    "kana": "どっこいしょ",
+    "romaji": "dokkoisho"
+   },
+   "meaning": {
+    "en": "Heave-ho (Tohoku)",
+    "ko": "히브호(도호쿠)",
+    "es": "Heave-ho (Tohoku)",
+    "zh": "海夫浩（東北）"
+   },
+   "note": {
+    "en": "立ち上がるときや重いものを持つときの掛け声。",
+    "ko": "立ち上がuruとkiや重いものを持つと木の掛け声。",
+    "es": "立ち上がるときや重いものを持つときの掛け声.",
+    "zh": "立ち上がるときや重いものを持つときの掛け聲。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-29",
+   "region": "tohoku",
+   "scene": {
+    "en": "First of all (Tohoku)",
+    "ko": "우선 (도호쿠)",
+    "es": "Primero que nada (Tohoku)",
+    "zh": "首先（東北）"
+   },
+   "tokyo": {
+    "jp": "まず",
+    "kana": "まず",
+    "romaji": "mazu"
+   },
+   "dialect": {
+    "jp": "まんず",
+    "kana": "まんず",
+    "romaji": "manzu"
+   },
+   "meaning": {
+    "en": "First of all (Tohoku)",
+    "ko": "우선 (도호쿠)",
+    "es": "Primero que nada (Tohoku)",
+    "zh": "首先（東北）"
+   },
+   "note": {
+    "en": "「まず」が「まんず」に聞こえる東北なまり。",
+    "ko": "「まず」が「まんず」に聞koえuru동북나마리。",
+    "es": "「まず」が「まんず」に聞こえる東北なまり.",
+    "zh": "「まず」が「まんず」に聞こえる東北なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-30",
+   "region": "tohoku",
+   "scene": {
+    "en": "Good morning (Tohoku)",
+    "ko": "좋은 아침입니다(도호쿠)",
+    "es": "Buenos días (Tohoku)",
+    "zh": "早安（東北）"
+   },
+   "tokyo": {
+    "jp": "おはよう",
+    "kana": "おはよう",
+    "romaji": "ohayou"
+   },
+   "dialect": {
+    "jp": "おはようござんす",
+    "kana": "おはようござんす",
+    "romaji": "ohayougozansu"
+   },
+   "meaning": {
+    "en": "Good morning (Tohoku)",
+    "ko": "좋은 아침입니다(도호쿠)",
+    "es": "Buenos días (Tohoku)",
+    "zh": "早安（東北）"
+   },
+   "note": {
+    "en": "「ございます」がなまった、少し昔風の朝のあいさつ。",
+    "ko": "「ございまし」がなまた、少し昔windの朝のあいしつ。",
+    "es": "「ございます」がなまった、少し昔風の朝のあいさつ.",
+    "zh": "「ございます」がなまった、少し昔風の朝のあいさつ。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-31",
+   "region": "tohoku",
+   "scene": {
+    "en": "Please (Tohoku pronunciation)",
+    "ko": "부탁해요 (도호쿠 발음)",
+    "es": "Por favor (pronunciación de Tohoku)",
+    "zh": "請（東北發音）"
+   },
+   "tokyo": {
+    "jp": "よろしく",
+    "kana": "よろしく",
+    "romaji": "yoroshiku"
+   },
+   "dialect": {
+    "jp": "よろしぐ",
+    "kana": "よろしぐ",
+    "romaji": "yoroshigu"
+   },
+   "meaning": {
+    "en": "Please (Tohoku pronunciation)",
+    "ko": "부탁해요 (도호쿠 발음)",
+    "es": "Por favor (pronunciación de Tohoku)",
+    "zh": "請（東北發音）"
+   },
+   "note": {
+    "en": "「よろしく」の東北なまり。",
+    "ko": "「よろしKU」のとよなまり。",
+    "es": "「よろしく」の東北なまり.",
+    "zh": "「よろしく」の東北なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-32",
+   "region": "tohoku",
+   "scene": {
+    "en": "Delicious (Tohoku)",
+    "ko": "맛있다(도호쿠)",
+    "es": "Delicioso (Tohoku)",
+    "zh": "美味（東北）"
+   },
+   "tokyo": {
+    "jp": "おいしい",
+    "kana": "おいしい",
+    "romaji": "oishii"
+   },
+   "dialect": {
+    "jp": "んめえ",
+    "kana": "んめー",
+    "romaji": "nmee"
+   },
+   "meaning": {
+    "en": "Delicious (Tohoku)",
+    "ko": "맛있다(도호쿠)",
+    "es": "Delicioso (Tohoku)",
+    "zh": "美味（東北）"
+   },
+   "note": {
+    "en": "「うまい」が「んめえ」に聞こえる。",
+    "ko": "「umi い」가 「んめえ」に聞koえuru。",
+    "es": "「うまい」が「んめえ」に聞こえる.",
+    "zh": "「うまい」が「んめえ」に聞こえる。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-33",
+   "region": "tohoku",
+   "scene": {
+    "en": "Let's go home early (Tohoku)",
+    "ko": "일찍 집에 가자 (도호쿠)",
+    "es": "Vámonos temprano a casa (Tohoku)",
+    "zh": "早點回家吧（東北）"
+   },
+   "tokyo": {
+    "jp": "早く帰ろう",
+    "kana": "はやくかえろう",
+    "romaji": "hayaku kaerou"
+   },
+   "dialect": {
+    "jp": "早ぐ帰るべ",
+    "kana": "はやぐかえるべ",
+    "romaji": "hayagukaerube"
+   },
+   "meaning": {
+    "en": "Let's go home early (Tohoku)",
+    "ko": "일찍 집에 가자 (도호쿠)",
+    "es": "Vámonos temprano a casa (Tohoku)",
+    "zh": "早點回家吧（東北）"
+   },
+   "note": {
+    "en": "「早く」＋「帰るべ」の東北流の誘い。",
+    "ko": "「早ku」＋「帰루베」の東北流の誘い.",
+    "es": "「早く」＋「帰るべ」の東北流の誘い.",
+    "zh": "「早く」＋「帰るべ」の東北流の誘い。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-34",
+   "region": "tohoku",
+   "scene": {
+    "en": "Make yourself at home (Tohoku)",
+    "ko": "집처럼 편하게 지내세요(도호쿠)",
+    "es": "Siéntete como en casa (Tohoku)",
+    "zh": "賓至如歸（東北）"
+   },
+   "tokyo": {
+    "jp": "ゆっくりしてね",
+    "kana": "ゆっくりしてね",
+    "romaji": "yukkuri shite ne"
+   },
+   "dialect": {
+    "jp": "ゆっくりしてげろ",
+    "kana": "ゆっくりしてげろ",
+    "romaji": "yukkurishitegero"
+   },
+   "meaning": {
+    "en": "Make yourself at home (Tohoku)",
+    "ko": "집처럼 편하게 지내세요(도호쿠)",
+    "es": "Siéntete como en casa (Tohoku)",
+    "zh": "賓至如歸（東北）"
+   },
+   "note": {
+    "en": "「～してけろ」は「～してね」の東北の言い方。",
+    "ko": "「~してけろ」は「~してね」の東北の言い方。",
+    "es": "「～してけろ」は「～してね」の東北の言い方.",
+    "zh": "「～してけろ」は「～してね」の東北の言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-35",
+   "region": "tohoku",
+   "scene": {
+    "en": "Please try it (Tohoku)",
+    "ko": "꼭 시험해 보세요(도호쿠)",
+    "es": "Por favor inténtalo (Tohoku)",
+    "zh": "請試試看（東北）"
+   },
+   "tokyo": {
+    "jp": "食べてみて",
+    "kana": "たべてみて",
+    "romaji": "tabete mite"
+   },
+   "dialect": {
+    "jp": "食べてみらいん",
+    "kana": "たべてみらいん",
+    "romaji": "tabetemirain"
+   },
+   "meaning": {
+    "en": "Please try it (Tohoku)",
+    "ko": "꼭 시험해 보세요(도호쿠)",
+    "es": "Por favor inténtalo (Tohoku)",
+    "zh": "請試試看（東北）"
+   },
+   "note": {
+    "en": "「～てみらいん」は「～てみて」の東北なまり。",
+    "ko": "「~てまりいん」は「~てumiて」の東北なまり。",
+    "es": "「～てみらいん」は「～てみて」の東北なまり.",
+    "zh": "「～てみらいん」は「～てみて」の東北なまり。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-36",
+   "region": "tohoku",
+   "scene": {
+    "en": "Please come (Tohoku)",
+    "ko": "꼭 와주세요(도호쿠)",
+    "es": "Por favor ven (Tohoku)",
+    "zh": "請來（東北）"
+   },
+   "tokyo": {
+    "jp": "来てね",
+    "kana": "きてね",
+    "romaji": "kite ne"
+   },
+   "dialect": {
+    "jp": "来てけろ",
+    "kana": "きてけろ",
+    "romaji": "kitekero"
+   },
+   "meaning": {
+    "en": "Please come (Tohoku)",
+    "ko": "꼭 와주세요(도호쿠)",
+    "es": "Por favor ven (Tohoku)",
+    "zh": "請來（東北）"
+   },
+   "note": {
+    "en": "「～けろ」は「～てね」の東北の言い方。",
+    "ko": "「~けろ」は「~てね」の東北の言い方。",
+    "es": "「～けろ」は「～てね」の東北の言い方.",
+    "zh": "「～けろ」は「～てね」の東北の言い方。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-37",
+   "region": "tohoku",
+   "scene": {
+    "en": "Please go (Tohoku)",
+    "ko": "꼭 가주세요(도호쿠)",
+    "es": "Por favor ve (Tohoku)",
+    "zh": "請走（東北）"
+   },
+   "tokyo": {
+    "jp": "行ってね",
+    "kana": "いってね",
+    "romaji": "itte ne"
+   },
+   "dialect": {
+    "jp": "行ってけろ",
+    "kana": "いってけろ",
+    "romaji": "ittekero"
+   },
+   "meaning": {
+    "en": "Please go (Tohoku)",
+    "ko": "꼭 가주세요(도호쿠)",
+    "es": "Por favor ve (Tohoku)",
+    "zh": "請走（東北）"
+   },
+   "note": {
+    "en": "「～けろ」を使った見送りの言葉。",
+    "ko": "「~けろ」を使た見送りの言葉。",
+    "es": "「～けろ」を使った見送りの言葉.",
+    "zh": "「～けろ」を使った見送りの言葉。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-38",
+   "region": "tohoku",
+   "scene": {
+    "en": "Please look (Tohoku)",
+    "ko": "봐주세요 (도호쿠)",
+    "es": "Por favor mira (Tohoku)",
+    "zh": "請看（東北）"
+   },
+   "tokyo": {
+    "jp": "見てね",
+    "kana": "みてね",
+    "romaji": "mite ne"
+   },
+   "dialect": {
+    "jp": "見てけろ",
+    "kana": "みてけろ",
+    "romaji": "mitekero"
+   },
+   "meaning": {
+    "en": "Please look (Tohoku)",
+    "ko": "봐주세요 (도호쿠)",
+    "es": "Por favor mira (Tohoku)",
+    "zh": "請看（東北）"
+   },
+   "note": {
+    "en": "「見てね」を東北らしく言うとこうなる。",
+    "ko": "「見てね」を동북쪽에서 しku言とねとしてなり。",
+    "es": "「見てね」を東北らしく言うとこうなる.",
+    "zh": "「見てね」を東北らしく言うとこうなる。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-39",
+   "region": "tohoku",
+   "scene": {
+    "en": "It's fine (Tohoku)",
+    "ko": "괜찮아요 (도호쿠)",
+    "es": "Está bien (Tohoku)",
+    "zh": "還好（東北）"
+   },
+   "tokyo": {
+    "jp": "いいよ",
+    "kana": "いいよ",
+    "romaji": "ii yo"
+   },
+   "dialect": {
+    "jp": "いいべ",
+    "kana": "いいべ",
+    "romaji": "iibe"
+   },
+   "meaning": {
+    "en": "It's fine (Tohoku)",
+    "ko": "괜찮아요 (도호쿠)",
+    "es": "Está bien (Tohoku)",
+    "zh": "還好（東北）"
+   },
+   "note": {
+    "en": "「いいよ」をやわらかく伝える東北の形。",
+    "ko": "「いいよ」をやわたましたまりましえり는 동쪽북의 형태입니다.",
+    "es": "「いいよ」をやわらかく伝える東北の形.",
+    "zh": "「いいよ」をやわらかく伝える東北の形。"
+   },
+   "tier": "pro"
+  },
+  {
+   "id": "dl-tohoku-40",
+   "region": "tohoku",
+   "scene": {
+    "en": "Right? (Tohoku)",
+    "ko": "그렇죠? (도호쿠)",
+    "es": "¿Verdad? (Tohoku)",
+    "zh": "對嗎？ （東北）"
+   },
+   "tokyo": {
+    "jp": "そうだよね",
+    "kana": "そうだよね",
+    "romaji": "sou da yo ne"
+   },
+   "dialect": {
+    "jp": "んだべ",
+    "kana": "んだべ",
+    "romaji": "ndabe"
+   },
+   "meaning": {
+    "en": "Right? (Tohoku)",
+    "ko": "그렇죠? (도호쿠)",
+    "es": "¿Verdad? (Tohoku)",
+    "zh": "對嗎？ （東北）"
+   },
+   "note": {
+    "en": "「んだ」＝そう、「べ」＝でしょう。",
+    "ko": "「んだ」=そ우, 「べ」=しょし。",
+    "es": "「んだ」＝そう、「べ」＝でしょう。",
+    "zh": "「んだ」＝そう、「べ」＝でしょう。"
    },
    "tier": "pro"
   }
