@@ -1,15 +1,13 @@
-/* MalPop Japanese — 🗾 Japan Top 20 Must-See Places (20 places · 7 regions).
-   Tokyo 5 · Kyoto 3 · Osaka 3 · Fukuoka 2 · Hokkaido 2 · Okinawa 2 · Day Trips 3.
-   Every place has a 4-language name, tagline, summary, local practical phrase (1.0x/0.8x TTS) and a transit tip.
-   SAMPLE: pl-01, pl-06, pl-09, pl-16, pl-19 · PRO: the other 15.
+/* MalPop Japanese — 🗾 Japan Top 30 Must-See Places (30 places · 11 regions).
+   SAMPLE: pl-01, pl-06, pl-09, pl-16, pl-19 · PRO: the other 25.
    100% original; no third-party text or images. */
 window.MALPOP_JP_PLACES = {
  "version": 1,
- "packId": "places-20",
+ "packId": "places-30",
  "counts": {
-  "total": 20,
+  "total": 30,
   "sample": 5,
-  "pro": 15
+  "pro": 25
  },
  "regions": [
   {
@@ -87,6 +85,50 @@ window.MALPOP_JP_PLACES = {
     "ko": "근교 여행",
     "es": "Excursiones",
     "zh": "近郊一日遊"
+   }
+  },
+  {
+   "id": "hokuriku",
+   "icon": "🦀",
+   "tint": "sand",
+   "name": {
+    "en": "Hokuriku",
+    "ko": "호쿠리쿠",
+    "es": "Hokuriku",
+    "zh": "北陸"
+   }
+  },
+  {
+   "id": "chubu",
+   "icon": "🏔️",
+   "tint": "sky",
+   "name": {
+    "en": "Chubu",
+    "ko": "주부",
+    "es": "Chubu",
+    "zh": "中部"
+   }
+  },
+  {
+   "id": "chugoku",
+   "icon": "⛩️",
+   "tint": "mint",
+   "name": {
+    "en": "Chugoku & Setouchi",
+    "ko": "주고쿠·세토우치",
+    "es": "Chugoku y Setouchi",
+    "zh": "中國·瀨戶內"
+   }
+  },
+  {
+   "id": "kyushu",
+   "icon": "♨️",
+   "tint": "violet",
+   "name": {
+    "en": "Kyushu",
+    "ko": "규슈",
+    "es": "Kyushu",
+    "zh": "九州"
    }
   }
  ],
@@ -1089,6 +1131,506 @@ window.MALPOP_JP_PLACES = {
     "ko": "봄·가을 평일 맑은 아침. 출발 전에 패스를 미리 사세요.",
     "es": "Mañanas claras de entre semana en primavera u otoño; compra el pase antes.",
     "zh": "春秋平日上午晴朗時；出發前先買好周遊券。"
+   }
+  },
+  {
+   "id": "pl-21",
+   "rank": 21,
+   "region": "daytrips",
+   "tier": "pro",
+   "name": {
+    "en": "Nikko Toshogu Shrine",
+    "ko": "닛코 도쇼구",
+    "es": "Santuario Toshogu de Nikko",
+    "zh": "日光東照宮"
+   },
+   "jp": "日光東照宮",
+   "kana": "にっこうとうしょうぐう",
+   "romaji": "Nikkou Toushouguu",
+   "tagline": {
+    "en": "A gold-leaf shrine deep in the cedar forest of Nikko.",
+    "ko": "삼나무 숲 속 금빛 사당, 닛코 도쇼구.",
+    "es": "Un santuario dorado en lo hondo del bosque de cedros de Nikko.",
+    "zh": "杉木林深處的金碧輝煌神社。"
+   },
+   "summary": {
+    "en": "Head up from Tokyo for the ornate, gold-covered shrine of the Tokugawa shoguns, famous for the three wise monkeys and the sleeping cat carvings. Come early, then walk down through tall cedars to the red Shinkyo Bridge.",
+    "ko": "도쿄에서 올라가 도쿠가와 쇼군을 모신 화려한 금빛 사당을 보세요. 세 마리 원숭이와 잠자는 고양이 조각이 유명해요. 아침 일찍 와서 높은 삼나무 길을 걸어 붉은 신쿄 다리까지 내려오세요.",
+    "es": "Desde Tokio, sube al ornamentado santuario dorado de los shogunes Tokugawa, famoso por los tres monos sabios y el gato dormido. Llega temprano y baja entre cedros altos hasta el puente rojo Shinkyo.",
+    "zh": "從東京出發，造訪德川將軍們金碧輝煌的華麗神社，三猿與睡貓雕刻極有名。早點到，再沿高大杉木步道走下山到朱紅色的神橋。"
+   },
+   "phrase": {
+    "jp": "拝観券はどこで買えますか。",
+    "kana": "はいかんけんはどこでかえますか。",
+    "romaji": "haikanken wa doko de kaemasu ka",
+    "t": {
+     "en": "Where can I buy a ticket?",
+     "ko": "관람권은 어디서 살 수 있나요?",
+     "es": "¿Dónde puedo comprar la entrada?",
+     "zh": "入場券在哪裡買？"
+    }
+   },
+   "transit": {
+    "en": "About 2 hours from Asakusa Station by Tobu limited express to Tobu-Nikko, then a 20-minute walk or local bus.",
+    "ko": "아사쿠사역에서 도부 특급으로 약 2시간, 도부닛코역에서 도보 20분이나 시내버스.",
+    "es": "Unas 2 horas desde la estación de Asakusa en el expreso Tobu hasta Tobu-Nikko y 20 minutos a pie o en autobús local.",
+    "zh": "從淺草站搭東武特急約2小時到東武日光站，再步行20分鐘或搭市區巴士。"
+   },
+   "bestTime": {
+    "en": "Early morning on weekdays; the autumn leaves peak in November.",
+    "ko": "평일 이른 아침, 단풍은 11월이 절정.",
+    "es": "Temprano entre semana; el follaje alcanza su punto en noviembre.",
+    "zh": "平日清晨；紅葉在十一月最盛。"
+   }
+  },
+  {
+   "id": "pl-22",
+   "rank": 22,
+   "region": "hokuriku",
+   "tier": "pro",
+   "name": {
+    "en": "Kenroku-en Garden, Kanazawa",
+    "ko": "겐로쿠엔(가나자와)",
+    "es": "Jardín Kenroku-en (Kanazawa)",
+    "zh": "兼六園（金澤）"
+   },
+   "jp": "兼六園",
+   "kana": "けんろくえん",
+   "romaji": "Kenroku-en",
+   "tagline": {
+    "en": "One of Japan's three great gardens, beautiful in every season.",
+    "ko": "일본 3대 정원 중 하나, 어느 계절이든 아름다워요.",
+    "es": "Uno de los tres grandes jardines de Japón, bello en toda estación.",
+    "zh": "日本三大名園之一，四季皆美。"
+   },
+   "summary": {
+    "en": "Stroll past the Kotaro stone lantern and the two-legged pine by the pond, then try gold-leaf soft serve in the nearby samurai district. In winter the yukitsuri rope cones that protect the trees look magical.",
+    "ko": "연못가의 고타로 등불과 두 발 세운 소나무를 지나고, 근처 무사 거리에서 금박 소프트아이스크림을 맛보세요. 겨울엔 나무를 감싼 유키쓰리 밧줄이 장관이에요.",
+    "es": "Pasea junto al farol de piedra Kotaro y el pino de dos patas del estanque, y luego prueba un helado de hoja de oro en el barrio samurái. En invierno, los conos de cuerda yukitsuri que protegen los árboles parecen magia.",
+    "zh": "走過池塘邊的徽軫石燈籠與兩足松，再到附近的武家屋敷街嚐嚐金箔冰淇淋。冬天用來保護樹木的雪吊繩架美得像魔法。"
+   },
+   "phrase": {
+    "jp": "入園料はいくらですか。",
+    "kana": "にゅうえんりょうはいくらですか。",
+    "romaji": "nyuuenryou wa ikura desu ka",
+    "t": {
+     "en": "How much is the admission fee?",
+     "ko": "입원료는 얼마예요?",
+     "es": "¿Cuánto cuesta la entrada?",
+     "zh": "入園費多少錢？"
+    }
+   },
+   "transit": {
+    "en": "15 minutes by bus from Kanazawa Station, or a short walk from Kenrokuen-shita bus stop.",
+    "ko": "가나자와역에서 버스로 15분, 겐로쿠엔시타 정류장에서 짧게 걸어요.",
+    "es": "15 minutos en autobús desde la estación de Kanazawa o un paseo corto desde la parada Kenrokuen-shita.",
+    "zh": "從金澤站搭巴士15分鐘，或從兼六園下站步行一小段。"
+   },
+   "bestTime": {
+    "en": "Snow in January and February for the yukitsuri, or late March for early blossoms.",
+    "ko": "유키쓰리를 보려면 1~2월 눈, 이른 꽃을 보려면 3월 말.",
+    "es": "Nieve en enero y febrero para ver los yukitsuri, o finales de marzo para las primeras flores.",
+    "zh": "想看雪吊就選一、二月下雪時，想看早櫻就選三月底。"
+   }
+  },
+  {
+   "id": "pl-23",
+   "rank": 23,
+   "region": "hokuriku",
+   "tier": "pro",
+   "name": {
+    "en": "Shirakawa-go Gassho Village",
+    "ko": "시라카와고 갓쇼 마을",
+    "es": "Aldea Gassho de Shirakawa-go",
+    "zh": "白川鄉合掌村"
+   },
+   "jp": "白川郷",
+   "kana": "しらかわごう",
+   "romaji": "Shirakawa-gou",
+   "tagline": {
+    "en": "Thatched farmhouses from every winter postcard.",
+    "ko": "겨울 엽서에 꼭 나오는 초가지붕 가옥 마을.",
+    "es": "Las casas de tejado de paja de todas las postales de invierno.",
+    "zh": "冬季明信片上常見的茅草屋聚落。"
+   },
+   "summary": {
+    "en": "Walk up to the Shiroyama viewpoint for the full view of the steep gassho-zukuri roofs, then enter a preserved house to see how families lived. Book an overnight stay for evening light and quiet streets.",
+    "ko": "시로야마 전망대에 올라 험준한 갓쇼즈쿠리 지붕이 늘어선 마을을 내려다보고, 보존 가옥에 들어가 옛 생활을 살펴보세요. 민박을 예약하면 저녁 불빛과 한적한 골목을 만날 수 있어요.",
+    "es": "Sube al mirador del monte Shiroyama para ver los empinados tejados gassho-zukuri y entra en una casa conservada para conocer la vida antigua. Reserva una noche para ver las luces del atardecer.",
+    "zh": "登上城山展望台俯瞰陡峭的合掌造屋頂群，再走進保存民家看看過去的生活。若能住上一晚，就能體驗夜晚燈光與寧靜街道。"
+   },
+   "phrase": {
+    "jp": "展望台へはどう行きますか。",
+    "kana": "てんぼうだいへはどういきますか。",
+    "romaji": "tenboudai e wa dou ikimasu ka",
+    "t": {
+     "en": "How do I get to the viewpoint?",
+     "ko": "전망대에는 어떻게 가나요?",
+     "es": "¿Cómo se llega al mirador?",
+     "zh": "展望台怎麼走？"
+    }
+   },
+   "transit": {
+    "en": "About 2 hours by highway bus from Nagoya, or 50 minutes from Kanazawa Station.",
+    "ko": "나고야에서 고속버스로 약 2시간, 가나자와역에서는 50분.",
+    "es": "Unas 2 horas en autobús desde Nagoya o 50 minutos desde la estación de Kanazawa.",
+    "zh": "從名古屋搭高速巴士約2小時，或從金澤站約50分鐘。"
+   },
+   "bestTime": {
+    "en": "Winter illumination nights in January and February; book far ahead.",
+    "ko": "1~2월 라이트업 야간, 예약은 훨씬 미리.",
+    "es": "Noches de iluminación de enero y febrero; reserva con mucha antelación.",
+    "zh": "一、二月的點燈夜，要提早很多預訂。"
+   }
+  },
+  {
+   "id": "pl-24",
+   "rank": 24,
+   "region": "chubu",
+   "tier": "pro",
+   "name": {
+    "en": "Hida-Takayama Old Town",
+    "ko": "히다타카야마 옛 거리",
+    "es": "Casco antiguo de Hida-Takayama",
+    "zh": "飛驒高山老街"
+   },
+   "jp": "飛騨高山",
+   "kana": "ひだたかやま",
+   "romaji": "Hida Takayama",
+   "tagline": {
+    "en": "Edo-era merchant streets with morning markets and Hida beef.",
+    "ko": "아침 시장과 화우가 있는 에도 시대 상인 거리.",
+    "es": "Calles de mercaderes de la era Edo con mercados matinales y ternera de Hida.",
+    "zh": "江戶時代商賈街道、朝市與飛驒牛。"
+   },
+   "summary": {
+    "en": "Wander the dark timber houses of Sanmachi, taste Hida beef skewers and pickles, and visit the morning market by the Miya River. Drink sake at an old brewery where a cedar ball hangs from the eaves.",
+    "ko": "산마치의 검은 목조 집들을 거닐며 히다 소고기 꼬치와 절임을 맛보고, 미야강 아침 시장에 들러 보세요. 처마에 삼나무 공이 걸린 오래된 양조장에서 사케를 마셔 보세요.",
+    "es": "Recorre las casas de madera oscura de Sanmachi, prueba brochetas de ternera de Hida y encurtidos, y visita el mercado matinal del río Miya. Toma sake en una vieja bodega con la bola de cedro en el alero.",
+    "zh": "漫步三町的深色木造町家，嚐嚐飛驒牛串與漬物，再到宮川朝市逛逛。也別錯過屋簷掛著杉玉的老酒藏，喝杯當地清酒。"
+   },
+   "phrase": {
+    "jp": "朝市は何時からですか。",
+    "kana": "あさいちはなんじからですか。",
+    "romaji": "asaichi wa nanji kara desu ka",
+    "t": {
+     "en": "What time does the morning market start?",
+     "ko": "아침 시장은 몇 시부터예요?",
+     "es": "¿A qué hora empieza el mercado matinal?",
+     "zh": "朝市幾點開始？"
+    }
+   },
+   "transit": {
+    "en": "2 hours 20 minutes by limited express from Nagoya to Takayama Station.",
+    "ko": "나고야에서 특급 열차로 2시간 20분, 다카야마역.",
+    "es": "2 horas y 20 minutos en tren expreso desde Nagoya a la estación de Takayama.",
+    "zh": "從名古屋搭特急列車約2小時20分到高山站。"
+   },
+   "bestTime": {
+    "en": "Spring and autumn, or the Sanno Festival in April and the autumn festival in October.",
+    "ko": "봄·가을, 또는 4월 산노 축제와 10월 가을 축제.",
+    "es": "Primavera y otoño, o el festival Sanno en abril y el festival de otoño en octubre.",
+    "zh": "春秋兩季，或四月的山王祭與十月的秋祭。"
+   }
+  },
+  {
+   "id": "pl-25",
+   "rank": 25,
+   "region": "chubu",
+   "tier": "pro",
+   "name": {
+    "en": "Mt. Fuji & Lake Kawaguchi",
+    "ko": "후지산·가와구치호",
+    "es": "Monte Fuji y lago Kawaguchi",
+    "zh": "富士山與河口湖"
+   },
+   "jp": "富士山・河口湖",
+   "kana": "ふじさん・かわぐちこ",
+   "romaji": "Fujisan · Kawaguchiko",
+   "tagline": {
+    "en": "The classic Fuji reflection on calm lake water.",
+    "ko": "잔잔한 호수에 비친 후지산의 정석 풍경.",
+    "es": "El clásico reflejo del Fuji en aguas tranquilas.",
+    "zh": "湖面倒映富士山的經典景色。"
+   },
+   "summary": {
+    "en": "Catch the reflection from the north shore or ride the ropeway up for a wider view, and try houtou, a thick miso pumpkin noodle dish. Clouds often hide the peak in the afternoon, so aim for sunrise.",
+    "ko": "북쪽 호숫가에서 그림 같은 풍경을 담거나 로프웨이를 타고 넓은 전망을 만나 보세요. 두툼한 호토우 면도 꼭 먹어 보세요. 오후엔 구름에 가리기 쉬워 일출 시간을 노리는 게 좋아요.",
+    "es": "Busca el reflejo desde la orilla norte o sube en teleférico para una vista amplia, y prueba los fideos houtou con calabaza y miso. Por la tarde suele taparse, así que apunta al amanecer.",
+    "zh": "到北岸拍湖中倒影，或搭纜車看更廣的視野，再吃一碗南瓜味噌寬麵餺飥。下午常被雲遮住，建議鎖定日出時段。"
+   },
+   "phrase": {
+    "jp": "今日は富士山が見えますか。",
+    "kana": "きょうはふじさんがみえますか。",
+    "romaji": "kyou wa fujisan ga miemasu ka",
+    "t": {
+     "en": "Can we see Mt. Fuji today?",
+     "ko": "오늘 후지산이 보여요?",
+     "es": "¿Se ve el monte Fuji hoy?",
+     "zh": "今天看得到富士山嗎？"
+    }
+   },
+   "transit": {
+    "en": "About 2 hours by highway bus from Shinjuku, or 1 hour by train to Otsuki then the Fujikyuko Line to Kawaguchiko.",
+    "ko": "신주쿠에서 고속버스로 약 2시간, 또는 전철로 오쓰키까지 1시간 후 후지큐코선으로 가와구치코.",
+    "es": "Unas 2 horas en autobús desde Shinjuku, o 1 hora en tren hasta Otsuki y luego la línea Fujikyuko a Kawaguchiko.",
+    "zh": "從新宿搭高速巴士約2小時，或搭電車1小時到大月，再轉富士急行線到河口湖。"
+   },
+   "bestTime": {
+    "en": "Clear mornings from November to February, and cherry blossoms in April.",
+    "ko": "11월~2월 맑은 아침, 4월 벚꽃.",
+    "es": "Mañanas despejadas de noviembre a febrero, y cerezos en flor en abril.",
+    "zh": "十一月至二月的晴朗早晨，以及四月的櫻花季。"
+   }
+  },
+  {
+   "id": "pl-26",
+   "rank": 26,
+   "region": "chugoku",
+   "tier": "pro",
+   "name": {
+    "en": "Miyajima & Itsukushima Shrine",
+    "ko": "미야지마·이쓰쿠시마 신사",
+    "es": "Miyajima y el santuario de Itsukushima",
+    "zh": "宮島・嚴島神社"
+   },
+   "jp": "宮島",
+   "kana": "みやじま",
+   "romaji": "Miyajima",
+   "tagline": {
+    "en": "The floating torii gate on the island of deer.",
+    "ko": "사슴의 섬, 물 위에 떠 있는 도리이.",
+    "es": "El torii flotante en la isla de los ciervos.",
+    "zh": "鹿之島上漂浮在海面的大鳥居。"
+   },
+   "summary": {
+    "en": "Ride the ferry from Miyajimaguchi and walk to the vermilion torii that seems to float at high tide. Greet the roaming deer, try a grilled oyster and take the ropeway up Mt. Misen for the view.",
+    "ko": "미야지마구치에서 배를 타고 만조 때 물에 떠 있는 듯한 붉은 도리이로 걸어가세요. 길을 거니는 사슴에게 인사하고 구운 굴을 맛본 뒤, 로프웨이로 미센산에 올라 전망을 즐기세요.",
+    "es": "Toma el ferry en Miyajimaguchi y camina hasta el torii bermellón que parece flotar con marea alta. Saluda a los ciervos que pasean, prueba una ostra a la parrilla y sube en teleférico al monte Misen.",
+    "zh": "從宮島口搭渡輪，走到漲潮時彷彿漂浮的朱紅大鳥居。和自在漫步的鹿打聲招呼，嚐嚐烤牡蠣，再搭纜車上彌山看風景。"
+   },
+   "phrase": {
+    "jp": "満潮は何時ですか。",
+    "kana": "まんちょうはなんじですか。",
+    "romaji": "manchou wa nanji desu ka",
+    "t": {
+     "en": "What time is high tide?",
+     "ko": "만조는 몇 시예요?",
+     "es": "¿A qué hora es la marea alta?",
+     "zh": "幾點漲潮？"
+    }
+   },
+   "transit": {
+    "en": "About 25 minutes by local train from Hiroshima Station to Miyajimaguchi, then a 10-minute ferry.",
+    "ko": "히로시마역에서 보통열차로 약 25분, 미야지마구치에서 배로 10분.",
+    "es": "Unos 25 minutos en tren local desde la estación de Hiroshima a Miyajimaguchi y 10 minutos en ferry.",
+    "zh": "從廣島站搭普通車約25分鐘到宮島口，再轉渡輪10分鐘。"
+   },
+   "bestTime": {
+    "en": "Early morning or evening for fewer crowds; check the tide table.",
+    "ko": "한산한 이른 아침이나 저녁, 물때표를 확인하세요.",
+    "es": "Primera hora o atardecer para evitar multitudes; consulta la tabla de mareas.",
+    "zh": "清晨或傍晚人較少；記得查潮汐表。"
+   }
+  },
+  {
+   "id": "pl-27",
+   "rank": 27,
+   "region": "chugoku",
+   "tier": "pro",
+   "name": {
+    "en": "Naoshima Art Island",
+    "ko": "나오시마 미술의 섬",
+    "es": "Isla de arte Naoshima",
+    "zh": "直島藝術之島"
+   },
+   "jp": "直島",
+   "kana": "なおしま",
+   "romaji": "Naoshima",
+   "tagline": {
+    "en": "Contemporary art museums and a yellow pumpkin by the sea.",
+    "ko": "바닷가 노란 호박과 현대미술관의 섬.",
+    "es": "Museos de arte contemporáneo y la calabaza amarilla junto al mar.",
+    "zh": "海邊的黃色南瓜與現代美術館。"
+   },
+   "summary": {
+    "en": "Book Benesse House and the Chichu Art Museum in advance, then find the polka-dot pumpkins on the shore and the bathhouse I Love Yu. Rental bikes make hopping between installations easy.",
+    "ko": "베네세 하우스와 지추 미술관은 미리 예약하고, 해안의 물방울무늬 호박과 목욕탕 '아이 러브 유'도 찾아보세요. 자전거를 빌리면 작품 사이를 옮겨 다니기 편해요.",
+    "es": "Reserva con antelación Benesse House y el museo Chichu, busca las calabazas de lunares junto al mar y la casa de baños I Love Yu. Con bici de alquiler es fácil moverse entre instalaciones.",
+    "zh": "請提前預約倍樂生之家與地中美術館，再到海邊找點點南瓜和錢湯「I Love 湯」。租腳踏車就能輕鬆在作品之間移動。"
+   },
+   "phrase": {
+    "jp": "地中美術館は予約が必要ですか。",
+    "kana": "ちちゅうびじゅつかんはよやくがひつようですか。",
+    "romaji": "Chichuu bijutsukan wa yoyaku ga hitsuyou desu ka",
+    "t": {
+     "en": "Does the Chichu Art Museum need a reservation?",
+     "ko": "지추 미술관은 예약이 필요해요?",
+     "es": "¿Hace falta reserva para el museo Chichu?",
+     "zh": "地中美術館需要預約嗎？"
+    }
+   },
+   "transit": {
+    "en": "Ferry from Uno Port (about 20 minutes) or Shikoku's Takamatsu Port (about 50 minutes).",
+    "ko": "우노항에서 배로 약 20분, 또는 시코쿠 다카마쓰항에서 약 50분.",
+    "es": "Ferry desde el puerto de Uno (unos 20 minutos) o del puerto de Takamatsu, en Shikoku (unos 50 minutos).",
+    "zh": "從宇野港搭渡輪約20分鐘，或從四國高松港約50分鐘。"
+   },
+   "bestTime": {
+    "en": "Weekdays; museums are closed on Mondays, so check days and book ahead.",
+    "ko": "평일, 미술관은 월요일 휴관이라 일정을 확인하고 미리 예약하세요.",
+    "es": "Entre semana; los museos cierran los lunes, así que confirma días y reserva.",
+    "zh": "平日前往；美術館週一休館，要確認日期並事先預約。"
+   }
+  },
+  {
+   "id": "pl-28",
+   "rank": 28,
+   "region": "kyushu",
+   "tier": "pro",
+   "name": {
+    "en": "Nagasaki Peace Park & Glover Garden",
+    "ko": "나가사키 평화공원·글로버 가든",
+    "es": "Parque de la Paz y Glover Garden de Nagasaki",
+    "zh": "長崎和平公園與哥拉巴園"
+   },
+   "jp": "長崎",
+   "kana": "ながさき",
+   "romaji": "Nagasaki",
+   "tagline": {
+    "en": "Port-city history, hilltop views and a famous night view.",
+    "ko": "항구 도시의 역사와 언덕 전망, 유명한 야경.",
+    "es": "Historia portuaria, vistas desde la colina y una famosa vista nocturna.",
+    "zh": "港都歷史、山丘展望與著名夜景。"
+   },
+   "summary": {
+    "en": "Start at the Peace Park and memorial museum, then ride the tram to Glover Garden for the old foreign residences and harbor views. At night climb Mt. Inasa for one of Japan's top three night views.",
+    "ko": "평화공원과 원폭자료관에서 시작해, 노면전차를 타고 글로버 가든으로 가 외국인 가옥과 항구 전망을 보세요. 밤에는 이나사산에 올라 일본 3대 야경을 만나 보세요.",
+    "es": "Empieza en el Parque de la Paz y su museo, y luego toma el tranvía hasta Glover Garden para ver las antiguas residencias extranjeras. Por la noche sube al monte Inasa, una de las tres mejores vistas de Japón.",
+    "zh": "從和平公園與原爆資料館開始，再搭路面電車到哥拉巴園看外國人故居和港口景致。晚上登上稻佐山，欣賞日本三大夜景之一。"
+   },
+   "phrase": {
+    "jp": "電停はどこですか。",
+    "kana": "でんていはどこですか。",
+    "romaji": "dentei wa doko desu ka",
+    "t": {
+     "en": "Where is the tram stop?",
+     "ko": "전차 정류장은 어디예요?",
+     "es": "¿Dónde está la parada del tranvía?",
+     "zh": "電車站在哪裡？"
+    }
+   },
+   "transit": {
+    "en": "About 1 hour 50 minutes by limited express from Hakata Station to Nagasaki Station.",
+    "ko": "하카타역에서 특급으로 약 1시간 50분, 나가사키역.",
+    "es": "Una hora y 50 minutos en tren expreso desde la estación de Hakata a la de Nagasaki.",
+    "zh": "從博多站搭特急約1小時50分鐘到長崎站。"
+   },
+   "bestTime": {
+    "en": "Spring and autumn for mild weather; the night view is best on a clear evening.",
+    "ko": "날씨 좋은 봄·가을, 야경은 맑은 저녁이 최고.",
+    "es": "Primavera y otoño por el clima suave; la vista nocturna es mejor en una noche despejada.",
+    "zh": "春秋天氣舒適；夜景在晴朗的傍晚最美。"
+   }
+  },
+  {
+   "id": "pl-29",
+   "rank": 29,
+   "region": "kyushu",
+   "tier": "pro",
+   "name": {
+    "en": "Yufuin Onsen & Kinrin Lake",
+    "ko": "유후인 온천·긴린호",
+    "es": "Onsen de Yufuin y lago Kinrin",
+    "zh": "由布院溫泉與金鱗湖"
+   },
+   "jp": "由布院",
+   "kana": "ゆふいん",
+   "romaji": "Yufuin",
+   "tagline": {
+    "en": "Hot springs, a misty lake and cozy cafés by Mt. Yufu.",
+    "ko": "온천과 안개 낀 호수, 유후산 아래 아기자기한 카페.",
+    "es": "Aguas termales, un lago con niebla y cafés junto al monte Yufu.",
+    "zh": "溫泉、霧氣繚繞的湖與由布岳下的可愛咖啡館。"
+   },
+   "summary": {
+    "en": "Walk down Yunotsubo street for snacks and craft shops, then loop around Kinrin Lake where mist rises on cool mornings. Undress, wash first, and soak slowly in an outdoor onsen with the mountain in view.",
+    "ko": "유노쓰보 거리를 걷며 간식과 공예품 가게를 구경하고, 서늘한 아침에 김서린 긴린호를 한 바퀴 돌아보세요. 옷을 벗고 먼저 씻은 뒤, 산을 바라보는 노천온천에 천천히 몸을 담그세요.",
+    "es": "Recorre la calle Yunotsubo entre tiendas y puestos de comida y rodea el lago Kinrin, donde sube la niebla por las mañanas frescas. Desvístete, lávate primero y sumérgete despacio en un onsen al aire libre con vistas a la montaña.",
+    "zh": "沿湯之坪街道邊吃邊逛手工藝店，再繞金鱗湖一圈，涼爽的早晨霧氣裊裊。先洗淨身體再慢慢泡進露天溫泉，欣賞由布岳。"
+   },
+   "phrase": {
+    "jp": "日帰り入浴はできますか。",
+    "kana": "ひがえりにゅうよくはできますか。",
+    "romaji": "higaeri nyuuyoku wa dekimasu ka",
+    "t": {
+     "en": "Can I use the bath without staying overnight?",
+     "ko": "숙박 없이 당일 입욕도 되나요?",
+     "es": "¿Puedo usar el baño sin alojarme?",
+     "zh": "可以只泡湯不住宿嗎？"
+    }
+   },
+   "transit": {
+    "en": "About 2 hours 15 minutes by limited express Yufuin no Mori from Hakata or Oita.",
+    "ko": "하카타·오이타에서 특급 유후인노모리로 약 2시간 15분.",
+    "es": "2 horas y 15 minutos en el expreso Yufuin no Mori desde Hakata u Oita.",
+    "zh": "從博多或大分搭特急由布院之森約2小時15分。"
+   },
+   "bestTime": {
+    "en": "Autumn and winter mornings for morning mist on Kinrin Lake.",
+    "ko": "긴린호 아침 안개를 보려면 가을·겨울 아침.",
+    "es": "Mañanas de otoño e invierno para ver la niebla sobre el lago Kinrin.",
+    "zh": "想看金鱗湖晨霧就選秋冬的早晨。"
+   }
+  },
+  {
+   "id": "pl-30",
+   "rank": 30,
+   "region": "osaka",
+   "tier": "pro",
+   "name": {
+    "en": "Kobe Harborland & Kitano",
+    "ko": "고베 하버랜드·기타노",
+    "es": "Harborland y Kitano de Kobe",
+    "zh": "神戶港灣樂園與北野"
+   },
+   "jp": "神戸",
+   "kana": "こうべ",
+   "romaji": "Koube",
+   "tagline": {
+    "en": "Night harbor lights, brick warehouses and Kobe beef.",
+    "ko": "밤 항구 불빛, 붉은 벽돌 창고와 고베 비프.",
+    "es": "Luces del puerto nocturno, almacenes de ladrillo y carne de Kobe.",
+    "zh": "港灣夜景、紅磚倉庫與神戶牛。"
+   },
+   "summary": {
+    "en": "See the Western houses on Kitano hill, ride up Mt. Rokko for a wide night view, then eat teppan-grilled Kobe beef. The red-brick Meriken Park and Harborland are lovely after dark.",
+    "ko": "기타노 언덕의 서양식 저택을 보고, 롯코산에 올라 넓은 야경을 담은 뒤 철판 고베 비프를 드세요. 붉은 벽돌 멀리컨 공원과 하버랜드는 밤에 더 예뻐요.",
+    "es": "Mira las casas de estilo occidental en la colina de Kitano, sube al monte Rokko para una gran vista nocturna y cena carne de Kobe a la plancha. El parque Meriken y Harborland son preciosos de noche.",
+    "zh": "先看北野山丘的西洋館，再上六甲山看開闊夜景，最後吃鐵板神戶牛。入夜後的紅磚美利堅公園與港灣樂園也很美。"
+   },
+   "phrase": {
+    "jp": "神戸牛の鉄板焼きを予約したいです。",
+    "kana": "こうべぎゅうのてっぱんやきをよやくしたいです。",
+    "romaji": "Koubegyuu no teppanyaki o yoyaku shitai desu",
+    "t": {
+     "en": "I would like to book Kobe beef teppanyaki.",
+     "ko": "고베 비프 철판구이를 예약하고 싶어요.",
+     "es": "Quisiera reservar teppanyaki de carne de Kobe.",
+     "zh": "我想預約神戶牛鐵板燒。"
+    }
+   },
+   "transit": {
+    "en": "30 minutes from Osaka or Shin-Osaka on the JR line to Kobe or Sannomiya Station.",
+    "ko": "오사카·신오사카에서 JR로 30분, 고베역 또는 산노미야역.",
+    "es": "30 minutos desde Osaka o Shin-Osaka en la línea JR hasta la estación de Kobe o Sannomiya.",
+    "zh": "從大阪或新大阪搭JR約30分鐘到神戶站或三宮站。"
+   },
+   "bestTime": {
+    "en": "Evening for the Harborland lights; spring or autumn for walking.",
+    "ko": "하버랜드 불빛은 저녁, 산책은 봄·가을.",
+    "es": "Al atardecer para las luces de Harborland; primavera u otoño para pasear.",
+    "zh": "港灣樂園燈光選傍晚；散步則選春秋。"
    }
   }
  ]

@@ -1,9 +1,10 @@
-/* MalPop Japanese v1.4 — app logic
+/* MalPop Japanese v1.5 — app logic
    Pure vanilla JS. No external requests, no CDN.
    Data files: data-kana.js · data-survival.js · pack2 · pack3 · pack4 (600 phrases)
-               · data-patterns.js · pack3 · pack4 (600 patterns) · data-dialects.js (260) · data-anime.js (100)
-               · data-vocab.js · pack2 · pack3 (1,500 words) · data-vibe.js (50 politeness trios) · data-rizz.js (30 flirting/compliment lines)
-               · data-places-20.js (20 places) · data-jfood-20.js (20 dishes)
+               · data-patterns.js · pack3 · pack4 · pack5 (1,000 patterns) · data-dialects.js (260) · data-anime.js (100)
+               · data-vocab.js · pack2 · pack3 · pack4 · pack5 · pack6 (3,000 words) · data-vibe.js (50 politeness trios) · data-rizz.js (30 flirting/compliment lines)
+               · data-places-30.js (30 places) · data-jfood-30.js (30 dishes)
+   v1.5: 🔁 Review Notebook (SRS 1·3·7·14·30) · 🌡️ Vibe Lab Quiz (temperature quiz) · global search 5,100 items
    TTS: Web Speech API (ja-JP) with a safe silent fallback. */
 (function () {
   'use strict';
@@ -12,7 +13,8 @@
   var LS = {
     lang: 'malpop_jp_lang_v1', phon: 'malpop_jp_phon_v1', pro: 'malpop_jp_pro_v1',
     streak: 'malpop_jp_streak_v1', saved: 'malpop_jp_saved_v1', quiz: 'malpop_jp_quiz_v1',
-    quest: 'malpop_jp_quest_v1', vocSaved: 'malpop_jp_vocab_saved_v1', vibeSaved: 'malpop_jp_vibe_saved_v1'
+    quest: 'malpop_jp_quest_v1', vocSaved: 'malpop_jp_vocab_saved_v1', vibeSaved: 'malpop_jp_vibe_saved_v1',
+    srs: 'malpop_jp_srs_v1', srsDaily: 'malpop_jp_srs_daily_v1'
   };
   var store = {
     get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
@@ -34,6 +36,8 @@
     saved: {},
     quest: { date: '', listen: 0, save: 0, quiz: 0, done: false },
     gsQuery: '',
+    srs: {}, srsFilter: 'due', rvQ: null, rvAnswered: false, rvChosen: -1,
+    vq: { q: null, answered: false, chosen: -1, score: 0, total: 0 },
     quiz: { view: 'levels', level: null, qs: [], idx: 0, score: 0, answered: false, chosen: -1 }
   };
   var PAGE = 12;
@@ -53,7 +57,7 @@
   /* ═══════════════ i18n (4 learner UI languages) ═══════════════ */
   var I18N = {
     en: {
-      wpText: 'jp.malpop.com · v1.4',
+      wpText: 'jp.malpop.com · v1.5',
       langAria: 'Learner language',
       streakOne: '🔥 Day 1 streak', streakMany: '🔥 {n}-day streak',
       heroTitle: 'Speak real Japanese,<br>one pop at a time.',
@@ -105,7 +109,7 @@
       patCount: '{n} patterns', patSearch: 'Search patterns, romaji or examples…', patSlot: 'SLOT', patEx: 'EXAMPLES',
       patAllDesc: 'Every level in one list — filter by level, or search the pattern, romaji, examples or your language.',
       patEmptySearch: 'No patterns match your search. Try another word.', patEmptyLevel: 'No patterns in this level yet.',
-      proNotePatterns: 'PRO patterns ({patP} of {pat}) unlock with MalPop Pro. {patS} SAMPLE patterns — 16 per level — are open now.',
+      proNotePatterns: 'PRO patterns ({patP} of {pat}) unlock with MalPop Pro. {patS} SAMPLE patterns are open now.',
       proTitle: 'MalPop Pro', proSub: 'Unlock every PRO word, phrase, pattern, dialect card, anime-vs-real card, vibe set, rizz line, place and J-Food card.',
       priceMonthly: 'Monthly', priceMonthlySub: 'Cancel anytime', priceYearly: 'Yearly', priceYearlySub: '7-day trial at launch · $4.17/mo', saveBadge: 'SAVE 40%', priceLifetime: 'Launch Lifetime', priceLifetimeSub: 'Launch price · keep forever',
       perMo: '/mo', perYr: '/yr', once: 'once',
@@ -114,7 +118,7 @@
       proNoteSurvival: 'PRO phrases ({survP} of {surv}) unlock with MalPop Pro. {survS} SAMPLE phrases — 14 in every category — are open now.',
       proNoteDialects: 'PRO dialect cards ({dialP} of {dial}) unlock with MalPop Pro. {dialS} SAMPLE cards — 5 per region — are open now.',
       proNoteAnime: 'PRO anime-vs-real cards ({animeP} of {anime}) unlock with MalPop Pro. The {animeS} cards marked SAMPLE are open now.',
-      proNoteVocab: 'PRO words ({vocP} of {voc}) unlock with MalPop Pro. {vocS} SAMPLE words — 15 per category — are open now.',
+      proNoteVocab: 'PRO words ({vocP} of {voc}) unlock with MalPop Pro. {vocS} SAMPLE words are open now.',
       proNoteVibe: 'PRO vibe sets ({vbP} of {vb}) unlock with MalPop Pro. {vbS} SAMPLE sets — the first in every category — are open now.',
       proNoteRizz: 'PRO rizz lines ({rzP} of {rz}) unlock with MalPop Pro. {rzS} SAMPLE lines — 2 per vibe — are open now.',
       qaUnlock: 'QA preview: unlock everything on this device', qaLock: 'QA preview: lock again',
@@ -122,17 +126,17 @@
       soonToast: 'Pro opens at launch — enjoy the SAMPLE items for now.',
       close: 'Close',
       footTerms: 'Terms: educational preview. SAMPLE items are open to browse; PRO items unlock with MalPop Pro. All phrases are original content, not copied from textbooks, anime or any publisher.',
-      footPrivacy: 'Privacy Policy', footContact: 'Contact', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.4',
+      footPrivacy: 'Privacy Policy', footContact: 'Contact', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
       ttsUnsupported: 'Speech is not available on this browser — read the romaji aloud instead.',
       questTitle: '🔥 Daily 3-Min Quest', questAria: 'Daily 3-minute quest', questProgress: '{n} / 3 done',
       questListen: 'Listen 3 times', questSave: 'Save 1 bookmark', questQuiz: 'Finish 1 quiz',
       questDone: 'Quest complete! 🎉 Come back tomorrow.',
       tabVocab: '📚 Vocab ({voc})', tabVibe: '🌡️ Vibe ({vb})', tabPlaces: '🗾 Places ({pl})', tabJfood: '🍜 J-Food ({jf})',
-      vocTitle: 'Vocab — {voc} essential words', vocSub: '10 categories × 150 high-frequency words. Tap 🔊 to hear the word, then the example phrase at 1.0x or 0.8x. ⭐ saves for later.',
+      vocTitle: 'Vocab — {voc} essential words', vocSub: '10 categories × 300 high-frequency words. Tap 🔊 to hear the word, then the example phrase at 1.0x or 0.8x. ⭐ saves for later.',
       vocSearch: 'Search Japanese, kana, romaji or your language…', vocAll: 'All · {n}', vocSaved: '⭐ Saved · {n}',
       vocCount: '{n} words', vocCountOne: '1 word', vocExLabel: 'EXAMPLE',
       vocEmptySearch: 'No words match your search. Try another word.', vocEmptySaved: 'No saved words yet — tap ⭐ on any word to keep it here.', vocEmptyCat: 'No words in this category yet.',
-      proNoteVocab: 'PRO words ({vocP} of {voc}) unlock with MalPop Pro. {vocS} SAMPLE words — 15 per category — are open now.',
+      proNoteVocab: 'PRO words ({vocP} of {voc}) unlock with MalPop Pro. {vocS} SAMPLE words are open now.',
       vibeTitle: 'Vibe Slider — {vb} politeness trios', vibeSub: 'One situation at three social temperatures: casual → polite → keigo. Drag the slider and hear the difference.',
       vibeSegAria: 'Vibe section', vibeSegSlider: '🌡️ Slider · {vb}', vibeSegRizz: '💘 Rizz · {rz}',
       vibeCount: '{n} situations', vibeCountOne: '1 situation', vibeEmpty: 'No situations in this category yet.',
@@ -151,17 +155,33 @@
       gsCount: '{n} matches', gsCountOne: '1 match', gsJump: 'Open in tab →',
       gsTypeVocab: 'Vocab', gsTypeSurvival: 'Survival', gsTypePatterns: 'Patterns', gsTypeDialects: 'Dialects', gsTypeAnime: 'Anime vs Real', gsTypeVibe: 'Vibe Slider', gsTypeRizz: 'Rizz', gsTypePlaces: 'Places', gsTypeJfood: 'J-Food',
       gsMore: '+{n} more in this tab — open a result or try a narrower search',
-      placesTitle: 'Japan Top 20 Must-See Places', placesSub: 'Tokyo · Kyoto · Osaka · Fukuoka · Hokkaido · Okinawa · Day Trips. 4-language summary, a local phrase you can actually use, and transit tips.',
       placesAll: 'All · {n}', placesCount: '{n} places', placesCountOne: '1 place', placesEmpty: 'No places in this region yet.',
       placesSummary: 'OVERVIEW', placesPhrase: 'LOCAL PHRASE', placesTransit: 'GETTING THERE', placesBest: 'BEST TIME',
-      jfoodTitle: 'J-Food 20 — Must-Eat Dishes & How to Order', jfoodSub: 'Ramen · Sushi · Okonomiyaki · Yakitori · Udon · Tonkatsu · Izakaya and more. Order phrase, toppings, allergy/spice check and eating tips in 4 languages.',
       jfoodAll: 'All · {n}', jfoodCount: '{n} dishes', jfoodCountOne: '1 dish', jfoodEmpty: 'No dishes in this category yet.',
       jfoodOrder: 'HOW TO ORDER', jfoodToppings: 'TOPPINGS & EXTRAS', jfoodCheck: 'ALLERGY & SPICE CHECK', jfoodTip: 'HOW TO EAT', jfoodSpice: 'Spice', jfoodAllergens: 'ALLERGENS',
+      tabReview: 'Review', tabReviewBadge: 'Review ({n})',
+      rvTitle: 'Review Notebook — remember it for good', rvSub: 'Smart spaced review (SRS). Anything you miss in a quiz, or tap 🔁 on to add, comes back after 1 · 3 · 7 · 14 · 30 days. Correct answers level up; a miss resets to 1 day.',
+      rvPillDue: 'Due today · {n}', rvPillAll: 'All notes · {n}', rvPillSoon: 'Upcoming · {n}',
+      rvEmpty: 'Nothing to review yet. Miss a quiz question or tap 🔁 on any card to add it here.',
+      rvBadgeToday: 'Today · {n} to review', rvBadgeNone: 'All caught up!',
+      rvPromptMeaning: 'What does this mean?', rvPromptJp: 'Which Japanese matches this meaning?',
+      rvCorrect: 'Correct — moved up to box {b}!', rvWrong: 'Not quite — back to a 1-day review.',
+      rvNext: 'Next →', rvAgain: 'Review again', rvStart: 'Start review',
+      rvBox: 'Box {b}', rvDue: 'Due {d}', rvDueToday: 'Due today', rvAddAria: 'Add to Review Notebook',
+      rvSavedOn: 'Added to Review Notebook 🔁', rvSavedOff: 'Removed from Review Notebook',
+      rvFreeNote: '10 reviews a day on the basic plan · unlimited with Pro',
+      vqTitle: 'Vibe Lab Quiz — guess the temperature', vqSub: 'Read the scene, pick Casual · Polite · Keigo and see why. Wrong answers go straight into your Review Notebook.',
+      vqPick: 'Which temperature is this sentence?', vqPickJp: 'Which sentence fits this temperature?', vqCasual: 'Casual / plain', vqPolite: 'Polite', vqKeigo: 'Keigo (extra polite)',
+      vqCorrect: 'Correct!', vqWrong: 'Not this one', vqNext: 'Next question →', vqScore: 'Score {s} / {n}', vqAgain: 'New quiz',
+      vqNote: 'Why?', vqListen: 'Listen', vqAutoSrs: 'added to Review Notebook 🔁',
+      vibeSegQuiz: '🌡️ Quiz · {vb}',
+      placesTitle: 'Japan Top 30 Must-See Places', placesSub: 'Tokyo · Kyoto · Osaka · Fukuoka · Hokkaido · Okinawa · Day Trips · Hokuriku · Chubu · Chugoku & Setouchi · Kyushu. 4-language summary, a local phrase you can actually use, and transit tips.',
+      jfoodTitle: 'J-Food 30 — Must-Eat Dishes & How to Order', jfoodSub: 'Ramen · Sushi · Oyako-don · Monjayaki · Motsunabe · Dorayaki and more. Order phrase, toppings, allergy/spice check and eating tips in 4 languages.',
       proNotePlaces: 'PRO places ({plP} of {pl}) unlock with MalPop Pro. {plS} SAMPLE places are open now.',
       proNoteJfood: 'PRO dishes ({jfP} of {jf}) unlock with MalPop Pro. {jfS} SAMPLE dishes are open now.',
     },
     ko: {
-      wpText: 'jp.malpop.com · v1.4',
+      wpText: 'jp.malpop.com · v1.5',
       langAria: '학습 언어',
       streakOne: '🔥 1일 연속', streakMany: '🔥 {n}일 연속',
       heroTitle: '진짜 일본어를,<br>한 음씩.',
@@ -213,7 +233,7 @@
       patCount: '{n}개 패턴', patSearch: '패턴·로마자·예문 검색…', patSlot: '빈칸', patEx: '예문',
       patAllDesc: '모든 레벨을 한 목록에 — 레벨별로 거르거나 패턴·로마자·예문·내 언어로 검색하세요.',
       patEmptySearch: '검색 결과가 없어요. 다른 단어로 찾아보세요.', patEmptyLevel: '이 레벨에는 아직 패턴이 없어요.',
-      proNotePatterns: 'PRO 패턴({pat}개 중 {patP}개)은 MalPop Pro로 열려요. SAMPLE {patS}개(레벨마다 16개)는 지금 열려 있어요.',
+      proNotePatterns: 'PRO 패턴({pat}개 중 {patP}개)은 MalPop Pro로 열려요. SAMPLE {patS}개는 지금 열려 있어요.',
       proTitle: 'MalPop Pro', proSub: '모든 PRO 단어, 문장, 패턴, 방언 카드, 애니 vs 현실 카드, 말투 세트, 리즈 멘트, 명소와 J-푸드 카드를 열어요.',
       priceMonthly: '월간', priceMonthlySub: '언제든 해지', priceYearly: '연간', priceYearlySub: '출시 시 7일 체험 · 월 $4.17', saveBadge: '40% 할인', priceLifetime: '출시 평생권', priceLifetimeSub: '출시가 · 영구 소장',
       perMo: '/월', perYr: '/년', once: '1회',
@@ -222,7 +242,7 @@
       proNoteSurvival: 'PRO 문장({surv}개 중 {survP}개)은 MalPop Pro로 열려요. SAMPLE {survS}개(카테고리마다 14개)는 지금 열려 있어요.',
       proNoteDialects: 'PRO 방언 카드({dial}개 중 {dialP}개)는 MalPop Pro로 열려요. SAMPLE {dialS}개(지역마다 5개)는 지금 열려 있어요.',
       proNoteAnime: 'PRO 애니 vs 현실 카드({anime}개 중 {animeP}개)는 MalPop Pro로 열려요. SAMPLE 표시가 붙은 {animeS}개 카드는 지금 열려 있어요.',
-      proNoteVocab: 'PRO 단어({voc}개 중 {vocP}개)는 MalPop Pro로 열려요. SAMPLE {vocS}개(카테고리마다 15개)는 지금 열려 있어요.',
+      proNoteVocab: 'PRO 단어({voc}개 중 {vocP}개)는 MalPop Pro로 열려요. SAMPLE {vocS}개는 지금 열려 있어요.',
       proNoteVibe: 'PRO 말투 세트({vb}개 중 {vbP}개)는 MalPop Pro로 열려요. SAMPLE {vbS}개(카테고리마다 첫 상황)는 지금 열려 있어요.',
       proNoteRizz: 'PRO 멘트({rz}개 중 {rzP}개)는 MalPop Pro로 열려요. SAMPLE {rzS}개(분위기마다 2개)는 지금 열려 있어요.',
       qaUnlock: 'QA 미리보기: 이 기기에서 전부 잠금 해제', qaLock: 'QA 미리보기: 다시 잠금',
@@ -230,17 +250,17 @@
       soonToast: 'Pro는 출시와 함께 열려요 — 지금은 SAMPLE 항목을 즐겨 주세요.',
       close: '닫기',
       footTerms: '약관: 교육용 미리보기입니다. SAMPLE 항목은 누구나 볼 수 있고 PRO 항목은 MalPop Pro로 열려요. 모든 문장은 직접 만든 오리지널 콘텐츠이며 교재·애니·출판사의 글을 복제하지 않았어요.',
-      footPrivacy: '개인정보처리방침', footContact: '문의', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.4',
+      footPrivacy: '개인정보처리방침', footContact: '문의', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
       ttsUnsupported: '이 브라우저에서는 음성 재생이 안 돼요 — 로마자를 소리 내어 읽어 보세요.',
       questTitle: '🔥 오늘의 3분 퀘스트', questAria: '오늘의 3분 퀘스트', questProgress: '{n} / 3 완료',
       questListen: '3번 듣기', questSave: '북마크 1개 저장', questQuiz: '퀴즈 1개 완료',
       questDone: '퀘스트 완료! 🎉 내일 또 만나요.',
       tabVocab: '📚 단어 ({voc})', tabVibe: '🌡️ 말투 ({vb})', tabPlaces: '🗾 명소 ({pl})', tabJfood: '🍜 J-푸드 ({jf})',
-      vocTitle: '단어장 — 필수 일본어 {voc}개', vocSub: '10개 카테고리 × 150개 고빈도 단어. 🔊로 단어를 듣고 예문을 1.0x·0.8x로 들어 보세요. ⭐는 저장.',
+      vocTitle: '단어장 — 필수 일본어 {voc}개', vocSub: '10개 카테고리 × 300개 고빈도 단어. 🔊로 단어를 듣고 예문을 1.0x·0.8x로 들어 보세요. ⭐는 저장.',
       vocSearch: '일본어·가나·로마자·내 언어로 검색…', vocAll: '전체 · {n}', vocSaved: '⭐ 저장 · {n}',
       vocCount: '{n}개 단어', vocCountOne: '1개 단어', vocExLabel: '예문',
       vocEmptySearch: '검색 결과가 없어요. 다른 단어로 찾아보세요.', vocEmptySaved: '저장한 단어가 아직 없어요 — 단어의 ⭐를 누르면 여기에 모여요.', vocEmptyCat: '이 카테고리에는 아직 단어가 없어요.',
-      proNoteVocab: 'PRO 단어({voc}개 중 {vocP}개)는 MalPop Pro로 열려요. SAMPLE {vocS}개(카테고리마다 15개)는 지금 열려 있어요.',
+      proNoteVocab: 'PRO 단어({voc}개 중 {vocP}개)는 MalPop Pro로 열려요. SAMPLE {vocS}개는 지금 열려 있어요.',
       vibeTitle: '말투 슬라이더 — {vb}개 3단계 세트', vibeSub: '한 상황을 세 가지 온도로: 반말 → 정중 → 격식. 슬라이더를 움직이며 차이를 들어 보세요.',
       vibeSegAria: '말투 섹션', vibeSegSlider: '🌡️ 슬라이더 · {vb}', vibeSegRizz: '💘 리즈 · {rz}',
       vibeCount: '{n}개 상황', vibeCountOne: '1개 상황', vibeEmpty: '이 카테고리에는 아직 상황이 없어요.',
@@ -259,17 +279,33 @@
       gsCount: '{n}개 결과', gsCountOne: '1개 결과', gsJump: '탭에서 열기 →',
       gsTypeVocab: '단어', gsTypeSurvival: '생존 회화', gsTypePatterns: '패턴', gsTypeDialects: '방언', gsTypeAnime: '애니 vs 현실', gsTypeVibe: '말투 슬라이더', gsTypeRizz: '리즈', gsTypePlaces: '명소', gsTypeJfood: 'J-푸드',
       gsMore: '이 탭에 {n}개 더 있어요 — 결과를 열거나 검색어를 좁혀 보세요',
-      placesTitle: '일본 필수 명소 TOP 20', placesSub: '도쿄 · 교토 · 오사카 · 후쿠오카 · 홋카이도 · 오키나와 · 근교 여행. 4개 언어 요약, 현지에서 바로 쓰는 한마디, 이동 팁까지.',
       placesAll: '전체 · {n}', placesCount: '{n}곳', placesCountOne: '1곳', placesEmpty: '이 지역에는 아직 명소가 없어요.',
       placesSummary: '요약', placesPhrase: '현지 실전 한마디', placesTransit: '이동 팁', placesBest: '추천 시간',
-      jfoodTitle: 'J-푸드 20 — 꼭 먹어야 할 일본 음식과 주문법', jfoodSub: '라멘 · 스시 · 오코노미야키 · 야키토리 · 우동 · 돈카츠 · 이자카야 등. 주문법, 토핑, 알레르기·매운맛 체크, 먹는 법을 4개 언어로.',
       jfoodAll: '전체 · {n}', jfoodCount: '{n}가지', jfoodCountOne: '1가지', jfoodEmpty: '이 분류에는 아직 음식이 없어요.',
       jfoodOrder: '주문법', jfoodToppings: '토핑·추가', jfoodCheck: '알레르기·매운맛 체크', jfoodTip: '먹는 법', jfoodSpice: '매운맛', jfoodAllergens: '알레르기',
+      tabReview: '복습', tabReviewBadge: '복습 ({n})',
+      rvTitle: '복습 노트북 — 오답노트(SRS)', rvSub: '간격 반복 학습(SRS). 퀴즈에서 틀리거나 카드의 🔁 버튼으로 담은 항목이 1·3·7·14·30일 간격으로 다시 나와요. 맞히면 다음 단계로 승급, 틀리면 1일로 리셋.',
+      rvPillDue: '오늘 복습 · {n}', rvPillAll: '전체 노트 · {n}', rvPillSoon: '예정 · {n}',
+      rvEmpty: '아직 복습할 항목이 없어요. 퀴즈에서 틀리거나 카드의 🔁 버튼으로 담아 보세요.',
+      rvBadgeToday: '오늘 복습할 {n}개', rvBadgeNone: '오늘 복습 완료!',
+      rvPromptMeaning: '이 단어·표현의 뜻은?', rvPromptJp: '이 뜻에 맞는 일본어는?',
+      rvCorrect: '정답! {b}단계로 올라갔어요.', rvWrong: '아쉬워요 — 내일 다시 복습해요.',
+      rvNext: '다음 →', rvAgain: '한 번 더', rvStart: '복습 시작',
+      rvBox: '{b}단계', rvDue: '{d} 예정', rvDueToday: '오늘', rvAddAria: '복습 노트북에 담기',
+      rvSavedOn: '복습 노트북에 담았어요 🔁', rvSavedOff: '복습 노트북에서 뺐어요',
+      rvFreeNote: '기본 플랜은 하루 10개 복습 · Pro는 무제한',
+      vqTitle: '말투 온도 퀴즈', vqSub: '상황을 읽고 친근·반말 / 정중 / 극존칭(경어)을 고르면 왜 그런지 설명해 드려요. 틀린 항목은 복습 노트북에 자동 저장.',
+      vqPick: '이 문장의 말투 온도는?', vqPickJp: '이 온도에 맞는 문장은?', vqCasual: '친근·반말', vqPolite: '정중', vqKeigo: '극존칭(경어)',
+      vqCorrect: '정답!', vqWrong: '이게 아니에요', vqNext: '다음 문제 →', vqScore: '{s} / {n}', vqAgain: '새 퀴즈',
+      vqNote: '왜?', vqListen: '듣기', vqAutoSrs: '복습 노트북에 자동 저장 🔁',
+      vibeSegQuiz: '🌡️ 온도 퀴즈',
+      placesTitle: '일본 필수 명소 TOP 30', placesSub: '도쿄 · 교토 · 오사카 · 후쿠오카 · 홋카이도 · 오키나와 · 근교 여행 · 호쿠리쿠 · 주부 · 주고쿠·세토우치 · 규슈. 4개 언어 요약, 현지에서 바로 쓰는 한마디, 이동 팁까지.',
+      jfoodTitle: 'J-푸드 30 — 꼭 먹어야 할 일본 음식과 주문법', jfoodSub: '라멘 · 스시 · 오야코동 · 몬자야키 · 모쓰나베 · 도라야키 등. 주문법, 토핑, 알레르기·매운맛 체크, 먹는 법을 4개 언어로.',
       proNotePlaces: 'PRO 명소({pl}곳 중 {plP}곳)는 MalPop Pro로 열려요. SAMPLE {plS}곳은 지금 열려 있어요.',
       proNoteJfood: 'PRO 음식({jf}개 중 {jfP}개)은 MalPop Pro로 열려요. SAMPLE {jfS}개는 지금 열려 있어요.',
     },
     es: {
-      wpText: 'jp.malpop.com · v1.4',
+      wpText: 'jp.malpop.com · v1.5',
       langAria: 'Idioma de estudio',
       streakOne: '🔥 Racha de 1 día', streakMany: '🔥 Racha de {n} días',
       heroTitle: 'Habla japonés de verdad,<br>pop a pop.',
@@ -321,7 +357,7 @@
       patCount: '{n} patrones', patSearch: 'Busca patrones, romaji o ejemplos…', patSlot: 'RANURA', patEx: 'EJEMPLOS',
       patAllDesc: 'Todos los niveles en una lista: filtra por nivel o busca el patrón, romaji, ejemplos o tu idioma.',
       patEmptySearch: 'Ningún patrón coincide con tu búsqueda. Prueba otra palabra.', patEmptyLevel: 'Todavía no hay patrones en este nivel.',
-      proNotePatterns: 'Los patrones PRO ({patP} de {pat}) se desbloquean con MalPop Pro. {patS} patrones SAMPLE — 16 por nivel — ya están abiertos.',
+      proNotePatterns: 'Los patrones PRO ({patP} de {pat}) se desbloquean con MalPop Pro. {patS} patrones SAMPLE ya están abiertos.',
       proTitle: 'MalPop Pro', proSub: 'Desbloquea cada palabra, frase, patrón, tarjeta de dialecto, anime-vs-real, trío de vibe, frase de rizz y tarjeta de lugar y J-Food PRO.',
       priceMonthly: 'Mensual', priceMonthlySub: 'Cancela cuando quieras', priceYearly: 'Anual', priceYearlySub: 'Prueba de 7 días al lanzarse · $4.17/mes', saveBadge: 'AHORRA 40%', priceLifetime: 'Vitalicio de lanzamiento', priceLifetimeSub: 'Precio de lanzamiento · para siempre',
       perMo: '/mes', perYr: '/año', once: 'único',
@@ -330,7 +366,7 @@
       proNoteSurvival: 'Las frases PRO ({survP} de {surv}) se desbloquean con MalPop Pro. {survS} frases SAMPLE — 14 por categoría — ya están abiertas.',
       proNoteDialects: 'Las tarjetas de dialecto PRO ({dialP} de {dial}) se desbloquean con MalPop Pro. {dialS} SAMPLE — 5 por región — ya están abiertas.',
       proNoteAnime: 'Las tarjetas anime-vs-real PRO ({animeP} de {anime}) se desbloquean con MalPop Pro. Las {animeS} tarjetas marcadas SAMPLE ya están abiertas.',
-      proNoteVocab: 'Las palabras PRO ({vocP} de {voc}) se desbloquean con MalPop Pro. {vocS} palabras SAMPLE — 15 por categoría — ya están abiertas.',
+      proNoteVocab: 'Las palabras PRO ({vocP} de {voc}) se desbloquean con MalPop Pro. {vocS} palabras SAMPLE ya están abiertas.',
       proNoteVibe: 'Los tríos PRO ({vbP} de {vb}) se desbloquean con MalPop Pro. {vbS} SAMPLE — el primero de cada categoría — ya están abiertos.',
       proNoteRizz: 'Las frases PRO ({rzP} de {rz}) se desbloquean con MalPop Pro. {rzS} SAMPLE — 2 por vibra — ya están abiertas.',
       qaUnlock: 'Vista previa QA: desbloquear todo en este dispositivo', qaLock: 'Vista previa QA: bloquear de nuevo',
@@ -338,17 +374,17 @@
       soonToast: 'Pro abre en el lanzamiento: disfruta por ahora de los elementos SAMPLE.',
       close: 'Cerrar',
       footTerms: 'Términos: vista previa educativa. Los elementos SAMPLE son de acceso libre; los PRO se desbloquean con MalPop Pro. Todas las frases son contenido original, no copiado de libros, anime ni editoriales.',
-      footPrivacy: 'Política de privacidad', footContact: 'Contacto', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.4',
+      footPrivacy: 'Política de privacidad', footContact: 'Contacto', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
       ttsUnsupported: 'La voz no está disponible en este navegador: lee el romaji en voz alta.',
       questTitle: '🔥 Misión diaria de 3 min', questAria: 'Misión diaria de 3 minutos', questProgress: '{n} / 3 hechas',
       questListen: 'Escuchar 3 veces', questSave: 'Guardar 1 favorito', questQuiz: 'Completar 1 quiz',
       questDone: '¡Misión completada! 🎉 Vuelve mañana.',
       tabVocab: '📚 Vocab ({voc})', tabVibe: '🌡️ Vibe ({vb})', tabPlaces: '🗾 Lugares ({pl})', tabJfood: '🍜 J-Food ({jf})',
-      vocTitle: 'Vocab — {voc} palabras esenciales', vocSub: '10 categorías × 150 palabras frecuentes. Toca 🔊 para oír la palabra y la frase de ejemplo a 1.0x o 0.8x. ⭐ guarda para después.',
+      vocTitle: 'Vocab — {voc} palabras esenciales', vocSub: '10 categorías × 300 palabras frecuentes. Toca 🔊 para oír la palabra y la frase de ejemplo a 1.0x o 0.8x. ⭐ guarda para después.',
       vocSearch: 'Busca en japonés, kana, romaji o tu idioma…', vocAll: 'Todas · {n}', vocSaved: '⭐ Guardadas · {n}',
       vocCount: '{n} palabras', vocCountOne: '1 palabra', vocExLabel: 'EJEMPLO',
       vocEmptySearch: 'Ninguna palabra coincide con tu búsqueda. Prueba otra.', vocEmptySaved: 'Aún no tienes palabras guardadas: toca ⭐ en cualquier palabra.', vocEmptyCat: 'Todavía no hay palabras en esta categoría.',
-      proNoteVocab: 'Las palabras PRO ({vocP} de {voc}) se desbloquean con MalPop Pro. {vocS} palabras SAMPLE — 15 por categoría — ya están abiertas.',
+      proNoteVocab: 'Las palabras PRO ({vocP} de {voc}) se desbloquean con MalPop Pro. {vocS} palabras SAMPLE ya están abiertas.',
       vibeTitle: 'Vibe Slider — {vb} tríos de cortesía', vibeSub: 'Una situación en tres temperaturas sociales: informal → cortés → keigo. Desliza y escucha la diferencia.',
       vibeSegAria: 'Sección vibe', vibeSegSlider: '🌡️ Deslizador · {vb}', vibeSegRizz: '💘 Rizz · {rz}',
       vibeCount: '{n} situaciones', vibeCountOne: '1 situación', vibeEmpty: 'Aún no hay situaciones en esta categoría.',
@@ -367,17 +403,33 @@
       gsCount: '{n} resultados', gsCountOne: '1 resultado', gsJump: 'Abrir en pestaña →',
       gsTypeVocab: 'Vocab', gsTypeSurvival: 'Supervivencia', gsTypePatterns: 'Patrones', gsTypeDialects: 'Dialectos', gsTypeAnime: 'Anime vs Real', gsTypeVibe: 'Vibe Slider', gsTypeRizz: 'Rizz', gsTypePlaces: 'Lugares', gsTypeJfood: 'J-Food',
       gsMore: '+{n} más en esta pestaña — abre un resultado o busca de nuevo',
-      placesTitle: '20 lugares imprescindibles de Japón', placesSub: 'Tokio · Kioto · Osaka · Fukuoka · Hokkaido · Okinawa · Excursiones. Resumen en 4 idiomas, una frase local que puedes usar y consejos de transporte.',
       placesAll: 'Todos · {n}', placesCount: '{n} lugares', placesCountOne: '1 lugar', placesEmpty: 'Aún no hay lugares en esta región.',
       placesSummary: 'RESUMEN', placesPhrase: 'FRASE LOCAL', placesTransit: 'CÓMO LLEGAR', placesBest: 'MEJOR MOMENTO',
-      jfoodTitle: 'J-Food 20 — platos imprescindibles y cómo pedirlos', jfoodSub: 'Ramen · Sushi · Okonomiyaki · Yakitori · Udon · Tonkatsu · Izakaya y más. Frase para pedir, toppings, control de alérgenos y picante, y cómo comerlo en 4 idiomas.',
       jfoodAll: 'Todos · {n}', jfoodCount: '{n} platos', jfoodCountOne: '1 plato', jfoodEmpty: 'Aún no hay platos en esta categoría.',
       jfoodOrder: 'CÓMO PEDIR', jfoodToppings: 'TOPPINGS Y EXTRAS', jfoodCheck: 'ALÉRGENOS Y PICANTE', jfoodTip: 'CÓMO COMERLO', jfoodSpice: 'Picante', jfoodAllergens: 'ALÉRGENOS',
+      tabReview: 'Repaso', tabReviewBadge: 'Repaso ({n})',
+      rvTitle: 'Cuaderno de repaso (SRS)', rvSub: 'Repaso espaciado: lo que fallas en un quiz o añades con 🔁 vuelve a los 1 · 3 · 7 · 14 · 30 días. Acertar sube de nivel; fallar reinicia a 1 día.',
+      rvPillDue: 'Para hoy · {n}', rvPillAll: 'Todas las notas · {n}', rvPillSoon: 'Próximas · {n}',
+      rvEmpty: 'Todavía no hay nada que repasar. Falla una pregunta del quiz o pulsa 🔁 en una tarjeta para añadirla.',
+      rvBadgeToday: 'Hoy · {n} por repasar', rvBadgeNone: '¡Todo al día!',
+      rvPromptMeaning: '¿Qué significa esto?', rvPromptJp: '¿Qué japonés corresponde a este significado?',
+      rvCorrect: '¡Correcto! Subes a la caja {b}.', rvWrong: 'Casi — vuelve al repaso de 1 día.',
+      rvNext: 'Siguiente →', rvAgain: 'Repasar otra vez', rvStart: 'Empezar repaso',
+      rvBox: 'Caja {b}', rvDue: 'Toca {d}', rvDueToday: 'Hoy', rvAddAria: 'Añadir al cuaderno de repaso',
+      rvSavedOn: 'Añadido al cuaderno de repaso 🔁', rvSavedOff: 'Quitado del cuaderno de repaso',
+      rvFreeNote: '10 repasos al día en el plan básico · ilimitados con Pro',
+      vqTitle: 'Quiz de temperatura (Vibe Lab)', vqSub: 'Lee la escena, elige Informal · Cortés · Keigo y mira por qué. Los fallos entran en tu cuaderno de repaso.',
+      vqPick: '¿Qué temperatura tiene esta frase?', vqPickJp: '¿Qué frase encaja con esta temperatura?', vqCasual: 'Informal', vqPolite: 'Cortés', vqKeigo: 'Keigo (muy cortés)',
+      vqCorrect: '¡Correcto!', vqWrong: 'No es esa', vqNext: 'Siguiente pregunta →', vqScore: 'Puntos {s} / {n}', vqAgain: 'Nuevo quiz',
+      vqNote: '¿Por qué?', vqListen: 'Escuchar', vqAutoSrs: 'añadido al cuaderno de repaso 🔁',
+      vibeSegQuiz: '🌡️ Quiz · {vb}',
+      placesTitle: '30 lugares imprescindibles de Japón', placesSub: 'Tokio · Kioto · Osaka · Fukuoka · Hokkaido · Okinawa · Excursiones · Hokuriku · Chubu · Chugoku y Setouchi · Kyushu. Resumen en 4 idiomas, una frase local y consejos de transporte.',
+      jfoodTitle: 'J-Food 30 — platos imprescindibles y cómo pedirlos', jfoodSub: 'Ramen · Sushi · Oyako-don · Monjayaki · Motsunabe · Dorayaki y más. Frase para pedir, toppings, alérgenos y picante, y cómo comerlo en 4 idiomas.',
       proNotePlaces: 'Los lugares PRO ({plP} de {pl}) se desbloquean con MalPop Pro. {plS} lugares SAMPLE ya están abiertos.',
       proNoteJfood: 'Los platos PRO ({jfP} de {jf}) se desbloquean con MalPop Pro. {jfS} platos SAMPLE ya están abiertos.',
     },
     zh: {
-      wpText: 'jp.malpop.com · v1.4',
+      wpText: 'jp.malpop.com · v1.5',
       langAria: '學習語言',
       streakOne: '🔥 連續 1 天', streakMany: '🔥 連續 {n} 天',
       heroTitle: '開口說真正的日語，<br>一次一個音。',
@@ -429,7 +481,7 @@
       patCount: '{n} 個句型', patSearch: '搜尋句型、羅馬拼音或例句…', patSlot: '空格', patEx: '例句',
       patAllDesc: '所有等級都在同一份清單 — 可用等級篩選，或搜尋句型、羅馬拼音、例句與你的語言。',
       patEmptySearch: '找不到符合的句型，換個關鍵字試試。', patEmptyLevel: '這個等級還沒有句型。',
-      proNotePatterns: 'PRO 句型（{pat} 個中的 {patP} 個）以 MalPop Pro 解鎖。SAMPLE {patS} 個（每級 16 個）現在就開放。',
+      proNotePatterns: 'PRO 句型（{pat} 個中的 {patP} 個）以 MalPop Pro 解鎖。SAMPLE {patS} 個現在就開放。',
       proTitle: 'MalPop Pro', proSub: '解鎖所有 PRO 單字、句子、句型、方言卡、動漫 vs 現實卡、語氣組、撩人金句、景點與日式美食卡。',
       priceMonthly: '月繳', priceMonthlySub: '隨時可取消', priceYearly: '年繳', priceYearlySub: '上市時 7 天試用 · 每月 $4.17', saveBadge: '省 40%', priceLifetime: '上市終身版', priceLifetimeSub: '上市價 · 永久擁有',
       perMo: '/月', perYr: '/年', once: '一次',
@@ -438,7 +490,7 @@
       proNoteSurvival: 'PRO 句子（{surv} 句中的 {survP} 句）以 MalPop Pro 解鎖。SAMPLE {survS} 句（每個分類 14 句）現在就開放。',
       proNoteDialects: 'PRO 方言卡（{dial} 張中的 {dialP} 張）以 MalPop Pro 解鎖。SAMPLE {dialS} 張（每個地區 5 張）現在就開放。',
       proNoteAnime: 'PRO 動漫 vs 現實卡（{anime} 張中的 {animeP} 張）以 MalPop Pro 解鎖。標示 SAMPLE 的 {animeS} 張現在就開放。',
-      proNoteVocab: 'PRO 單字（{voc} 個中的 {vocP} 個）以 MalPop Pro 解鎖。SAMPLE {vocS} 個（每個分類 15 個）現在就開放。',
+      proNoteVocab: 'PRO 單字（{voc} 個中的 {vocP} 個）以 MalPop Pro 解鎖。SAMPLE {vocS} 個現在就開放。',
       proNoteVibe: 'PRO 語氣組（{vb} 組中的 {vbP} 組）以 MalPop Pro 解鎖。SAMPLE {vbS} 組（每個分類的第一個）現在就開放。',
       proNoteRizz: 'PRO 金句（{rz} 句中的 {rzP} 句）以 MalPop Pro 解鎖。SAMPLE {rzS} 句（每種風格 2 句）現在就開放。',
       qaUnlock: 'QA 預覽：在這台裝置解鎖全部內容', qaLock: 'QA 預覽：重新上鎖',
@@ -446,17 +498,17 @@
       soonToast: 'Pro 將在上市時開放 — 現在先享受 SAMPLE 內容吧。',
       close: '關閉',
       footTerms: '條款：教育用途預覽。SAMPLE 內容可自由瀏覽，PRO 內容以 MalPop Pro 解鎖。所有句子皆為原創內容，未複製任何教材、動漫或出版社的文字。',
-      footPrivacy: '隱私權政策', footContact: '聯絡我們', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.4',
+      footPrivacy: '隱私權政策', footContact: '聯絡我們', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
       ttsUnsupported: '這個瀏覽器無法播放語音 — 請試著把羅馬拼音念出來。',
       questTitle: '🔥 每日 3 分鐘任務', questAria: '每日 3 分鐘任務', questProgress: '{n} / 3 完成',
       questListen: '聽 3 次', questSave: '收藏 1 個單字', questQuiz: '完成 1 次測驗',
       questDone: '任務完成！🎉 明天再來。',
       tabVocab: '📚 單字 ({voc})', tabVibe: '🌡️ 語氣 ({vb})', tabPlaces: '🗾 景點 ({pl})', tabJfood: '🍜 日式美食 ({jf})',
-      vocTitle: '單字庫 — 必備日語 {voc} 字', vocSub: '10 個分類 × 150 個高頻字。點 🔊 聽單字，再用 1.0x／0.8x 聽例句。⭐ 可以收藏。',
+      vocTitle: '單字庫 — 必備日語 {voc} 字', vocSub: '10 個分類 × 300 個高頻字。點 🔊 聽單字，再用 1.0x／0.8x 聽例句。⭐ 可以收藏。',
       vocSearch: '搜尋日文、假名、羅馬拼音或你的語言…', vocAll: '全部 · {n}', vocSaved: '⭐ 已收藏 · {n}',
       vocCount: '{n} 個單字', vocCountOne: '1 個單字', vocExLabel: '例句',
       vocEmptySearch: '找不到符合的單字，換個關鍵字試試。', vocEmptySaved: '還沒有收藏的單字 — 點單字上的 ⭐ 就會出現在這裡。', vocEmptyCat: '這個分類還沒有單字。',
-      proNoteVocab: 'PRO 單字（{voc} 個中的 {vocP} 個）以 MalPop Pro 解鎖。SAMPLE {vocS} 個（每個分類 15 個）現在就開放。',
+      proNoteVocab: 'PRO 單字（{voc} 個中的 {vocP} 個）以 MalPop Pro 解鎖。SAMPLE {vocS} 個現在就開放。',
       vibeTitle: '語氣滑桿 — {vb} 組禮貌程度', vibeSub: '同一情境的三種社交溫度：常體 → 禮貌 → 敬語。拖動滑桿聽聽差別。',
       vibeSegAria: '語氣區', vibeSegSlider: '🌡️ 滑桿 · {vb}', vibeSegRizz: '💘 撩人金句 · {rz}',
       vibeCount: '{n} 個情境', vibeCountOne: '1 個情境', vibeEmpty: '這個分類還沒有情境。',
@@ -475,12 +527,28 @@
       gsCount: '{n} 個結果', gsCountOne: '1 個結果', gsJump: '在分頁打開 →',
       gsTypeVocab: '單字庫', gsTypeSurvival: '旅遊生存', gsTypePatterns: '核心句型', gsTypeDialects: '方言', gsTypeAnime: '動漫 vs 現實', gsTypeVibe: '語氣滑桿', gsTypeRizz: '撩人金句', gsTypePlaces: '景點', gsTypeJfood: '日式美食',
       gsMore: '這個分頁還有 {n} 個 — 打開結果或再搜尋',
-      placesTitle: '日本必去景點 TOP 20', placesSub: '東京 · 京都 · 大阪 · 福岡 · 北海道 · 沖繩 · 近郊一日遊。4 種語言摘要、當地實用一句話與交通小撇步。',
       placesAll: '全部 · {n}', placesCount: '{n} 處', placesCountOne: '1 處', placesEmpty: '這個地區還沒有景點。',
       placesSummary: '摘要', placesPhrase: '當地實用一句話', placesTransit: '交通方式', placesBest: '最佳時機',
-      jfoodTitle: 'J-Food 20 — 必吃日本美食與點餐法', jfoodSub: '拉麵 · 壽司 · 大阪燒 · 烤雞串 · 烏龍麵 · 炸豬排 · 居酒屋等。點餐句、配料、過敏與辣度確認、吃法，4 種語言一次看。',
       jfoodAll: '全部 · {n}', jfoodCount: '{n} 道', jfoodCountOne: '1 道', jfoodEmpty: '這個分類還沒有美食。',
       jfoodOrder: '點餐說法', jfoodToppings: '配料與加料', jfoodCheck: '過敏與辣度確認', jfoodTip: '怎麼吃', jfoodSpice: '辣度', jfoodAllergens: '過敏原',
+      tabReview: '複習', tabReviewBadge: '複習 ({n})',
+      rvTitle: '複習筆記本（SRS 間隔複習）', rvSub: '智慧間隔複習：測驗答錯或用 🔁 加入的項目，會在 1 · 3 · 7 · 14 · 30 天後再出現。答對升一級，答錯重置為 1 天。',
+      rvPillDue: '今天要複習 · {n}', rvPillAll: '全部筆記 · {n}', rvPillSoon: '之後 · {n}',
+      rvEmpty: '目前沒有要複習的項目。測驗答錯或在卡片按 🔁 就會加到這裡。',
+      rvBadgeToday: '今天要複習 {n} 個', rvBadgeNone: '全部複習完了！',
+      rvPromptMeaning: '這個的意思是什麼？', rvPromptJp: '這個意思對應哪句日語？',
+      rvCorrect: '答對了！升到第 {b} 級。', rvWrong: '差一點 — 回到 1 天後再複習。',
+      rvNext: '下一題 →', rvAgain: '再複習一次', rvStart: '開始複習',
+      rvBox: '第 {b} 級', rvDue: '{d} 到期', rvDueToday: '今天', rvAddAria: '加入複習筆記本',
+      rvSavedOn: '已加入複習筆記本 🔁', rvSavedOff: '已從複習筆記本移除',
+      rvFreeNote: '基本方案每天 10 次複習 · Pro 無限制',
+      vqTitle: '語氣溫度測驗', vqSub: '看情境，選常體 · 禮貌 · 敬語，並看看為什麼。答錯的項目會自動加入複習筆記本。',
+      vqPick: '這句話的語氣溫度是？', vqPickJp: '哪一句符合這個溫度？', vqCasual: '常體·親近', vqPolite: '禮貌', vqKeigo: '敬語（極禮貌）',
+      vqCorrect: '答對了！', vqWrong: '不是這個', vqNext: '下一題 →', vqScore: '{s} / {n}', vqAgain: '新測驗',
+      vqNote: '為什麼？', vqListen: '聽發音', vqAutoSrs: '已自動存入複習筆記本 🔁',
+      vibeSegQuiz: '🌡️ 溫度測驗',
+      placesTitle: '日本必去景點 TOP 30', placesSub: '東京 · 京都 · 大阪 · 福岡 · 北海道 · 沖繩 · 近郊一日遊 · 北陸 · 中部 · 中國·瀨戶內 · 九州。4 種語言摘要、當地實用一句話與交通小撇步。',
+      jfoodTitle: 'J-Food 30 — 必吃日本美食與點餐法', jfoodSub: '拉麵 · 壽司 · 親子丼 · 文字燒 · 內臟鍋 · 銅鑼燒等。點餐句、配料、過敏與辣度確認、吃法，4 種語言一次看。',
       proNotePlaces: 'PRO 景點（{pl} 處中的 {plP} 處）以 MalPop Pro 解鎖。SAMPLE {plS} 處現在就開放。',
       proNoteJfood: 'PRO 美食（{jf} 道中的 {jfP} 道）以 MalPop Pro 解鎖。SAMPLE {jfS} 道現在就開放。',
     }
@@ -881,7 +949,7 @@
   }
 
   /* ═══════════════ Tabs ═══════════════ */
-  var TAB_IDS = ['kana', 'vocab', 'vibe', 'patterns', 'survival', 'dialects', 'anime', 'places', 'jfood', 'quiz'];
+  var TAB_IDS = ['kana', 'vocab', 'vibe', 'patterns', 'survival', 'dialects', 'anime', 'places', 'jfood', 'quiz', 'review'];
   function renderTab(tab, force) {
     if (tab === 'kana') renderKana();
     else if (tab === 'vocab') renderVocab();
@@ -893,6 +961,7 @@
     else if (tab === 'places') renderPlaces();
     else if (tab === 'jfood') renderJfood();
     else if (tab === 'quiz') renderQuiz();
+    else if (tab === 'review') renderReview();
   }
   function selectTab(tab) {
     state.tab = tab;
@@ -1048,12 +1117,14 @@
     var locked = it.tier === 'pro' && !isPro();
     var c = survCat(it.cat);
     var on = !!state.saved[it.id];
+    var srsOn = !!state.srs['survival:' + it.id];
     return '<article class="card surv-card' + (locked ? ' is-locked' : '') + '" data-id="' + esc(it.id) + '">' +
       '<div class="card-top">' +
         '<span class="chip cat-chip">' + esc(c ? c.icon + ' ' + pick(c.name) : '') + '</span>' +
         (it.tier === 'sample'
           ? '<span class="sample-badge">' + esc(t('sample')) + '</span>'
           : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
+        '<button class="star-btn srs-btn' + (srsOn ? ' is-on' : '') + '" type="button" data-srs-add="survival:' + esc(it.id) + '" aria-pressed="' + srsOn + '" aria-label="' + esc(t('rvAddAria')) + '">🔁</button>' +
         '<button class="star-btn' + (on ? ' is-on' : '') + '" type="button" data-star="' + esc(it.id) + '" aria-pressed="' + on + '" aria-label="' + esc(on ? t('starAriaOn') : t('starAria')) + '">' + (on ? '★' : '☆') + '</button>' +
       '</div>' +
       '<div class="jp-row">' +
@@ -1165,6 +1236,7 @@
         '</div>' +
       '</div>';
     }).join('');
+    var srsOn = !!state.srs['patterns:' + it.id];
     return '<article class="card pat-card' + (locked ? ' is-locked' : '') + '" data-id="' + esc(it.id) + '">' +
       '<div class="card-top">' +
         '<span class="chip pat-num">#' + esc(num) + '</span>' +
@@ -1172,6 +1244,7 @@
         (it.tier === 'sample'
           ? '<span class="sample-badge">' + esc(t('sample')) + '</span>'
           : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
+        '<button class="star-btn srs-btn' + (srsOn ? ' is-on' : '') + '" type="button" data-srs-add="patterns:' + esc(it.id) + '" aria-pressed="' + srsOn + '" aria-label="' + esc(t('rvAddAria')) + '">🔁</button>' +
       '</div>' +
       '<div class="pat-formula" lang="ja">' + esc(it.pattern) + '</div>' +
       '<div class="pat-romaji">' + esc(it.romaji) + '</div>' +
@@ -1347,7 +1420,7 @@
   }
 
 
-  /* ═══════════════ 🗾 JAPAN TOP 20 PLACES (v1.4) ═══════════════ */
+  /* ═══════════════ 🗾 JAPAN TOP 30 PLACES (v1.5) ═══════════════ */
   function placesFiltered() {
     var items = placesData().items;
     if (state.placesRegion === 'all') return items;
@@ -1429,7 +1502,7 @@
     if (empty) empty.hidden = list.length > 0;
   }
 
-  /* ═══════════════ 🍜 J-FOOD 20 (v1.4) ═══════════════ */
+  /* ═══════════════ 🍜 J-FOOD 30 (v1.5) ═══════════════ */
   function jfoodFiltered() {
     var items = jfoodData().items;
     if (state.jfoodCat === 'all') return items;
@@ -1529,7 +1602,7 @@
     if (empty) empty.hidden = list.length > 0;
   }
 
-  /* ═══════════════ VOCAB (1,500) ═══════════════ */
+  /* ═══════════════ VOCAB (3,000) ═══════════════ */
   function loadVocSaved() {
     var arr = [];
     try { arr = JSON.parse(store.get(LS.vocSaved) || '[]') || []; } catch (e) {}
@@ -1598,12 +1671,14 @@
     var locked = it.tier === 'pro' && !isPro();
     var c = vocCat(it.cat);
     var on = !!state.vocSaved[it.id];
+    var srsOn = !!state.srs['vocab:' + it.id];
     return '<article class="card voc-card' + (locked ? ' is-locked' : '') + '" data-id="' + esc(it.id) + '">' +
       '<div class="card-top">' +
         '<span class="chip cat-chip">' + esc(c ? c.icon + ' ' + pick(c.name) : '') + '</span>' +
         (it.tier === 'sample'
           ? '<span class="sample-badge">' + esc(t('sample')) + '</span>'
           : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
+        '<button class="star-btn srs-btn' + (srsOn ? ' is-on' : '') + '" type="button" data-srs-add="vocab:' + esc(it.id) + '" aria-pressed="' + srsOn + '" aria-label="' + esc(t('rvAddAria')) + '">🔁</button>' +
         '<button class="star-btn' + (on ? ' is-on' : '') + '" type="button" data-voc-star="' + esc(it.id) + '" aria-pressed="' + on + '" aria-label="' + esc(on ? t('starAriaOn') : t('starAria')) + '">' + (on ? '★' : '☆') + '</button>' +
       '</div>' +
       '<div class="jp-row">' +
@@ -1667,18 +1742,20 @@
   function renderVibe() {
     if (!$('#panel-vibe')) return;
     var isRizz = state.vibeMode === 'rizz';
+    var isQuiz = state.vibeMode === 'quiz';
     $$('#vibeSeg .seg-btn').forEach(function (b) {
       var on = b.getAttribute('data-vibe-mode') === state.vibeMode;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var titleEl = $('#vibeTitleEl'), subEl = $('#vibeSubEl');
-    if (titleEl) titleEl.textContent = isRizz ? t('rizzTitle') : t('vibeTitle');
-    if (subEl) subEl.textContent = isRizz ? t('rizzSub') : t('vibeSub');
-    var sw = $('#vibeSliderWrap'), rw = $('#rizzWrap');
-    if (sw) sw.hidden = isRizz;
+    if (titleEl) titleEl.textContent = isRizz ? t('rizzTitle') : isQuiz ? t('vqTitle') : t('vibeTitle');
+    if (subEl) subEl.textContent = isRizz ? t('rizzSub') : isQuiz ? t('vqSub') : t('vibeSub');
+    var sw = $('#vibeSliderWrap'), rw = $('#rizzWrap'), qw = $('#vibeQuizWrap');
+    if (sw) sw.hidden = isRizz || isQuiz;
     if (rw) rw.hidden = !isRizz;
-    if (isRizz) renderRizz(); else renderVibeSlider();
+    if (qw) qw.hidden = !isQuiz;
+    if (isRizz) renderRizz(); else if (isQuiz) renderVibeQuiz(); else renderVibeSlider();
   }
   function renderVibePills() {
     var box = $('#vibePills');
@@ -1875,6 +1952,235 @@
     }
   }
 
+  /* ═══════════════ 🔁 REVIEW NOTEBOOK (SRS 1·3·7·14·30) — v1.5 ═══════════════ */
+  var SRS_INT = [1, 3, 7, 14, 30];
+  var SRS_FREE_DAILY = 10;
+  function srsDayNum(offset) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + (offset || 0)); return Math.floor(d.getTime() / 86400000); }
+  function srsDayOf(num) { var d = new Date(num * 86400000); var y = d.getFullYear(), m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2); return y + '-' + m + '-' + dd; }
+  function srsToday() { return srsDayNum(0); }
+  function srsLoad() {
+    var o = {};
+    try { var s = JSON.parse(store.get(LS.srs) || 'null'); if (s && typeof s === 'object' && s.items) o = s.items; } catch (e) {}
+    state.srs = o;
+    return o;
+  }
+  function srsSave() { store.set(LS.srs, JSON.stringify({ v: 1, items: state.srs })); }
+  function srsEntry(id) { return state.srs[id] || null; }
+  function srsAdd(id, wrong) {
+    if (!id) return null;
+    var cur = state.srs[id], t0 = srsToday();
+    if (!cur) cur = { box: 0, due: t0, wrong: 0, seen: 0, added: t0 };
+    if (wrong) { cur.box = 0; cur.wrong = (cur.wrong || 0) + 1; cur.due = t0 + 1; }
+    state.srs[id] = cur;
+    srsSave();
+    updateReviewBadge();
+    return cur;
+  }
+  function srsPromote(id) {
+    var cur = state.srs[id] || srsAdd(id, false);
+    cur.box = Math.min(4, (cur.box || 0) + 1);
+    cur.seen = (cur.seen || 0) + 1;
+    cur.due = srsToday() + SRS_INT[cur.box];
+    state.srs[id] = cur;
+    srsSave();
+    updateReviewBadge();
+    return cur;
+  }
+  function srsReset(id) {
+    var cur = state.srs[id] || srsAdd(id, true);
+    cur.box = 0; cur.wrong = (cur.wrong || 0) + 1; cur.seen = (cur.seen || 0) + 1; cur.due = srsToday() + 1;
+    state.srs[id] = cur;
+    srsSave();
+    updateReviewBadge();
+    return cur;
+  }
+  function srsRemove(id) { delete state.srs[id]; srsSave(); updateReviewBadge(); }
+  function srsIds() { return Object.keys(state.srs); }
+  function srsDueIds() { var t0 = srsToday(); return srsIds().filter(function (id) { return state.srs[id].due <= t0; }); }
+  function srsSoonIds() { var t0 = srsToday(); return srsIds().filter(function (id) { return state.srs[id].due > t0; }); }
+  function srsDaily() {
+    var d = null;
+    try { d = JSON.parse(store.get(LS.srsDaily) || 'null'); } catch (e) {}
+    var t0 = srsToday();
+    if (!d || d.d !== t0) d = { d: t0, n: 0 };
+    return d;
+  }
+  function srsDailyLeft() { if (isPro()) return 999; return Math.max(0, SRS_FREE_DAILY - srsDaily().n); }
+  function srsCountReview() { var d = srsDaily(); d.n++; store.set(LS.srsDaily, JSON.stringify(d)); }
+  function srsResolve(id) {
+    var k = String(id).split(':'), type = k[0], rid = k[1], it = null;
+    var jp = '', kana = '', romaji = '', meaning = '', speak = '', tier = 'sample';
+    if (type === 'vocab') { vocabData().items.forEach(function (x) { if (x.id === rid) it = x; }); if (it) { jp = it.jp; kana = it.kana; romaji = it.romaji; meaning = pick(it.t); speak = it.jp; tier = it.tier; } }
+    else if (type === 'survival') { survival().items.forEach(function (x) { if (x.id === rid) it = x; }); if (it) { jp = it.jp; kana = it.kana; romaji = it.romaji; meaning = pick(it.t); speak = it.jp; tier = it.tier; } }
+    else if (type === 'patterns') { patternData().items.forEach(function (x) { if (x.id === rid) it = x; }); if (it) { var ex0 = (it.examples || [])[0] || {}; jp = it.pattern; kana = ''; romaji = it.romaji; meaning = pick(it.meaning); speak = ex0.jp || it.pattern; tier = it.tier; } }
+    else if (type === 'dialects') { dialectData().items.forEach(function (x) { if (x.id === rid) it = x; }); if (it) { jp = it.dialect.jp; kana = it.dialect.kana; romaji = it.dialect.romaji; meaning = pick(it.meaning); speak = it.dialect.jp; tier = it.tier; } }
+    else if (type === 'anime') { animeData().items.forEach(function (x) { if (x.id === rid) it = x; }); if (it) { jp = it.real.jp; kana = it.real.kana; romaji = it.real.romaji; meaning = pick(it.meaning); speak = it.real.jp; tier = it.tier; } }
+    else if (type === 'vibe') { vibeData().items.forEach(function (x) { if (x.id === rid) it = x; }); if (it) { var L = (it.levels && it.levels[1]) || {}; jp = L.jp || ''; kana = L.kana || ''; romaji = L.romaji || ''; meaning = pick(it.scene); speak = L.jp || ''; tier = it.tier; } }
+    else if (type === 'rizz') { rizzData().items.forEach(function (x) { if (x.id === rid) it = x; }); if (it) { jp = it.jp; kana = it.kana; romaji = it.romaji; meaning = pick(it.t); speak = it.jp; tier = it.tier; } }
+    else if (type === 'places') { placesData().items.forEach(function (x) { if (x.id === rid) it = x; }); if (it) { jp = it.jp; kana = it.kana; romaji = it.romaji; meaning = pick(it.name); speak = it.phrase.jp; tier = it.tier; } }
+    else if (type === 'jfood') { jfoodData().items.forEach(function (x) { if (x.id === rid) it = x; }); if (it) { jp = it.name.jp; kana = it.name.kana; romaji = it.name.romaji; meaning = pick(it.name.t); speak = it.order.jp; tier = it.tier; } }
+    if (!it) return null;
+    return { id: id, type: type, jp: jp, kana: kana, romaji: romaji, meaning: meaning, speak: speak || jp, tier: tier };
+  }
+  var srsPoolCache = {};
+  function srsPool(type) {
+    if (srsPoolCache[type]) return srsPoolCache[type];
+    var out = [];
+    if (type === 'vocab') vocabData().items.forEach(function (x) { out.push({ jp: x.jp, meaning: pick(x.t) }); });
+    else if (type === 'survival') survival().items.forEach(function (x) { out.push({ jp: x.jp, meaning: pick(x.t) }); });
+    else if (type === 'patterns') patternData().items.forEach(function (x) { out.push({ jp: x.pattern, meaning: pick(x.meaning) }); });
+    else if (type === 'dialects') dialectData().items.forEach(function (x) { out.push({ jp: x.dialect.jp, meaning: pick(x.meaning) }); });
+    else if (type === 'anime') animeData().items.forEach(function (x) { out.push({ jp: x.real.jp, meaning: pick(x.meaning) }); });
+    else if (type === 'vibe') vibeData().items.forEach(function (x) { var L = (x.levels && x.levels[1]) || {}; out.push({ jp: L.jp || '', meaning: pick(x.scene) }); });
+    else if (type === 'rizz') rizzData().items.forEach(function (x) { out.push({ jp: x.jp, meaning: pick(x.t) }); });
+    else if (type === 'places') placesData().items.forEach(function (x) { out.push({ jp: x.jp, meaning: pick(x.name) }); });
+    else if (type === 'jfood') jfoodData().items.forEach(function (x) { out.push({ jp: x.name.jp, meaning: pick(x.name.t) }); });
+    srsPoolCache[type] = out;
+    return out;
+  }
+  function buildReviewQ(id) {
+    var r = srsResolve(id);
+    if (!r) return null;
+    var pool = srsPool(r.type).filter(function (x) { return x.jp && x.meaning !== r.meaning && x.jp !== r.jp; });
+    var mode = Math.random() < 0.5 ? 'm' : 'j';
+    if (mode === 'm') {
+      var dm = sample(pool.filter(function (x) { return x.meaning !== r.meaning; }), 3).map(function (x) { return x.meaning; });
+      while (dm.length < 3 && dm.length < pool.length) dm.push('— ' + dm.length);
+      var o1 = shuffle([r.meaning].concat(dm));
+      return { id: id, mode: 'm', prompt: t('rvPromptMeaning'), big: r.jp, bigSub: r.kana + (r.romaji ? ' · ' + r.romaji : ''), options: o1, correct: o1.indexOf(r.meaning), explain: r.jp + ' = ' + r.meaning, speak: r.speak };
+    }
+    var dj = sample(pool.filter(function (x) { return x.jp !== r.jp; }), 3).map(function (x) { return x.jp; });
+    var o2 = shuffle([r.jp].concat(dj));
+    return { id: id, mode: 'j', prompt: t('rvPromptJp'), big: r.meaning, bigSub: '', options: o2, correct: o2.indexOf(r.jp), explain: r.jp + ' = ' + r.meaning, speak: r.speak };
+  }
+  function updateReviewBadge() {
+    var n = srsDueIds().length;
+    var tab = document.getElementById('tab-review');
+    if (tab) tab.textContent = '🔁 ' + (n > 0 ? fmt('tabReviewBadge', { n: n }) : t('tabReview'));
+    var badge = $('#rvBadge');
+    if (badge) badge.textContent = n > 0 ? fmt('rvBadgeToday', { n: n }) : t('rvBadgeNone');
+  }
+  function renderReview() {
+    if (!$('#panel-review')) return;
+    updateReviewBadge();
+    var pills = $('#rvPills');
+    if (pills) {
+      var arr = [['due', fmt('rvPillDue', { n: srsDueIds().length })], ['all', fmt('rvPillAll', { n: srsIds().length })], ['soon', fmt('rvPillSoon', { n: srsSoonIds().length })]];
+      pills.innerHTML = arr.map(function (p) {
+        return '<button class="pill' + (state.srsFilter === p[0] ? ' is-active' : '') + '" type="button" data-rv-filter="' + p[0] + '">' + esc(p[1]) + '</button>';
+      }).join('');
+    }
+    var note = $('#rvNote');
+    if (note) note.textContent = isPro() ? '' : t('rvFreeNote');
+    var quiz = $('#rvQuiz'), empty = $('#rvEmpty'), list = $('#rvList');
+    var allN = srsIds().length, due = srsDueIds();
+    if (quiz) {
+      if (!state.rvQ && due.length) { state.rvQ = buildReviewQ(due[0]); state.rvAnswered = false; state.rvChosen = -1; }
+      if (state.rvQ) {
+        if (srsDailyLeft() <= 0) {
+          quiz.innerHTML = '<div class="rv-limit">' + esc(t('rvFreeNote')) + '</div><button class="btn-primary" type="button" data-pro="review">👑 ' + esc(t('pro')) + '</button>';
+        } else {
+          var q = state.rvQ, keys = ['A', 'B', 'C', 'D'];
+          var html = '<div class="rv-card">' +
+            '<div class="rv-prompt">' + esc(q.prompt) + '</div>' +
+            '<div class="rv-big" lang="ja">' + esc(q.big) + '</div>' +
+            (q.bigSub ? '<div class="rv-bigsub" lang="ja">' + esc(q.bigSub) + '</div>' : '') +
+            (q.speak ? '<div class="actions"><button class="act act-primary" type="button" data-speak="' + esc(q.speak) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button><button class="act act-soft" type="button" data-speak="' + esc(q.speak) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button></div>' : '') +
+            '<div class="qz-opts rv-opts">' + q.options.map(function (o, i) {
+              var cls = 'qz-opt';
+              if (state.rvAnswered) { if (i === q.correct) cls += ' is-correct'; else if (i === state.rvChosen) cls += ' is-wrong'; else cls += ' is-dim'; }
+              return '<button class="' + cls + '" type="button" data-rv-opt="' + i + '"' + (state.rvAnswered ? ' disabled' : '') + '><span class="qz-key">' + keys[i] + '</span><span class="qz-opt-main"' + (q.mode === 'j' ? ' lang="ja"' : '') + '>' + esc(o) + '</span></button>';
+            }).join('') + '</div>';
+          if (state.rvAnswered) {
+            var ok = state.rvChosen === q.correct;
+            var ent = srsEntry(q.id);
+            html += '<div class="qz-feedback ' + (ok ? 'is-ok' : 'is-no') + '"><b>' + esc(ok ? fmt('rvCorrect', { b: (ent ? ent.box + 1 : 1) }) : t('rvWrong')) + '</b><p>' + esc(q.explain) + '</p><button class="btn-primary qz-next" type="button" data-rv-next>' + esc(t('rvNext')) + '</button></div>';
+          }
+          html += '</div>';
+          quiz.innerHTML = html;
+        }
+      } else {
+        quiz.innerHTML = allN ? '<div class="rv-done">' + esc(t('rvBadgeNone')) + ' 🎉</div>' : '';
+      }
+    }
+    if (empty) { if (!allN) { empty.hidden = false; empty.textContent = t('rvEmpty'); } else { empty.hidden = true; } }
+    if (list) {
+      var filt = state.srsFilter === 'due' ? srsDueIds() : state.srsFilter === 'soon' ? srsSoonIds() : srsIds();
+      list.innerHTML = filt.map(function (id) {
+        var r = srsResolve(id);
+        if (!r) return '';
+        var e = state.srs[id];
+        return '<article class="card rv-item" data-rv-id="' + esc(id) + '">' +
+          '<div class="card-top">' +
+            '<span class="chip rv-type">' + GS_ICON[r.type] + ' ' + esc(t(GS_LABEL[r.type])) + '</span>' +
+            '<span class="chip rv-box">' + esc(fmt('rvBox', { b: (e.box || 0) + 1 })) + '</span>' +
+            '<span class="chip rv-due">' + esc(e.due <= srsToday() ? t('rvDueToday') : fmt('rvDue', { d: srsDayOf(e.due) })) + '</span>' +
+            '<button class="star-btn is-on" type="button" data-srs-remove="' + esc(id) + '" aria-label="' + esc(t('rvSavedOff')) + '">✕</button>' +
+          '</div>' +
+          '<div class="jp-big" lang="ja">' + esc(r.jp) + '</div>' +
+          (r.kana ? '<div class="kana-line" lang="ja">' + esc(r.kana) + '</div>' : '') +
+          '<div class="meaning">' + esc(r.meaning) + '</div>' +
+          '<div class="actions">' +
+            '<button class="act act-primary" type="button" data-speak="' + esc(r.speak) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
+            '<button class="act act-soft" type="button" data-speak="' + esc(r.speak) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+  }
+
+  /* ═══════════════ 🌡️ VIBE LAB QUIZ (v1.5) ═══════════════ */
+  var VQ_KEYS = ['vqCasual', 'vqPolite', 'vqKeigo'];
+  function vqPool() {
+    var items = vibeData().items || [];
+    var unlocked = items.filter(function (it) { return it.tier !== 'pro' || isPro(); });
+    return unlocked.length >= 3 ? unlocked : items;
+  }
+  function vqBuild() {
+    var pool = vqPool(), it = pool[Math.floor(Math.random() * pool.length)];
+    var lv = Math.floor(Math.random() * 3);
+    var L = it.levels[lv];
+    if (Math.random() < 0.5) {
+      return { kind: 'which-temp', id: it.id, lv: lv, scene: pick(it.scene), jp: L.jp, kana: L.kana, romaji: L.romaji,
+        prompt: t('vqPick'), options: [0, 1, 2].map(function (i) { return { main: t(VQ_KEYS[i]), sub: '' }; }), correct: lv,
+        explain: L.jp + ' — ' + pick(L.note), note: pick(L.note), speak: L.jp, meaning: pick(L.t) };
+    }
+    var opts = shuffle([0, 1, 2]);
+    return { kind: 'pick-jp', id: it.id, lv: lv, scene: pick(it.scene), jp: L.jp, kana: L.kana, romaji: L.romaji,
+      prompt: t('vqPickJp') + ' 「' + t(VQ_KEYS[lv]) + '」',
+      options: opts.map(function (i) { var l = it.levels[i]; return { main: l.jp, sub: l.kana + ' · ' + l.romaji }; }), correct: opts.indexOf(lv),
+      explain: L.jp + ' — ' + pick(L.note), note: pick(L.note), speak: L.jp, meaning: pick(L.t) };
+  }
+  function renderVibeQuiz() {
+    var box = $('#vibeQuizBox');
+    if (!box) return;
+    if (!state.vq.q) { state.vq.q = vqBuild(); state.vq.answered = false; state.vq.chosen = -1; }
+    var q = state.vq.q, keys = ['A', 'B', 'C'];
+    var html = '<div class="vq-card">' +
+      '<div class="vq-scene">' + esc(q.scene) + '</div>' +
+      '<div class="vq-prompt">' + esc(q.prompt) + '</div>' +
+      (q.kind === 'which-temp' ? '<div class="vq-sentence"><div class="vb-jp" lang="ja">' + esc(q.jp) + '</div><div class="kana-line" lang="ja">' + esc(q.kana) + '</div><div class="phonetic">' + esc(q.romaji) + '</div>' +
+        '<div class="actions"><button class="act act-primary" type="button" data-speak="' + esc(q.jp) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('vqListen')) + '</button><button class="act act-soft" type="button" data-speak="' + esc(q.jp) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button></div></div>' : '') +
+      '<div class="qz-opts vq-opts">' + q.options.map(function (o, i) {
+        var cls = 'qz-opt vq-opt';
+        if (state.vq.answered) { if (i === q.correct) cls += ' is-correct'; else if (i === state.vq.chosen) cls += ' is-wrong'; else cls += ' is-dim'; }
+        return '<button class="' + cls + '" type="button" data-vq-opt="' + i + '"' + (state.vq.answered ? ' disabled' : '') + '><span class="qz-key">' + keys[i] + '</span><span class="qz-opt-main"' + (q.kind === 'pick-jp' ? ' lang="ja"' : '') + '>' + esc(o.main) + '</span>' + (o.sub ? '<span class="qz-opt-sub" lang="ja">' + esc(o.sub) + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
+    if (state.vq.answered) {
+      var ok = state.vq.chosen === q.correct;
+      html += '<div class="qz-feedback ' + (ok ? 'is-ok' : 'is-no') + '">' +
+        '<b>' + esc(ok ? t('vqCorrect') : t('vqWrong') + ' · ' + t('vqAutoSrs')) + '</b>' +
+        '<p lang="ja">' + esc(q.jp) + ' — ' + esc(q.meaning) + '</p>' +
+        '<div class="tip-box"><span class="tip-tag">' + esc(t('vqNote')) + '</span><p>' + esc(q.note) + '</p></div>' +
+        '<div class="actions"><button class="act act-primary" type="button" data-speak="' + esc(q.speak) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('vqListen')) + '</button><button class="act act-soft" type="button" data-speak="' + esc(q.speak) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button></div>' +
+        '<button class="btn-primary qz-next" type="button" data-vq-next>' + esc(t('vqNext')) + '</button>' +
+      '</div>';
+    }
+    html += '</div>';
+    html += '<div class="vq-meta"><span class="vq-score">' + esc(fmt('vqScore', { s: state.vq.score, n: state.vq.total })) + '</span><button class="btn-ghost" type="button" data-vq-restart>' + esc(t('vqAgain')) + '</button></div>';
+    box.innerHTML = html;
+  }
+
   /* ═══════════════ QUIZ ═══════════════ */
   var LEVELS = [
     { id: 'lv1', n: 1, icon: '🔤', tint: 'sky', nameKey: 'quizLv1Name', descKey: 'quizLv1Desc', kind: 'kana' },
@@ -1940,7 +2246,7 @@
               var src = o === it.jp ? it : items.filter(function (x) { return x.jp === o; })[0];
               return { main: o, sub: src ? src.kana + ' · ' + src.romaji : '', lang: 'ja' };
             }),
-            correct: jpOpts.indexOf(it.jp),
+            correct: jpOpts.indexOf(it.jp), srsId: 'survival:' + it.id,
             explain: it.jp + ' (' + it.romaji + ') = ' + pick(it.t)
           });
         } else {
@@ -1950,7 +2256,7 @@
             big: it.jp, bigSub: it.kana + ' · ' + it.romaji, bigLang: 'ja',
             prompt: t('quizPromptMeaning'), promptSub: cat ? cat.icon + ' ' + pick(cat.name) : '',
             options: mOpts.map(function (o) { return { main: o, sub: '' }; }),
-            correct: mOpts.indexOf(pick(it.t)),
+            correct: mOpts.indexOf(pick(it.t)), srsId: 'survival:' + it.id,
             explain: it.jp + ' (' + it.romaji + ') = ' + pick(it.t)
           });
         }
@@ -1967,7 +2273,7 @@
           big: it.dialect.jp, bigSub: it.dialect.romaji, bigLang: 'ja',
           prompt: t('quizPromptKansai'), promptSub: '🐙 ' + regionShort('osaka'),
           options: mOpts.map(function (o) { return { main: o, sub: '' }; }),
-          correct: mOpts.indexOf(pick(it.meaning)),
+          correct: mOpts.indexOf(pick(it.meaning)), srsId: 'dialects:' + it.id,
           explain: it.dialect.jp + ' (' + it.dialect.romaji + ') → Tokyo: ' + it.tokyo.jp + ' · ' + pick(it.meaning)
         });
       });
@@ -1986,7 +2292,7 @@
             var src = o === it.real.jp ? it : aItems.filter(function (x) { return x.real.jp === o; })[0];
             return { main: o, sub: src ? src.real.romaji : '', lang: 'ja' };
           }),
-          correct: rOpts.indexOf(it.real.jp),
+          correct: rOpts.indexOf(it.real.jp), srsId: 'anime:' + it.id,
           explain: it.real.jp + ' (' + it.real.romaji + ') — ' + pick(it.note)
         });
       });
@@ -2509,6 +2815,51 @@
     var vlock = tgt.closest('.voc-card.is-locked');
     if (vlock && !tgt.closest('button')) { openPro('vocab'); return; }
 
+    // 🔁 SRS add/remove + Review tab controls (v1.5)
+    var srsa = tgt.closest('[data-srs-add]');
+    if (srsa) {
+      var said = srsa.getAttribute('data-srs-add');
+      if (state.srs[said]) { srsRemove(said); showToast(t('rvSavedOff')); }
+      else { srsAdd(said, false); questStep('save'); showToast(t('rvSavedOn')); }
+      renderTab(state.tab, true);
+      return;
+    }
+    var srsr = tgt.closest('[data-srs-remove]');
+    if (srsr) {
+      var srid = srsr.getAttribute('data-srs-remove');
+      srsRemove(srid);
+      if (state.rvQ && state.rvQ.id === srid) { state.rvQ = null; state.rvAnswered = false; state.rvChosen = -1; }
+      renderReview();
+      return;
+    }
+    var rvf = tgt.closest('[data-rv-filter]');
+    if (rvf) { state.srsFilter = rvf.getAttribute('data-rv-filter'); renderReview(); return; }
+    var rvo = tgt.closest('[data-rv-opt]');
+    if (rvo) {
+      if (state.rvAnswered || !state.rvQ) return;
+      var ri = parseInt(rvo.getAttribute('data-rv-opt'), 10);
+      state.rvChosen = ri; state.rvAnswered = true;
+      srsCountReview();
+      if (ri === state.rvQ.correct) { srsPromote(state.rvQ.id); questStep('quiz'); }
+      else { srsReset(state.rvQ.id); }
+      renderReview();
+      return;
+    }
+    if (tgt.closest('[data-rv-next]')) { state.rvQ = null; state.rvAnswered = false; state.rvChosen = -1; renderReview(); return; }
+    // 🌡️ Vibe Lab Quiz controls (v1.5)
+    var vqo = tgt.closest('[data-vq-opt]');
+    if (vqo) {
+      if (state.vq.answered || !state.vq.q) return;
+      var vqi = parseInt(vqo.getAttribute('data-vq-opt'), 10);
+      state.vq.chosen = vqi; state.vq.answered = true; state.vq.total++;
+      if (vqi === state.vq.q.correct) { state.vq.score++; questStep('quiz'); }
+      else { srsAdd('vibe:' + state.vq.q.id, true); }
+      renderVibeQuiz();
+      return;
+    }
+    if (tgt.closest('[data-vq-next]')) { state.vq.q = null; state.vq.answered = false; state.vq.chosen = -1; renderVibeQuiz(); return; }
+    if (tgt.closest('[data-vq-restart]')) { state.vq = { q: null, answered: false, chosen: -1, score: 0, total: 0 }; renderVibeQuiz(); return; }
+
     // Vibe / Rizz mode switch and filters
     var vmode = tgt.closest('[data-vibe-mode]');
     if (vmode) { state.vibeMode = vmode.getAttribute('data-vibe-mode'); renderVibe(); return; }
@@ -2618,6 +2969,7 @@
       state.quiz.chosen = i;
       state.quiz.answered = true;
       if (i === state.quiz.qs[state.quiz.idx].correct) state.quiz.score++;
+      else if (state.quiz.qs[state.quiz.idx].srsId) srsAdd(state.quiz.qs[state.quiz.idx].srsId, true);
       renderQuizQuestion();
       return;
     }
@@ -2680,7 +3032,7 @@
     document.body.classList.toggle('phon-off', !state.phon);
   }
 
-  /* ═══════════════ Auto-translate guard (v1.4) ═══════════════ */
+  /* ═══════════════ Auto-translate guard (v1.5) ═══════════════ */
   function markNoTranslate(root) {
     var scope = root || document;
     var els = scope.querySelectorAll('[lang="ja"], .phonetic, .kt-rom, .kd-rom, .kd-word-rom, .pat-romaji, .cmp-kana, .gs-kana, .kana-tile, .kd-char, .kt-char, .pat-formula, .jp-big, .kana-line');
@@ -2714,6 +3066,7 @@
     loadSaved();
     loadVocSaved();
     loadVbSaved();
+    srsLoad();
 
     document.documentElement.lang = (state.lang === 'zh') ? 'zh-Hant' : state.lang;
     $$('#langSwitch .lang-btn').forEach(function (b) {
@@ -2726,6 +3079,7 @@
     updateProPill();
     loadQuest();
     renderQuest();
+    updateReviewBadge();
 
     initNoTranslateGuard();
     document.addEventListener('click', onDocClick);
@@ -2764,6 +3118,10 @@
     closeGlobalSearch: closeGlobalSearch,
     gsSearch: gsSearch,
     gsJump: gsJump,
-    gsBuildIndex: gsBuildIndex
+    gsBuildIndex: gsBuildIndex,
+    srsAdd: srsAdd, srsPromote: srsPromote, srsReset: srsReset, srsRemove: srsRemove,
+    srsLoad: srsLoad, srsDueIds: srsDueIds, srsIds: srsIds, srsToday: srsToday,
+    renderReview: renderReview, renderVibeQuiz: renderVibeQuiz, vqBuild: vqBuild,
+    updateReviewBadge: updateReviewBadge
   };
 })();

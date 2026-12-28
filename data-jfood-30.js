@@ -1,15 +1,13 @@
-/* MalPop Japanese — 🍜 J-Food 20 · Must-Eat Japanese Dishes & How to Order (20 dishes · 7 categories).
-   Noodles 3 · Rice & Sushi 4 · Grill & Teppan 3 · Izakaya & Sides 4 · Fried 2 · Street Food 2 · Hot Pot 2.
-   Each card: 4-language name/tagline, ORDER phrase, TOPPINGS, ALLERGY/SPICE CHECK phrase, eating tip (1.0x/0.8x TTS).
-   SAMPLE: jf-01, jf-04, jf-08, jf-11 · PRO: the other 16.
+/* MalPop Japanese — 🍜 J-Food 30 · Must-Eat Japanese Dishes & How to Order (30 dishes · 8 categories).
+   SAMPLE: jf-01, jf-04, jf-08, jf-11 · PRO: the other 26.
    100% original; no third-party text or images. */
 window.MALPOP_JP_JFOOD = {
  "version": 1,
- "packId": "jfood-20",
+ "packId": "jfood-30",
  "counts": {
-  "total": 20,
+  "total": 30,
   "sample": 4,
-  "pro": 16
+  "pro": 26
  },
  "categories": [
   {
@@ -87,6 +85,17 @@ window.MALPOP_JP_JFOOD = {
     "ko": "전골·냄비",
     "es": "Olla caliente",
     "zh": "鍋物料理"
+   }
+  },
+  {
+   "id": "sweet",
+   "icon": "🍡",
+   "tint": "pink",
+   "name": {
+    "en": "Sweets",
+    "ko": "디저트",
+    "es": "Dulces",
+    "zh": "甜點"
    }
   }
  ],
@@ -1369,6 +1378,646 @@ window.MALPOP_JP_JFOOD = {
     "ko": "소고기, 돼지고기, 참깨, 대두",
     "es": "ternera, cerdo, sésamo, soja",
     "zh": "牛肉、豬肉、芝麻、大豆"
+   }
+  },
+  {
+   "id": "jf-21",
+   "rank": 21,
+   "category": "rice",
+   "tier": "pro",
+   "name": {
+    "jp": "親子丼",
+    "kana": "おやこどん",
+    "romaji": "oyakodon",
+    "t": {
+     "en": "Oyakodon (chicken and egg bowl)",
+     "ko": "오야코동(닭고기·달걀 덮밥)",
+     "es": "Oyakodon (cuenco de pollo y huevo)",
+     "zh": "親子丼（雞肉滑蛋蓋飯）"
+    }
+   },
+   "tagline": {
+    "en": "Chicken and soft egg simmered in sweet soy broth over rice.",
+    "ko": "닭고기와 부드러운 달걀을 달콤한 간장 국물에 끓여 밥 위에.",
+    "es": "Pollo y huevo tierno cocidos en caldo dulce de soja sobre arroz.",
+    "zh": "雞肉與滑嫩蛋汁用甜醬油高湯煮好淋在飯上。"
+   },
+   "order": {
+    "jp": "親子丼を一つ、卵は半熟でお願いします。",
+    "kana": "おやこどんをひとつ、たまごははんじゅくでおねがいします。",
+    "romaji": "oyakodon o hitotsu, tamago wa hanjuku de onegaishimasu",
+    "t": {
+     "en": "One oyakodon, with soft-set egg, please.",
+     "ko": "오야코동 하나, 달걀은 반숙으로 부탁해요.",
+     "es": "Un oyakodon con el huevo poco hecho, por favor.",
+     "zh": "請給我一碗親子丼，蛋要半熟。"
+    }
+   },
+   "toppings": {
+    "en": "Popular extras: 三つ葉 (mitsuba herb), ネギ (green onion), 卵追加 (extra egg), 七味唐辛子 (seven-spice), 紅生姜 (pickled ginger).",
+    "ko": "인기 추가: 三つ葉(미쓰바), ネギ(대파), 卵追加(달걀 추가), 七味唐辛子(칠미고추), 紅生姜(붉은 생강).",
+    "es": "Extras populares: 三つ葉 (hierba mitsuba), ネギ (cebolleta), 卵追加 (huevo extra), 七味唐辛子 (siete especias), 紅生姜 (jengibre encurtido).",
+    "zh": "熱門加料：三つ葉（三葉芹）、ネギ（蔥）、卵追加（加蛋）、七味唐辛子（七味粉）、紅生姜（紅薑）。"
+   },
+   "check": {
+    "jp": "鶏肉は国産ですか。",
+    "kana": "とりにくはこくさんですか。",
+    "romaji": "toriniku wa kokusan desu ka",
+    "t": {
+     "en": "Is the chicken domestic?",
+     "ko": "닭고기는 국내산인가요?",
+     "es": "¿El pollo es nacional?",
+     "zh": "雞肉是國產的嗎？"
+    }
+   },
+   "tip": {
+    "en": "Break the egg gently and eat before it sets too much; the rice soaks up the sweet broth.",
+    "ko": "달걀을 살살 풀어 너무 익기 전에 드세요. 밥이 달콤한 국물을 흡수해요.",
+    "es": "Rompe el huevo con suavidad y come antes de que cuaje del todo; el arroz absorbe el caldo dulce.",
+    "zh": "輕輕拌開蛋汁，趁還沒全熟時享用，米飯會吸滿甜高湯。"
+   },
+   "spice": 0,
+   "allergens": {
+    "en": "egg, chicken, wheat, soy",
+    "ko": "달걀, 닭고기, 밀, 대두",
+    "es": "huevo, pollo, trigo, soja",
+    "zh": "蛋、雞肉、小麥、大豆"
+   }
+  },
+  {
+   "id": "jf-22",
+   "rank": 22,
+   "category": "rice",
+   "tier": "pro",
+   "name": {
+    "jp": "海鮮丼",
+    "kana": "かいせんどん",
+    "romaji": "kaisendon",
+    "t": {
+     "en": "Kaisendon (seafood rice bowl)",
+     "ko": "가이센동(해산물 덮밥)",
+     "es": "Kaisendon (cuenco de arroz con marisco)",
+     "zh": "海鮮丼"
+    }
+   },
+   "tagline": {
+    "en": "Slices of fresh fish laid over vinegared rice.",
+    "ko": "신선한 생선회를 초밥 위에 올린 덮밥.",
+    "es": "Láminas de pescado fresco sobre arroz avinagrado.",
+    "zh": "新鮮生魚片鋪在醋飯上。"
+   },
+   "order": {
+    "jp": "海鮮丼を一つ、わさび抜きでお願いします。",
+    "kana": "かいせんどんをひとつ、わさびぬきでおねがいします。",
+    "romaji": "kaisendon o hitotsu, wasabi nuki de onegaishimasu",
+    "t": {
+     "en": "One kaisendon without wasabi, please.",
+     "ko": "가이센동 하나, 와사비 빼고 부탁해요.",
+     "es": "Un kaisendon sin wasabi, por favor.",
+     "zh": "請給我一碗海鮮丼，不要芥末。"
+    }
+   },
+   "toppings": {
+    "en": "Popular extras: いくら (salmon roe), うに (sea urchin), サーモン (salmon), 大葉 (shiso leaf), 海苔 (seaweed).",
+    "ko": "인기 추가: いくら(연어알), うに(성게), サーモン(연어), 大葉(깻잎), 海苔(김).",
+    "es": "Extras populares: いくら (huevas de salmón), うに (erizo de mar), サーモン (salmón), 大葉 (hoja de shiso), 海苔 (alga).",
+    "zh": "熱門加料：いくら（鮭魚卵）、うに（海膽）、サーモン（鮭魚）、大葉（紫蘇葉）、海苔（海苔）。"
+   },
+   "check": {
+    "jp": "この魚は生で食べられますか。",
+    "kana": "このさかなはなまでたべられますか。",
+    "romaji": "kono sakana wa nama de taberaremasu ka",
+    "t": {
+     "en": "Can this fish be eaten raw?",
+     "ko": "이 생선은 날로 먹을 수 있나요?",
+     "es": "¿Se puede comer este pescado crudo?",
+     "zh": "這種魚可以生吃嗎？"
+    }
+   },
+   "tip": {
+    "en": "Pour a little soy sauce over the fish, not the rice, and eat from the lighter fish to the richer ones.",
+    "ko": "밥이 아니라 생선에 간장을 살짝 두르고, 담백한 것부터 진한 것 순으로 드세요.",
+    "es": "Echa un poco de soja sobre el pescado, no sobre el arroz, y come de los pescados suaves a los más grasos.",
+    "zh": "醬油淋在魚肉上而非飯上，從清淡的魚吃到濃郁的魚。"
+   },
+   "spice": 0,
+   "allergens": {
+    "en": "fish, shellfish, soy, sesame",
+    "ko": "생선, 조개류, 대두, 참깨",
+    "es": "pescado, marisco, soja, sésamo",
+    "zh": "魚、甲殼類、大豆、芝麻"
+   }
+  },
+  {
+   "id": "jf-23",
+   "rank": 23,
+   "category": "noodle",
+   "tier": "pro",
+   "name": {
+    "jp": "焼きそば",
+    "kana": "やきそば",
+    "romaji": "yakisoba",
+    "t": {
+     "en": "Yakisoba (fried noodles)",
+     "ko": "야키소바(볶음면)",
+     "es": "Yakisoba (fideos fritos)",
+     "zh": "日式炒麵"
+    }
+   },
+   "tagline": {
+    "en": "Stir-fried noodles with cabbage, pork and a tangy brown sauce.",
+    "ko": "양배추·돼지고기와 새콤달콤한 소스로 볶은 면.",
+    "es": "Fideos salteados con col, cerdo y una salsa marrón agridulce.",
+    "zh": "與高麗菜、豬肉和酸甜醬汁一起炒的麵。"
+   },
+   "order": {
+    "jp": "焼きそばを一人前、青のり多めでお願いします。",
+    "kana": "やきそばをいちにんまえ、あおのりおおめでおねがいします。",
+    "romaji": "yakisoba o ichininmae, aonori oome de onegaishimasu",
+    "t": {
+     "en": "One yakisoba with extra seaweed powder, please.",
+     "ko": "야키소바 한 인분, 아오노리 많이 부탁해요.",
+     "es": "Un yakisoba con extra de polvo de alga, por favor.",
+     "zh": "一份炒麵，青海苔多一點。"
+    }
+   },
+   "toppings": {
+    "en": "Popular extras: 青のり (seaweed powder), 紅生姜 (pickled ginger), 目玉焼き (fried egg), マヨネーズ (mayo), かつお節 (bonito flakes).",
+    "ko": "인기 추가: 青のり(김가루), 紅生姜(붉은 생강), 目玉焼き(계란프라이), マヨネーズ(마요), かつお節(가쓰오부시).",
+    "es": "Extras populares: 青のり (polvo de alga), 紅生姜 (jengibre encurtido), 目玉焼き (huevo frito), マヨネーズ (mayonesa), かつお節 (lascas de bonito).",
+    "zh": "熱門加料：青のり（海苔粉）、紅生姜（紅薑）、目玉焼き（煎蛋）、マヨネーズ（美乃滋）、かつお節（柴魚片）。"
+   },
+   "check": {
+    "jp": "ソースは別添えにできますか。",
+    "kana": "そーすはべつぞえにできますか。",
+    "romaji": "soosu wa betsu zoe ni dekimasu ka",
+    "t": {
+     "en": "Can the sauce be served on the side?",
+     "ko": "소스는 따로 받을 수 있나요?",
+     "es": "¿Me puede poner la salsa aparte?",
+     "zh": "醬汁可以另外裝嗎？"
+    }
+   },
+   "tip": {
+    "en": "Mix well on the hot plate so the sauce coats every strand; the crispy bits at the bottom are a treat.",
+    "ko": "뜨거운 철판에서 골고루 섞어 소스가 면에 배게 하세요. 바닥에 눌은 바삭한 부분이 별미예요.",
+    "es": "Mezcla bien en la plancha para que la salsa cubra cada hebra; los trocitos crujientes del fondo son un manjar.",
+    "zh": "在鐵板上拌勻讓醬汁包住每根麵條，鍋底焦脆的部分特別好吃。"
+   },
+   "spice": 0,
+   "allergens": {
+    "en": "wheat, egg, pork, soy",
+    "ko": "밀, 달걀, 돼지고기, 대두",
+    "es": "trigo, huevo, cerdo, soja",
+    "zh": "小麥、蛋、豬肉、大豆"
+   }
+  },
+  {
+   "id": "jf-24",
+   "rank": 24,
+   "category": "noodle",
+   "tier": "pro",
+   "name": {
+    "jp": "つけ麺",
+    "kana": "つけめん",
+    "romaji": "tsukemen",
+    "t": {
+     "en": "Tsukemen (dipping noodles)",
+     "ko": "쓰케멘(찍어 먹는 면)",
+     "es": "Tsukemen (fideos para mojar)",
+     "zh": "沾麵"
+    }
+   },
+   "tagline": {
+    "en": "Cold noodles dipped into a rich hot broth.",
+    "ko": "차가운 면을 진한 뜨거운 국물에 찍어 먹는 라멘.",
+    "es": "Fideos fríos que se mojan en un caldo caliente y concentrado.",
+    "zh": "把冷麵沾入濃郁熱湯的吃法。"
+   },
+   "order": {
+    "jp": "つけ麺を並盛でお願いします。",
+    "kana": "つけめんをなみもりでおねがいします。",
+    "romaji": "tsukemen o namimori de onegaishimasu",
+    "t": {
+     "en": "One regular tsukemen, please.",
+     "ko": "쓰케멘 보통 크기로 부탁해요.",
+     "es": "Un tsukemen tamaño normal, por favor.",
+     "zh": "請給我一份普通份量的沾麵。"
+    }
+   },
+   "toppings": {
+    "en": "Popular extras: 味玉 (seasoned egg), チャーシュー (pork), メンマ (bamboo shoots), のり (seaweed), 魚粉 (fish powder).",
+    "ko": "인기 추가: 味玉(반숙 계란), チャーシュー(차슈), メンマ(죽순), のり(김), 魚粉(생선가루).",
+    "es": "Extras populares: 味玉 (huevo marinado), チャーシュー (cerdo), メンマ (brotes de bambú), のり (alga), 魚粉 (polvo de pescado).",
+    "zh": "熱門加料：味玉（溏心蛋）、チャーシュー（叉燒）、メンマ（筍乾）、のり（海苔）、魚粉（魚粉）。"
+   },
+   "check": {
+    "jp": "割りスープをもらえますか。",
+    "kana": "わりすーぷをもらえますか。",
+    "romaji": "warisuupu o moraemasu ka",
+    "t": {
+     "en": "Could I get some diluted broth to finish?",
+     "ko": "마무리용 연한 국물을 받을 수 있나요?",
+     "es": "¿Me puede dar caldo diluido para terminar?",
+     "zh": "可以給我加湯用的高湯嗎？"
+    }
+   },
+   "tip": {
+    "en": "Dip only half the noodles at a time and ask for 割りスープ to drink the leftover broth.",
+    "ko": "면을 반만 찍어 드시고, 남은 국물은 割りスープ를 부어 마무리하세요.",
+    "es": "Moja solo la mitad de los fideos cada vez y pide 割りスープ para beber el caldo sobrante.",
+    "zh": "一次只沾半口麵，最後可以要 割りスープ（加湯）把剩下的湯喝掉。"
+   },
+   "spice": 1,
+   "allergens": {
+    "en": "wheat, pork, egg, fish",
+    "ko": "밀, 돼지고기, 달걀, 생선",
+    "es": "trigo, cerdo, huevo, pescado",
+    "zh": "小麥、豬肉、蛋、魚"
+   }
+  },
+  {
+   "id": "jf-25",
+   "rank": 25,
+   "category": "hotpot",
+   "tier": "pro",
+   "name": {
+    "jp": "もつ鍋",
+    "kana": "もつなべ",
+    "romaji": "motsunabe",
+    "t": {
+     "en": "Motsunabe (offal hot pot)",
+     "ko": "모쓰나베(곱창 전골)",
+     "es": "Motsunabe (olla de casquería)",
+     "zh": "內臟鍋"
+    }
+   },
+   "tagline": {
+    "en": "Beef or pork offal hot pot with cabbage, garlic and chives.",
+    "ko": "대창·곱창에 양배추, 마늘, 부추를 넣은 전골.",
+    "es": "Olla de casquería de res o cerdo con col, ajo y cebollino.",
+    "zh": "牛豬內臟搭配高麗菜、大蒜與韭菜的鍋物。"
+   },
+   "order": {
+    "jp": "もつ鍋を二人前、醤油味でお願いします。",
+    "kana": "もつなべをににんまえ、しょうゆあじでおねがいします。",
+    "romaji": "motsunabe o nininmae, shouyu aji de onegaishimasu",
+    "t": {
+     "en": "Two servings of motsunabe, soy sauce base, please.",
+     "ko": "모쓰나베 2인분, 간장 맛으로 부탁해요.",
+     "es": "Dos raciones de motsunabe con base de soja, por favor.",
+     "zh": "請給我兩人份內臟鍋，醬油湯底。"
+    }
+   },
+   "toppings": {
+    "en": "Popular extras: キャベツ (cabbage), ニラ (chives), 豆腐 (tofu), ゴボウ (burdock), ちゃんぽん麺 (finishing noodles).",
+    "ko": "인기 추가: キャベツ(양배추), ニラ(부추), 豆腐(두부), ゴボウ(우엉), ちゃんぽん麺(마무리 면).",
+    "es": "Extras populares: キャベツ (col), ニラ (cebollino), 豆腐 (tofu), ゴボウ (bardana), ちゃんぽん麺 (fideos para terminar).",
+    "zh": "熱門加料：キャベツ（高麗菜）、ニラ（韭菜）、豆腐（豆腐）、ゴボウ（牛蒡）、ちゃんぽん麺（收尾麵）。"
+   },
+   "check": {
+    "jp": "脂が少なめの部位はありますか。",
+    "kana": "あぶらがすくなめのぶいはありますか。",
+    "romaji": "abura ga sukuname no bui wa arimasu ka",
+    "t": {
+     "en": "Is there a less fatty cut?",
+     "ko": "기름기가 적은 부위도 있나요?",
+     "es": "¿Hay alguna parte menos grasosa?",
+     "zh": "有油脂少一點的部位嗎？"
+    }
+   },
+   "tip": {
+    "en": "Eat the vegetables and motsu first, then add noodles or rice into the leftover broth.",
+    "ko": "채소와 곱창을 먼저 먹고, 남은 국물에 면이나 밥을 넣어 마무리하세요.",
+    "es": "Come primero las verduras y la casquería, y luego añade fideos o arroz al caldo sobrante.",
+    "zh": "先吃蔬菜和內臟，最後把麵或飯加進剩下的湯裡收尾。"
+   },
+   "spice": 1,
+   "allergens": {
+    "en": "beef, soy, sesame",
+    "ko": "소고기, 대두, 참깨",
+    "es": "carne de res, soja, sésamo",
+    "zh": "牛肉、大豆、芝麻"
+   }
+  },
+  {
+   "id": "jf-26",
+   "rank": 26,
+   "category": "fry",
+   "tier": "pro",
+   "name": {
+    "jp": "串カツ",
+    "kana": "くしかつ",
+    "romaji": "kushikatsu",
+    "t": {
+     "en": "Kushikatsu (fried skewers)",
+     "ko": "구시카쓰(꼬치 튀김)",
+     "es": "Kushikatsu (brochetas fritas)",
+     "zh": "串炸"
+    }
+   },
+   "tagline": {
+    "en": "Deep-fried skewers of meat, seafood and vegetables, Osaka style.",
+    "ko": "고기·해산물·채소를 꼬치에 꿰어 튀긴 오사카 명물.",
+    "es": "Brochetas de carne, marisco y verdura rebozadas y fritas, al estilo de Osaka.",
+    "zh": "大阪風味的肉、海鮮、蔬菜炸串。"
+   },
+   "order": {
+    "jp": "串カツを五人前と、キャベツをください。",
+    "kana": "くしかつをごにんまえと、きゃべつをください。",
+    "romaji": "kushikatsu o goninmae to, kyabetsu o kudasai",
+    "t": {
+     "en": "Five skewers and some cabbage, please.",
+     "ko": "구시카쓰 다섯 개랑 양배추 주세요.",
+     "es": "Cinco brochetas y col, por favor.",
+     "zh": "請給我五串串炸和高麗菜。"
+    }
+   },
+   "toppings": {
+    "en": "Popular extras: キャベツ (refillable cabbage), どて焼き (miso stewed beef), 紅生姜 (pickled ginger), ウスターソース (thin sauce), 塩 (salt).",
+    "ko": "인기 추가: キャベツ(리필되는 양배추), どて焼き(된장 조림 소고기), 紅生姜(붉은 생강), ウスターソース(묽은 소스), 塩(소금).",
+    "es": "Extras populares: キャベツ (col que se rellena), どて焼き (res estofada con miso), 紅生姜 (jengibre encurtido), ウスターソース (salsa fina), 塩 (sal).",
+    "zh": "熱門加料：キャベツ（可續加的高麗菜）、どて焼き（味噌燉牛筋）、紅生姜（紅薑）、ウスターソース（薄醬）、塩（鹽）。"
+   },
+   "check": {
+    "jp": "お持ち帰りはできますか。",
+    "kana": "おもちかえりはできますか。",
+    "romaji": "omochikaeri wa dekimasu ka",
+    "t": {
+     "en": "Can I take it away?",
+     "ko": "포장 되나요?",
+     "es": "¿Se puede llevar?",
+     "zh": "可以外帶嗎？"
+    }
+   },
+   "tip": {
+    "en": "Do not dip a skewer into the shared sauce twice; scoop sauce onto the cabbage and keep the sticks clean.",
+    "ko": "공용 소스에 꼬치를 두 번 담그면 안 돼요. 소스를 양배추에 덜어 찍어 드세요.",
+    "es": "No mojes la brocheta dos veces en la salsa común; echa salsa sobre la col y mantén los palos limpios.",
+    "zh": "不可把串炸重複沾入公用醬汁；把醬汁舀到高麗菜上再沾。"
+   },
+   "spice": 0,
+   "allergens": {
+    "en": "wheat, pork, egg, shrimp, soy",
+    "ko": "밀, 돼지고기, 달걀, 새우, 대두",
+    "es": "trigo, cerdo, huevo, gamba, soja",
+    "zh": "小麥、豬肉、蛋、蝦、大豆"
+   }
+  },
+  {
+   "id": "jf-27",
+   "rank": 27,
+   "category": "grill",
+   "tier": "pro",
+   "name": {
+    "jp": "もんじゃ焼き",
+    "kana": "もんじゃやき",
+    "romaji": "monjayaki",
+    "t": {
+     "en": "Monjayaki (savory griddle batter)",
+     "ko": "몬자야키(철판 반죽 요리)",
+     "es": "Monjayaki (masa salada a la plancha)",
+     "zh": "文字燒"
+    }
+   },
+   "tagline": {
+    "en": "A runny, savory batter you cook and scrape on the griddle.",
+    "ko": "철판에 부어 익히며 긁어 먹는 묽은 반죽 요리.",
+    "es": "Una masa salada y líquida que se cocina y se raspa en la plancha.",
+    "zh": "在鐵板上煎煮、用小鏟刮著吃的濕式麵糊。"
+   },
+   "order": {
+    "jp": "もんじゃ焼きを一つ、明太子入りでお願いします。",
+    "kana": "もんじゃやきをひとつ、めんたいこいりでおねがいします。",
+    "romaji": "monjayaki o hitotsu, mentaikoiri de onegaishimasu",
+    "t": {
+     "en": "One monjayaki with cod roe, please.",
+     "ko": "몬자야키 하나, 명란젓 넣어서 부탁해요.",
+     "es": "Un monjayaki con huevas de abadejo, por favor.",
+     "zh": "請給我一份文字燒，加明太子。"
+    }
+   },
+   "toppings": {
+    "en": "Popular extras: 明太子 (cod roe), チーズ (cheese), もち (rice cake), キャベツ (cabbage), お好み焼きソース (okonomiyaki sauce).",
+    "ko": "인기 추가: 明太子(명란), チーズ(치즈), もち(떡), キャベツ(양배추), お好み焼きソース(오코노미야키 소스).",
+    "es": "Extras populares: 明太子 (hueva de abadejo), チーズ (queso), もち (pastel de arroz), キャベツ (col), お好み焼きソース (salsa okonomiyaki).",
+    "zh": "熱門加料：明太子（明太子）、チーズ（起司）、もち（麻糬）、キャベツ（高麗菜）、お好み焼きソース（大阪燒醬）。"
+   },
+   "check": {
+    "jp": "焼き方は店員さんに手伝ってもらえますか。",
+    "kana": "やきかたはてんいんさんにてつだってもらえますか。",
+    "romaji": "yakikata wa ten'in-san ni tetsudatte moraemasu ka",
+    "t": {
+     "en": "Can the staff help us cook it?",
+     "ko": "점원이 구워 주시나요?",
+     "es": "¿Puede el personal ayudarnos a cocinarlo?",
+     "zh": "店員可以幫我們煎嗎？"
+    }
+   },
+   "tip": {
+    "en": "Mix everything, spread it thin, and scrape the crispy parts with a small spatula.",
+    "ko": "재료를 다 섞어 얇게 펴고, 작은 주걱으로 바삭한 부분을 긁어 드세요.",
+    "es": "Mezcla todo, extiéndelo fino y raspa las partes crujientes con una espátula pequeña.",
+    "zh": "把材料拌勻後攤薄，用小鏟子刮起焦脆的部分吃。"
+   },
+   "spice": 0,
+   "allergens": {
+    "en": "wheat, egg, fish, milk, soy",
+    "ko": "밀, 달걀, 생선, 우유, 대두",
+    "es": "trigo, huevo, pescado, leche, soja",
+    "zh": "小麥、蛋、魚、牛奶、大豆"
+   }
+  },
+  {
+   "id": "jf-28",
+   "rank": 28,
+   "category": "hotpot",
+   "tier": "pro",
+   "name": {
+    "jp": "ちゃんこ鍋",
+    "kana": "ちゃんこなべ",
+    "romaji": "chankonabe",
+    "t": {
+     "en": "Chankonabe (sumo hot pot)",
+     "ko": "짱코나베(스모 선수 전골)",
+     "es": "Chankonabe (olla de los luchadores de sumo)",
+     "zh": "相撲火鍋"
+    }
+   },
+   "tagline": {
+    "en": "A sumo-friendly hot pot packed with chicken, fish and vegetables.",
+    "ko": "닭고기·생선·채소가 가득한 스모 선수들의 전골.",
+    "es": "Una olla nutritiva con pollo, pescado y verduras, típica del sumo.",
+    "zh": "塞滿雞肉、魚與蔬菜的相撲選手鍋物。"
+   },
+   "order": {
+    "jp": "ちゃんこ鍋を二人前お願いします。",
+    "kana": "ちゃんこなべをににんまえおねがいします。",
+    "romaji": "chankonabe o nininmae onegaishimasu",
+    "t": {
+     "en": "Two servings of chankonabe, please.",
+     "ko": "짱코나베 2인분 부탁해요.",
+     "es": "Dos raciones de chankonabe, por favor.",
+     "zh": "請給我兩人份相撲火鍋。"
+    }
+   },
+   "toppings": {
+    "en": "Popular extras: 鶏つくね (chicken meatballs), 白菜 (Chinese cabbage), 豆腐 (tofu), 春雨 (glass noodles), きのこ (mushrooms).",
+    "ko": "인기 추가: 鶏つくね(닭 완자), 白菜(배추), 豆腐(두부), 春雨(당면), きのこ(버섯).",
+    "es": "Extras populares: 鶏つくね (albóndigas de pollo), 白菜 (col china), 豆腐 (tofu), 春雨 (fideos de vidrio), きのこ (setas).",
+    "zh": "熱門加料：鶏つくね（雞肉丸）、白菜（白菜）、豆腐（豆腐）、春雨（冬粉）、きのこ（菇類）。"
+   },
+   "check": {
+    "jp": "出汁は醤油と塩のどちらですか。",
+    "kana": "だしはしょうゆとしおのどちらですか。",
+    "romaji": "dashi wa shouyu to shio no dochira desu ka",
+    "t": {
+     "en": "Is the broth soy or salt based?",
+     "ko": "육수는 간장 맛인가요, 소금 맛인가요?",
+     "es": "¿El caldo es de soja o de sal?",
+     "zh": "湯底是醬油還是鹽味？"
+    }
+   },
+   "tip": {
+    "en": "Wait for the broth to boil, then serve into your own bowl; add rice or noodles at the end.",
+    "ko": "국물이 끓으면 자기 그릇에 덜어 드시고, 마지막에 밥이나 면을 넣어 마무리하세요.",
+    "es": "Espera a que hierva el caldo y sírvelo en tu cuenco; al final añade arroz o fideos.",
+    "zh": "湯滾後舀到自己碗裡吃，最後把飯或麵加進去收尾。"
+   },
+   "spice": 0,
+   "allergens": {
+    "en": "chicken, fish, soy, sesame",
+    "ko": "닭고기, 생선, 대두, 참깨",
+    "es": "pollo, pescado, soja, sésamo",
+    "zh": "雞肉、魚、大豆、芝麻"
+   }
+  },
+  {
+   "id": "jf-29",
+   "rank": 29,
+   "category": "sweet",
+   "tier": "pro",
+   "name": {
+    "jp": "どら焼き",
+    "kana": "どらやき",
+    "romaji": "dorayaki",
+    "t": {
+     "en": "Dorayaki (red bean pancake sandwich)",
+     "ko": "도라야키(팥 팬케이크)",
+     "es": "Dorayaki (pancake relleno de judía dulce)",
+     "zh": "銅鑼燒"
+    }
+   },
+   "tagline": {
+    "en": "Two soft honey pancakes filled with sweet red bean paste.",
+    "ko": "달콤한 꿀 팬케이크 두 장 사이에 팥소를 넣은 과자.",
+    "es": "Dos tortitas tiernas de miel rellenas de pasta dulce de judía roja.",
+    "zh": "兩片鬆軟蜂蜜鬆餅夾著紅豆餡。"
+   },
+   "order": {
+    "jp": "どら焼きを二つください。",
+    "kana": "どらやきをふたつください。",
+    "romaji": "dorayaki o futatsu kudasai",
+    "t": {
+     "en": "Two dorayaki, please.",
+     "ko": "도라야키 두 개 주세요.",
+     "es": "Dos dorayaki, por favor.",
+     "zh": "請給我兩個銅鑼燒。"
+    }
+   },
+   "toppings": {
+    "en": "Popular extras: 粒あん (chunky red bean), こしあん (smooth red bean), 栗 (chestnut), バター (butter), 抹茶クリーム (matcha cream).",
+    "ko": "인기 추가: 粒あん(알갱이 팥소), こしあん(곱게 간 팥소), 栗(밤), バター(버터), 抹茶クリーム(말차 크림).",
+    "es": "Extras populares: 粒あん (pasta de judía con granos), こしあん (pasta fina), 栗 (castaña), バター (mantequilla), 抹茶クリーム (crema de matcha).",
+    "zh": "熱門加料：粒あん（顆粒紅豆餡）、こしあん（細緻紅豆餡）、栗（栗子）、バター（奶油）、抹茶クリーム（抹茶鮮奶油）。"
+   },
+   "check": {
+    "jp": "あんこは入っていますか。",
+    "kana": "あんははいっていますか。",
+    "romaji": "an wa haitte imasu ka",
+    "t": {
+     "en": "Does it contain red bean paste?",
+     "ko": "팥소가 들어 있나요?",
+     "es": "¿Lleva pasta de judía roja?",
+     "zh": "裡面有紅豆餡嗎？"
+    }
+   },
+   "tip": {
+    "en": "Eat with green tea; warming dorayaki in a toaster oven makes the pancake even softer.",
+    "ko": "녹차와 함께 드세요. 오븐에 살짝 데우면 더 폭신해져요.",
+    "es": "Cómelo con té verde; calentar el dorayaki en el tostador lo deja aún más tierno.",
+    "zh": "配綠茶一起吃；稍微烤過會更鬆軟。"
+   },
+   "spice": 0,
+   "allergens": {
+    "en": "wheat, egg, soy",
+    "ko": "밀, 달걀, 대두",
+    "es": "trigo, huevo, soja",
+    "zh": "小麥、蛋、大豆"
+   }
+  },
+  {
+   "id": "jf-30",
+   "rank": 30,
+   "category": "sweet",
+   "tier": "pro",
+   "name": {
+    "jp": "抹茶パフェ",
+    "kana": "まっちゃぱふぇ",
+    "romaji": "matcha pafe",
+    "t": {
+     "en": "Matcha parfait",
+     "ko": "말차 파르페",
+     "es": "Parfait de matcha",
+     "zh": "抹茶聖代"
+    }
+   },
+   "tagline": {
+    "en": "Layers of matcha jelly, ice cream, beans and cream in a glass.",
+    "ko": "말차 젤리, 아이스크림, 팥, 크림을 층층이 담은 디저트.",
+    "es": "Capas de gelatina de matcha, helado, judías y nata en un vaso.",
+    "zh": "抹茶凍、冰淇淋、紅豆與鮮奶油層層堆疊的甜點。"
+   },
+   "order": {
+    "jp": "抹茶パフェを一つお願いします。",
+    "kana": "まっちゃぱふぇをひとつおねがいします。",
+    "romaji": "matcha pafe o hitotsu onegaishimasu",
+    "t": {
+     "en": "One matcha parfait, please.",
+     "ko": "말차 파르페 하나 부탁해요.",
+     "es": "Un parfait de matcha, por favor.",
+     "zh": "請給我一份抹茶聖代。"
+    }
+   },
+   "toppings": {
+    "en": "Popular extras: 白玉 (mochi balls), 栗 (chestnut), ゼリー (jelly), アイス追加 (extra ice cream), 黒蜜 (black sugar syrup).",
+    "ko": "인기 추가: 白玉(모찌), 栗(밤), ゼリー(젤리), アイス追加(아이스크림 추가), 黒蜜(흑설탕 시럽).",
+    "es": "Extras populares: 白玉 (bolas de mochi), 栗 (castaña), ゼリー (gelatina), アイス追加 (helado extra), 黒蜜 (sirope de azúcar negra).",
+    "zh": "熱門加料：白玉（麻糬）、栗（栗子）、ゼリー（果凍）、アイス追加（加冰淇淋）、黒蜜（黑糖蜜）。"
+   },
+   "check": {
+    "jp": "生クリームは入っていますか。",
+    "kana": "なまくりーむははいっていますか。",
+    "romaji": "namakuriimu wa haitte imasu ka",
+    "t": {
+     "en": "Does it contain fresh cream?",
+     "ko": "생크림이 들어 있나요?",
+     "es": "¿Lleva nata fresca?",
+     "zh": "裡面有鮮奶油嗎？"
+    }
+   },
+   "tip": {
+    "en": "Eat from the top down with the long spoon so you get a bit of every layer; stir if you like.",
+    "ko": "긴 숟가락으로 위에서부터 떠서 모든 층을 함께 맛보세요. 섞어 먹어도 좋아요.",
+    "es": "Come desde arriba con la cuchara larga para tomar un poco de cada capa; remueve si quieres.",
+    "zh": "用長湯匙由上往下挖，每一層都吃得到；攪拌著吃也不錯。"
+   },
+   "spice": 0,
+   "allergens": {
+    "en": "milk, wheat, egg, soy",
+    "ko": "우유, 밀, 달걀, 대두",
+    "es": "leche, trigo, huevo, soja",
+    "zh": "牛奶、小麥、蛋、大豆"
    }
   }
  ]
