@@ -1187,11 +1187,11 @@ def main():
                 # 🔗 Glue Words 100 — guide box + first cards (en)
                 page.locator('#modeTabs [data-tab="connectors"]').click(); page.wait_for_timeout(450)
                 page.locator('#gluePills .pill[data-glue-cat="all"]').click(); page.wait_for_timeout(300)
-                page.evaluate('''() => { const tw = document.querySelector('.tabs-wrap'); const h = tw ? tw.getBoundingClientRect().height : 0; const el = document.querySelector('#panel-connectors .parity-head'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -(h + 8)); }'''); page.wait_for_timeout(300)
+                page.evaluate('''() => { const tw = document.querySelector('.tabs-wrap'); const h = tw ? tw.getBoundingClientRect().height : 0; const el = document.querySelector('#glueGuide'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -(h + 8)); }'''); page.wait_for_timeout(300)
                 s_glue = os.path.join(LIVE_SHOTS, 'glue100.png'); page.screenshot(path=s_glue)
                 # ⚖️ Casual ↔ Polite pair cards
                 page.locator('#gluePills .pill[data-glue-cat="pair"]').click(); page.wait_for_timeout(350)
-                page.evaluate('''() => { const tw = document.querySelector('.tabs-wrap'); const h = tw ? tw.getBoundingClientRect().height : 0; const el = document.querySelector('#panel-connectors .parity-head'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -(h + 8)); }'''); page.wait_for_timeout(300)
+                page.evaluate('''() => { const tw = document.querySelector('.tabs-wrap'); const h = tw ? tw.getBoundingClientRect().height : 0; const el = document.querySelector('#glueList'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -(h + 8)); }'''); page.wait_for_timeout(300)
                 s_pair = os.path.join(LIVE_SHOTS, 'glue_pair.png'); page.screenshot(path=s_pair)
                 page.locator('#gluePills .pill[data-glue-cat="all"]').click(); page.wait_for_timeout(250)
                 # search 8,100 — glue word hit (やっぱり)
