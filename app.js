@@ -1,10 +1,11 @@
-/* MalPop Japanese v1.5 — app logic
+/* MalPop Japanese v2.0 — app logic
    Pure vanilla JS. No external requests, no CDN.
    Data files: data-kana.js · data-survival.js · pack2 · pack3 · pack4 (600 phrases)
                · data-patterns.js · pack3 · pack4 · pack5 (1,000 patterns) · data-dialects.js (260) · data-anime.js (100)
                · data-vocab.js · pack2 · pack3 · pack4 · pack5 · pack6 (3,000 words) · data-vibe.js (50 politeness trios) · data-rizz.js (30 flirting/compliment lines)
                · data-places-30.js (30 places) · data-jfood-30.js (30 dishes)
    v1.5: 🔁 Review Notebook (SRS 1·3·7·14·30) · 🌡️ Vibe Lab Quiz (temperature quiz) · global search 5,100 items
+   v2.0: 💼 Business 140 · 😂 Humor & Hidden Meaning 300 · 🔄 Literal vs Natural 200 · 🧩 Patterns 1,000 → 3,000 (data-patterns-ext2k.js) · global search 7,740 items · 14 tabs
    TTS: Web Speech API (ja-JP) with a safe silent fallback. */
 (function () {
   'use strict';
@@ -38,13 +39,15 @@
     gsQuery: '',
     srs: {}, srsFilter: 'due', rvQ: null, rvAnswered: false, rvChosen: -1,
     vq: { q: null, answered: false, chosen: -1, score: 0, total: 0 },
-    quiz: { view: 'levels', level: null, qs: [], idx: 0, score: 0, answered: false, chosen: -1 }
+    quiz: { view: 'levels', level: null, qs: [], idx: 0, score: 0, answered: false, chosen: -1 },
+    bizCat: 'all', humCat: 'all', litCat: 'all', bizPage: 1, humPage: 1, litPage: 1
   };
   var PAGE = 12;
   var PAT_PAGE = 10;
   var VOC_PAGE = 12;
   var VB_PAGE = 10;
   var RZ_PAGE = 12;
+  var PARITY_PAGE = 12;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -57,7 +60,7 @@
   /* ═══════════════ i18n (10 learner UI languages) ═══════════════ */
   var I18N = {
     en: {
-      wpText: 'jp.malpop.com · v1.5',
+      wpText: 'jp.malpop.com · v2.0',
       langAria: 'Learner language',
       streakOne: '🔥 Day 1 streak', streakMany: '🔥 {n}-day streak',
       heroTitle: 'Speak real Japanese,<br>one pop at a time.',
@@ -126,7 +129,7 @@
       soonToast: 'Pro opens at launch — enjoy the SAMPLE items for now.',
       close: 'Close',
       footTerms: 'Terms: educational preview. SAMPLE items are open to browse; PRO items unlock with MalPop Pro. All phrases are original content, not copied from textbooks, anime or any publisher.',
-      footPrivacy: 'Privacy Policy', footContact: 'Contact', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
+      footPrivacy: 'Privacy Policy', footContact: 'Contact', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v2.0',
       ttsUnsupported: 'Speech is not available on this browser — read the romaji aloud instead.',
       questTitle: '🔥 Daily 3-Min Quest', questAria: 'Daily 3-minute quest', questProgress: '{n} / 3 done',
       questListen: 'Listen 3 times', questSave: 'Save 1 bookmark', questQuiz: 'Finish 1 quiz',
@@ -223,7 +226,7 @@
       proNoteQuiz: 'PRO quiz questions unlock with MalPop Pro. The SAMPLE rounds are open now.',
     },
     ko: {
-      wpText: 'jp.malpop.com · v1.5',
+      wpText: 'jp.malpop.com · v2.0',
       langAria: '학습 언어',
       streakOne: '🔥 1일 연속', streakMany: '🔥 {n}일 연속',
       heroTitle: '진짜 일본어를,<br>한 음씩.',
@@ -292,7 +295,7 @@
       soonToast: 'Pro는 출시와 함께 열려요 — 지금은 SAMPLE 항목을 즐겨 주세요.',
       close: '닫기',
       footTerms: '약관: 교육용 미리보기입니다. SAMPLE 항목은 누구나 볼 수 있고 PRO 항목은 MalPop Pro로 열려요. 모든 문장은 직접 만든 오리지널 콘텐츠이며 교재·애니·출판사의 글을 복제하지 않았어요.',
-      footPrivacy: '개인정보처리방침', footContact: '문의', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
+      footPrivacy: '개인정보처리방침', footContact: '문의', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v2.0',
       ttsUnsupported: '이 브라우저에서는 음성 재생이 안 돼요 — 로마자를 소리 내어 읽어 보세요.',
       questTitle: '🔥 오늘의 3분 퀘스트', questAria: '오늘의 3분 퀘스트', questProgress: '{n} / 3 완료',
       questListen: '3번 듣기', questSave: '북마크 1개 저장', questQuiz: '퀴즈 1개 완료',
@@ -389,7 +392,7 @@
       proNoteQuiz: 'PRO 퀴즈 문항은 MalPop Pro로 열려요. SAMPLE 문제는 지금 바로 풀 수 있어요.',
     },
     es: {
-      wpText: 'jp.malpop.com · v1.5',
+      wpText: 'jp.malpop.com · v2.0',
       langAria: 'Idioma de estudio',
       streakOne: '🔥 Racha de 1 día', streakMany: '🔥 Racha de {n} días',
       heroTitle: 'Habla japonés de verdad,<br>pop a pop.',
@@ -458,7 +461,7 @@
       soonToast: 'Pro abre en el lanzamiento: disfruta por ahora de los elementos SAMPLE.',
       close: 'Cerrar',
       footTerms: 'Términos: vista previa educativa. Los elementos SAMPLE son de acceso libre; los PRO se desbloquean con MalPop Pro. Todas las frases son contenido original, no copiado de libros, anime ni editoriales.',
-      footPrivacy: 'Política de privacidad', footContact: 'Contacto', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
+      footPrivacy: 'Política de privacidad', footContact: 'Contacto', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v2.0',
       ttsUnsupported: 'La voz no está disponible en este navegador: lee el romaji en voz alta.',
       questTitle: '🔥 Misión diaria de 3 min', questAria: 'Misión diaria de 3 minutos', questProgress: '{n} / 3 hechas',
       questListen: 'Escuchar 3 veces', questSave: 'Guardar 1 favorito', questQuiz: 'Completar 1 quiz',
@@ -555,7 +558,7 @@
       proNoteQuiz: 'Las preguntas PRO del quiz se desbloquean con MalPop Pro. Las rondas SAMPLE ya están abiertas.',
     },
     zh: {
-      wpText: 'jp.malpop.com · v1.5',
+      wpText: 'jp.malpop.com · v2.0',
       langAria: '學習語言',
       streakOne: '🔥 連續 1 天', streakMany: '🔥 連續 {n} 天',
       heroTitle: '開口說真正的日語，<br>一次一個音。',
@@ -624,7 +627,7 @@
       soonToast: 'Pro 將在上市時開放 — 現在先享受 SAMPLE 內容吧。',
       close: '關閉',
       footTerms: '條款：教育用途預覽。SAMPLE 內容可自由瀏覽，PRO 內容以 MalPop Pro 解鎖。所有句子皆為原創內容，未複製任何教材、動漫或出版社的文字。',
-      footPrivacy: '隱私權政策', footContact: '聯絡我們', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
+      footPrivacy: '隱私權政策', footContact: '聯絡我們', footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v2.0',
       ttsUnsupported: '這個瀏覽器無法播放語音 — 請試著把羅馬拼音念出來。',
       questTitle: '🔥 每日 3 分鐘任務', questAria: '每日 3 分鐘任務', questProgress: '{n} / 3 完成',
       questListen: '聽 3 次', questSave: '收藏 1 個單字', questQuiz: '完成 1 次測驗',
@@ -721,7 +724,7 @@
       proNoteQuiz: 'PRO 測驗題目以 MalPop Pro 解鎖，SAMPLE 題組現在就能玩。',
     },
     vi: {
-      wpText: 'jp.malpop.com · v1.5',
+      wpText: 'jp.malpop.com · v2.0',
       langAria: 'Ngôn ngữ học',
       streakOne: '🔥 Chuỗi 1 ngày',
       streakMany: '🔥 Chuỗi {n} ngày',
@@ -872,7 +875,7 @@
       footTerms: 'Điều khoản: bản xem trước giáo dục. Mục SAMPLE mở tự do để xem; mục PRO mở khóa với MalPop Pro. Mọi câu đều là nội dung nguyên bản, không sao chép từ giáo trình, anime hay nhà xuất bản nào.',
       footPrivacy: 'Chính sách quyền riêng tư',
       footContact: 'Liên hệ',
-      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
+      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v2.0',
       ttsUnsupported: 'Trình duyệt này không phát được giọng nói — hãy đọc to romaji thay thế.',
       questTitle: '🔥 Nhiệm vụ 3 phút mỗi ngày',
       questAria: 'Nhiệm vụ 3 phút mỗi ngày',
@@ -1051,7 +1054,7 @@
       proNoteQuiz: 'Câu hỏi trắc nghiệm PRO mở khóa với MalPop Pro. Các vòng SAMPLE đang mở ngay.',
     },
     th: {
-      wpText: 'jp.malpop.com · v1.5',
+      wpText: 'jp.malpop.com · v2.0',
       langAria: 'ภาษาที่ใช้เรียน',
       streakOne: '🔥 ต่อเนื่อง 1 วัน',
       streakMany: '🔥 ต่อเนื่อง {n} วัน',
@@ -1202,7 +1205,7 @@
       footTerms: 'เงื่อนไข: พรีวิวเพื่อการศึกษา รายการ SAMPLE เปิดให้ดูได้ทุกคน ส่วนรายการ PRO ปลดล็อกด้วย MalPop Pro ประโยคทั้งหมดเป็นเนื้อหาต้นฉบับ ไม่ได้คัดลอกจากตำรา อนิเมะ หรือสำนักพิมพ์ใด',
       footPrivacy: 'นโยบายความเป็นส่วนตัว',
       footContact: 'ติดต่อ',
-      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
+      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v2.0',
       ttsUnsupported: 'เบราว์เซอร์นี้เล่นเสียงพูดไม่ได้ — ลองอ่านโรมาจิออกเสียงแทน',
       questTitle: '🔥 ภารกิจ 3 นาทีประจำวัน',
       questAria: 'ภารกิจ 3 นาทีประจำวัน',
@@ -1381,7 +1384,7 @@
       proNoteQuiz: 'ข้อสอบ PRO ปลดล็อกด้วย MalPop Pro ส่วนชุด SAMPLE เปิดให้เล่นแล้วตอนนี้',
     },
     fr: {
-      wpText: 'jp.malpop.com · v1.5',
+      wpText: 'jp.malpop.com · v2.0',
       langAria: 'Langue d’apprentissage',
       streakOne: '🔥 Série de 1 jour',
       streakMany: '🔥 Série de {n} jours',
@@ -1532,7 +1535,7 @@
       footTerms: 'Conditions : aperçu éducatif. Les éléments SAMPLE sont ouverts à tous ; les éléments PRO se débloquent avec MalPop Pro. Toutes les phrases sont du contenu original, non copié de manuels, d’animes ou d’éditeurs.',
       footPrivacy: 'Politique de confidentialité',
       footContact: 'Contact',
-      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
+      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v2.0',
       ttsUnsupported: 'La synthèse vocale n’est pas disponible sur ce navigateur — lisez le romaji à voix haute à la place.',
       questTitle: '🔥 Quête quotidienne de 3 min',
       questAria: 'Quête quotidienne de 3 minutes',
@@ -1711,7 +1714,7 @@
       proNoteQuiz: 'Les questions PRO du quiz se débloquent avec MalPop Pro. Les séries SAMPLE sont déjà ouvertes.',
     },
     de: {
-      wpText: 'jp.malpop.com · v1.5',
+      wpText: 'jp.malpop.com · v2.0',
       langAria: 'Lernsprache',
       streakOne: '🔥 1 Tag in Folge',
       streakMany: '🔥 {n} Tage in Folge',
@@ -1862,7 +1865,7 @@
       footTerms: 'Bedingungen: Bildungsvorschau. SAMPLE-Elemente sind frei zugänglich; PRO-Elemente werden mit MalPop Pro freigeschaltet. Alle Sätze sind eigene Inhalte, nicht aus Lehrbüchern, Animes oder Verlagen kopiert.',
       footPrivacy: 'Datenschutzerklärung',
       footContact: 'Kontakt',
-      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
+      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v2.0',
       ttsUnsupported: 'Sprachausgabe ist in diesem Browser nicht verfügbar — lies das Romaji stattdessen laut.',
       questTitle: '🔥 Tägliche 3-Minuten-Quest',
       questAria: 'Tägliche 3-Minuten-Quest',
@@ -2041,7 +2044,7 @@
       proNoteQuiz: 'PRO-Quizfragen werden mit MalPop Pro freigeschaltet. Die SAMPLE-Runden sind schon offen.',
     },
     id: {
-      wpText: 'jp.malpop.com · v1.5',
+      wpText: 'jp.malpop.com · v2.0',
       langAria: 'Bahasa belajar',
       streakOne: '🔥 Streak 1 hari',
       streakMany: '🔥 Streak {n} hari',
@@ -2192,7 +2195,7 @@
       footTerms: 'Ketentuan: pratinjau edukasi. Item SAMPLE terbuka untuk dilihat; item PRO terbuka dengan MalPop Pro. Semua frasa adalah konten orisinal, tidak disalin dari buku pelajaran, anime, atau penerbit mana pun.',
       footPrivacy: 'Kebijakan Privasi',
       footContact: 'Kontak',
-      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
+      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v2.0',
       ttsUnsupported: 'Browser ini tidak mendukung suara — baca romajinya dengan lantang saja.',
       questTitle: '🔥 Misi 3 Menit Harian',
       questAria: 'Misi 3 menit harian',
@@ -2371,7 +2374,7 @@
       proNoteQuiz: 'Soal kuis PRO terbuka dengan MalPop Pro. Babak SAMPLE sudah terbuka sekarang.',
     },
     pt: {
-      wpText: 'jp.malpop.com · v1.5',
+      wpText: 'jp.malpop.com · v2.0',
       langAria: 'Idioma de estudo',
       streakOne: '🔥 Sequência de 1 dia',
       streakMany: '🔥 Sequência de {n} dias',
@@ -2522,7 +2525,7 @@
       footTerms: 'Termos: prévia educacional. Itens SAMPLE são livres para explorar; itens PRO desbloqueiam com MalPop Pro. Todas as frases são conteúdo original, não copiado de livros didáticos, animes ou editoras.',
       footPrivacy: 'Política de Privacidade',
       footContact: 'Contato',
-      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v1.5',
+      footCopy: '© 2026 Onvia Trading Inc. · MalPop Japanese v2.0',
       ttsUnsupported: 'A voz não está disponível neste navegador — leia o romaji em voz alta.',
       questTitle: '🔥 Missão diária de 3 min',
       questAria: 'Missão diária de 3 minutos',
@@ -2702,6 +2705,16 @@
     }
   };
 
+  /* ═══════════════ v2.0 i18n — 💼 Business 140 · 😂 Humor 300 · 🔄 Natural 200 · 🔍 search labels (10 UI languages) ═══════════════ */
+  var I18N_V2 = {"en":{"tabBusiness":"💼 Business (140)","tabHumor":"😂 Humor (300)","tabLiteral":"🔄 Natural (200)","srcBusiness":"Business","srcHumor":"Humor","srcLiteral":"Natural","bizHeroKicker":"💼 BUSINESS JAPANESE · 140 LINES","bizHeroTitle":"Business Japanese that sounds right at work","bizHeroSub":"140 workplace lines — emails & messengers, meetings & reports, schedules & refusals, negotiation & requests, titles & honorifics.","bizHeroStats":"140 lines · 5 categories · 20 sample lines","bizCountTpl":"{n} lines","bizMetaHint":"20 sample lines open to try · 120 more with Pro","bizMetaPro":"All 140 lines unlocked with Pro","bizDataNote":"Usage tips are shown in English.","bizProNoteT":"Unlock the other 120 lines with Pro","bizProNoteS":"20 sample lines are open to try — 120 more across 5 workplace categories.","bizLockAria":"Unlock this line and 119 more with MalPop Pro","bizTipTag":"💡 How to use it","bizEmpty":"No lines match that filter.","bizCat_email":"Email & Messenger","bizCat_meeting":"Meetings & Reports","bizCat_schedule":"Schedules & Refusals","bizCat_negotiation":"Negotiation & Requests","bizCat_titles":"Titles & Honorifics","humHeroKicker":"😂 HUMOR & HIDDEN MEANING · 300 LINES","humHeroTitle":"What Japanese people really mean","humHeroSub":"300 lines of kuuki, irony, banter and soft refusals — the surface meaning and the real one, side by side.","humHeroStats":"300 lines · 6 categories · 30 sample lines","humCountTpl":"{n} lines","humMetaHint":"30 sample lines open to try · 270 more with Pro","humMetaPro":"All 300 lines unlocked with Pro","humDataNote":"Surface meanings, hidden meanings and kuuki points are shown in English.","humProNoteT":"Unlock the other 270 lines with Pro","humProNoteS":"30 sample lines are open to try — 270 more across 6 categories.","humLockAria":"Unlock this line and 269 more with MalPop Pro","humSurfaceTag":"👀 Surface meaning","humRealTag":"💡 What they really mean","humNunchiTag":"👃 Kuuki point","humEmpty":"No lines match that filter.","humCat_softno":"Soft refusal","humCat_irony":"Irony","humCat_banter":"Banter & teasing","humCat_kuuki":"Kuuki · honne & tatemae","humCat_idiom":"Idioms","humCat_social":"Social life","litHeroKicker":"🔄 LITERAL vs NATURAL · 200 PAIRS","litHeroTitle":"Don't translate word for word","litHeroSub":"200 pairs — the awkward literal Japanese and the natural Japanese, with one line on why.","litHeroStats":"200 pairs · 5 categories · 20 sample pairs","litCountTpl":"{n} pairs","litMetaHint":"20 sample pairs open to try · 180 more with Pro","litMetaPro":"All 200 pairs unlocked with Pro","litDataNote":"Explanations are shown in English.","litProNoteT":"Unlock the other 180 pairs with Pro","litProNoteS":"20 sample pairs are open to try — 180 more across 5 categories.","litLockAria":"Unlock this pair and 179 more with MalPop Pro","litWrongTag":"❌ Literal (sounds off)","litRightTag":"✅ Natural Japanese","litWhyTag":"💡 Why","litEmpty":"No pairs match that filter.","litCat_grammar":"Particles & Grammar","litCat_honorific":"Honorifics","litCat_wordorder":"Word Order & Omission","litCat_vocab":"Word Choice","litCat_idiom":"Natural Phrasing","gsHintV2":"One search across Vocab · Survival · Patterns (3,000) · Business · Humor · Natural · Dialects · Anime vs Real · Vibe · Rizz."},"ko":{"tabBusiness":"💼 비즈니스 (140)","tabHumor":"😂 유머 (300)","tabLiteral":"🔄 자연 (200)","srcBusiness":"비즈니스","srcHumor":"유머","srcLiteral":"자연적인","bizHeroKicker":"💼 비즈니스 일본어 · 140라인","bizHeroTitle":"직장에 딱 맞는 비즈니스 일본어","bizHeroSub":"140개 직장 라인 — 이메일 및 메신저, 회의 및 보고서, 일정 및 거부, 협상 및 요청, 직위 및 명예.","bizHeroStats":"140개 라인 · 5개 카테고리 · 20개 샘플 라인","bizCountTpl":"{n} 라인","bizMetaHint":"시험해 볼 수 있는 20개 샘플 라인 · Pro의 경우 120개 이상","bizMetaPro":"Pro로 140개 라인 모두 잠금 해제","bizDataNote":"사용 팁은 영어로 표시됩니다.","bizProNoteT":"Pro로 나머지 120개 라인 잠금 해제","bizProNoteS":"20개의 샘플 라인이 열려 있으며 5개 작업장 카테고리에 걸쳐 120개가 더 있습니다.","bizLockAria":"MalPop Pro로 이 라인과 119개 이상의 라인을 잠금 해제하세요","bizTipTag":"💡 사용 방법","bizEmpty":"해당 필터와 일치하는 라인이 없습니다.","bizCat_email":"이메일 및 메신저","bizCat_meeting":"회의 및 보고서","bizCat_schedule":"일정 및 거부","bizCat_negotiation":"협상 및 요청","bizCat_titles":"직함 및 명예","humHeroKicker":"😂 유머와 숨겨진 의미 · 300줄","humHeroTitle":"일본 사람들이 실제로 의미하는 바는 무엇입니까?","humHeroSub":"300줄의 쿠우키, 아이러니, 농담, 부드러운 거절 — 표면적인 의미와 실제적인 의미가 나란히 있습니다.","humHeroStats":"300개 라인 · 6개 카테고리 · 30개 샘플 라인","humCountTpl":"{n} 라인","humMetaHint":"시험해 볼 수 있는 30개 샘플 라인 · Pro의 경우 270개 이상","humMetaPro":"Pro로 300개 라인 모두 잠금 해제","humDataNote":"표면적인 의미, 숨겨진 의미, 쿠우키 포인트가 영어로 표시됩니다.","humProNoteT":"Pro로 나머지 270개 라인 잠금 해제","humProNoteS":"30개의 샘플 라인이 열려 있으며, 6개 카테고리에 걸쳐 270개가 더 있습니다.","humLockAria":"MalPop Pro로 이 라인과 269개 이상의 라인을 잠금 해제하세요","humSurfaceTag":"🙌 표면적 의미","humRealTag":"💡 실제로 의미하는 것","humNunchiTag":"👃 쿠우키 포인트","humEmpty":"해당 필터와 일치하는 라인이 없습니다.","humCat_softno":"부드러운 거절","humCat_irony":"아이러니","humCat_banter":"농담과 놀림","humCat_kuuki":"쿠우키 · 혼네 & 다테마에","humCat_idiom":"숙어","humCat_social":"사회생활","litHeroKicker":"🔄 LITERAL 대 NATURAL · 200쌍","litHeroTitle":"단어 그대로 번역하지 마세요","litHeroSub":"200쌍 — 어색한 문자 그대로의 일본어와 자연스러운 일본어, 그 이유를 한 줄로 설명합니다.","litHeroStats":"200개 쌍 · 5개 범주 · 20개 샘플 쌍","litCountTpl":"{n} 쌍","litMetaHint":"시험해 볼 수 있는 20개 샘플 쌍 · Pro의 경우 180개 이상","litMetaPro":"Pro로 200쌍 모두 잠금 해제","litDataNote":"설명은 영어로 표시됩니다.","litProNoteT":"Pro로 나머지 180쌍 잠금 해제","litProNoteS":"20개의 샘플 쌍이 열려 있으며, 5개 카테고리에 걸쳐 180개가 더 있습니다.","litLockAria":"MalPop Pro로 이 쌍과 179개 이상의 쌍을 잠금 해제하세요","litWrongTag":"❌ 리터럴(소리가 나지 않음)","litRightTag":"✅ 자연스러운 일본어","litWhyTag":"💡 왜","litEmpty":"해당 필터와 일치하는 쌍이 없습니다.","litCat_grammar":"입자 및 문법","litCat_honorific":"명예","litCat_wordorder":"어순 및 생략","litCat_vocab":"단어 선택","litCat_idiom":"자연스러운 표현","gsHintV2":"어휘 · 생존 · 패턴(3,000) · 비즈니스 · 유머 · 자연 · 방언 · 애니메이션 대 실제 · 바이브 · Rizz에 대한 단일 검색."},"zh":{"tabBusiness":"💼 商務 (140)","tabHumor":"😂 幽默 (300)","tabLiteral":"🔄 道地日語 (200)","srcBusiness":"商務","srcHumor":"幽默","srcLiteral":"道地日語","bizHeroKicker":"💼 商務日語 · 140句","bizHeroTitle":"在職場說得自然的商務日語","bizHeroSub":"郵件與訊息、會議與報告、行程與婉拒、協商與請求、職稱與敬語，共140句。","bizHeroStats":"140句 · 5類 · 20句試看","bizCountTpl":"{n} 句","bizMetaHint":"20句可試看 · 其餘120句以 Pro 解鎖","bizMetaPro":"Pro 已解鎖全部 140 句","bizDataNote":"用法提示以英文顯示。","bizProNoteT":"以 Pro 解鎖其餘 120 句","bizProNoteS":"20句試看已開放 — 其餘120句橫跨 5 個職場分類。","bizLockAria":"以 MalPop Pro 解鎖這句與其餘 119 句","bizTipTag":"💡 用法","bizEmpty":"沒有符合篩選的句子。","bizCat_email":"郵件與訊息","bizCat_meeting":"會議與報告","bizCat_schedule":"行程與婉拒","bizCat_negotiation":"協商與請求","bizCat_titles":"職稱與敬語","humHeroKicker":"😂 幽默與潛台詞 · 300句","humHeroTitle":"日本人真正想說的意思","humHeroSub":"讀空氣、反話、玩笑、婉拒，共300句 — 表面意思與真正含義並排看。","humHeroStats":"300句 · 6類 · 30句試看","humCountTpl":"{n} 句","humMetaHint":"30句可試看 · 其餘270句以 Pro 解鎖","humMetaPro":"Pro 已解鎖全部 300 句","humDataNote":"表面意思、真正含義與讀空氣要點以英文顯示。","humProNoteT":"以 Pro 解鎖其餘 270 句","humProNoteS":"30句試看已開放 — 其餘270句橫跨 6 個分類。","humLockAria":"以 MalPop Pro 解鎖這句與其餘 269 句","humSurfaceTag":"👀 表面意思","humRealTag":"💡 真正含義","humNunchiTag":"👃 讀空氣要點","humEmpty":"沒有符合篩選的句子。","humCat_softno":"婉拒","humCat_irony":"反話・諷刺","humCat_banter":"玩笑・嘴砲","humCat_kuuki":"Kuuki · 真心話與場面話","humCat_idiom":"慣用語・俗諺","humCat_social":"聚會・社交","litHeroKicker":"🔄 直譯 vs 道地日語 · 200組","litHeroTitle":"逐字翻譯，聽起來就是怪","litHeroSub":"200組不自然的直譯日語與道地日語 — 每組附一行原因說明。","litHeroStats":"200組 · 5類 · 20組試看","litCountTpl":"{n} 組","litMetaHint":"20組可試看 · 其餘180組以 Pro 解鎖","litMetaPro":"Pro 已解鎖全部 200 組","litDataNote":"解說以英文顯示。","litProNoteT":"以 Pro 解鎖其餘 180 組","litProNoteS":"20組試看已開放 — 其餘180組橫跨 5 個分類。","litLockAria":"以 MalPop Pro 解鎖這組與其餘 179 組","litWrongTag":"❌ 直譯（不自然）","litRightTag":"✅ 道地日語","litWhyTag":"💡 原因","litEmpty":"沒有符合篩選的組別。","litCat_grammar":"助詞與文法","litCat_honorific":"敬語與尊稱","litCat_wordorder":"語序與省略","litCat_vocab":"用詞選擇","litCat_idiom":"自然說法","gsHintV2":"一次搜尋詞彙·生存·模式（3,000）·商業·幽默·自然·方言·動漫與現實·氛圍·Rizz。"},"es":{"tabBusiness":"💼 Negocios (140)","tabHumor":"😂 Humor (300)","tabLiteral":"🔄 Natural (200)","srcBusiness":"Negocios","srcHumor":"Humor","srcLiteral":"Natural","bizHeroKicker":"💼 JAPONÉS DE NEGOCIOS · 140 FRASES","bizHeroTitle":"Japonés de trabajo que suena natural","bizHeroSub":"140 frases de oficina: correos y mensajería, reuniones e informes, agendas y negativas, negociación y peticiones, cargos y tratamientos.","bizHeroStats":"140 frases · 5 categorías · 20 de muestra","bizCountTpl":"{n} frases","bizMetaHint":"20 frases de muestra abiertas para probar · 120 más con Pro","bizMetaPro":"Las 140 frases desbloqueadas con Pro","bizDataNote":"Los consejos de uso se muestran en inglés.","bizProNoteT":"Desbloquea las otras 120 frases con Pro","bizProNoteS":"20 frases de muestra abiertas para probar — 120 más en 5 categorías de oficina.","bizLockAria":"Desbloquea esta frase y 119 más con MalPop Pro","bizTipTag":"💡 Cómo usarla","bizEmpty":"Ninguna frase coincide con ese filtro.","bizCat_email":"Correo y mensajería","bizCat_meeting":"Reuniones e informes","bizCat_schedule":"Agendas y negativas","bizCat_negotiation":"Negociación y peticiones","bizCat_titles":"Cargos y tratamientos","humHeroKicker":"😂 HUMOR Y SIGNIFICADO OCULTO · 300 FRASES","humHeroTitle":"Lo que los japoneses realmente quieren decir","humHeroSub":"300 frases de kuuki, ironía, bromas y negativas suaves: el significado superficial y el real, lado a lado.","humHeroStats":"300 frases · 6 categorías · 30 de muestra","humCountTpl":"{n} frases","humMetaHint":"30 frases de muestra abiertas para probar · 270 más con Pro","humMetaPro":"Las 300 frases desbloqueadas con Pro","humDataNote":"Los significados superficiales, el real y las notas de kuuki se muestran en inglés.","humProNoteT":"Desbloquea las otras 270 frases con Pro","humProNoteS":"30 frases de muestra abiertas para probar — 270 más en 6 categorías.","humLockAria":"Desbloquea esta frase y 269 más con MalPop Pro","humSurfaceTag":"👀 Significado superficial","humRealTag":"💡 Lo que realmente dicen","humNunchiTag":"👃 Punto de kuuki","humEmpty":"Ninguna frase coincide con ese filtro.","humCat_softno":"Negativa suave","humCat_irony":"Ironía","humCat_banter":"Bromas y chistes","humCat_kuuki":"Kuuki · honne y tatemae","humCat_idiom":"Modismos","humCat_social":"Vida social","litHeroKicker":"🔄 LITERAL vs NATURAL · 200 PARES","litHeroTitle":"No traduzcas palabra por palabra","litHeroSub":"200 pares: el japonés literal que suena raro y el japonés natural, con una línea de por qué.","litHeroStats":"200 pares · 5 categorías · 20 de muestra","litCountTpl":"{n} pares","litMetaHint":"20 pares de muestra abiertos para probar · 180 más con Pro","litMetaPro":"Los 200 pares desbloqueados con Pro","litDataNote":"Las explicaciones se muestran en inglés.","litProNoteT":"Desbloquea los otros 180 pares con Pro","litProNoteS":"20 pares de muestra abiertos para probar — 180 más en 5 categorías.","litLockAria":"Desbloquea este par y 179 más con MalPop Pro","litWrongTag":"❌ Literal (suena raro)","litRightTag":"✅ Japonés natural","litWhyTag":"💡 Por qué","litEmpty":"Ningún par coincide con ese filtro.","litCat_grammar":"Partículas y gramática","litCat_honorific":"Honoríficos","litCat_wordorder":"Orden y omisión","litCat_vocab":"Elección de palabra","litCat_idiom":"Expresión natural","gsHintV2":"Una búsqueda en Vocab · Supervivencia · Patrones (3000) · Negocios · Humor · Natural · Dialectos · Anime vs Real · Vibra · Rizz."},"vi":{"tabBusiness":"💼 Công sở (140)","tabHumor":"😂 Hài hước (300)","tabLiteral":"🔄 Tự nhiên (200)","srcBusiness":"Công sở","srcHumor":"Hài hước","srcLiteral":"Tự nhiên","bizHeroKicker":"💼 TIẾNG NHẬT CÔNG SỞ · 140 CÂU","bizHeroTitle":"Tiếng Nhật công sở nghe tự nhiên nơi làm việc","bizHeroSub":"140 câu công sở — email & tin nhắn, họp & báo cáo, lịch & từ chối, đàm phán & nhờ vả, chức danh & kính ngữ.","bizHeroStats":"140 câu · 5 nhóm · 20 câu xem thử","bizCountTpl":"{n} câu","bizMetaHint":"20 câu xem thử · 120 câu nữa với Pro","bizMetaPro":"Đã mở khóa cả 140 câu với Pro","bizDataNote":"Mẹo sử dụng được hiển thị bằng tiếng Anh.","bizProNoteT":"Mở khóa 120 câu còn lại với Pro","bizProNoteS":"20 câu xem thử đang mở — 120 câu nữa thuộc 5 nhóm công sở.","bizLockAria":"Mở khóa câu này và 119 câu nữa với MalPop Pro","bizTipTag":"💡 Cách dùng","bizEmpty":"Không có câu nào khớp bộ lọc đó.","bizCat_email":"Email & Tin nhắn","bizCat_meeting":"Họp & Báo cáo","bizCat_schedule":"Lịch & Từ chối","bizCat_negotiation":"Đàm phán & Nhờ vả","bizCat_titles":"Chức danh & Kính ngữ","humHeroKicker":"😂 HÀI HƯỚC & ẨN Ý · 300 CÂU","humHeroTitle":"Người Nhật thực sự muốn nói gì","humHeroSub":"300 câu về kuuki, nói ngược, đùa giỡn và từ chối khéo — nghĩa bề mặt và nghĩa thật đặt cạnh nhau.","humHeroStats":"300 câu · 6 nhóm · 30 câu xem thử","humCountTpl":"{n} câu","humMetaHint":"30 câu xem thử · 270 câu nữa với Pro","humMetaPro":"Đã mở khóa cả 300 câu với Pro","humDataNote":"Nghĩa bề mặt, nghĩa thật và điểm kuuki được hiển thị bằng tiếng Anh.","humProNoteT":"Mở khóa 270 câu còn lại với Pro","humProNoteS":"30 câu xem thử đang mở — 270 câu nữa thuộc 6 nhóm.","humLockAria":"Mở khóa câu này và 269 câu nữa với MalPop Pro","humSurfaceTag":"👀 Nghĩa bề mặt","humRealTag":"💡 Ý thật sự","humNunchiTag":"👃 Điểm kuuki","humEmpty":"Không có câu nào khớp bộ lọc đó.","humCat_softno":"Từ chối khéo","humCat_irony":"Nói ngược","humCat_banter":"Đùa giỡn","humCat_kuuki":"Kuuki · honne & tatemae","humCat_idiom":"Thành ngữ","humCat_social":"Đời sống xã hội","litHeroKicker":"🔄 DỊCH SÁT vs TỰ NHIÊN · 200 CẶP","litHeroTitle":"Đừng dịch từng chữ","litHeroSub":"200 cặp — tiếng Nhật dịch sát nghe gượng và tiếng Nhật tự nhiên, kèm một dòng lý do.","litHeroStats":"200 cặp · 5 nhóm · 20 cặp xem thử","litCountTpl":"{n} cặp","litMetaHint":"20 cặp xem thử · 180 cặp nữa với Pro","litMetaPro":"Đã mở khóa cả 200 cặp với Pro","litDataNote":"Giải thích được hiển thị bằng tiếng Anh.","litProNoteT":"Mở khóa 180 cặp còn lại với Pro","litProNoteS":"20 cặp xem thử đang mở — 180 cặp nữa thuộc 5 nhóm.","litLockAria":"Mở khóa cặp này và 179 cặp nữa với MalPop Pro","litWrongTag":"❌ Dịch sát (nghe gượng)","litRightTag":"✅ Tiếng Nhật tự nhiên","litWhyTag":"💡 Vì sao","litEmpty":"Không có cặp nào khớp bộ lọc đó.","litCat_grammar":"Tiểu từ & Ngữ pháp","litCat_honorific":"Kính ngữ","litCat_wordorder":"Trật tự & Lược bỏ","litCat_vocab":"Chọn từ","litCat_idiom":"Cách nói tự nhiên","gsHintV2":"Một tìm kiếm trên Vocab · Survival · Patterns (3.000) · Kinh doanh · Hài hước · Tự nhiên · Phương ngữ · Anime vs Real · Vibe · Rizz."},"th":{"tabBusiness":"💼 ธุรกิจ (140)","tabHumor":"😂 อารมณ์ขัน (300)","tabLiteral":"🔄 เป็นธรรมชาติ (200)","srcBusiness":"ธุรกิจ","srcHumor":"อารมณ์ขัน","srcLiteral":"เป็นธรรมชาติ","bizHeroKicker":"💼 ภาษาญี่ปุ่นธุรกิจ · 140 ประโยค","bizHeroTitle":"ภาษาญี่ปุ่นธุรกิจที่ฟังดูเป็นธรรมชาติในที่ทำงาน","bizHeroSub":"140 ประโยคในที่ทำงาน — อีเมลและแชต การประชุมและรายงาน ตารางเวลาและการปฏิเสธ การเจรจาและการขอร้อง ตำแหน่งและคำสุภาพ","bizHeroStats":"140 ประโยค · 5 หมวด · 20 ตัวอย่าง","bizCountTpl":"{n} ประโยค","bizMetaHint":"20 ประโยคทดลองได้ · อีก 120 ด้วย Pro","bizMetaPro":"ปลดล็อกครบทั้ง 140 ประโยคด้วย Pro","bizDataNote":"เคล็ดลับการใช้แสดงเป็นภาษาอังกฤษ","bizProNoteT":"ปลดล็อกอีก 120 ประโยคด้วย Pro","bizProNoteS":"20 ประโยคตัวอย่างเปิดให้ทดลอง — อีก 120 อยู่ใน 5 หมวดที่ทำงาน","bizLockAria":"ปลดล็อกประโยคนี้และอีก 119 ด้วย MalPop Pro","bizTipTag":"💡 วิธีใช้","bizEmpty":"ไม่มีประโยคที่ตรงกับตัวกรองนี้","bizCat_email":"อีเมลและแชต","bizCat_meeting":"การประชุมและรายงาน","bizCat_schedule":"ตารางเวลาและการปฏิเสธ","bizCat_negotiation":"การเจรจาและการขอร้อง","bizCat_titles":"ตำแหน่งและคำสุภาพ","humHeroKicker":"😂 อารมณ์ขันและความหมายแฝง · 300 ประโยค","humHeroTitle":"สิ่งที่คนญี่ปุ่นหมายถึงจริง ๆ","humHeroSub":"300 ประโยคทั้งนุนชิ การพูดประชด การเล่นมุก และการปฏิเสธแบบนุ่มนวล — ความหมายผิวเผินกับความหมายจริงวางคู่กัน","humHeroStats":"300 ประโยค · 6 หมวด · 30 ตัวอย่าง","humCountTpl":"{n} ประโยค","humMetaHint":"30 ประโยคทดลองได้ · อีก 270 ด้วย Pro","humMetaPro":"ปลดล็อกครบทั้ง 300 ประโยคด้วย Pro","humDataNote":"ความหมายผิวเผิน ความหมายจริง และจุดนุนชิแสดงเป็นภาษาอังกฤษ","humProNoteT":"ปลดล็อกอีก 270 ประโยคด้วย Pro","humProNoteS":"30 ประโยคตัวอย่างเปิดให้ทดลอง — อีก 270 อยู่ใน 6 หมวด","humLockAria":"ปลดล็อกประโยคนี้และอีก 269 ด้วย MalPop Pro","humSurfaceTag":"👀 ความหมายผิวเผิน","humRealTag":"💡 ความหมายจริง","humNunchiTag":"👃 จุดนุนชิ","humEmpty":"ไม่มีประโยคที่ตรงกับตัวกรองนี้","humCat_softno":"ปฏิเสธแบบนุ่มนวล","humCat_irony":"พูดประชด","humCat_banter":"มุกขำ ๆ","humCat_kuuki":"Kuuki · ฮนเนะกับทาเทมาเอะ","humCat_idiom":"สำนวน","humCat_social":"ชีวิตสังคมนัดหมาย","litHeroKicker":"🔄 แปลตรงตัว vs เป็นธรรมชาติ · 200 คู่","litHeroTitle":"อย่าแปลทีละคำ","litHeroSub":"200 คู่ — ภาษาญี่ปุ่นแปลตรงตัวที่ฟังดูไม่เป็นธรรมชาติ กับภาษาญี่ปุ่นที่เป็นธรรมชาติ พร้อมเหตุผลหนึ่งบรรทัด","litHeroStats":"200 คู่ · 5 หมวด · 20 ตัวอย่าง","litCountTpl":"{n} คู่","litMetaHint":"20 คู่ทดลองได้ · อีก 180 ด้วย Pro","litMetaPro":"ปลดล็อกครบทั้ง 200 คู่ด้วย Pro","litDataNote":"คำอธิบายแสดงเป็นภาษาอังกฤษ","litProNoteT":"ปลดล็อกอีก 180 คู่ด้วย Pro","litProNoteS":"20 คู่ตัวอย่างเปิดให้ทดลอง — อีก 180 อยู่ใน 5 หมวด","litLockAria":"ปลดล็อกคู่นี้และอีก 179 ด้วย MalPop Pro","litWrongTag":"❌ แปลตรงตัว (ฟังดูแปลก)","litRightTag":"✅ ภาษาญี่ปุ่นเป็นธรรมชาติ","litWhyTag":"💡 เพราะอะไร","litEmpty":"ไม่มีคู่ที่ตรงกับตัวกรองนี้","litCat_grammar":"คำช่วยและไวยากรณ์","litCat_honorific":"คำสุภาพ","litCat_wordorder":"ลำดับคำและการละคำ","litCat_vocab":"การเลือกคำ","litCat_idiom":"สำนวนที่เป็นธรรมชาติ","gsHintV2":"การค้นหาครั้งเดียวทั่วทั้งคำศัพท์ · การเอาชีวิตรอด · รูปแบบ (3,000) · ธุรกิจ · อารมณ์ขัน · เป็นธรรมชาติ · ภาษาถิ่น · อะนิเมะเทียบกับเรื่องจริง · กลิ่นอาย · Rizz"},"fr":{"tabBusiness":"💼 Affaires (140)","tabHumor":"😂 Humour (300)","tabLiteral":"🔄 Naturel (200)","srcBusiness":"Affaires","srcHumor":"Humour","srcLiteral":"Naturel","bizHeroKicker":"💼 JAPONAIS DES AFFAIRES · 140 PHRASES","bizHeroTitle":"Un japonais professionnel qui sonne juste au travail","bizHeroSub":"140 phrases de bureau — e-mails et messagerie, réunions et rapports, plannings et refus, négociation et demandes, titres et formules de politesse.","bizHeroStats":"140 phrases · 5 catégories · 20 aperçus","bizCountTpl":"{n} phrases","bizMetaHint":"20 phrases d'aperçu à essayer · 120 de plus avec Pro","bizMetaPro":"Les 140 phrases débloquées avec Pro","bizDataNote":"Les conseils d'usage sont affichés en anglais.","bizProNoteT":"Débloquez les 120 autres phrases avec Pro","bizProNoteS":"20 phrases d'aperçu ouvertes à l'essai — 120 de plus dans 5 catégories de bureau.","bizLockAria":"Débloquez cette phrase et 119 autres avec MalPop Pro","bizTipTag":"💡 Comment l'utiliser","bizEmpty":"Aucune phrase ne correspond à ce filtre.","bizCat_email":"E-mail et messagerie","bizCat_meeting":"Réunions et rapports","bizCat_schedule":"Plannings et refus","bizCat_negotiation":"Négociation et demandes","bizCat_titles":"Titres et formules de politesse","humHeroKicker":"😂 HUMOUR ET SENS CACHÉ · 300 PHRASES","humHeroTitle":"Ce que les Japonais veulent vraiment dire","humHeroSub":"300 phrases de kuuki, d'ironie, de blagues et de refus polis — le sens de surface et le vrai sens, côte à côte.","humHeroStats":"300 phrases · 6 catégories · 30 aperçus","humCountTpl":"{n} phrases","humMetaHint":"30 phrases d'aperçu à essayer · 270 de plus avec Pro","humMetaPro":"Les 300 phrases débloquées avec Pro","humDataNote":"Les sens de surface, le vrai sens et les notes de kuuki sont affichés en anglais.","humProNoteT":"Débloquez les 270 autres phrases avec Pro","humProNoteS":"30 phrases d'aperçu ouvertes à l'essai — 270 de plus dans 6 catégories.","humLockAria":"Débloquez cette phrase et 269 autres avec MalPop Pro","humSurfaceTag":"👀 Sens de surface","humRealTag":"💡 Ce qu'ils veulent vraiment dire","humNunchiTag":"👃 Point de kuuki","humEmpty":"Aucune phrase ne correspond à ce filtre.","humCat_softno":"Refus poli","humCat_irony":"Ironie","humCat_banter":"Blagues et taquineries","humCat_kuuki":"Kuuki · honne & tatemae","humCat_idiom":"Expressions","humCat_social":"Vie sociale","litHeroKicker":"🔄 LITTÉRAL vs NATUREL · 200 PAIRES","litHeroTitle":"Ne traduisez pas mot à mot","litHeroSub":"200 paires — le japonais littéral qui sonne faux et le japonais naturel, avec une ligne d'explication.","litHeroStats":"200 paires · 5 catégories · 20 aperçus","litCountTpl":"{n} paires","litMetaHint":"20 paires d'aperçu à essayer · 180 de plus avec Pro","litMetaPro":"Les 200 paires débloquées avec Pro","litDataNote":"Les explications sont affichées en anglais.","litProNoteT":"Débloquez les 180 autres paires avec Pro","litProNoteS":"20 paires d'aperçu ouvertes à l'essai — 180 de plus dans 5 catégories.","litLockAria":"Débloquez cette paire et 179 autres avec MalPop Pro","litWrongTag":"❌ Littéral (sonne faux)","litRightTag":"✅ Japonais naturel","litWhyTag":"💡 Pourquoi","litEmpty":"Aucune paire ne correspond à ce filtre.","litCat_grammar":"Particules et grammaire","litCat_honorific":"Formules de politesse","litCat_wordorder":"Ordre et omission","litCat_vocab":"Choix du mot","litCat_idiom":"Tournure naturelle","gsHintV2":"Une recherche dans Vocabulaire · Survie · Modèles (3 000) · Affaires · Humour · Naturel · Dialectes · Anime vs Réel · Ambiance · Rizz."},"de":{"tabBusiness":"💼 Business (140)","tabHumor":"😂 Humor (300)","tabLiteral":"🔄 Natürlich (200)","srcBusiness":"Business","srcHumor":"Humor","srcLiteral":"Natürlich","bizHeroKicker":"💼 BUSINESS-JAPANISCH · 140 SÄTZE","bizHeroTitle":"Business-Japanisch, das bei der Arbeit richtig klingt","bizHeroSub":"140 Sätze fürs Büro — E-Mails & Messenger, Meetings & Berichte, Termine & Absagen, Verhandeln & Bitten, Titel & Höflichkeitsformen.","bizHeroStats":"140 Sätze · 5 Kategorien · 20 Proben","bizCountTpl":"{n} Sätze","bizMetaHint":"20 Probensätze zum Ausprobieren · 120 weitere mit Pro","bizMetaPro":"Alle 140 Sätze mit Pro freigeschaltet","bizDataNote":"Anwendungstipps werden auf Englisch angezeigt.","bizProNoteT":"Die anderen 120 Sätze mit Pro freischalten","bizProNoteS":"20 Probensätze sind offen zum Ausprobieren — 120 weitere in 5 Büro-Kategorien.","bizLockAria":"Diesen Satz und 119 weitere mit MalPop Pro freischalten","bizTipTag":"💡 So verwendest du es","bizEmpty":"Keine Sätze passen zu diesem Filter.","bizCat_email":"E-Mail & Messenger","bizCat_meeting":"Meetings & Berichte","bizCat_schedule":"Termine & Absagen","bizCat_negotiation":"Verhandeln & Bitten","bizCat_titles":"Titel & Höflichkeitsformen","humHeroKicker":"😂 HUMOR & VERSTECKTE BEDEUTUNG · 300 SÄTZE","humHeroTitle":"Was Japaner wirklich meinen","humHeroSub":"300 Sätze voller Kuuki, Ironie, Sprüche und sanfter Absagen — wörtliche Bedeutung und eigentliche Bedeutung nebeneinander.","humHeroStats":"300 Sätze · 6 Kategorien · 30 Proben","humCountTpl":"{n} Sätze","humMetaHint":"30 Probensätze zum Ausprobieren · 270 weitere mit Pro","humMetaPro":"Alle 300 Sätze mit Pro freigeschaltet","humDataNote":"Oberflächenbedeutung, eigentliche Bedeutung und Kuuki-Hinweise werden auf Englisch angezeigt.","humProNoteT":"Die anderen 270 Sätze mit Pro freischalten","humProNoteS":"30 Probensätze sind offen zum Ausprobieren — 270 weitere in 6 Kategorien.","humLockAria":"Diesen Satz und 269 weitere mit MalPop Pro freischalten","humSurfaceTag":"👀 Wörtliche Bedeutung","humRealTag":"💡 Was sie wirklich meinen","humNunchiTag":"👃 Kuuki-Hinweis","humEmpty":"Keine Sätze passen zu diesem Filter.","humCat_softno":"Sanfte Absage","humCat_irony":"Ironie","humCat_banter":"Sprüche & Neckerei","humCat_kuuki":"Kuuki · Honne & Tatemae","humCat_idiom":"Redewendungen","humCat_social":"Geselliges Leben","litHeroKicker":"🔄 WÖRTLICH vs NATÜRLICH · 200 PAARE","litHeroTitle":"Nicht Wort für Wort übersetzen","litHeroSub":"200 Paare — das holprige wörtliche Japanisch und das natürliche Japanisch, mit einer Zeile Begründung.","litHeroStats":"200 Paare · 5 Kategorien · 20 Proben","litCountTpl":"{n} Paare","litMetaHint":"20 Probenpaare zum Ausprobieren · 180 weitere mit Pro","litMetaPro":"Alle 200 Paare mit Pro freigeschaltet","litDataNote":"Erklärungen werden auf Englisch angezeigt.","litProNoteT":"Die anderen 180 Paare mit Pro freischalten","litProNoteS":"20 Probenpaare sind offen zum Ausprobieren — 180 weitere in 5 Kategorien.","litLockAria":"Dieses Paar und 179 weitere mit MalPop Pro freischalten","litWrongTag":"❌ Wörtlich (klingt seltsam)","litRightTag":"✅ Natürliches Japanisch","litWhyTag":"💡 Warum","litEmpty":"Keine Paare passen zu diesem Filter.","litCat_grammar":"Partikeln & Grammatik","litCat_honorific":"Höflichkeitsformen","litCat_wordorder":"Wortstellung & Weglassen","litCat_vocab":"Wortwahl","litCat_idiom":"Natürliche Formulierung","gsHintV2":"Eine Suche in Vokabeln · Überleben · Muster (3.000) · Business · Humor · Natürlich · Dialekte · Anime vs Real · Vibe · Rizz."},"id":{"tabBusiness":"💼 Bisnis (140)","tabHumor":"😂 Humor (300)","tabLiteral":"🔄 Alami (200)","srcBusiness":"Bisnis","srcHumor":"Humor","srcLiteral":"Alami","bizHeroKicker":"💼 BAHASA JEPANG BISNIS · 140 KALIMAT","bizHeroTitle":"Bahasa Jepang bisnis yang terdengar pas di kantor","bizHeroSub":"140 kalimat kerja — email & pesan, rapat & laporan, jadwal & penolakan, negosiasi & permintaan, jabatan & sapaan hormat.","bizHeroStats":"140 kalimat · 5 kategori · 20 contoh","bizCountTpl":"{n} kalimat","bizMetaHint":"20 kalimat contoh bisa dicoba · 120 lagi dengan Pro","bizMetaPro":"Semua 140 kalimat terbuka dengan Pro","bizDataNote":"Tips penggunaan ditampilkan dalam bahasa Inggris.","bizProNoteT":"Buka 120 kalimat lainnya dengan Pro","bizProNoteS":"20 kalimat contoh terbuka untuk dicoba — 120 lagi di 5 kategori kerja.","bizLockAria":"Buka kalimat ini dan 119 lainnya dengan MalPop Pro","bizTipTag":"💡 Cara pakai","bizEmpty":"Tidak ada kalimat yang cocok dengan filter itu.","bizCat_email":"Email & Pesan","bizCat_meeting":"Rapat & Laporan","bizCat_schedule":"Jadwal & Penolakan","bizCat_negotiation":"Negosiasi & Permintaan","bizCat_titles":"Jabatan & Sapaan Hormat","humHeroKicker":"😂 HUMOR & MAKNA TERSEMBUNYI · 300 KALIMAT","humHeroTitle":"Apa yang sebenarnya dimaksud orang Jepang","humHeroSub":"300 kalimat berisi kuuki, ironi, candaan, dan penolakan halus — makna permukaan dan makna asli berdampingan.","humHeroStats":"300 kalimat · 6 kategori · 30 contoh","humCountTpl":"{n} kalimat","humMetaHint":"30 kalimat contoh bisa dicoba · 270 lagi dengan Pro","humMetaPro":"Semua 300 kalimat terbuka dengan Pro","humDataNote":"Makna permukaan, makna asli, dan poin kuuki ditampilkan dalam bahasa Inggris.","humProNoteT":"Buka 270 kalimat lainnya dengan Pro","humProNoteS":"30 kalimat contoh terbuka untuk dicoba — 270 lagi di 6 kategori.","humLockAria":"Buka kalimat ini dan 269 lainnya dengan MalPop Pro","humSurfaceTag":"👀 Makna permukaan","humRealTag":"💡 Maksud sebenarnya","humNunchiTag":"👃 Poin kuuki","humEmpty":"Tidak ada kalimat yang cocok dengan filter itu.","humCat_softno":"Penolakan halus","humCat_irony":"Ironi","humCat_banter":"Candaan & Godaan","humCat_kuuki":"Kuuki · honne & tatemae","humCat_idiom":"Idiom","humCat_social":"Kehidupan sosial","litHeroKicker":"🔄 HARFIAH vs ALAMI · 200 PASANG","litHeroTitle":"Jangan terjemahkan kata per kata","litHeroSub":"200 pasang — bahasa Jepang harfiah yang canggung dan bahasa Jepang alami, dengan satu baris alasannya.","litHeroStats":"200 pasang · 5 kategori · 20 contoh","litCountTpl":"{n} pasang","litMetaHint":"20 pasang contoh bisa dicoba · 180 lagi dengan Pro","litMetaPro":"Semua 200 pasang terbuka dengan Pro","litDataNote":"Penjelasan ditampilkan dalam bahasa Inggris.","litProNoteT":"Buka 180 pasang lainnya dengan Pro","litProNoteS":"20 pasang contoh terbuka untuk dicoba — 180 lagi di 5 kategori.","litLockAria":"Buka pasangan ini dan 179 lainnya dengan MalPop Pro","litWrongTag":"❌ Harfiah (terdengar aneh)","litRightTag":"✅ Bahasa Jepang alami","litWhyTag":"💡 Kenapa","litEmpty":"Tidak ada pasangan yang cocok dengan filter itu.","litCat_grammar":"Partikel & Tata Bahasa","litCat_honorific":"Bentuk Hormat","litCat_wordorder":"Urutan & Penghilangan","litCat_vocab":"Pilihan Kata","litCat_idiom":"Ungkapan Alami","gsHintV2":"Satu pencarian di Vocab · Survival · Pola (3.000) · Bisnis · Humor · Natural · Dialek · Anime vs Nyata · Getaran · Rizz."},"pt":{"tabBusiness":"💼 Negócios (140)","tabHumor":"😂 Humor (300)","tabLiteral":"🔄 Natural (200)","srcBusiness":"Negócios","srcHumor":"Humor","srcLiteral":"Natural","bizHeroKicker":"💼 JAPONÊS DE NEGÓCIOS · 140 FRASES","bizHeroTitle":"Japonês de trabalho que soa natural","bizHeroSub":"140 frases de trabalho — e-mails e mensagens, reuniões e relatórios, agenda e recusas, negociação e pedidos, cargos e tratamentos.","bizHeroStats":"140 frases · 5 categorias · 20 amostras","bizCountTpl":"{n} frases","bizMetaHint":"20 frases de amostra abertas para testar · 120 mais com Pro","bizMetaPro":"As 140 frases liberadas com Pro","bizDataNote":"As dicas de uso são exibidas em inglês.","bizProNoteT":"Libere as outras 120 frases com Pro","bizProNoteS":"20 frases de amostra abertas para testar — 120 mais em 5 categorias de trabalho.","bizLockAria":"Libere esta frase e mais 119 com MalPop Pro","bizTipTag":"💡 Como usar","bizEmpty":"Nenhuma frase corresponde a esse filtro.","bizCat_email":"E-mail e mensagens","bizCat_meeting":"Reuniões e relatórios","bizCat_schedule":"Agenda e recusas","bizCat_negotiation":"Negociação e pedidos","bizCat_titles":"Cargos e tratamentos","humHeroKicker":"😂 HUMOR E SIGNIFICADO OCULTO · 300 FRASES","humHeroTitle":"O que os japoneses realmente querem dizer","humHeroSub":"300 frases de kuuki, ironia, brincadeiras e recusas sutis — o significado de superfície e o real, lado a lado.","humHeroStats":"300 frases · 6 categorias · 30 amostras","humCountTpl":"{n} frases","humMetaHint":"30 frases de amostra abertas para testar · 270 mais com Pro","humMetaPro":"As 300 frases liberadas com Pro","humDataNote":"Significados de superfície, o significado real e as notas de kuuki são exibidos em inglês.","humProNoteT":"Libere as outras 270 frases com Pro","humProNoteS":"30 frases de amostra abertas para testar — 270 mais em 6 categorias.","humLockAria":"Libere esta frase e mais 269 com MalPop Pro","humSurfaceTag":"👀 Significado de superfície","humRealTag":"💡 O que realmente querem dizer","humNunchiTag":"👃 Ponto de kuuki","humEmpty":"Nenhuma frase corresponde a esse filtro.","humCat_softno":"Recusa sutil","humCat_irony":"Ironia","humCat_banter":"Brincadeiras e piadas","humCat_kuuki":"Kuuki · honne & tatemae","humCat_idiom":"Expressões","humCat_social":"Vida social","litHeroKicker":"🔄 LITERAL vs NATURAL · 200 PARES","litHeroTitle":"Não traduza palavra por palavra","litHeroSub":"200 pares — o japonês literal que soa estranho e o japonês natural, com uma linha explicando por quê.","litHeroStats":"200 pares · 5 categorias · 20 amostras","litCountTpl":"{n} pares","litMetaHint":"20 pares de amostra abertos para testar · 180 mais com Pro","litMetaPro":"Os 200 pares liberados com Pro","litDataNote":"As explicações são exibidas em inglês.","litProNoteT":"Libere os outros 180 pares com Pro","litProNoteS":"20 pares de amostra abertos para testar — 180 mais em 5 categorias.","litLockAria":"Libere este par e mais 179 com MalPop Pro","litWrongTag":"❌ Literal (soa estranho)","litRightTag":"✅ Japonês natural","litWhyTag":"💡 Por quê","litEmpty":"Nenhum par corresponde a esse filtro.","litCat_grammar":"Partículas e gramática","litCat_honorific":"Tratamentos honoríficos","litCat_wordorder":"Ordem e omissão","litCat_vocab":"Escolha de palavra","litCat_idiom":"Fraseado natural","gsHintV2":"Uma pesquisa em Vocab · Sobrevivência · Padrões (3.000) · Negócios · Humor · Natural · Dialetos · Anime vs Real · Vibe · Rizz."}};
+  LANGS.forEach(function (l) {
+    if (!I18N_V2[l]) return;
+    Object.keys(I18N_V2[l]).forEach(function (k) { I18N[l][k] = I18N_V2[l][k]; });
+    I18N[l].proNoteBusiness = (I18N[l].bizProNoteT || '') + ' ' + (I18N[l].bizProNoteS || '');
+    I18N[l].proNoteHumor = (I18N[l].humProNoteT || '') + ' ' + (I18N[l].humProNoteS || '');
+    I18N[l].proNoteLiteral = (I18N[l].litProNoteT || '') + ' ' + (I18N[l].litProNoteS || '');
+  });
+
   function t(key) {
     var d = I18N[state.lang] || I18N.en;
     var v = d[key] != null ? d[key] : (I18N.en[key] != null ? I18N.en[key] : key);
@@ -2784,6 +2797,11 @@
       });
       (p.items || []).forEach(function (it) { items.push(it); });
     });
+    var ext = window.MALPOP_JP_PATTERNS_EXT;
+    if (ext && ext.items && ext.items.length) {
+      var haveId = {}; items.forEach(function (it) { haveId[it.id] = true; });
+      ext.items.forEach(function (it) { if (it && it.id && !haveId[it.id]) items.push(it); });
+    }
     patCache = { levels: lvs, items: items };
     return patCache;
   }
@@ -3066,6 +3084,9 @@
     renderAnime();
     renderPlaces();
     renderJfood();
+    renderBusiness();
+    renderHumor();
+    renderLiteral();
     if (!$('#proModal').hidden) updateProView();
   }
 
@@ -3099,7 +3120,7 @@
   }
 
   /* ═══════════════ Tabs ═══════════════ */
-  var TAB_IDS = ['kana', 'vocab', 'vibe', 'patterns', 'survival', 'dialects', 'anime', 'places', 'jfood', 'quiz', 'review'];
+  var TAB_IDS = ['kana', 'vocab', 'vibe', 'patterns', 'survival', 'dialects', 'anime', 'places', 'jfood', 'business', 'humor', 'literal', 'quiz', 'review'];
   function renderTab(tab, force) {
     if (tab === 'kana') renderKana();
     else if (tab === 'vocab') renderVocab();
@@ -3110,6 +3131,9 @@
     else if (tab === 'anime') renderAnime();
     else if (tab === 'places') renderPlaces();
     else if (tab === 'jfood') renderJfood();
+    else if (tab === 'business') ensureBusiness(function () { renderBusiness(); });
+    else if (tab === 'humor') ensureHumor(function () { renderHumor(); });
+    else if (tab === 'literal') ensureLiteral(function () { renderLiteral(); });
     else if (tab === 'quiz') renderQuiz();
     else if (tab === 'review') renderReview();
   }
@@ -3338,8 +3362,8 @@
       if (state.patLevel !== 'all' && it.level !== state.patLevel) return false;
       if (!q) return true;
       var lv = patLevel(it.level);
-      var hay = [it.pattern, it.romaji, it.slot[state.lang], it.slot.en, it.meaning[state.lang], it.meaning.en, it.note[state.lang], lv ? pick(lv.name) : ''];
-      (it.examples || []).forEach(function (ex) { hay.push(ex.jp, ex.kana, ex.romaji, ex.t[state.lang], ex.t.en); });
+      var hay = [it.pattern, it.romaji, it.kana || '', it.slot ? (it.slot[state.lang] || it.slot.en || '') : '', it.meaning[state.lang] || '', it.meaning.en || '', it.note[state.lang] || '', it.note.en || '', lv ? pick(lv.name) : ''];
+      (it.examples || []).forEach(function (ex) { hay.push(ex.jp, ex.kana, ex.romaji, ex.t[state.lang] || '', ex.t.en || ''); });
       return norm(hay.join(' ')).indexOf(q) !== -1;
     });
   }
@@ -3399,7 +3423,7 @@
       '</div>' +
       '<div class="pat-formula" lang="ja">' + esc(it.pattern) + '</div>' +
       '<div class="pat-romaji">' + esc(it.romaji) + '</div>' +
-      '<div class="pat-slot"><span class="pat-slot-tag">' + esc(t('patSlot')) + '</span> <span class="pat-slot-val" lang="ja">' + esc(it.slot[state.lang] || it.slot.en) + '</span></div>' +
+      (it.slot ? '<div class="pat-slot"><span class="pat-slot-tag">' + esc(t('patSlot')) + '</span> <span class="pat-slot-val" lang="ja">' + esc(it.slot[state.lang] || it.slot.en) + '</span></div>' : '') +
       '<div class="meaning">' + esc(pick(it.meaning)) + '</div>' +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('noteTag')) + '</span><p>' + esc(pick(it.note)) + '</p></div>' +
       '<div class="pat-ex-label">' + esc(t('patEx')) + '</div>' +
@@ -4634,13 +4658,284 @@
 
 
   /* ═══════════════ 🔍 Global instant search (all tabs) ═══════════════ */
-  var GS_ORDER = ['vocab', 'survival', 'patterns', 'dialects', 'anime', 'vibe', 'rizz', 'places', 'jfood'];
-  var GS_LABEL = { vocab: 'gsTypeVocab', survival: 'gsTypeSurvival', patterns: 'gsTypePatterns', dialects: 'gsTypeDialects', anime: 'gsTypeAnime', vibe: 'gsTypeVibe', rizz: 'gsTypeRizz', places: 'gsTypePlaces', jfood: 'gsTypeJfood' };
-  var GS_ICON = { vocab: '📚', survival: '🧳', patterns: '🧩', dialects: '🐙', anime: '🎬', vibe: '🌡️', rizz: '💘', places: '🗾', jfood: '🍜' };
+  var GS_ORDER = ['vocab', 'survival', 'patterns', 'business', 'humor', 'literal', 'dialects', 'anime', 'vibe', 'rizz', 'places', 'jfood'];
+  var GS_LABEL = { vocab: 'gsTypeVocab', survival: 'gsTypeSurvival', patterns: 'gsTypePatterns', business: 'srcBusiness', humor: 'srcHumor', literal: 'srcLiteral', dialects: 'gsTypeDialects', anime: 'gsTypeAnime', vibe: 'gsTypeVibe', rizz: 'gsTypeRizz', places: 'gsTypePlaces', jfood: 'gsTypeJfood' };
+  var GS_ICON = { vocab: '📚', survival: '🧳', patterns: '🧩', business: '💼', humor: '😂', literal: '🔄', dialects: '🐙', anime: '🎬', vibe: '🌡️', rizz: '💘', places: '🗾', jfood: '🍜' };
   var GS_LIMIT = 6;
   var gsCache = null;
 
-  function gsAll4(obj) { return obj ? [obj.en, obj.ko, obj.es, obj.zh].join(' ') : ''; }
+  /* ═══════════════ v2.0 — 💼 Business 140 · 😂 Humor & Hidden Meaning 300 · 🔄 Literal vs Natural 200 ═══════════════
+     Data: data-business-140.js (window.MALPOP_JP_BUSINESS) · data-humor-300.js (window.MALPOP_JP_HUMOR) ·
+     data-literal-200.js (window.MALPOP_JP_LITERAL) — lazy-loaded the first time each tab or 🔍 Search needs them. */
+  var BZ = null, HM = null, LT = null;
+  var bizLoading = false, bizWaiters = [], humLoading = false, humWaiters = [], litLoading = false, litWaiters = [];
+  var BIZ_CATS = ['email', 'meeting', 'schedule', 'negotiation', 'titles'];
+  var BIZ_ICONS = { email: '✉️', meeting: '📊', schedule: '📅', negotiation: '🤝', titles: '👔' };
+  var HUM_CATS = ['softno', 'irony', 'banter', 'kuuki', 'idiom', 'social'];
+  var HUM_ICONS = { softno: '🙅', irony: '🙃', banter: '😂', kuuki: '👀', idiom: '💬', social: '🍻' };
+  var LIT_CATS = ['grammar', 'honorific', 'wordorder', 'vocab', 'idiom'];
+  var LIT_ICONS = { grammar: '🧩', honorific: '🎩', wordorder: '🔀', vocab: '📝', idiom: '💬' };
+
+  function bizReady() { return !!(BZ && BZ.items); }
+  function humReady() { return !!(HM && HM.items); }
+  function litReady() { return !!(LT && LT.items); }
+  function parityAfterLoad() {
+    gsCache = null;
+    try { applyStaticI18n(); } catch (e) {}
+    var gsm = document.getElementById('searchModal');
+    if (gsm && !gsm.hidden) { try { renderGlobalSearch(); } catch (e) {} }
+  }
+  function ensureBusiness(cb) {
+    if (bizReady()) { if (cb) cb(); return; }
+    if (cb) bizWaiters.push(cb);
+    if (bizLoading) return;
+    bizLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-business-140.js'; sc.async = true;
+    sc.onload = function () {
+      bizLoading = false; BZ = window.MALPOP_JP_BUSINESS || { items: [] };
+      parityAfterLoad();
+      var ws = bizWaiters; bizWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[business]', e); } });
+      if (state.tab === 'business') renderBusiness();
+    };
+    sc.onerror = function () { bizLoading = false; console.error('MalPop Japanese: data-business-140.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+  function ensureHumor(cb) {
+    if (humReady()) { if (cb) cb(); return; }
+    if (cb) humWaiters.push(cb);
+    if (humLoading) return;
+    humLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-humor-300.js'; sc.async = true;
+    sc.onload = function () {
+      humLoading = false; HM = window.MALPOP_JP_HUMOR || { items: [] };
+      parityAfterLoad();
+      var ws = humWaiters; humWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[humor]', e); } });
+      if (state.tab === 'humor') renderHumor();
+    };
+    sc.onerror = function () { humLoading = false; console.error('MalPop Japanese: data-humor-300.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+  function ensureLiteral(cb) {
+    if (litReady()) { if (cb) cb(); return; }
+    if (cb) litWaiters.push(cb);
+    if (litLoading) return;
+    litLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-literal-200.js'; sc.async = true;
+    sc.onload = function () {
+      litLoading = false; LT = window.MALPOP_JP_LITERAL || { items: [] };
+      parityAfterLoad();
+      var ws = litWaiters; litWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[literal]', e); } });
+      if (state.tab === 'literal') renderLiteral();
+    };
+    sc.onerror = function () { litLoading = false; console.error('MalPop Japanese: data-literal-200.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+  /* 🧩 Patterns 1,000 → 3,000 (data-patterns-ext2k.js, +2,000 · 10-language meanings/examples) */
+  var patExtLoaded = false, patExtLoading = false, patExtWaiters = [];
+  function patternsExtLoaded() { return patExtLoaded || !!(window.MALPOP_JP_PATTERNS_EXT && window.MALPOP_JP_PATTERNS_EXT.items); }
+  function ensurePatternsExt(cb) {
+    if (patternsExtLoaded()) { patExtLoaded = true; if (cb) cb(); return; }
+    if (cb) patExtWaiters.push(cb);
+    if (patExtLoading) return;
+    patExtLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-patterns-ext2k.js'; sc.async = true;
+    sc.onload = function () {
+      patExtLoading = false; patExtLoaded = true;
+      patCache = null;
+      parityAfterLoad();
+      var ws = patExtWaiters; patExtWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[patterns-ext]', e); } });
+      if (state.tab === 'patterns') renderPatterns();
+      if (state.tab === 'review') { try { renderReview(); } catch (e) {} }
+    };
+    sc.onerror = function () { patExtLoading = false; console.error('MalPop Japanese: data-patterns-ext2k.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  function parityUnlocked(it) { return !!(it && (it.tier === 'sample' || isPro())); }
+  function parityCount(tplKey, n) { return String(t(tplKey) || '{n}').replace('{n}', n); }
+  function bizCatLabel(cid) { return (BIZ_ICONS[cid] || '💼') + ' ' + t('bizCat_' + cid); }
+  function humCatLabel(cid) { return (HUM_ICONS[cid] || '😂') + ' ' + t('humCat_' + cid); }
+  function litCatLabel(cid) { return (LIT_ICONS[cid] || '🔄') + ' ' + t('litCat_' + cid); }
+  function parityNum(it) { return '#' + String(it.id || '').split('-')[1]; }
+  function parityActsHTML(jp) {
+    return '<div class="actions parity-acts">' +
+      '<button class="act act-primary" type="button" data-speak="' + esc(jp) + '" data-rate="1" data-pulse="1">' + esc(t('listen')) + '</button>' +
+      '<button class="act act-soft" type="button" data-speak="' + esc(jp) + '" data-rate="0.8" data-pulse="1">' + esc(t('slow')) + '</button>' +
+      '<button class="act act-loop" type="button" data-loop3="' + esc(jp) + '" aria-label="' + esc(t('loop3Aria') + ': ' + jp) + '">' + esc(t('loop3')) + '</button>' +
+    '</div>';
+  }
+  function parityProBtn(reason, tKey, sKey) {
+    return '<div class="parity-pro-note" id="' + esc(reason) + 'ProNote">' +
+      '<button class="tone-pro-btn" type="button" data-pro="' + esc(reason) + '">' +
+        '<span class="tpb-ico" aria-hidden="true">👑</span>' +
+        '<span class="tpb-txt"><b>' + esc(t(tKey)) + '</b><small>' + esc(t(sKey)) + '</small></span>' +
+        '<span class="lock-arrow" aria-hidden="true">›</span>' +
+      '</button></div>';
+  }
+
+  /* ── 💼 Business 140 ── */
+  function bizList() { return (BZ && BZ.items) ? BZ.items : []; }
+  function bizFiltered() { return bizList().filter(function (it) { return state.bizCat === 'all' || it.cat === state.bizCat; }); }
+  function bizPillsHTML() {
+    var list = bizList();
+    var html = '<button class="pill' + (state.bizCat === 'all' ? ' is-active' : '') + '" type="button" data-biz-cat="all">' + esc(fmt('survAll', { n: list.length })) + '</button>';
+    BIZ_CATS.forEach(function (cid) {
+      var n = 0; for (var i = 0; i < list.length; i++) if (list[i].cat === cid) n++;
+      html += '<button class="pill' + (state.bizCat === cid ? ' is-active' : '') + '" type="button" data-biz-cat="' + cid + '">' + esc(bizCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function bizCard(it) {
+    var unlocked = parityUnlocked(it);
+    var top = '<div class="card-top">' +
+      '<span class="chip pat-num">' + esc(parityNum(it)) + '</span>' +
+      '<span class="chip sit-chip">' + esc(bizCatLabel(it.cat)) + '</span>' +
+      (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="sample-badge parity-sample">' + esc(t('sample')) + '</span>' : '') : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
+    '</div>';
+    var head = '<h3 class="parity-jp notranslate" lang="ja" translate="no">' + esc(it.ja) + '</h3>' +
+      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+      '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>';
+    if (!unlocked) {
+      return '<article class="card parity-card biz-card is-locked" data-id="' + esc(it.id) + '" data-pro="business" role="button" tabindex="0">' + top + head +
+        '<button class="lock-row" type="button" data-pro="business"><span>' + esc(t('bizLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="card parity-card biz-card" data-id="' + esc(it.id) + '">' + top + head +
+      '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('bizTipTag')) + '</span><p lang="en" translate="no">' + esc(it.tip) + '</p></div>' +
+      parityActsHTML(it.ja) +
+    '</article>';
+  }
+  function renderBusiness() {
+    if (!$('#bizList') || !bizReady()) return;
+    var items = bizFiltered();
+    var pills = $('#bizPills'); if (pills) pills.innerHTML = bizPillsHTML();
+    var cnt = $('#bizCount'); if (cnt) cnt.textContent = parityCount('bizCountTpl', items.length);
+    var hint = $('#bizMetaHint'); if (hint) hint.textContent = isPro() ? t('bizMetaPro') : t('bizMetaHint');
+    var dn = $('#bizDataNote'); if (dn) dn.hidden = (state.lang === 'en');
+    var pn = $('#bizProNoteBox'); if (pn) pn.innerHTML = isPro() ? '' : parityProBtn('business', 'bizProNoteT', 'bizProNoteS');
+    var list = $('#bizList');
+    var show = items.slice(0, state.bizPage * PARITY_PAGE);
+    list.innerHTML = show.map(bizCard).join('');
+    var em = $('#bizEmpty'); if (em) em.hidden = items.length > 0;
+    var more = $('#bizMore');
+    if (more) { var left = items.length - show.length; if (left > 0) { more.hidden = false; more.textContent = fmt('survMore', { n: left }); } else more.hidden = true; }
+  }
+
+  /* ── 😂 Humor & Hidden Meaning 300 ── */
+  function humList() { return (HM && HM.items) ? HM.items : []; }
+  function humFiltered() { return humList().filter(function (it) { return state.humCat === 'all' || it.cat === state.humCat; }); }
+  function humPillsHTML() {
+    var list = humList();
+    var html = '<button class="pill' + (state.humCat === 'all' ? ' is-active' : '') + '" type="button" data-hum-cat="all">' + esc(fmt('survAll', { n: list.length })) + '</button>';
+    HUM_CATS.forEach(function (cid) {
+      var n = 0; for (var i = 0; i < list.length; i++) if (list[i].cat === cid) n++;
+      html += '<button class="pill' + (state.humCat === cid ? ' is-active' : '') + '" type="button" data-hum-cat="' + cid + '">' + esc(humCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function humCard(it) {
+    var unlocked = parityUnlocked(it);
+    var top = '<div class="card-top">' +
+      '<span class="chip pat-num">' + esc(parityNum(it)) + '</span>' +
+      '<span class="chip sit-chip">' + esc(humCatLabel(it.cat)) + '</span>' +
+      (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="sample-badge parity-sample">' + esc(t('sample')) + '</span>' : '') : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
+    '</div>';
+    var head = '<h3 class="parity-jp notranslate" lang="ja" translate="no">' + esc(it.ja) + '</h3>' +
+      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>';
+    var surface = '<div class="hm-box hm-surface"><span class="hm-tag">' + esc(t('humSurfaceTag')) + '</span><p lang="en" translate="no">' + esc(it.literal) + '</p></div>';
+    if (!unlocked) {
+      return '<article class="card parity-card hum-card is-locked" data-id="' + esc(it.id) + '" data-pro="humor" role="button" tabindex="0">' + top + head + surface +
+        '<div class="hm-box hm-real is-blurred" aria-hidden="true"><span class="hm-tag">' + esc(t('humRealTag')) + '</span><p lang="en" translate="no">' + esc(it.en) + '</p></div>' +
+        '<button class="lock-row" type="button" data-pro="humor"><span>' + esc(t('humLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="card parity-card hum-card" data-id="' + esc(it.id) + '">' + top + head + surface +
+      '<div class="hm-box hm-real"><span class="hm-tag">' + esc(t('humRealTag')) + '</span><p lang="en" translate="no">' + esc(it.en) + '</p></div>' +
+      '<div class="hm-box hm-nunchi"><span class="hm-tag">' + esc(t('humNunchiTag')) + '</span><p lang="en" translate="no">' + esc(it.nunchi) + '</p></div>' +
+      parityActsHTML(it.ja) +
+    '</article>';
+  }
+  function renderHumor() {
+    if (!$('#humList') || !humReady()) return;
+    var items = humFiltered();
+    var pills = $('#humPills'); if (pills) pills.innerHTML = humPillsHTML();
+    var cnt = $('#humCount'); if (cnt) cnt.textContent = parityCount('humCountTpl', items.length);
+    var hint = $('#humMetaHint'); if (hint) hint.textContent = isPro() ? t('humMetaPro') : t('humMetaHint');
+    var dn = $('#humDataNote'); if (dn) dn.hidden = (state.lang === 'en');
+    var pn = $('#humProNoteBox'); if (pn) pn.innerHTML = isPro() ? '' : parityProBtn('humor', 'humProNoteT', 'humProNoteS');
+    var list = $('#humList');
+    var show = items.slice(0, state.humPage * PARITY_PAGE);
+    list.innerHTML = show.map(humCard).join('');
+    var em = $('#humEmpty'); if (em) em.hidden = items.length > 0;
+    var more = $('#humMore');
+    if (more) { var left = items.length - show.length; if (left > 0) { more.hidden = false; more.textContent = fmt('survMore', { n: left }); } else more.hidden = true; }
+  }
+
+  /* ── 🔄 Literal vs Natural 200 ── */
+  function litList() { return (LT && LT.items) ? LT.items : []; }
+  function litFiltered() { return litList().filter(function (it) { return state.litCat === 'all' || it.cat === state.litCat; }); }
+  function litPillsHTML() {
+    var list = litList();
+    var html = '<button class="pill' + (state.litCat === 'all' ? ' is-active' : '') + '" type="button" data-lit-cat="all">' + esc(fmt('survAll', { n: list.length })) + '</button>';
+    LIT_CATS.forEach(function (cid) {
+      var n = 0; for (var i = 0; i < list.length; i++) if (list[i].cat === cid) n++;
+      html += '<button class="pill' + (state.litCat === cid ? ' is-active' : '') + '" type="button" data-lit-cat="' + cid + '">' + esc(litCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function litCard(it) {
+    var unlocked = parityUnlocked(it);
+    var top = '<div class="card-top">' +
+      '<span class="chip pat-num">' + esc(parityNum(it)) + '</span>' +
+      '<span class="chip sit-chip">' + esc(litCatLabel(it.cat)) + '</span>' +
+      (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="sample-badge parity-sample">' + esc(t('sample')) + '</span>' : '') : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
+    '</div>';
+    var wrong = '<div class="lit-row lit-wrong"><span class="lit-tag">' + esc(t('litWrongTag')) + '</span>' +
+      '<p class="lit-jp notranslate" lang="ja" translate="no">' + esc(it.wrong) + '</p>' +
+      '<p class="lit-rom phonetic notranslate" translate="no">' + esc(it.wrongRom) + '</p></div>';
+    if (!unlocked) {
+      return '<article class="card parity-card lit-card is-locked" data-id="' + esc(it.id) + '" data-pro="literal" role="button" tabindex="0">' + top + wrong +
+        '<div class="lit-row lit-right is-blurred" aria-hidden="true"><span class="lit-tag">' + esc(t('litRightTag')) + '</span>' +
+          '<p class="lit-jp notranslate" lang="ja" translate="no">' + esc(it.ja) + '</p>' +
+          '<p class="lit-en" lang="en" translate="no">' + esc(it.en) + '</p></div>' +
+        '<button class="lock-row" type="button" data-pro="literal"><span>' + esc(t('litLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="card parity-card lit-card" data-id="' + esc(it.id) + '">' + top + wrong +
+      '<div class="lit-arrow" aria-hidden="true">↓</div>' +
+      '<div class="lit-row lit-right"><span class="lit-tag">' + esc(t('litRightTag')) + '</span>' +
+        '<p class="lit-jp notranslate" lang="ja" translate="no">' + esc(it.ja) + '</p>' +
+        '<p class="lit-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+        '<p class="lit-en" lang="en" translate="no">' + esc(it.en) + '</p></div>' +
+      '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('litWhyTag')) + '</span><p lang="en" translate="no">' + esc(it.why) + '</p></div>' +
+      parityActsHTML(it.ja) +
+    '</article>';
+  }
+  function renderLiteral() {
+    if (!$('#litList') || !litReady()) return;
+    var items = litFiltered();
+    var pills = $('#litPills'); if (pills) pills.innerHTML = litPillsHTML();
+    var cnt = $('#litCount'); if (cnt) cnt.textContent = parityCount('litCountTpl', items.length);
+    var hint = $('#litMetaHint'); if (hint) hint.textContent = isPro() ? t('litMetaPro') : t('litMetaHint');
+    var dn = $('#litDataNote'); if (dn) dn.hidden = (state.lang === 'en');
+    var pn = $('#litProNoteBox'); if (pn) pn.innerHTML = isPro() ? '' : parityProBtn('literal', 'litProNoteT', 'litProNoteS');
+    var list = $('#litList');
+    var show = items.slice(0, state.litPage * PARITY_PAGE);
+    list.innerHTML = show.map(litCard).join('');
+    var em = $('#litEmpty'); if (em) em.hidden = items.length > 0;
+    var more = $('#litMore');
+    if (more) { var left = items.length - show.length; if (left > 0) { more.hidden = false; more.textContent = fmt('survMore', { n: left }); } else more.hidden = true; }
+  }
+
+  function gsAll4(obj) { if (!obj) return ''; var a = []; LANGS.forEach(function (l) { if (obj[l]) a.push(obj[l]); }); if (!a.length) return [obj.en, obj.ko, obj.es, obj.zh].join(' '); return a.join(' '); }
   function gsBuildIndex() {
     if (gsCache) return gsCache;
     var out = [];
@@ -4664,6 +4959,21 @@
         sub: ex.jp ? (ex.jp + ' — ' + pick(ex.t)) : pick(it.slot), speak: ex.jp || it.pattern,
         hay: [it.pattern, it.romaji, gsAll4(it.slot), gsAll4(it.meaning), gsAll4(it.note), lv ? gsAll4(lv.name) : '']
           .concat((it.examples || []).map(function (e) { return [e.jp, e.kana, e.romaji, gsAll4(e.t)].join(' '); })).join(' ') });
+    });
+    if (bizReady()) (BZ.items || []).forEach(function (it) {
+      out.push({ type: 'business', id: it.id, badge: bizCatLabel(it.cat),
+        jp: it.ja, kana: '', romaji: it.rom, meaning: it.en, sub: it.tip, speak: it.ja,
+        hay: [it.ja, it.rom, it.en, it.tip, t('bizCat_' + it.cat)].join(' ') });
+    });
+    if (humReady()) (HM.items || []).forEach(function (it) {
+      out.push({ type: 'humor', id: it.id, badge: humCatLabel(it.cat),
+        jp: it.ja, kana: '', romaji: it.rom, meaning: it.en, sub: it.literal + ' — ' + it.nunchi, speak: it.ja,
+        hay: [it.ja, it.rom, it.en, it.literal, it.nunchi, t('humCat_' + it.cat)].join(' ') });
+    });
+    if (litReady()) (LT.items || []).forEach(function (it) {
+      out.push({ type: 'literal', id: it.id, badge: litCatLabel(it.cat),
+        jp: it.ja, kana: '', romaji: it.rom, meaning: it.en, sub: '❌ ' + it.wrong + ' → ' + it.why, speak: it.ja,
+        hay: [it.ja, it.rom, it.wrong, it.wrongRom, it.en, it.why, t('litCat_' + it.cat)].join(' ') });
     });
     dialectData().items.forEach(function (it) {
       var reg = null; dialectData().regions.forEach(function (r) { if (r.id === it.region) reg = r; });
@@ -4777,6 +5087,7 @@
   }
   function openGlobalSearch() {
     var m = $('#searchModal'); if (!m) return;
+    try { ensurePatternsExt(); ensureBusiness(); ensureHumor(); ensureLiteral(); } catch (e) { console.warn('[search]', e); }
     m.hidden = false; document.body.classList.add('modal-open');
     var inp = $('#gSearchInput');
     if (inp) {
@@ -4791,7 +5102,13 @@
     m.hidden = true; document.body.classList.remove('modal-open');
   }
   function gsJump(type, id) {
-    closeGlobalSearch();
+    if (type === 'patterns' && !patternsExtLoaded()) { closeGlobalSearch(); ensurePatternsExt(function () { gsJump2(type, id); }); return; }
+    if (type === 'business' && !bizReady()) { closeGlobalSearch(); ensureBusiness(function () { gsJump2(type, id); }); return; }
+    if (type === 'humor' && !humReady()) { closeGlobalSearch(); ensureHumor(function () { gsJump2(type, id); }); return; }
+    if (type === 'literal' && !litReady()) { closeGlobalSearch(); ensureLiteral(function () { gsJump2(type, id); }); return; }
+    closeGlobalSearch(); gsJump2(type, id);
+  }
+  function gsJump2(type, id) {
     var sel = null;
     if (type === 'vocab') {
       state.vocCat = 'all'; state.vocQuery = ''; var vi = $('#vocSearch'); if (vi) vi.value = '';
@@ -4830,6 +5147,21 @@
     } else if (type === 'jfood') {
       state.jfoodCat = 'all';
       selectTab('jfood'); sel = '.jf-card[data-id="' + id + '"]';
+    } else if (type === 'business') {
+      state.bizCat = 'all';
+      var i6 = 0; (BZ ? BZ.items : []).forEach(function (x, k) { if (x.id === id) i6 = k; });
+      state.bizPage = Math.floor(i6 / PARITY_PAGE) + 1;
+      selectTab('business'); sel = '.biz-card[data-id="' + id + '"]';
+    } else if (type === 'humor') {
+      state.humCat = 'all';
+      var i7 = 0; (HM ? HM.items : []).forEach(function (x, k) { if (x.id === id) i7 = k; });
+      state.humPage = Math.floor(i7 / PARITY_PAGE) + 1;
+      selectTab('humor'); sel = '.hum-card[data-id="' + id + '"]';
+    } else if (type === 'literal') {
+      state.litCat = 'all';
+      var i8 = 0; (LT ? LT.items : []).forEach(function (x, k) { if (x.id === id) i8 = k; });
+      state.litPage = Math.floor(i8 / PARITY_PAGE) + 1;
+      selectTab('literal'); sel = '.lit-card[data-id="' + id + '"]';
     }
     if (!sel) return;
     window.setTimeout(function () {
@@ -4842,7 +5174,7 @@
 
   /* ═══════════════ Pro modal & toast ═══════════════ */
   var proReason = null;
-  var REASON_KEY = { survival: 'proNoteSurvival', patterns: 'proNotePatterns', dialects: 'proNoteDialects', anime: 'proNoteAnime', vocab: 'proNoteVocab', vibe: 'proNoteVibe', rizz: 'proNoteRizz', places: 'proNotePlaces', jfood: 'proNoteJfood', quiz: 'proNoteQuiz', mic: 'proNoteMic', generic: 'proNoteGeneric' };
+  var REASON_KEY = { survival: 'proNoteSurvival', patterns: 'proNotePatterns', dialects: 'proNoteDialects', anime: 'proNoteAnime', vocab: 'proNoteVocab', vibe: 'proNoteVibe', rizz: 'proNoteRizz', places: 'proNotePlaces', jfood: 'proNoteJfood', quiz: 'proNoteQuiz', mic: 'proNoteMic', business: 'proNoteBusiness', humor: 'proNoteHumor', literal: 'proNoteLiteral', generic: 'proNoteGeneric' };
   function updateProView() {
     var note = $('#proNote');
     if (note) note.textContent = t(REASON_KEY[proReason] || 'proNoteGeneric');
@@ -5092,6 +5424,23 @@
       renderSurv();
       return;
     }
+
+    // v2.0 parity tabs: category pills / show more / locked card
+    var bcp = tgt.closest('[data-biz-cat]');
+    if (bcp) { state.bizCat = bcp.getAttribute('data-biz-cat'); state.bizPage = 1; renderBusiness(); return; }
+    var hcp = tgt.closest('[data-hum-cat]');
+    if (hcp) { state.humCat = hcp.getAttribute('data-hum-cat'); state.humPage = 1; renderHumor(); return; }
+    var lcp = tgt.closest('[data-lit-cat]');
+    if (lcp) { state.litCat = lcp.getAttribute('data-lit-cat'); state.litPage = 1; renderLiteral(); return; }
+    if (tgt.closest('#bizMore')) { state.bizPage++; renderBusiness(); return; }
+    if (tgt.closest('#humMore')) { state.humPage++; renderHumor(); return; }
+    if (tgt.closest('#litMore')) { state.litPage++; renderLiteral(); return; }
+    var bizlock = tgt.closest('.biz-card.is-locked');
+    if (bizlock && !tgt.closest('button')) { openPro('business'); return; }
+    var humlock = tgt.closest('.hum-card.is-locked');
+    if (humlock && !tgt.closest('button')) { openPro('humor'); return; }
+    var litlock = tgt.closest('.lit-card.is-locked');
+    if (litlock && !tgt.closest('button')) { openPro('literal'); return; }
 
     // Pro lock rows
     var lr = tgt.closest('[data-pro]');
@@ -5544,6 +5893,10 @@
     wlLoadMascot(function () { wlRender(); });
 
     selectTab(state.tab);
+    window.setTimeout(function () {
+      try { ensurePatternsExt(); } catch (e) {}
+      try { ensureBusiness(); ensureHumor(); ensureLiteral(); } catch (e) {}
+    }, 900);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -5566,6 +5919,11 @@
     jfoodData: jfoodData,
     dataCounts: dataCounts,
     vocabData: vocabData,
+    businessData: function () { return BZ; }, humorData: function () { return HM; }, literalData: function () { return LT; },
+    ensureBusiness: ensureBusiness, ensureHumor: ensureHumor, ensureLiteral: ensureLiteral, ensurePatternsExt: ensurePatternsExt,
+    renderBusiness: renderBusiness, renderHumor: renderHumor, renderLiteral: renderLiteral,
+    setPro: setPro,
+    I18N: I18N, LANGS: LANGS, TAB_IDS: TAB_IDS,
     vibeData: vibeData,
     rizzData: rizzData,
     questStep: questStep,
