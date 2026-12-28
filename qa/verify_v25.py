@@ -501,9 +501,9 @@ def main():
                     font_s = ImageFont.truetype('/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf', 17)
                 except Exception:
                     font_s = ImageFont.load_default()
-                cells = [('TOP · v2.5 · 15 tabs · Vocab 5,000 · 11,000 search', s_top), ('📚 Vocab 5,000 · 📗 JLPT N4·N5 (new ext1k)', s_voc),
-                         ('🃏 3D Flashcard front · 区役所 (1 / 100)', s_ff), ('🃏 Flashcard back · meaning · example · 1.0x/0.8x/3x', s_fb),
-                         ('🃏 ← Still confused / Got it! → · next card (2 / 100)', s_fn), ('🔍 Search 11,000 · 区役所 → vce-seikatsu-01', s_gs)]
+                cells = [('TOP · v2.5 · 15 tabs · Vocab 5,000 · 11,000', s_top), ('📚 Vocab 5,000 · 📗 JLPT N4·N5 (new)', s_voc),
+                         ('🃏 3D Flashcard front · 区役所 1/100', s_ff), ('🃏 Flashcard back · meaning · example', s_fb),
+                         ('🃏 → Got it! next card · 2 / 100', s_fn), ('🔍 Search 11,000 · 区役所 → ext1k', s_gs)]
                 cw = 360
                 tiles = []
                 for cap, path in cells:
