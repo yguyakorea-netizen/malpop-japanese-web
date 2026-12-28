@@ -836,3 +836,36 @@ body.hf-open .toast { bottom: 200px; }
   .klook-txt b { font-size: 13.5px; }
   .klook-txt small { font-size: 11.5px; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v2.3 — 🔗 Glue Words 100 (connectors · adverbs · particles · fillers · casual↔polite pairs)
+   ═══════════════════════════════════════════════════════════════════ */
+.glue-head { background: linear-gradient(135deg, #203A66 0%, #2F6FB0 55%, #F2A65A 150%); }
+.glue-guide { margin: 0 0 10px; background: #FFFDF6; border: 1px solid var(--line); border-radius: 18px; padding: 11px 12px; box-shadow: var(--shadow); }
+.glue-guide-head { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink); }
+.glue-guide-head .glue-guide-ico { font-size: 15px; }
+.glue-guide-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.glue-guide-list li { display: flex; gap: 8px; align-items: flex-start; background: var(--bg-2); border: 1px dashed var(--sand-line); border-radius: 12px; padding: 7px 9px; min-width: 0; }
+.glue-g-ico { flex: none; width: 24px; height: 24px; border-radius: 8px; background: #fff; display: grid; place-items: center; font-size: 13px; }
+.glue-g-txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.glue-g-txt b { font-size: 12px; font-weight: 800; color: var(--ink); }
+.glue-g-txt em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--ink-2); line-height: 1.4; overflow-wrap: anywhere; }
+.glue-easy { margin-top: 8px; border-radius: 14px; padding: 8px 11px; background: #FFF3E4; border: 1px solid #FFD2B8; color: var(--ink); }
+.glue-easy .hm-tag { color: var(--accent-d); }
+.glue-easy p { margin-top: 2px; font-size: 13px; line-height: 1.45; font-weight: 600; overflow-wrap: anywhere; }
+.glue-easy.is-blurred { filter: blur(4.5px); opacity: .6; user-select: none; pointer-events: none; }
+.glue-ex { margin-top: 8px; border-radius: 14px; padding: 8px 11px; background: #F5F1E8; border: 1px solid #EAE1CF; color: var(--ink-2); }
+.glue-ex .hm-tag { color: var(--ink-3); }
+.glue-ex-jp { margin-top: 3px; font-size: 16px; font-weight: 800; line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; }
+.glue-ex-kana { margin-top: 1px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.35; overflow-wrap: anywhere; }
+.glue-ex-rom { margin-top: 1px; font-size: 12px; font-weight: 700; color: var(--accent-d); line-height: 1.35; overflow-wrap: anywhere; }
+.glue-ex-t { margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.4; overflow-wrap: anywhere; }
+.glue-pair { margin-top: 8px; display: grid; gap: 4px; }
+.glue-pair-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; border-radius: 14px; padding: 8px 11px; min-width: 0; }
+.glue-pair-casual { background: #EAF7F0; border: 1px solid #BFE3D0; }
+.glue-pair-polite { background: #F0EEFB; border: 1px solid #D6CFF3; }
+.glue-pair-tag { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: .03em; color: var(--ink-2); }
+.glue-pair-jp { font-size: 17px; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
+.glue-pair-rom { font-size: 12px; font-weight: 700; color: var(--accent-d); }
+.glue-pair-arrow { text-align: center; font-size: 15px; font-weight: 800; color: var(--accent); line-height: 1; }
+.card-list > .glue-card { content-visibility: auto; contain-intrinsic-size: auto 320px; }
