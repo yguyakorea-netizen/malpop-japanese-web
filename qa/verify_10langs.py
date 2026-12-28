@@ -443,14 +443,14 @@ def main():
                 rows = [cells[0:2], cells[2:4], cells[4:6]]
                 grid_h = sum(max(i.height for _, i in r) + 30 for r in rows)
                 im_emg = Image.open(shot_emg).convert('RGB'); im_emg = im_emg.crop((0, 0, im_emg.width, min(im_emg.height, 1300)))
-                im_emg = im_emg.resize((560, int(im_emg.height * 560 / im_emg.width)))
+                im_emg = im_emg.resize((380, int(im_emg.height * 380 / im_emg.width)))
                 im_wl = Image.open(shot_wl).convert('RGB'); im_wl = im_wl.crop((0, 0, im_wl.width, min(im_wl.height, 1500)))
-                im_wl = im_wl.resize((560, int(im_wl.height * 560 / im_wl.width)))
+                im_wl = im_wl.resize((380, int(im_wl.height * 380 / im_wl.width)))
                 band_h = max(im_emg.height, im_wl.height) + 34
                 H = 46 + im_main.height + 40 + grid_h + 46 + band_h + 16
                 out = Image.new('RGB', (W, H), (251, 245, 234)); dr = ImageDraw.Draw(out)
                 y = 0
-                dr.rectangle([0, 0, W, 40], fill=(21, 36, 63)); dr.text((14, 7), 'jp.malpop.com · v1.5 · LIVE · 10 learner UI languages (en · ko · zh · es · vi · th · fr · de · id · pt)', font=font_s, fill=(251, 245, 234))
+                dr.rectangle([0, 0, W, 40], fill=(21, 36, 63)); dr.text((14, 7), 'jp.malpop.com · v1.5 · LIVE · 10 learner UI languages (en ko zh es vi th fr de id pt)', font=font_s, fill=(251, 245, 234))
                 y = 46
                 out.paste(im_main, (0, y)); y += im_main.height + 10
                 dr.text((14, y), 'New 6 languages — tap a button and the whole UI switches (live)', font=font_s, fill=(166, 56, 11)); y += 30
@@ -464,7 +464,7 @@ def main():
                     y += h + 4
                 y += 10
                 dr.text((14, y), 'Survival tab top: official tel: emergency bar + 9:16 lock-screen wallpaper generator (live · ko UI)', font=font_s, fill=(166, 56, 11)); y += 30
-                out.paste(im_emg, (10, y)); out.paste(im_wl, (W - 560 - 10, y))
+                out.paste(im_emg, (10, y)); out.paste(im_wl, (W - 380 - 10, y))
                 out.save(args.out)
                 check('LIVE proof screenshot written', os.path.isfile(args.out) and os.path.getsize(args.out) > 80000, (args.out, os.path.getsize(args.out) if os.path.exists(args.out) else 0))
             except Exception as e:
