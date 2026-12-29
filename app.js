@@ -2993,7 +2993,230 @@
   }
   function rizzGroup(id) { var r = null; rizzData().groups.forEach(function (g) { if (g.id === id) r = g; }); return r; }
 
+  /* ═══════════════ 🔊 SAMPLE native MP3 map (audio/sample/*.mp3 · 157 clips · Kore 24 kHz mono 48 kbps −16 LUFS)
+     First-exposure SAMPLE cards across the site — Kana first 5 hiragana + 5 katakana × (sound + word) ·
+     Vocab 40 categories × first word · Survival 19 situations × first phrase · Patterns 3 levels × first 2 × 2 examples ·
+     Vibe 3 sets × 3 temperatures · Rizz 5 groups · Dialects 8 regions × (Tokyo + dialect) · Anime vs Real 4 × 2 ·
+     Glue Words 5 categories · Places 5 · J-Food 4 · Business 5 · Humor 6 · Literal vs Natural 5 —
+     maps the exact card text (data-speak / data-loop3) → audio/sample/<id>.mp3.
+     MP3-first playback (playbackRate 1.0x / 0.8x / 0.75x, pitch preserved); any missing/failed clip falls back to Web Speech ja-JP TTS. ═══════════════ */
+  var SAMPLE_AUDIO_BASE = 'audio/sample/';
+  var SAMPLE_AUDIO_MAP = {
+    "あ": "kana-hira-01.mp3",
+    "あめ": "kana-hira-01-word.mp3",
+    "い": "kana-hira-02.mp3",
+    "いぬ": "kana-hira-02-word.mp3",
+    "う": "kana-hira-03.mp3",
+    "うみ": "kana-hira-03-word.mp3",
+    "え": "kana-hira-04.mp3",
+    "えき": "kana-hira-04-word.mp3",
+    "お": "kana-hira-05.mp3",
+    "おにぎり": "kana-hira-05-word.mp3",
+    "ア": "kana-kata-01.mp3",
+    "アイス": "kana-kata-01-word.mp3",
+    "イ": "kana-kata-02.mp3",
+    "イタリア": "kana-kata-02-word.mp3",
+    "ウ": "kana-kata-03.mp3",
+    "ウィスキー": "kana-kata-03-word.mp3",
+    "エ": "kana-kata-04.mp3",
+    "エレベーター": "kana-kata-04-word.mp3",
+    "オ": "kana-kata-05.mp3",
+    "オレンジ": "kana-kata-05-word.mp3",
+    "ご飯": "voc-food-01.mp3",
+    "お金": "voc-shop-01.mp3",
+    "駅": "voc-place-01.mp3",
+    "食べる": "voc-verb-01.mp3",
+    "大きい": "voc-adj-01.mp3",
+    "時間": "voc-time-01.mp3",
+    "家": "voc-home-01.mp3",
+    "病院": "voc-health-01.mp3",
+    "人": "voc-people-01.mp3",
+    "仕事": "voc-work-01.mp3",
+    "起床": "voc-daily-01.mp3",
+    "旅先": "voc-travel-01.mp3",
+    "商談": "voc-biz-01.mp3",
+    "拡散": "voc-sns-01.mp3",
+    "スキンケア": "voc-beauty-01.mp3",
+    "一目惚れ": "voc-love-01.mp3",
+    "服薬": "voc-med-01.mp3",
+    "初詣": "voc-culture-01.mp3",
+    "見直す": "voc-verbadj-01.mp3",
+    "顔が広い": "voc-idiom-01.mp3",
+    "区役所": "voc-seikatsu-01.mp3",
+    "出入国在留管理局": "voc-gaikoku-01.mp3",
+    "天気": "voc-jlpt45-01.mp3",
+    "状況": "voc-jlpt32-01.mp3",
+    "ツアー": "voc-ryokou-01.mp3",
+    "大盛り": "voc-shokuji-01.mp3",
+    "アルバイト": "voc-shigoto-01.mp3",
+    "いらっしゃる": "voc-keigo-01.mp3",
+    "推し": "voc-trend-01.mp3",
+    "天気予報": "voc-tenki-01.mp3",
+    "ぐらぐら": "voc-onoma-01.mp3",
+    "講義": "voc-school-01.mp3",
+    "仲介手数料": "voc-rent-01.mp3",
+    "菜箸": "voc-cook-01.mp3",
+    "野球": "voc-sport-01.mp3",
+    "子犬": "voc-pet-01.mp3",
+    "タイヤ": "voc-car-01.mp3",
+    "ギター": "voc-music-01.mp3",
+    "ゲーム": "voc-game-01.mp3",
+    "母子手帳": "voc-kids-01.mp3",
+    "すみません、トイレはどこですか。": "sv-conv-01.mp3",
+    "二人です。": "sv-dining-01.mp3",
+    "すみません、駅はどこですか。": "sv-train-01.mp3",
+    "試着してもいいですか。": "sv-shop-01.mp3",
+    "チェックインをお願いします。": "sv-hotel-01.mp3",
+    "こんにちは。": "sv-emg-01.mp3",
+    "チェックインカウンターはどこですか。": "sv-airport-01.mp3",
+    "近くに病院はありますか。": "sv-clinic-01.mp3",
+    "予約をお願いします。": "sv-reserve-01.mp3",
+    "地震です。大きな地震です。": "sv-disaster-01.mp3",
+    "郵便局はどこですか。": "sv-delivery-01.mp3",
+    "銀行はどこですか。": "sv-bank-01.mp3",
+    "ゴミの出し方を教えてください。": "sv-gomi-01.mp3",
+    "温泉はどこですか。": "sv-onsen-01.mp3",
+    "美容室の予約をしたいです。": "sv-salon-01.mp3",
+    "警察を呼んでもらえますか。": "sv-police-01.mp3",
+    "携帯電話を契約したいです。": "sv-mobile-01.mp3",
+    "今夜居酒屋に行きませんか。": "sv-izakaya-01.mp3",
+    "引っ越しをしたいです。": "sv-moving-01.mp3",
+    "私は学生です。": "pt-001-ex1.mp3",
+    "これはお土産です。": "pt-001-ex2.mp3",
+    "水をください。": "pt-002-ex1.mp3",
+    "このお菓子を三つください。": "pt-002-ex2.mp3",
+    "富士山に行きたいです。": "pt-061-ex1.mp3",
+    "渋谷に行きたいです。": "pt-061-ex2.mp3",
+    "東京駅へはどう行けばいいですか。": "pt-062-ex1.mp3",
+    "このホテルへはどう行けばいいですか。": "pt-062-ex2.mp3",
+    "写真を撮ってもいいでしょうか。": "pt-121-ex1.mp3",
+    "こちらに座ってもいいでしょうか。": "pt-121-ex2.mp3",
+    "少し待っていただけますか。": "pt-122-ex1.mp3",
+    "もう一度説明していただけますか。": "pt-122-ex2.mp3",
+    "久しぶり！元気だった？": "vb-001-lv0.mp3",
+    "お久しぶりです。お元気でしたか。": "vb-001-lv1.mp3",
+    "ご無沙汰しております。お変わりありませんか。": "vb-001-lv2.mp3",
+    "コーヒー、ひとつ。": "vb-006-lv0.mp3",
+    "コーヒーをひとつお願いします。": "vb-006-lv1.mp3",
+    "コーヒーをひとついただけますか。": "vb-006-lv2.mp3",
+    "これ、いくら？": "vb-011-lv0.mp3",
+    "これはいくらですか。": "vb-011-lv1.mp3",
+    "こちらはおいくらでございますか。": "vb-011-lv2.mp3",
+    "笑顔がかわいいね。": "rz-cute-01.mp3",
+    "連絡くれると、ちょっと嬉しい。": "rz-crush-01.mp3",
+    "その笑顔、ずるいよ。": "rz-flirting-01.mp3",
+    "好きです。付き合ってください。": "rz-confess-01.mp3",
+    "今日、会えて嬉しい。": "rz-couple-01.mp3",
+    "ありがとうございます": "dl-osaka-tokyo.mp3",
+    "おおきに": "dl-osaka-dial.mp3",
+    "いらっしゃいませ": "dl-kyoto-tokyo.mp3",
+    "おこしやす": "dl-kyoto-dial.mp3",
+    "でも": "dl-hakata-tokyo.mp3",
+    "ばってん": "dl-hakata-dial.mp3",
+    "とても": "dl-hokkaido-tokyo.mp3",
+    "なまら": "dl-hokkaido-dial.mp3",
+    "お久しぶりですね": "dl-nagoya-tokyo.mp3",
+    "やっとかめだなも": "dl-nagoya-dial.mp3",
+    "とてもおいしいですね": "dl-hiroshima-tokyo.mp3",
+    "ぶちうまいのう": "dl-hiroshima-dial.mp3",
+    "こんにちは、元気ですか": "dl-okinawa-tokyo.mp3",
+    "はいさい、元気やいびーん？": "dl-okinawa-dial.mp3",
+    "そうですね": "dl-tohoku-tokyo.mp3",
+    "んだ、んだ": "dl-tohoku-dial.mp3",
+    "な、なんだってー!?": "an-an-01-anime.mp3",
+    "え、マジで?": "an-an-01-real.mp3",
+    "おい、相棒!": "an-an-02-anime.mp3",
+    "ねえ、ちょっと": "an-an-02-real.mp3",
+    "一生の不覚…!": "an-an-03-anime.mp3",
+    "すみませんでした": "an-an-03-real.mp3",
+    "す、好きです!付き合ってください!": "an-an-04-anime.mp3",
+    "今度、ごはんでもどうですか?": "an-an-04-real.mp3",
+    "この店は安いですけど、おいしいです。": "gl-connector-01.mp3",
+    "やっぱり、家が一番安心します。": "gl-adverb-01.mp3",
+    "えっと、名前は何でしたっけ。": "gl-filler-01.mp3",
+    "この服、かわいいけど、高いね。": "gl-pair-01.mp3",
+    "おみくじはどこで引けますか。": "pl-pl-01.mp3",
+    "山頂まで何分かかりますか。": "pl-pl-06.mp3",
+    "天守閣の入場券を二枚ください。": "pl-pl-09.mp3",
+    "お土産におすすめのお菓子はどれですか。": "pl-pl-16.mp3",
+    "鹿せんべいはどこで買えますか。": "pl-pl-19.mp3",
+    "ラーメンを一つ、味玉トッピングでお願いします。": "jf-jf-01.mp3",
+    "おすすめのにぎりを六貫でお願いします。": "jf-jf-04.mp3",
+    "豚玉を一人前、マヨネーズ多めでお願いします。": "jf-jf-08.mp3",
+    "とりあえず生を三つと、おすすめの前菜をお願いします。": "jf-jf-11.mp3",
+    "お世話になっております。田中商事の山田です。": "bz-email-01.mp3",
+    "それでは、会議を始めさせていただきます。": "bz-meeting-01.mp3",
+    "お忙しいところ恐れ入りますが、来週の火曜日はいかがでしょうか。": "bz-schedule-01.mp3",
+    "ご検討いただき、ありがとうございます。": "bz-negotiation-01.mp3",
+    "はじめまして。営業部の佐藤と申します。": "bz-titles-01.mp3",
+    "考えておきます。": "hm-softno-01.mp3",
+    "すごいですね…": "hm-irony-01.mp3",
+    "それ、本気で言ってる？": "hm-banter-01.mp3",
+    "空気を読んで。": "hm-kuuki-01.mp3",
+    "顔が広い。": "hm-idiom-01.mp3",
+    "今度ご飯でも行きましょう。": "hm-social-01.mp3",
+    "先生に伺いました。": "lt-honorific-01.mp3",
+    "私は映画を見ました。": "lt-wordorder-01.mp3",
+    "病院に行きます。": "lt-vocab-01.mp3",
+    "お疲れさまです。": "lt-idiom-01.mp3"
+  };
+  function sampleKey(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function sampleAudioFor(text) {
+    var k = sampleKey(text);
+    if (!k) return null;
+    var f = Object.prototype.hasOwnProperty.call(SAMPLE_AUDIO_MAP, k) ? SAMPLE_AUDIO_MAP[k] : null;
+    return f ? (SAMPLE_AUDIO_BASE + f) : null;
+  }
+  var sampleAudioEl = null;
+  var sampleAudioToken = 0;
+  function getSampleAudioEl() {
+    if (!sampleAudioEl && typeof window.Audio === 'function') {
+      sampleAudioEl = new window.Audio();
+      sampleAudioEl.preload = 'auto';
+    }
+    return sampleAudioEl;
+  }
+  function stopSampleAudio() {
+    sampleAudioToken++;
+    if (sampleAudioEl) {
+      try { sampleAudioEl.onended = null; sampleAudioEl.onerror = null; sampleAudioEl.pause(); sampleAudioEl.currentTime = 0; } catch (e) {}
+    }
+  }
+  function playSampleMp3(url, rate, onDone, onFail) {
+    var a = getSampleAudioEl();
+    if (!a || !url) return false;
+    var r = Number(rate) || 1;
+    var my = ++sampleAudioToken;
+    try { a.onended = null; a.onerror = null; a.onloadedmetadata = null; a.onplay = null; a.pause(); } catch (e) {}
+    function cleanup() { try { a.onended = null; a.onerror = null; a.onloadedmetadata = null; a.onplay = null; } catch (e) {} }
+    function finish(ok) {
+      if (my !== sampleAudioToken) return;
+      cleanup();
+      if (ok) { if (onDone) onDone('done'); }
+      else { try { a.pause(); } catch (e) {} if (onFail) onFail(); }
+    }
+    try {
+      a.src = url;
+      a.playbackRate = r;
+      a.defaultPlaybackRate = r;
+      if ('preservesPitch' in a) a.preservesPitch = true;
+      try { a.webkitPreservesPitch = true; a.mozPreservesPitch = true; } catch (e) {}
+    } catch (e) { cleanup(); if (onFail) onFail(); return false; }
+    a.onloadedmetadata = function () { if (my !== sampleAudioToken) return; try { a.playbackRate = r; } catch (e) {} };
+    a.onplay = function () { if (my !== sampleAudioToken) return; try { a.playbackRate = r; } catch (e) {} };
+    a.onended = function () { finish(true); };
+    a.onerror = function () { finish(false); };
+    var p;
+    try { p = a.play(); } catch (e) { finish(false); return false; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { if (my === sampleAudioToken) { try { a.playbackRate = r; } catch (e) {} } })
+       .catch(function () { finish(false); });
+    }
+    return true;
+  }
+
   /* ═══════════════ TTS (Web Speech API ja-JP, safe fallback) ═══════════════ */
+
   var jaVoice = null;
   function loadVoices() {
     try {
@@ -3008,15 +3231,14 @@
     loadVoices();
     try { window.speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) {}
   }
-  function speak(text, rate) {
+  function speakTts(text, rate) {
     rate = rate || 1;
     if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
       showToast(t('ttsUnsupported'));
       return false;
     }
     try {
-      if (typeof hf !== 'undefined' && hf.playing && !hfGuard) hfPause();
-      if (loop.active) stopLoop(true);
+      stopSampleAudio();
       if (jaVoice == null) loadVoices();
       window.speechSynthesis.cancel();
       var u = new window.SpeechSynthesisUtterance(String(text));
@@ -3026,11 +3248,23 @@
       if (jaVoice) u.voice = jaVoice;
       u.onerror = function () {};
       window.speechSynthesis.speak(u);
-      questStep('listen');
       return true;
     } catch (e) {
       return false;
     }
+  }
+  function speak(text, rate) {
+    rate = rate || 1;
+    if (typeof hf !== 'undefined' && hf.playing && !hfGuard) hfPause();
+    if (loop.active) stopLoop(true);
+    var surl = sampleAudioFor(text);
+    if (surl) {
+      var started = playSampleMp3(surl, rate, null, function () { if (speakTts(text, rate)) questStep('listen'); });
+      if (started) { questStep('listen'); return true; }
+    }
+    var ok = speakTts(text, rate);
+    if (ok) questStep('listen');
+    return ok;
   }
   function pulse(btn) {
     if (!btn) return;
@@ -3059,6 +3293,7 @@
     loop.active = false;
     clearLoopTimers();
     resetLoopBtn();
+    stopSampleAudio();
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
   }
   function speakRaw(text, rate, onEnd) {
@@ -3071,10 +3306,53 @@
     u.onerror = fin;
     try { window.speechSynthesis.speak(u); } catch (e) { window.setTimeout(fin, 60); }
   }
+  function speakLoop3Mp3(text, btn, url) {
+    if (jaVoice == null) loadVoices();
+    var my = ++loop.token;
+    loop.active = true; loop.btn = btn;
+    btn.classList.add('is-looping');
+    btn.setAttribute('aria-label', t('loopStopAria'));
+    questStep('listen');
+    var rates = [1, 0.8, 1], i = 0;
+    function finish() {
+      loop.active = false;
+      btn.classList.remove('is-looping');
+      btn.classList.remove('is-playing');
+      btn.setAttribute('aria-label', t('loop3Aria'));
+      if (loop.btn === btn) loop.btn = null;
+    }
+    function step() {
+      if (loop.token !== my) return;
+      if (i >= rates.length) { finish(); return; }
+      var rate = rates[i++];
+      btn.classList.add('is-playing');
+      var adv = false, fb = null;
+      function next() {
+        if (adv || loop.token !== my) return;
+        adv = true;
+        if (fb) window.clearTimeout(fb);
+        btn.classList.remove('is-playing');
+        var wait = window.setTimeout(function () { if (loop.token === my) step(); }, 280);
+        loop.timers.push(wait);
+      }
+      function ttsStep() {
+        if (adv || loop.token !== my) return;
+        if (!loopSupported()) { next(); return; }
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        speakRaw(text, rate, next);
+        fb = window.setTimeout(next, Math.min(12000, 900 + String(text).length * 230 / rate));
+        loop.timers.push(fb);
+      }
+      if (!playSampleMp3(url, rate, next, ttsStep)) ttsStep();
+    }
+    step();
+  }
   function speakLoop3(text, btn) {
     if (loop.active && loop.btn === btn) { stopLoop(); return; }
     if (typeof hf !== 'undefined' && hf.playing && !hfGuard) hfPause();
     stopLoop(true);
+    var surl = sampleAudioFor(text);
+    if (surl) { speakLoop3Mp3(text, btn, surl); return; }
     if (!loopSupported()) { showToast(t('ttsUnsupported')); return; }
     if (jaVoice == null) loadVoices();
     var my = ++loop.token;
@@ -3275,6 +3553,7 @@
   function hfSilenceAudio() {
     hfGuard = true;
     try { if (loop.active) stopLoop(true); } catch (e) {}
+    stopSampleAudio();
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     hfGuard = false;
   }
@@ -3324,6 +3603,16 @@
   }
 
   function hfSpeakStep(st, onEnd) {
+    if (String(st.lang || '').toLowerCase().indexOf('ja') === 0) {
+      var surl = sampleAudioFor(st.text);
+      if (surl) {
+        var started = playSampleMp3(surl, st.rate, function () { if (onEnd) onEnd('done'); }, function () { hfSpeakStepTts(st, onEnd); });
+        if (started) return;
+      }
+    }
+    hfSpeakStepTts(st, onEnd);
+  }
+  function hfSpeakStepTts(st, onEnd) {
     if (!hfHasVoices()) { window.setTimeout(function () { if (onEnd) onEnd('error'); }, 40); return; }
     var u = new window.SpeechSynthesisUtterance(String(st.text));
     u.lang = st.lang; u.rate = st.rate; u.pitch = 1;
@@ -6945,6 +7234,14 @@
     speak: speak,
     speakLoop3: speakLoop3,
     stopLoop: stopLoop,
+    sampleAudioFor: sampleAudioFor,
+    sampleAudioMap: SAMPLE_AUDIO_MAP,
+    playSample: function (text, rate) { return speak(text, rate || 1); },
+    _sampleAudioState: function () {
+      return { src: sampleAudioEl ? sampleAudioEl.src : '', paused: sampleAudioEl ? sampleAudioEl.paused : true,
+               currentTime: sampleAudioEl ? sampleAudioEl.currentTime : 0,
+               playbackRate: sampleAudioEl ? sampleAudioEl.playbackRate : 0 };
+    },
     openPro: openPro,
     startQuiz: startQuiz,
     patternData: patternData,

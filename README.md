@@ -6,6 +6,8 @@ A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, 
 
 ## What's inside (v2.6)
 
+- **🎧 SAMPLE native MP3s (2026-12-30)** — **157 clips** in `audio/sample/*.mp3` (`qa/sample_mp3_manifest.json`) voiced by `speech` **Kore** (24 kHz mono 48 kbps · loudnorm −16 LUFS · silence trim 20/60 ms) for the first-exposure SAMPLE cards: Kana 5 hiragana + 5 katakana × (sound + word) 20 · Vocab 40 categories × first word 40 · Survival 19 situations × first phrase 19 · Patterns 3 levels × first 2 × 2 examples 12 · Vibe 3 sets × 3 temperatures 9 · Rizz 5 groups 5 · Dialects 8 regions × (Tokyo + dialect) 16 · Anime vs Real 4 × 2 = 8 · Glue Words 4 · Places 5 · J-Food 4 · Business 5 · Humor 6 · Literal vs Natural 4. `app.js` maps the exact card text → MP3 and plays `<audio>` first at **1.0x / 0.8x / 0.75x** (`playbackRate`, pitch preserved) on card 🔊, slow 🐢, 3× loop 🔁 and Hands-Free 🎧; unmapped text or a missing/failed clip falls back to Web Speech `ja-JP` TTS. QA: `qa/verify_sample_mp3.py` (local / live, 157 MP3 HTTP 200, 14-section `<audio>` clicks, fallback, 13,000 search, Pro lock, overflow 0).
+
 | Tab | Data | Count |
 | --- | --- | --- |
 | 🔤 Kana | `data-kana.js` | 92 (46 hiragana + 46 katakana) |
@@ -38,7 +40,7 @@ A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, 
   - Integrated: tab 15 `🔗 Glue Words (100)` + 7 pills (All + 5 × 20 + ⭐ Saved), global search **8,000 → 8,100** (type `connectors`), 🎧 Hands-Free queue (100), Pro gate (`85 more`), 10 UI languages (`I18N_V23`).
 - **🌡️ Vibe Slider 100 (v2.2)** — 20 categories × 5 trios (Casual / Polite / Formal) with jp · kana · romaji · 4-language meaning + kuuki note, 20 SAMPLE / 80 PRO.
 - **🐙 Dialects 300 (v2.2)** — 8 regions, 40 SAMPLE / 260 PRO, 0 duplicates, 4-language scene/meaning/note.
-- **🎧 Hands-Free continuous listening (v2.1)** — the `🎧 Hands-Free` button sits in the 🔥 Daily 3-Min Quest bar. It reads the active tab's sentences in the current filter order (Vocab · Vibe / Love & Rizz · Patterns · Survival · Dialects · Anime vs Real · Places · J-Food · Business · Humor · Natural · Glue Words; Kana · Quiz · Review fall back to Survival) as a fixed bottom mini player (`◀ Prev · ▶/⏸ Play/Pause · Next ▶ · speed 1.0x/0.8x · ✕ Close`). Flow per line: **Japanese 1.0x → 0.8s pause → meaning in the UI language (English fallback) → 0.8s pause → Japanese slow 0.8x → next line automatically**. Non-Pro: **3 lines a day preview** (`localStorage malpop_jp_hf_day_v1`) then the Pro modal opens; Pro: endless continuous listening. Zero running cost — rides the existing Web Speech TTS (no MP3, no API).
+- **🎧 Hands-Free continuous listening (v2.1)** — the `🎧 Hands-Free` button sits in the 🔥 Daily 3-Min Quest bar. It reads the active tab's sentences in the current filter order (Vocab · Vibe / Love & Rizz · Patterns · Survival · Dialects · Anime vs Real · Places · J-Food · Business · Humor · Natural · Glue Words; Kana · Quiz · Review fall back to Survival) as a fixed bottom mini player (`◀ Prev · ▶/⏸ Play/Pause · Next ▶ · speed 1.0x/0.8x · ✕ Close`). Flow per line: **Japanese 1.0x → 0.8s pause → meaning in the UI language (English fallback) → 0.8s pause → Japanese slow 0.8x → next line automatically**. Non-Pro: **3 lines a day preview** (`localStorage malpop_jp_hf_day_v1`) then the Pro modal opens; Pro: endless continuous listening. Zero running cost — mapped SAMPLE lines play `audio/sample/*.mp3` first, otherwise Web Speech `ja-JP` TTS (no API).
 - **💘 Love & Rizz 200 (v2.1, LG)** — 5 categories × 40 (Cute Compliments · Crush & Butterflies · Flirting · Confession & Sincerity · Date & Couple), 20 SAMPLE / 180 PRO, 0 duplicates, 0 adult wording. Lives in the Vibe tab's third segment (`💘 Love & Rizz · 200`).
 - **🎟️ Klook affiliate booking banner (v2.1)** — `🎟️ Book on Klook ↗` (`https://saleinfo.co.kr/rO5HgH`, `target="_blank" rel="noopener noreferrer sponsored" data-affiliate="klook"`) at the top of **Places 30 · J-Food 30 · Survival**, with a localized affiliate notice at the bottom of each of the three panels (10 UI languages).
 - **v2.0 parity expansion** — 💼 Business 140 · 😂 Humor 300 · 🔄 Literal vs Natural 200 · 🧩 Patterns 1,000 → **3,000** · 🔍 global search 5,100 → 7,740 → 7,910 → 8,000 → **8,100 items (v2.3)** (3,000 vocab + 600 survival + 3,000 patterns + 300 dialects + 100 anime + 100 vibe + 200 Love & Rizz + 30 places + 30 J-Food + 140 business + 300 humor + 200 natural + 100 glue words → **10,000 items (v2.4)**: 4,000 vocab + 1,000 survival + 3,000 patterns + 500 dialects + 300 anime + 100 vibe + 200 Love & Rizz + 30 places + 30 J-Food + 140 business + 300 humor + 200 natural + 200 glue words). Lazy data files are injected as `<script>` on first need and prefetched ~0.9 s after first paint.
@@ -61,6 +63,8 @@ A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, 
 | `assets/` | Mascot, logo, favicon, PWA icons, OG card |
 | `privacy.html` · `sitemap.xml` · `robots.txt` · `CNAME` | Privacy (10 langs), SEO, domain `jp.malpop.com` |
 | `manifest.json` · `capacitor.config.json` · `package.json` | PWA manifest · Capacitor 6 Android-ready config · version 2.6.0 |
+| `audio/sample/*.mp3` · `qa/sample_mp3_manifest.json` | 157 SAMPLE native Japanese MP3s (Kore · 24 kHz mono 48 kbps · −16 LUFS) + manifest |
+| `qa/verify_sample_mp3.py` | **SAMPLE MP3 QA** — 157 MP3 HTTP 200 · 14-section `<audio>` playback · 1.0x/0.8x/0.75x · 3× loop · Hands-Free · TTS fallback · 13,000 search · Pro lock · overflow 0 (proof → `downloads/jp-sample-mp3-live-2026-12-30.png`) |
 | `qa/verify_v26.py` | **Current QA** — v2.6 📚 Vocab 6,000 + 🧳 Survival 2,000 (13,000 search) full regression (local / live + proof screenshot → `downloads/malpop-jp-13k-live-2026-12-29.png`) |
 | `qa/verify_v25.py` | Archived v2.5 QA — 📚 Vocab 5,000 + 🃏 3D swipe flashcard |
 | `qa/verify_v24.py` | Archived v2.4 QA — 1만 클럽 (Vocab 4,000 · search 10,000) |
@@ -70,6 +74,8 @@ A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, 
 ## QA (v2.6)
 
 ```bash
+python3 qa/verify_sample_mp3.py --local        # SAMPLE MP3 157 + 14-section <audio> + fallback + regression
+python3 qa/verify_sample_mp3.py                # same against https://jp.malpop.com/ + live proof screenshot
 python3 qa/verify_v26.py --target local        # v2.6 + full regression (390×844 + 1280×900)
 python3 qa/verify_v26.py --target live         # same against https://jp.malpop.com/ + live proof screenshot
                                                # → /workspace/downloads/malpop-jp-13k-live-2026-12-29.png
