@@ -177,7 +177,7 @@ def main():
                                      'var I18N_V26 = ']), '')
     check('app.js I18N_V26: 10 UI languages · wpText v2.6 · vocSub 40 categories · survSub 19 situations · footCopy v2.6',
           all(('"wpText": "jp.malpop.com · v2.6"' in app_src) for _ in [0]) and app_src.count('"wpText": "jp.malpop.com · v2.6"') == 10
-          and app_src.count('"footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6"') == 10
+          and app_src.count('"footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6"') == 10
           and app_src.count('40 ') >= 10 and '19 real-life situations · {surv} phrases' in app_src, '')
     check('BANNED wording: 0 fake FREE / 무료 / gratis / 無料 / 免費 / ฟรี across sources + new data files',
           not banned_hits(idx_src) and not banned_hits(app_src) and not banned_hits(css_src) and not banned_hits(vext2_js) and not banned_hits(sp6_js),
