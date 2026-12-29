@@ -611,7 +611,7 @@ def main():
                 # Patterns 4,000 — search 見積書を確認していただけますか → pt-3001
                 page.locator('#modeTabs [data-tab="patterns"]').click(); page.wait_for_timeout(350)
                 page.locator('#patSearch').fill('見積書を確認していただけますか'); page.wait_for_timeout(500)
-                page.evaluate('() => window.scrollTo(0, 0)'); page.wait_for_timeout(200)
+                page.evaluate('''() => { const tw = document.querySelector('.tabs-wrap'); const h = tw ? tw.getBoundingClientRect().height : 0; const el = document.querySelector('#patList'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -(h + 8)); }'''); page.wait_for_timeout(300)
                 s_pat = os.path.join(LIVE_SHOTS, 'patterns_work.png'); page.screenshot(path=s_pat)
                 page.locator('#patSearchClear').click(); page.wait_for_timeout(250)
                 # desktop 1280×900 flashcard
@@ -625,15 +625,15 @@ def main():
 
                 from PIL import Image, ImageDraw, ImageFont
                 try:
-                    font_s = ImageFont.truetype('/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf', 17)
+                    font_s = ImageFont.truetype('/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf', 16)
                 except Exception:
                     font_s = ImageFont.load_default()
-                cells = [('TOP · v2.7 · 15 tabs · Vocab 7,000 · Survival 3,000 · Patterns 4,000', s_top),
-                         ('Vocab 7,000 · Banking & Transfers (new ext3k)', s_voc),
-                         ('Search 16,000 · 口座名義 → ext3k vc3-bank-01', s_gs),
-                         ('Search 遊泳区域 → new pack7 survival', s_gs2),
-                         ('Survival 3,000 · Beach & Swimming (new pack7)', s_surv),
-                         ('Patterns 4,000 · 見積書を確認していただけますか (new ext3k)', s_pat)]
+                cells = [('TOP · v2.7 · 15 tabs · 7,000 / 3,000 / 4,000', s_top),
+                         ('Vocab 7,000 · Banking & Transfers (ext3k)', s_voc),
+                         ('Search 16,000 · 口座名義 → vc3-bank-01', s_gs),
+                         ('Search 遊泳区域 → pack7 survival', s_gs2),
+                         ('Survival 3,000 · Beach & Swimming (pack7)', s_surv),
+                         ('Patterns 4,000 · 見積書 → pt-3001 (ext3k)', s_pat)]
                 cw = 360
                 tiles = []
                 for cap, path in cells:
@@ -656,7 +656,7 @@ def main():
                     for cap, im in r:
                         dr.text((x + 4, y + 4), _plain(cap), font=font_s, fill=(21, 36, 63)); out.paste(im, (x, y + cap_h)); x += cw + 8
                     y += max(i.height for _, i in r) + cap_h
-                dr.text((16, y + 8), 'Desktop 1280×900 · Vocab 7,000 (50 categories) · 🃏 3D swipe flashcard · Search 16,000 items · 🔊 smart TTS voice picker', font=font_s, fill=(21, 36, 63))
+                dr.text((16, y + 8), 'Desktop 1280×900 · Vocab 7,000 (50 categories) · 3D swipe flashcard · Search 16,000 items · smart TTS voice picker', font=font_s, fill=(21, 36, 63))
                 out.paste(imd, (16, y + 32)); out.save(args.out)
                 check('Proof screenshot saved: ' + args.out, os.path.exists(args.out) and os.path.getsize(args.out) > 100000, os.path.getsize(args.out) if os.path.exists(args.out) else 0)
             except Exception as e:
