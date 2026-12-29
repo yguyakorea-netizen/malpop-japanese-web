@@ -1,8 +1,8 @@
 /* MalPop Japanese v2.4 — app logic
    Pure vanilla JS. No external requests, no CDN.
    Data files: data-kana.js · data-survival.js · pack2 · pack3 · pack4 · pack5 (1,000 phrases)
-               · data-patterns.js · pack3 · pack4 · pack5 (3,000 patterns) · data-dialects.js (500) · data-anime.js (300)
-               · data-vocab.js · pack2 · pack3 · pack4 · pack5 · pack6 · pack7 (4,000 words · 20 categories) · data-vibe.js (50 politeness trios) + data-vibe-pack2.js (+50 → 100) · data-rizz.js (200 flirting/compliment lines)
+               · data-patterns.js · pack3 · pack4 · pack5 · data-patterns-ext2k.js · data-patterns-ext3k.js (4,000 patterns · 15 categories) · data-dialects.js (500) · data-anime.js (300)
+               · data-vocab.js · pack2–7 · data-vocab-ext1k.js · data-vocab-ext2k.js · data-vocab-ext3k.js (7,000 words · 50 categories) · data-vibe.js (50 politeness trios) + data-vibe-pack2.js (+50 → 100) · data-rizz.js (200 flirting/compliment lines)
                · data-places-30.js (30 places) · data-jfood-30.js (30 dishes)
    v1.5: 🔁 Review Notebook (SRS 1·3·7·14·30) · 🌡️ Vibe Lab Quiz (temperature quiz) · global search 5,100 items
    v2.0: 💼 Business 140 · 😂 Humor & Hidden Meaning 300 · 🔄 Literal vs Natural 200 · 🧩 Patterns 1,000 → 3,000 (data-patterns-ext2k.js) · global search 7,740 items · 14 tabs
@@ -11,8 +11,9 @@
    v2.3: 🔗 Glue Words 100 (connectors · adverbs · particles · fillers · casual↔polite pairs · data-connectors-100.js · 15 SAMPLE / 85 PRO) · global search 8,100 items · 15 tabs
    v2.4: 📚 Vocab 3,000 → 4,000 (+1,000 · 10 new categories · data-vocab-pack7.js) · 🧳 Survival 600 → 1,000 (+400 · data-survival-pack5.js · 8 categories) · 🎬 Anime vs Real 100 → 300 (+200) · 🐙 Dialects 300 → 500 (+200) · 🔗 Glue Words 100 → 200 (+100) · global search 10,000 items · 1만 클럽
    v2.5: 📚 Vocab 4,000 → 5,000 (+1,000 · 10 new categories × 100 · data-vocab-ext1k.js lazily loaded · 10 UI-language meanings) · 🃏 3D swipe flashcard (3D flip · swipe ←/→ → SRS · shuffle · auto-play · N/M progress · category filter) · global search expanded
-   v2.6: 📚 Vocab 5,000 → 6,000 (+1,000 · 10 new categories × 100 · data-vocab-ext2k.js lazily loaded · 10 UI-language meanings) · 🧳 Survival 1,000 → 2,000 (+1,000 · 10 new categories × 100 · data-survival-pack6.js lazily loaded · 10 UI-language meanings & tips) · global search 13,000 items
-   TTS: Web Speech API (ja-JP) with a safe silent fallback. */
+   v2.6: 📚 Vocab 5,000 → 6,000 (+1,000 · 10 new categories × 100 · data-vocab-ext2k.js lazily loaded · 10 UI-language meanings) · 🧳 Survival 1,000 → 2,000 (+1,000 · 10 new categories × 100 · data-survival-pack6.js lazily loaded · 10 UI-language meanings & tips)
+   v2.7: 📚 Vocab 6,000 → 7,000 (+1,000 · 10 new categories × 100 · data-vocab-ext3k.js lazily loaded) · 🧳 Survival 2,000 → 3,000 (+1,000 · 10 new categories × 100 · data-survival-pack7.js lazily loaded) · 🧩 Patterns 3,000 → 4,000 (+1,000 · 5 new categories × 200 · data-patterns-ext3k.js lazily loaded) · global search 16,000 items · 🔊 smart TTS voice picker (exact locale 1000 + quality +40 / eSpeak·compact −80 · voiceschanged safe binding · session-once ttsNoVoice toast ×10)
+   TTS: Web Speech API (ja-JP smart voice picker) with a safe silent fallback. */
 (function () {
   'use strict';
 
@@ -2745,22 +2746,12 @@
     Object.keys(I18N_V25[l]).forEach(function (k) { I18N[l][k] = I18N_V25[l][k]; });
   });
 
-  /* ═══════════════ v2.6 i18n — 📚 Vocab 6,000 (40 categories) · 🧳 Survival 2,000 (19 situations) · 13,000 search ═══════════════ */
-  var I18N_V26 = {
-    "en": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6", "vocSub": "40 categories · {voc} high-frequency words. Tap 🔊 to hear the word, then the example at 1.0x or 0.8x. ⭐ saves · 🃏 flips into 3D flashcards.", "survSub": "19 real-life situations · {surv} phrases. Tap 🔊 to listen, 🐢 for slow, ⭐ to save for later."},
-    "ko": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6", "vocSub": "40개 카테고리 · 고빈도 단어 {voc}개. 🔊로 단어를 듣고 예문을 1.0x·0.8x로 들어 보세요. ⭐ 저장 · 🃏 3D 플래시카드.", "survSub": "실생활 19가지 상황 · {surv}문장. 🔊 듣기, 🐢 느리게, ⭐ 저장까지 한 화면에서."},
-    "zh": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6", "vocSub": "40 個分類 · {voc} 個高頻字。點 🔊 聽單字，再用 1.0x／0.8x 聽例句。⭐ 收藏 · 🃏 切換 3D 單字卡。", "survSub": "19 種實用情境 · {surv} 句。點 🔊 聽發音、🐢 慢速、⭐ 收藏到自己的清單。"},
-    "es": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6", "vocSub": "40 categorías · {voc} palabras frecuentes. Toca 🔊 para oír la palabra y el ejemplo a 1.0x o 0.8x. ⭐ guarda · 🃏 tarjetas 3D.", "survSub": "19 situaciones reales · {surv} frases. Toca 🔊 para escuchar, 🐢 para lento y ⭐ para guardar."},
-    "vi": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6", "vocSub": "40 chủ đề · {voc} từ thường gặp. Chạm 🔊 để nghe từ, rồi nghe câu ví dụ ở tốc độ 1.0x hoặc 0.8x. ⭐ lưu · 🃏 thẻ 3D.", "survSub": "19 tình huống thực tế · {surv} câu. Chạm 🔊 để nghe, 🐢 để nghe chậm, ⭐ để lưu lại."},
-    "th": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6", "vocSub": "40 หมวด · {voc} คำที่ใช้บ่อย แตะ 🔊 เพื่อฟังคำ แล้วฟังประโยคตัวอย่างที่ 1.0x หรือ 0.8x ⭐ บันทึก · 🃏 บัตรคำ 3D", "survSub": "19 สถานการณ์จริง · {surv} ประโยค แตะ 🔊 เพื่อฟัง 🐢 เพื่อฟังช้า ⭐ เพื่อบันทึกไว้ดูทีหลัง"},
-    "fr": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6", "vocSub": "40 catégories · {voc} mots fréquents. Touchez 🔊 pour entendre le mot, puis l’exemple à 1.0x ou 0.8x. ⭐ garde · 🃏 cartes 3D.", "survSub": "19 situations réelles · {surv} phrases. Touchez 🔊 pour écouter, 🐢 pour le ralenti, ⭐ pour garder pour plus tard."},
-    "de": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6", "vocSub": "40 Kategorien · {voc} häufige Wörter. Tippe 🔊 für das Wort und höre dann den Beispielsatz bei 1.0x oder 0.8x. ⭐ speichert · 🃏 3D-Karteikarten.", "survSub": "19 echte Situationen · {surv} Sätze. Tippe 🔊 zum Anhören, 🐢 für langsam, ⭐ zum Speichern."},
-    "id": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6", "vocSub": "40 kategori · {voc} kata yang sering dipakai. Ketuk 🔊 untuk mendengar katanya, lalu contohnya di 1.0x atau 0.8x. ⭐ simpan · 🃏 kartu flash 3D.", "survSub": "19 situasi nyata · {surv} frasa. Ketuk 🔊 untuk mendengar, 🐢 untuk lambat, ⭐ untuk menyimpan."},
-    "pt": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.6", "vocSub": "40 categorias · {voc} palavras frequentes. Toque em 🔊 para ouvir a palavra e depois o exemplo em 1.0x ou 0.8x. ⭐ guarda · 🃏 cartões 3D.", "survSub": "19 situações reais · {surv} frases. Toque em 🔊 para ouvir, 🐢 para lento e ⭐ para guardar."}
-  };
+
+  /* ═══════════════ v2.7 i18n — 📚 Vocab 7,000 (50 categories) · 🧳 Survival 3,000 (29 situations) · 🧩 Patterns 4,000 · 16,000 search · 🔊 smart voice ═══════════════ */
+  var I18N_V27 = {"en": {"wpText": "jp.malpop.com · v2.7", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.7", "vocSub": "50 categories · {voc} high-frequency words. Tap 🔊 to hear the word, then the example at 1.0x or 0.8x. ⭐ saves · 🃏 flips into 3D flashcards.", "survSub": "29 real-life situations · {surv} phrases. Tap 🔊 to listen, 🐢 for slow, ⭐ to save for later.", "ttsNoVoice": "No voice is available on this device — read the romaji aloud instead."}, "ko": {"wpText": "jp.malpop.com · v2.7", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.7", "vocSub": "40개 카테고리 · 고빈도 단어 {voc}개. 🔊로 단어를 듣고 예문을 1.0x·0.8x로 들어 보세요. ⭐ 저장 · 🃏 3D 플래시카드.", "survSub": "실생활 19가지 상황 · {surv}문장. 🔊 듣기, 🐢 느리게, ⭐ 저장까지 한 화면에서.", "ttsNoVoice": "이 기기에서 쓸 수 있는 음성이 없어요 — 로마자를 소리 내어 읽어 보세요."}, "zh": {"wpText": "jp.malpop.com · v2.7", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.7", "vocSub": "50 個分類 · {voc} 個高頻字。點 🔊 聽單字，再用 1.0x／0.8x 聽例句。⭐ 收藏 · 🃏 切換 3D 單字卡。", "survSub": "29 種實用情境 · {surv} 句。點 🔊 聽發音、🐢 慢速、⭐ 收藏到自己的清單。", "ttsNoVoice": "這台裝置上沒有可用的語音 — 請試著把羅馬拼音念出來。"}, "es": {"wpText": "jp.malpop.com · v2.7", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.7", "vocSub": "50 categorías · {voc} palabras frecuentes. Toca 🔊 para oír la palabra y el ejemplo a 1.0x o 0.8x. ⭐ guarda · 🃏 tarjetas 3D.", "survSub": "29 situaciones reales · {surv} frases. Toca 🔊 para escuchar, 🐢 para lento y ⭐ para guardar.", "ttsNoVoice": "No hay voces disponibles en este dispositivo: lee el romaji en voz alta."}, "vi": {"wpText": "jp.malpop.com · v2.7", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.7", "vocSub": "50 chủ đề · {voc} từ thường gặp. Chạm 🔊 để nghe từ, rồi nghe câu ví dụ ở tốc độ 1.0x hoặc 0.8x. ⭐ lưu · 🃏 thẻ 3D.", "survSub": "29 tình huống thực tế · {surv} câu. Chạm 🔊 để nghe, 🐢 để nghe chậm, ⭐ để lưu lại.", "ttsNoVoice": "Thiết bị này không có giọng đọc khả dụng — hãy đọc to romaji thay thế."}, "th": {"wpText": "jp.malpop.com · v2.7", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.7", "vocSub": "50 หมวด · {voc} คำที่ใช้บ่อย แตะ 🔊 เพื่อฟังคำ แล้วฟังประโยคตัวอย่างที่ 1.0x หรือ 0.8x ⭐ บันทึก · 🃏 บัตรคำ 3D", "survSub": "29 สถานการณ์จริง · {surv} ประโยค แตะ 🔊 เพื่อฟัง 🐢 เพื่อฟังช้า ⭐ เพื่อบันทึกไว้ดูทีหลัง", "ttsNoVoice": "อุปกรณ์นี้ไม่มีเสียงอ่านที่ใช้ได้ — ลองอ่านโรมาจิออกเสียงแทน"}, "fr": {"wpText": "jp.malpop.com · v2.7", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.7", "vocSub": "50 catégories · {voc} mots fréquents. Touchez 🔊 pour entendre le mot, puis l’exemple à 1.0x ou 0.8x. ⭐ garde · 🃏 cartes 3D.", "survSub": "29 situations réelles · {surv} phrases. Touchez 🔊 pour écouter, 🐢 pour le ralenti, ⭐ pour garder pour plus tard.", "ttsNoVoice": "Aucune voix n’est disponible sur cet appareil — lisez le romaji à voix haute à la place."}, "de": {"wpText": "jp.malpop.com · v2.7", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.7", "vocSub": "50 Kategorien · {voc} häufige Wörter. Tippe 🔊 für das Wort und höre dann den Beispielsatz bei 1.0x oder 0.8x. ⭐ speichert · 🃏 3D-Karteikarten.", "survSub": "29 echte Situationen · {surv} Sätze. Tippe 🔊 zum Anhören, 🐢 für langsam, ⭐ zum Speichern.", "ttsNoVoice": "Auf diesem Gerät ist keine Stimme verfügbar — lies stattdessen das Romaji laut vor."}, "id": {"wpText": "jp.malpop.com · v2.7", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.7", "vocSub": "50 kategori · {voc} kata yang sering dipakai. Ketuk 🔊 untuk mendengar katanya, lalu contohnya di 1.0x atau 0.8x. ⭐ simpan · 🃏 kartu flash 3D.", "survSub": "29 situasi nyata · {surv} frasa. Ketuk 🔊 untuk mendengar, 🐢 untuk lambat, ⭐ untuk menyimpan.", "ttsNoVoice": "Tidak ada suara yang tersedia di perangkat ini — baca romajinya dengan lantang saja."}, "pt": {"wpText": "jp.malpop.com · v2.7", "footCopy": "© 2026 ONVIA TRADING Co., Ltd. · MalPop Japanese v2.7", "vocSub": "50 categorias · {voc} palavras frequentes. Toque em 🔊 para ouvir a palavra e depois o exemplo em 1.0x ou 0.8x. ⭐ guarda · 🃏 cartões 3D.", "survSub": "29 situações reais · {surv} frases. Toque em 🔊 para ouvir, 🐢 para lento e ⭐ para guardar.", "ttsNoVoice": "A voz não está disponível neste aparelho — leia o romaji em voz alta."}};
   LANGS.forEach(function (l) {
-    if (!I18N_V26[l]) return;
-    Object.keys(I18N_V26[l]).forEach(function (k) { I18N[l][k] = I18N_V26[l][k]; });
+    if (!I18N_V27[l]) return;
+    Object.keys(I18N_V27[l]).forEach(function (k) { I18N[l][k] = I18N_V27[l][k]; });
   });
 
   function t(key) {
@@ -2905,7 +2896,7 @@
     document.head.appendChild(sc);
   }
 
-  /* 📚 v2.6 — data-vocab-ext2k.js (Vocab 5,000 → 6,000, +10 categories × 100): lazy-loaded the first time the Vocab tab or 🔍 search needs it. */
+  /* 📚 v2.6 — data-vocab-ext2k.js (+10 categories × 100): lazy-loaded the first time the Vocab tab or 🔍 search needs it. */
   var vocExt2Loading = false, vocExt2Waiters = [];
   function vocExt2Loaded() {
     var ps = window.MALPOP_JP_VOCAB_PACKS || [];
@@ -2931,7 +2922,7 @@
     sc.onerror = function () { vocExt2Loading = false; console.error('MalPop Japanese: data-vocab-ext2k.js failed to load'); };
     document.head.appendChild(sc);
   }
-  /* 🧳 v2.6 — data-survival-pack6.js (Survival 1,000 → 2,000, +10 categories × 100): lazy-loaded the first time the Survival tab or 🔍 search needs it. */
+  /* 🧳 v2.6 — data-survival-pack6.js (+10 categories × 100): lazy-loaded the first time the Survival tab or 🔍 search needs it. */
   var survExtLoading = false, survExtWaiters = [];
   function survExtLoaded() {
     var ps = window.MALPOP_JP_SURVIVAL_PACKS || [];
@@ -2955,6 +2946,59 @@
       if (state.tab === 'review') { try { renderReview(); } catch (e) {} }
     };
     sc.onerror = function () { survExtLoading = false; console.error('MalPop Japanese: data-survival-pack6.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  /* 📚 v2.7 — data-vocab-ext3k.js (+1,000 words · 10 categories × 100 → 7,000): lazy-loaded the first time the Vocab tab or 🔍 search needs it. */
+  var vocExt3Loading = false, vocExt3Waiters = [];
+  function vocExt3Loaded() {
+    var ps = window.MALPOP_JP_VOCAB_PACKS || [];
+    for (var i = 0; i < ps.length; i++) if (ps[i] && ps[i].packId === 'ext3k-1000') return true;
+    return false;
+  }
+  function ensureVocabExt3(cb) {
+    if (vocExt3Loaded()) { if (cb) cb(); return; }
+    if (cb) vocExt3Waiters.push(cb);
+    if (vocExt3Loading) return;
+    vocExt3Loading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-vocab-ext3k.js'; sc.async = true;
+    sc.onload = function () {
+      vocExt3Loading = false;
+      vocCache = null; gsCache = null; srsPoolCache = {};
+      parityAfterLoad();
+      var ws = vocExt3Waiters; vocExt3Waiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[vocab-ext3k]', e); } });
+      if (state.tab === 'vocab') renderVocab();
+      if (state.tab === 'review') { try { renderReview(); } catch (e) {} }
+    };
+    sc.onerror = function () { vocExt3Loading = false; console.error('MalPop Japanese: data-vocab-ext3k.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+  /* 🧳 v2.7 — data-survival-pack7.js (+1,000 phrases · 10 categories × 100 → 3,000): lazy-loaded the first time the Survival tab or 🔍 search needs it. */
+  var survExt2Loading = false, survExt2Waiters = [];
+  function survExt2Loaded() {
+    var ps = window.MALPOP_JP_SURVIVAL_PACKS || [];
+    for (var i = 0; i < ps.length; i++) if (ps[i] && ps[i].packId === 'pack7-1000') return true;
+    return false;
+  }
+  function ensureSurvivalExt2(cb) {
+    if (survExt2Loaded()) { if (cb) cb(); return; }
+    if (cb) survExt2Waiters.push(cb);
+    if (survExt2Loading) return;
+    survExt2Loading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-survival-pack7.js'; sc.async = true;
+    sc.onload = function () {
+      survExt2Loading = false;
+      survCache = null; gsCache = null; srsPoolCache = {};
+      parityAfterLoad();
+      var ws = survExt2Waiters; survExt2Waiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[survival-pack7]', e); } });
+      if (state.tab === 'survival') renderSurv();
+      if (state.tab === 'review') { try { renderReview(); } catch (e) {} }
+    };
+    sc.onerror = function () { survExt2Loading = false; console.error('MalPop Japanese: data-survival-pack7.js failed to load'); };
     document.head.appendChild(sc);
   }
   var vbCache = null;
@@ -3215,21 +3259,77 @@
     return true;
   }
 
-  /* ═══════════════ TTS (Web Speech API ja-JP, safe fallback) ═══════════════ */
-
-  var jaVoice = null;
-  function loadVoices() {
-    try {
-      if (!('speechSynthesis' in window)) return;
-      var vs = window.speechSynthesis.getVoices() || [];
-      for (var i = 0; i < vs.length; i++) {
-        if (vs[i] && /^ja/i.test(vs[i].lang)) { jaVoice = vs[i]; break; }
-      }
-    } catch (e) {}
+  /* ═══════════════ TTS (Web Speech API — ja-JP smart voice picker: exact locale 1000 · quality +40 · eSpeak/compact −80 · safe fallback) ═══════════════ */
+  /* v2.7 smart voice picker: exact locale first (ja-JP exact 1000 beats ja fallback 50/100),
+     quality scoring (Natural · Neural · Premium · Enhanced · Siri · Google · Online +40) and penalty (eSpeak · compact −80). */
+  var voiceCache = {};
+  var VOICE_BOOST_RE = /(natural|neural|premium|enhanced|siri|google|online)/i;
+  var VOICE_PENALTY_RE = /(espeak|compact)/i;
+  function getVoices() {
+    try { return window.speechSynthesis.getVoices() || []; } catch (e) { return []; }
   }
-  if ('speechSynthesis' in window) {
-    loadVoices();
-    try { window.speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) {}
+  function voiceScore(v, want, base) {
+    if (!v) return -1;
+    var vl = String(v.lang || v.language || '').toLowerCase().replace('_', '-');
+    var score;
+    if (vl === want) score = 1000;
+    else if (base && vl.indexOf(base + '-') === 0) score = 100;
+    else if (base === 'ja' && /^ja/i.test(vl)) score = 50;
+    else return -1;
+    var nm = String(v.name || '') + ' ' + String(v.voiceURI || '');
+    if (VOICE_BOOST_RE.test(nm)) score += 40;
+    if (VOICE_PENALTY_RE.test(nm)) score -= 80;
+    if (v.localService === false) score += 6;
+    return score + 2;
+  }
+  function resetVoiceCache() { voiceCache = {}; }
+  function voiceFor(lang) {
+    var want = String(lang || 'ja-JP').toLowerCase().replace('_', '-');
+    if (want.indexOf('-') === -1) want = want === 'ja' ? 'ja-jp' : want;
+    var base = want.split('-')[0];
+    var vs = getVoices();
+    if (!vs.length) return null;
+    var hit = voiceCache[lang];
+    if (hit && hit.n === vs.length) return hit.v;
+    var best = null, bestScore = -1e9;
+    for (var i = 0; i < vs.length; i++) {
+      var sc = voiceScore(vs[i], want, base);
+      if (sc > bestScore) { bestScore = sc; best = vs[i]; }
+    }
+    if (best) voiceCache[lang] = { n: vs.length, v: best };
+    return best;
+  }
+  var voiceEvBound = false;
+  function bindVoiceEvents() {
+    if (voiceEvBound) return;
+    if (!('speechSynthesis' in window)) return;
+    voiceEvBound = true;
+    var onV = function () { voiceCache = {}; };
+    try {
+      if (typeof window.speechSynthesis.addEventListener === 'function') window.speechSynthesis.addEventListener('voiceschanged', onV);
+      else window.speechSynthesis.onvoiceschanged = onV;
+    } catch (e) {
+      try { window.speechSynthesis.onvoiceschanged = onV; } catch (e2) {}
+    }
+  }
+  try { bindVoiceEvents(); } catch (e) {}
+  /* v2.7 — no voice for the requested language on this device: show ttsNoVoice toast once per session (sessionStorage flag + in-memory guard). */
+  var NOVOICE_KEY = 'malpop_jp_tts_novoice_v1';
+  var noVoiceShown = false;
+  function notifyNoVoice() {
+    if (noVoiceShown) return;
+    noVoiceShown = true;
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem(NOVOICE_KEY)) return;
+      if (window.sessionStorage) window.sessionStorage.setItem(NOVOICE_KEY, '1');
+    } catch (e) {}
+    try { showToast(t('ttsNoVoice')); } catch (e) {}
+  }
+  function applyVoice(u, lang) {
+    var v = voiceFor(lang);
+    if (v) { u.voice = v; return v; }
+    notifyNoVoice();
+    return null;
   }
   function speakTts(text, rate) {
     rate = rate || 1;
@@ -3239,13 +3339,12 @@
     }
     try {
       stopSampleAudio();
-      if (jaVoice == null) loadVoices();
       window.speechSynthesis.cancel();
       var u = new window.SpeechSynthesisUtterance(String(text));
       u.lang = 'ja-JP';
       u.rate = rate;
       u.pitch = 1;
-      if (jaVoice) u.voice = jaVoice;
+      applyVoice(u, 'ja-JP');
       u.onerror = function () {};
       window.speechSynthesis.speak(u);
       return true;
@@ -3299,7 +3398,7 @@
   function speakRaw(text, rate, onEnd) {
     var u = new window.SpeechSynthesisUtterance(String(text));
     u.lang = 'ja-JP'; u.rate = rate; u.pitch = 1;
-    if (jaVoice) u.voice = jaVoice;
+    applyVoice(u, 'ja-JP');
     var done = false;
     function fin() { if (done) return; done = true; if (onEnd) onEnd(); }
     u.onend = fin;
@@ -3307,7 +3406,6 @@
     try { window.speechSynthesis.speak(u); } catch (e) { window.setTimeout(fin, 60); }
   }
   function speakLoop3Mp3(text, btn, url) {
-    if (jaVoice == null) loadVoices();
     var my = ++loop.token;
     loop.active = true; loop.btn = btn;
     btn.classList.add('is-looping');
@@ -3354,7 +3452,6 @@
     var surl = sampleAudioFor(text);
     if (surl) { speakLoop3Mp3(text, btn, surl); return; }
     if (!loopSupported()) { showToast(t('ttsUnsupported')); return; }
-    if (jaVoice == null) loadVoices();
     var my = ++loop.token;
     loop.active = true; loop.btn = btn;
     btn.classList.add('is-looping');
@@ -3429,18 +3526,8 @@
     try { return ('speechSynthesis' in window && window.speechSynthesis.getVoices) ? (window.speechSynthesis.getVoices() || []) : []; }
     catch (e) { return []; }
   }
-  /* voice lookup by primary subtag — 'ja-JP' matches a voice whose lang is 'ja_JP' / 'ja-JP' / 'ja' */
-  function hfVoiceFor(langCode) {
-    var want = String(langCode || 'ja-JP').toLowerCase().replace('_', '-');
-    var base = want.split('-')[0];
-    var vs = hfVoices(), loose = null;
-    for (var i = 0; i < vs.length; i++) {
-      var vl = String(vs[i].lang || '').toLowerCase().replace('_', '-');
-      if (vl === want) return vs[i];
-      if (!loose && vl.indexOf(base) === 0) loose = vs[i];
-    }
-    return loose;
-  }
+  /* voice lookup — delegates to the v2.7 smart picker (exact locale › quality scoring) */
+  function hfVoiceFor(langCode) { return voiceFor(langCode || 'ja-JP'); }
   function hfHasVoices() { return ('speechSynthesis' in window) && typeof window.SpeechSynthesisUtterance === 'function'; }
   function hfMeaningSupported() { return !!hfVoiceFor(HF_LANG_TTS[state.lang] || 'en-US') || !!hfVoiceFor('en-US'); }
 
@@ -3511,13 +3598,26 @@
   }
 
   function hfEnsureData(tab, cb) {
-    if (tab === 'patterns') { if (patternsExtLoaded()) return cb(); ensurePatternsExt(cb); return; }
+    if (tab === 'patterns') {
+      if (!patternsExtLoaded()) { ensurePatternsExt(function () { if (!patternsExt3Loaded()) ensurePatternsExt3(cb); else cb(); }); return; }
+      if (!patternsExt3Loaded()) { ensurePatternsExt3(cb); return; }
+      return cb();
+    }
     if (tab === 'business') { if (bizReady()) return cb(); ensureBusiness(cb); return; }
     if (tab === 'humor') { if (humReady()) return cb(); ensureHumor(cb); return; }
     if (tab === 'literal') { if (litReady()) return cb(); ensureLiteral(cb); return; }
     if (tab === 'connectors') { if (glueReady()) return cb(); ensureConnectors(cb); return; }
-    if (tab === 'vocab') { if (!vocExtLoaded()) { ensureVocabExt(function () { ensureVocabExt2(cb); }); return; } if (!vocExt2Loaded()) { ensureVocabExt2(cb); return; } return cb(); }
-    if (tab === 'survival') { if (survExtLoaded()) return cb(); ensureSurvivalExt(cb); return; }
+    if (tab === 'vocab') {
+      if (!vocExtLoaded()) { ensureVocabExt(function () { ensureVocabExt2(function () { ensureVocabExt3(cb); }); }); return; }
+      if (!vocExt2Loaded()) { ensureVocabExt2(function () { ensureVocabExt3(cb); }); return; }
+      if (!vocExt3Loaded()) { ensureVocabExt3(cb); return; }
+      return cb();
+    }
+    if (tab === 'survival') {
+      if (!survExtLoaded()) { ensureSurvivalExt(function () { ensureSurvivalExt2(cb); }); return; }
+      if (!survExt2Loaded()) { ensureSurvivalExt2(cb); return; }
+      return cb();
+    }
     cb();
   }
 
@@ -3616,7 +3716,7 @@
     if (!hfHasVoices()) { window.setTimeout(function () { if (onEnd) onEnd('error'); }, 40); return; }
     var u = new window.SpeechSynthesisUtterance(String(st.text));
     u.lang = st.lang; u.rate = st.rate; u.pitch = 1;
-    var v = hfVoiceFor(st.lang); if (v) u.voice = v;
+    applyVoice(u, st.lang);
     var done = false, fb = null;
     function fin(res) { if (done) return; done = true; if (fb) { try { window.clearTimeout(fb); } catch (e) {} } if (onEnd) onEnd(res || 'done'); }
     u.onend = function () { fin('done'); };
@@ -3963,10 +4063,10 @@
   var TAB_IDS = ['kana', 'vocab', 'vibe', 'patterns', 'survival', 'dialects', 'anime', 'places', 'jfood', 'business', 'humor', 'literal', 'connectors', 'quiz', 'review'];
   function renderTab(tab, force) {
     if (tab === 'kana') renderKana();
-    else if (tab === 'vocab') { if (!vocExtLoaded()) ensureVocabExt(); if (!vocExt2Loaded()) ensureVocabExt2(); renderVocab(); }
+    else if (tab === 'vocab') { if (!vocExtLoaded()) ensureVocabExt(); if (!vocExt2Loaded()) ensureVocabExt2(); if (!vocExt3Loaded()) ensureVocabExt3(); renderVocab(); }
     else if (tab === 'vibe') renderVibe();
-    else if (tab === 'patterns') renderPatterns();
-    else if (tab === 'survival') { if (!survExtLoaded()) ensureSurvivalExt(); renderSurv(); }
+    else if (tab === 'patterns') { if (!patternsExtLoaded()) ensurePatternsExt(); if (!patternsExt3Loaded()) ensurePatternsExt3(); renderPatterns(); }
+    else if (tab === 'survival') { if (!survExtLoaded()) ensureSurvivalExt(); if (!survExt2Loaded()) ensureSurvivalExt2(); renderSurv(); }
     else if (tab === 'dialects') renderDialects();
     else if (tab === 'anime') renderAnime();
     else if (tab === 'places') renderPlaces();
@@ -4619,7 +4719,7 @@
     if (empty) empty.hidden = list.length > 0;
   }
 
-  /* ═══════════════ VOCAB (3,000) ═══════════════ */
+  /* ═══════════════ VOCAB ═══════════════ */
   function loadVocSaved() {
     var arr = [];
     try { arr = JSON.parse(store.get(LS.vocSaved) || '[]') || []; } catch (e) {}
@@ -4830,11 +4930,10 @@
   function vocFlashSpeakAuto(text, rate, cb) {
     if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') { window.setTimeout(function () { cb('error'); }, 40); return; }
     try {
-      if (jaVoice == null) loadVoices();
       window.speechSynthesis.cancel();
       var u = new window.SpeechSynthesisUtterance(String(text));
       u.lang = 'ja-JP'; u.rate = rate || 1; u.pitch = 1;
-      if (jaVoice) u.voice = jaVoice;
+      applyVoice(u, 'ja-JP');
       var done = false, fb = null;
       function fin(res) { if (done) return; done = true; if (fb) { try { window.clearTimeout(fb); } catch (e) {} } if (cb) cb(res || 'done'); }
       u.onend = function () { fin('done'); };
@@ -5879,7 +5978,7 @@
     sc.onerror = function () { litLoading = false; console.error('MalPop Japanese: data-literal-200.js failed to load'); };
     document.head.appendChild(sc);
   }
-  /* 🧩 Patterns 1,000 → 3,000 (data-patterns-ext2k.js, +2,000 · 10-language meanings/examples) */
+  /* 🧩 Patterns ext2k (data-patterns-ext2k.js, +2,000 · 10-language meanings/examples) */
   var patExtLoaded = false, patExtLoading = false, patExtWaiters = [];
   function patternsExtLoaded() { return patExtLoaded || !!(window.MALPOP_JP_PATTERNS_EXT && window.MALPOP_JP_PATTERNS_EXT.items); }
   function ensurePatternsExt(cb) {
@@ -5899,6 +5998,34 @@
       if (state.tab === 'review') { try { renderReview(); } catch (e) {} }
     };
     sc.onerror = function () { patExtLoading = false; console.error('MalPop Japanese: data-patterns-ext2k.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  /* 🧩 v2.7 — data-patterns-ext3k.js (+1,000 patterns · 5 categories × 200): lazy-loaded the first time the Patterns tab or 🔍 search needs it. */
+  var patExt3Loaded = false, patExt3Loading = false, patExt3Waiters = [];
+  function patternsExt3Loaded() {
+    if (patExt3Loaded) return true;
+    var ps = window.MALPOP_JP_PATTERNS_PACKS || [];
+    for (var i = 0; i < ps.length; i++) if (ps[i] && ps[i].packId === 'ext3k-1000') return true;
+    return false;
+  }
+  function ensurePatternsExt3(cb) {
+    if (patternsExt3Loaded()) { patExt3Loaded = true; if (cb) cb(); return; }
+    if (cb) patExt3Waiters.push(cb);
+    if (patExt3Loading) return;
+    patExt3Loading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-patterns-ext3k.js'; sc.async = true;
+    sc.onload = function () {
+      patExt3Loading = false; patExt3Loaded = true;
+      patCache = null; gsCache = null; srsPoolCache = {};
+      parityAfterLoad();
+      var ws = patExt3Waiters; patExt3Waiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[patterns-ext3]', e); } });
+      if (state.tab === 'patterns') renderPatterns();
+      if (state.tab === 'review') { try { renderReview(); } catch (e) {} }
+    };
+    sc.onerror = function () { patExt3Loading = false; console.error('MalPop Japanese: data-patterns-ext3k.js failed to load'); };
     document.head.appendChild(sc);
   }
 
@@ -6353,7 +6480,7 @@
   }
   function openGlobalSearch() {
     var m = $('#searchModal'); if (!m) return;
-    try { ensurePatternsExt(); ensureBusiness(); ensureHumor(); ensureLiteral(); ensureConnectors(); ensureVocabExt(); ensureVocabExt2(); ensureSurvivalExt(); } catch (e) { console.warn('[search]', e); }
+    try { ensurePatternsExt(); ensurePatternsExt3(); ensureBusiness(); ensureHumor(); ensureLiteral(); ensureConnectors(); ensureVocabExt(); ensureVocabExt2(); ensureVocabExt3(); ensureSurvivalExt(); ensureSurvivalExt2(); } catch (e) { console.warn('[search]', e); }
     m.hidden = false; document.body.classList.add('modal-open');
     var inp = $('#gSearchInput');
     if (inp) {
@@ -6368,13 +6495,16 @@
     m.hidden = true; document.body.classList.remove('modal-open');
   }
   function gsJump(type, id) {
-    if (type === 'patterns' && !patternsExtLoaded()) { closeGlobalSearch(); ensurePatternsExt(function () { gsJump2(type, id); }); return; }
+    if (type === 'patterns' && !patternsExtLoaded()) { closeGlobalSearch(); ensurePatternsExt(function () { if (!patternsExt3Loaded()) ensurePatternsExt3(function () { gsJump2(type, id); }); else gsJump2(type, id); }); return; }
+    if (type === 'patterns' && !patternsExt3Loaded()) { closeGlobalSearch(); ensurePatternsExt3(function () { gsJump2(type, id); }); return; }
     if (type === 'business' && !bizReady()) { closeGlobalSearch(); ensureBusiness(function () { gsJump2(type, id); }); return; }
     if (type === 'humor' && !humReady()) { closeGlobalSearch(); ensureHumor(function () { gsJump2(type, id); }); return; }
     if (type === 'literal' && !litReady()) { closeGlobalSearch(); ensureLiteral(function () { gsJump2(type, id); }); return; }
     if (type === 'connectors' && !glueReady()) { closeGlobalSearch(); ensureConnectors(function () { gsJump2(type, id); }); return; }
-    if (type === 'vocab' && !vocExt2Loaded()) { closeGlobalSearch(); ensureVocabExt2(function () { gsJump2(type, id); }); return; }
-    if (type === 'survival' && !survExtLoaded()) { closeGlobalSearch(); ensureSurvivalExt(function () { gsJump2(type, id); }); return; }
+    if (type === 'vocab' && !vocExt2Loaded()) { closeGlobalSearch(); ensureVocabExt2(function () { ensureVocabExt3(function () { gsJump2(type, id); }); }); return; }
+    if (type === 'vocab' && !vocExt3Loaded()) { closeGlobalSearch(); ensureVocabExt3(function () { gsJump2(type, id); }); return; }
+    if (type === 'survival' && !survExtLoaded()) { closeGlobalSearch(); ensureSurvivalExt(function () { ensureSurvivalExt2(function () { gsJump2(type, id); }); }); return; }
+    if (type === 'survival' && !survExt2Loaded()) { closeGlobalSearch(); ensureSurvivalExt2(function () { gsJump2(type, id); }); return; }
     closeGlobalSearch(); gsJump2(type, id);
   }
   function gsJump2(type, id) {
@@ -7214,10 +7344,10 @@
 
     selectTab(state.tab);
     window.setTimeout(function () {
-      try { ensurePatternsExt(); } catch (e) {}
+      try { ensurePatternsExt(); ensurePatternsExt3(); } catch (e) {}
       try { ensureBusiness(); ensureHumor(); ensureLiteral(); ensureConnectors(); } catch (e) {}
       try { ensureVocabExt(); } catch (e) {}
-      try { ensureVocabExt2(); ensureSurvivalExt(); } catch (e) {}
+      try { ensureVocabExt2(); ensureVocabExt3(); ensureSurvivalExt(); ensureSurvivalExt2(); } catch (e) {}
     }, 900);
   }
 
@@ -7251,7 +7381,7 @@
     vocabData: vocabData,
     businessData: function () { return BZ; }, humorData: function () { return HM; }, literalData: function () { return LT; }, connectorsData: function () { return GL; },
     ensureBusiness: ensureBusiness, ensureHumor: ensureHumor, ensureLiteral: ensureLiteral, ensureConnectors: ensureConnectors, ensurePatternsExt: ensurePatternsExt,
-    ensureVocabExt: ensureVocabExt, vocExtLoaded: vocExtLoaded, ensureVocabExt2: ensureVocabExt2, vocExt2Loaded: vocExt2Loaded, ensureSurvivalExt: ensureSurvivalExt, survExtLoaded: survExtLoaded, survivalData: survival, setVocabMode: setVocabMode, vocFlashItems: vocFlashItems, flipVocFlash: flipVocFlash, stepVocFlash: stepVocFlash,
+    ensureVocabExt: ensureVocabExt, vocExtLoaded: vocExtLoaded, ensureVocabExt2: ensureVocabExt2, vocExt2Loaded: vocExt2Loaded, ensureVocabExt3: ensureVocabExt3, vocExt3Loaded: vocExt3Loaded, ensureSurvivalExt: ensureSurvivalExt, survExtLoaded: survExtLoaded, ensureSurvivalExt2: ensureSurvivalExt2, survExt2Loaded: survExt2Loaded, ensurePatternsExt3: ensurePatternsExt3, patternsExt3Loaded: patternsExt3Loaded, voiceFor: voiceFor, resetVoiceCache: resetVoiceCache, notifyNoVoice: notifyNoVoice, survivalData: survival, setVocabMode: setVocabMode, vocFlashItems: vocFlashItems, flipVocFlash: flipVocFlash, stepVocFlash: stepVocFlash,
     toggleVocFlashShuffle: toggleVocFlashShuffle, toggleVocFlashAuto: toggleVocFlashAuto, vocFlashSwipe: vocFlashSwipe, stopVocFlashAuto: stopVocFlashAuto,
     _vocFlash: function () { return { mode: vocMode, idx: vocFlashIdx, flipped: vocFlipped, shuffle: vocFlashShuffle, auto: vocFlashAuto, count: vocFlashItems().length }; },
     renderBusiness: renderBusiness, renderHumor: renderHumor, renderLiteral: renderLiteral, renderConnectors: renderConnectors, glueSavedCount: glueSavedCount,
