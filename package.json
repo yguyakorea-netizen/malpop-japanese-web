@@ -1,8 +1,8 @@
 {
   "name": "malpop-japanese-web",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "private": true,
-  "description": "MalPop Japanese v2.5 — mobile-first Japanese learning web app (Kana 92 · Vocab 5,000 · Patterns 3,000 · Survival 1,000 · Vibe Slider 100 + Vibe Lab Quiz · Love & Rizz 200 · Hands-Free continuous listening · Dialects 500 · Anime vs Real 300 · Japan Top 30 Places · J-Food 30 · Business 140 · Humor 300 · Natural 200 · Glue Words 200 · 3D Swipe Flashcards · Klook travel booking · Review Notebook SRS 1·3·7·14·30 · Global Search 11,000 · 5-Level Quiz · Daily 3-Min Quest, Capacitor/Android-ready, zero build step).",
+  "description": "MalPop Japanese v2.6 — mobile-first Japanese learning web app (Kana 92 · Vocab 6,000 · Patterns 3,000 · Survival 2,000 · Vibe Slider 100 + Vibe Lab Quiz · Love & Rizz 200 · Hands-Free continuous listening · Dialects 500 · Anime vs Real 300 · Japan Top 30 Places · J-Food 30 · Business 140 · Humor 300 · Natural 200 · Glue Words 200 · 3D Swipe Flashcards · Klook travel booking · Review Notebook SRS 1·3·7·14·30 · Global Search 13,000 · 5-Level Quiz · Daily 3-Min Quest, Capacitor/Android-ready, zero build step).",
   "scripts": {
     "serve": "python3 -m http.server 8787",
     "qa": "python3 qa/verify_site.py",

@@ -10,7 +10,8 @@
    v2.2: 🌡️ Vibe Slider 50 → 100 (+50 original trios · 10 new categories · data-vibe-pack2.js · 20 SAMPLE / 80 PRO) · 🐙 Dialects 260 → 300 (+40 · 5 per region) · global search 8,000 items
    v2.3: 🔗 Glue Words 100 (connectors · adverbs · particles · fillers · casual↔polite pairs · data-connectors-100.js · 15 SAMPLE / 85 PRO) · global search 8,100 items · 15 tabs
    v2.4: 📚 Vocab 3,000 → 4,000 (+1,000 · 10 new categories · data-vocab-pack7.js) · 🧳 Survival 600 → 1,000 (+400 · data-survival-pack5.js · 8 categories) · 🎬 Anime vs Real 100 → 300 (+200) · 🐙 Dialects 300 → 500 (+200) · 🔗 Glue Words 100 → 200 (+100) · global search 10,000 items · 1만 클럽
-   v2.5: 📚 Vocab 4,000 → 5,000 (+1,000 · 10 new categories × 100 · data-vocab-ext1k.js lazily loaded · 10 UI-language meanings) · 🃏 3D swipe flashcard (3D flip · swipe ←/→ → SRS · shuffle · auto-play · N/M progress · category filter) · global search 11,000 items
+   v2.5: 📚 Vocab 4,000 → 5,000 (+1,000 · 10 new categories × 100 · data-vocab-ext1k.js lazily loaded · 10 UI-language meanings) · 🃏 3D swipe flashcard (3D flip · swipe ←/→ → SRS · shuffle · auto-play · N/M progress · category filter) · global search expanded
+   v2.6: 📚 Vocab 5,000 → 6,000 (+1,000 · 10 new categories × 100 · data-vocab-ext2k.js lazily loaded · 10 UI-language meanings) · 🧳 Survival 1,000 → 2,000 (+1,000 · 10 new categories × 100 · data-survival-pack6.js lazily loaded · 10 UI-language meanings & tips) · global search 13,000 items
    TTS: Web Speech API (ja-JP) with a safe silent fallback. */
 (function () {
   'use strict';
@@ -2744,6 +2745,24 @@
     Object.keys(I18N_V25[l]).forEach(function (k) { I18N[l][k] = I18N_V25[l][k]; });
   });
 
+  /* ═══════════════ v2.6 i18n — 📚 Vocab 6,000 (40 categories) · 🧳 Survival 2,000 (19 situations) · 13,000 search ═══════════════ */
+  var I18N_V26 = {
+    "en": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6", "vocSub": "40 categories · {voc} high-frequency words. Tap 🔊 to hear the word, then the example at 1.0x or 0.8x. ⭐ saves · 🃏 flips into 3D flashcards.", "survSub": "19 real-life situations · {surv} phrases. Tap 🔊 to listen, 🐢 for slow, ⭐ to save for later."},
+    "ko": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6", "vocSub": "40개 카테고리 · 고빈도 단어 {voc}개. 🔊로 단어를 듣고 예문을 1.0x·0.8x로 들어 보세요. ⭐ 저장 · 🃏 3D 플래시카드.", "survSub": "실생활 19가지 상황 · {surv}문장. 🔊 듣기, 🐢 느리게, ⭐ 저장까지 한 화면에서."},
+    "zh": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6", "vocSub": "40 個分類 · {voc} 個高頻字。點 🔊 聽單字，再用 1.0x／0.8x 聽例句。⭐ 收藏 · 🃏 切換 3D 單字卡。", "survSub": "19 種實用情境 · {surv} 句。點 🔊 聽發音、🐢 慢速、⭐ 收藏到自己的清單。"},
+    "es": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6", "vocSub": "40 categorías · {voc} palabras frecuentes. Toca 🔊 para oír la palabra y el ejemplo a 1.0x o 0.8x. ⭐ guarda · 🃏 tarjetas 3D.", "survSub": "19 situaciones reales · {surv} frases. Toca 🔊 para escuchar, 🐢 para lento y ⭐ para guardar."},
+    "vi": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6", "vocSub": "40 chủ đề · {voc} từ thường gặp. Chạm 🔊 để nghe từ, rồi nghe câu ví dụ ở tốc độ 1.0x hoặc 0.8x. ⭐ lưu · 🃏 thẻ 3D.", "survSub": "19 tình huống thực tế · {surv} câu. Chạm 🔊 để nghe, 🐢 để nghe chậm, ⭐ để lưu lại."},
+    "th": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6", "vocSub": "40 หมวด · {voc} คำที่ใช้บ่อย แตะ 🔊 เพื่อฟังคำ แล้วฟังประโยคตัวอย่างที่ 1.0x หรือ 0.8x ⭐ บันทึก · 🃏 บัตรคำ 3D", "survSub": "19 สถานการณ์จริง · {surv} ประโยค แตะ 🔊 เพื่อฟัง 🐢 เพื่อฟังช้า ⭐ เพื่อบันทึกไว้ดูทีหลัง"},
+    "fr": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6", "vocSub": "40 catégories · {voc} mots fréquents. Touchez 🔊 pour entendre le mot, puis l’exemple à 1.0x ou 0.8x. ⭐ garde · 🃏 cartes 3D.", "survSub": "19 situations réelles · {surv} phrases. Touchez 🔊 pour écouter, 🐢 pour le ralenti, ⭐ pour garder pour plus tard."},
+    "de": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6", "vocSub": "40 Kategorien · {voc} häufige Wörter. Tippe 🔊 für das Wort und höre dann den Beispielsatz bei 1.0x oder 0.8x. ⭐ speichert · 🃏 3D-Karteikarten.", "survSub": "19 echte Situationen · {surv} Sätze. Tippe 🔊 zum Anhören, 🐢 für langsam, ⭐ zum Speichern."},
+    "id": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6", "vocSub": "40 kategori · {voc} kata yang sering dipakai. Ketuk 🔊 untuk mendengar katanya, lalu contohnya di 1.0x atau 0.8x. ⭐ simpan · 🃏 kartu flash 3D.", "survSub": "19 situasi nyata · {surv} frasa. Ketuk 🔊 untuk mendengar, 🐢 untuk lambat, ⭐ untuk menyimpan."},
+    "pt": {"wpText": "jp.malpop.com · v2.6", "footCopy": "© 2026 Onvia Trading Inc. · MalPop Japanese v2.6", "vocSub": "40 categorias · {voc} palavras frequentes. Toque em 🔊 para ouvir a palavra e depois o exemplo em 1.0x ou 0.8x. ⭐ guarda · 🃏 cartões 3D.", "survSub": "19 situações reais · {surv} frases. Toque em 🔊 para ouvir, 🐢 para lento e ⭐ para guardar."}
+  };
+  LANGS.forEach(function (l) {
+    if (!I18N_V26[l]) return;
+    Object.keys(I18N_V26[l]).forEach(function (k) { I18N[l][k] = I18N_V26[l][k]; });
+  });
+
   function t(key) {
     var d = I18N[state.lang] || I18N.en;
     var v = d[key] != null ? d[key] : (I18N.en[key] != null ? I18N.en[key] : key);
@@ -2883,6 +2902,59 @@
       if (state.tab === 'review') { try { renderReview(); } catch (e) {} }
     };
     sc.onerror = function () { vocExtLoading = false; console.error('MalPop Japanese: data-vocab-ext1k.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  /* 📚 v2.6 — data-vocab-ext2k.js (Vocab 5,000 → 6,000, +10 categories × 100): lazy-loaded the first time the Vocab tab or 🔍 search needs it. */
+  var vocExt2Loading = false, vocExt2Waiters = [];
+  function vocExt2Loaded() {
+    var ps = window.MALPOP_JP_VOCAB_PACKS || [];
+    for (var i = 0; i < ps.length; i++) if (ps[i] && ps[i].packId === 'ext2k-1000') return true;
+    return false;
+  }
+  function ensureVocabExt2(cb) {
+    if (vocExt2Loaded()) { if (cb) cb(); return; }
+    if (cb) vocExt2Waiters.push(cb);
+    if (vocExt2Loading) return;
+    vocExt2Loading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-vocab-ext2k.js'; sc.async = true;
+    sc.onload = function () {
+      vocExt2Loading = false;
+      vocCache = null; gsCache = null; srsPoolCache = {};
+      parityAfterLoad();
+      var ws = vocExt2Waiters; vocExt2Waiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[vocab-ext2k]', e); } });
+      if (state.tab === 'vocab') renderVocab();
+      if (state.tab === 'review') { try { renderReview(); } catch (e) {} }
+    };
+    sc.onerror = function () { vocExt2Loading = false; console.error('MalPop Japanese: data-vocab-ext2k.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+  /* 🧳 v2.6 — data-survival-pack6.js (Survival 1,000 → 2,000, +10 categories × 100): lazy-loaded the first time the Survival tab or 🔍 search needs it. */
+  var survExtLoading = false, survExtWaiters = [];
+  function survExtLoaded() {
+    var ps = window.MALPOP_JP_SURVIVAL_PACKS || [];
+    for (var i = 0; i < ps.length; i++) if (ps[i] && ps[i].packId === 'pack6-1000') return true;
+    return false;
+  }
+  function ensureSurvivalExt(cb) {
+    if (survExtLoaded()) { if (cb) cb(); return; }
+    if (cb) survExtWaiters.push(cb);
+    if (survExtLoading) return;
+    survExtLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-survival-pack6.js'; sc.async = true;
+    sc.onload = function () {
+      survExtLoading = false;
+      survCache = null; gsCache = null; srsPoolCache = {};
+      parityAfterLoad();
+      var ws = survExtWaiters; survExtWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[survival-pack6]', e); } });
+      if (state.tab === 'survival') renderSurv();
+      if (state.tab === 'review') { try { renderReview(); } catch (e) {} }
+    };
+    sc.onerror = function () { survExtLoading = false; console.error('MalPop Japanese: data-survival-pack6.js failed to load'); };
     document.head.appendChild(sc);
   }
   var vbCache = null;
@@ -3166,7 +3238,8 @@
     if (tab === 'humor') { if (humReady()) return cb(); ensureHumor(cb); return; }
     if (tab === 'literal') { if (litReady()) return cb(); ensureLiteral(cb); return; }
     if (tab === 'connectors') { if (glueReady()) return cb(); ensureConnectors(cb); return; }
-    if (tab === 'vocab') { if (vocExtLoaded()) return cb(); ensureVocabExt(cb); return; }
+    if (tab === 'vocab') { if (!vocExtLoaded()) { ensureVocabExt(function () { ensureVocabExt2(cb); }); return; } if (!vocExt2Loaded()) { ensureVocabExt2(cb); return; } return cb(); }
+    if (tab === 'survival') { if (survExtLoaded()) return cb(); ensureSurvivalExt(cb); return; }
     cb();
   }
 
@@ -3601,10 +3674,10 @@
   var TAB_IDS = ['kana', 'vocab', 'vibe', 'patterns', 'survival', 'dialects', 'anime', 'places', 'jfood', 'business', 'humor', 'literal', 'connectors', 'quiz', 'review'];
   function renderTab(tab, force) {
     if (tab === 'kana') renderKana();
-    else if (tab === 'vocab') { if (!vocExtLoaded()) ensureVocabExt(); renderVocab(); }
+    else if (tab === 'vocab') { if (!vocExtLoaded()) ensureVocabExt(); if (!vocExt2Loaded()) ensureVocabExt2(); renderVocab(); }
     else if (tab === 'vibe') renderVibe();
     else if (tab === 'patterns') renderPatterns();
-    else if (tab === 'survival') renderSurv();
+    else if (tab === 'survival') { if (!survExtLoaded()) ensureSurvivalExt(); renderSurv(); }
     else if (tab === 'dialects') renderDialects();
     else if (tab === 'anime') renderAnime();
     else if (tab === 'places') renderPlaces();
@@ -5991,7 +6064,7 @@
   }
   function openGlobalSearch() {
     var m = $('#searchModal'); if (!m) return;
-    try { ensurePatternsExt(); ensureBusiness(); ensureHumor(); ensureLiteral(); ensureConnectors(); ensureVocabExt(); } catch (e) { console.warn('[search]', e); }
+    try { ensurePatternsExt(); ensureBusiness(); ensureHumor(); ensureLiteral(); ensureConnectors(); ensureVocabExt(); ensureVocabExt2(); ensureSurvivalExt(); } catch (e) { console.warn('[search]', e); }
     m.hidden = false; document.body.classList.add('modal-open');
     var inp = $('#gSearchInput');
     if (inp) {
@@ -6011,6 +6084,8 @@
     if (type === 'humor' && !humReady()) { closeGlobalSearch(); ensureHumor(function () { gsJump2(type, id); }); return; }
     if (type === 'literal' && !litReady()) { closeGlobalSearch(); ensureLiteral(function () { gsJump2(type, id); }); return; }
     if (type === 'connectors' && !glueReady()) { closeGlobalSearch(); ensureConnectors(function () { gsJump2(type, id); }); return; }
+    if (type === 'vocab' && !vocExt2Loaded()) { closeGlobalSearch(); ensureVocabExt2(function () { gsJump2(type, id); }); return; }
+    if (type === 'survival' && !survExtLoaded()) { closeGlobalSearch(); ensureSurvivalExt(function () { gsJump2(type, id); }); return; }
     closeGlobalSearch(); gsJump2(type, id);
   }
   function gsJump2(type, id) {
@@ -6853,6 +6928,7 @@
       try { ensurePatternsExt(); } catch (e) {}
       try { ensureBusiness(); ensureHumor(); ensureLiteral(); ensureConnectors(); } catch (e) {}
       try { ensureVocabExt(); } catch (e) {}
+      try { ensureVocabExt2(); ensureSurvivalExt(); } catch (e) {}
     }, 900);
   }
 
@@ -6878,7 +6954,7 @@
     vocabData: vocabData,
     businessData: function () { return BZ; }, humorData: function () { return HM; }, literalData: function () { return LT; }, connectorsData: function () { return GL; },
     ensureBusiness: ensureBusiness, ensureHumor: ensureHumor, ensureLiteral: ensureLiteral, ensureConnectors: ensureConnectors, ensurePatternsExt: ensurePatternsExt,
-    ensureVocabExt: ensureVocabExt, vocExtLoaded: vocExtLoaded, setVocabMode: setVocabMode, vocFlashItems: vocFlashItems, flipVocFlash: flipVocFlash, stepVocFlash: stepVocFlash,
+    ensureVocabExt: ensureVocabExt, vocExtLoaded: vocExtLoaded, ensureVocabExt2: ensureVocabExt2, vocExt2Loaded: vocExt2Loaded, ensureSurvivalExt: ensureSurvivalExt, survExtLoaded: survExtLoaded, survivalData: survival, setVocabMode: setVocabMode, vocFlashItems: vocFlashItems, flipVocFlash: flipVocFlash, stepVocFlash: stepVocFlash,
     toggleVocFlashShuffle: toggleVocFlashShuffle, toggleVocFlashAuto: toggleVocFlashAuto, vocFlashSwipe: vocFlashSwipe, stopVocFlashAuto: stopVocFlashAuto,
     _vocFlash: function () { return { mode: vocMode, idx: vocFlashIdx, flipped: vocFlipped, shuffle: vocFlashShuffle, auto: vocFlashAuto, count: vocFlashItems().length }; },
     renderBusiness: renderBusiness, renderHumor: renderHumor, renderLiteral: renderLiteral, renderConnectors: renderConnectors, glueSavedCount: glueSavedCount,
