@@ -479,13 +479,15 @@ def main():
                 imd = Image.open(s_desk).convert('RGB'); imd = imd.resize((W - 32, int(imd.height * (W - 32) / imd.width)))
                 H = hdr + h1 + h2 + imd.height + 78
                 out = Image.new('RGB', (W, H), (251, 245, 234)); dr = ImageDraw.Draw(out)
+                def _plain(x):
+                    return ''.join(ch for ch in str(x) if ord(ch) < 0x10000 and ch != '\ufe0f')
                 dr.rectangle([0, 0, W, 40], fill=(21, 36, 63))
                 dr.text((14, 7), 'jp.malpop.com · v2.6 · LIVE · Vocab 6,000 · Survival 2,000 · Search 13,000', font=font_s, fill=(251, 245, 234))
                 y = hdr
                 for r in (row1, row2):
                     x = 8
                     for cap, im in r:
-                        dr.text((x + 4, y + 4), cap, font=font_s, fill=(21, 36, 63)); out.paste(im, (x, y + cap_h)); x += cw + 8
+                        dr.text((x + 4, y + 4), _plain(cap), font=font_s, fill=(21, 36, 63)); out.paste(im, (x, y + cap_h)); x += cw + 8
                     y += max(i.height for _, i in r) + cap_h
                 dr.text((16, y + 8), 'Desktop 1280×900 · Vocab 6,000 (40 categories) · 🃏 3D swipe flashcard · Search 13,000 items', font=font_s, fill=(21, 36, 63))
                 out.paste(imd, (16, y + 32)); out.save(args.out)
