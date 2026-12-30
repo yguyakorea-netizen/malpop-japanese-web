@@ -7,12 +7,12 @@
 "dir": "audio/b2/",
 "voice": "ja-JP-NanamiNeural",
 "engine": "edge-tts",
-"count": 3500,
+"count": 3514,
 "clip_format": "MP3 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim",
 "http": "https://f004.backblazeb2.com/file/malpop-audio/japanese/audio/b2/<id>.mp3",
 "layers": [
 "audio/sample/<id>.mp3 (SAMPLE_AUDIO_MAP · 357 local)",
-"B2 japanese/audio/b2/<id>.mp3 (this map · 3,500)",
+"B2 japanese/audio/b2/<id>.mp3 (this map · 3,514)",
 "smart ja-JP speechSynthesis"
 ],
 "patterns": [
@@ -7019,7 +7019,21 @@
 "築何年ですか。": "sv6-moving-37",
 "リフォームされたばかりですか。": "sv6-moving-38",
 "この部屋はどんな間取りですか。": "sv6-moving-39",
-"もう少し広い部屋はありますか。": "sv6-moving-40"
+"もう少し広い部屋はありますか。": "sv6-moving-40",
+"ですけど": "gl-word-001",
+"だから": "gl-word-003",
+"やっぱり": "gl-word-021",
+"ちょっと": "gl-word-022",
+"すごく": "gl-word-023",
+"は": "gl-word-041",
+"が": "gl-word-042",
+"を": "gl-word-043",
+"えっと": "gl-word-061",
+"あのう": "gl-word-062",
+"まあ": "gl-word-063",
+"けど": "gl-word-081",
+"ですから": "gl-word-082-polite",
+"ですが": "gl-word-083-polite"
 },
 "wave2": {
 "built": "2026-12-30",
@@ -7062,5 +7076,35 @@
 "patterns_polite": "pt-906 … pt-988",
 "survival": "sv6-onsen-16 … sv6-moving-40"
 }
+},
+"glue_words": {
+"built": "2026-12-31",
+"count": 14,
+"voice": "ja-JP-NanamiNeural",
+"engine": "edge-tts",
+"sample_cards": 15,
+"ids": [
+"gl-word-001",
+"gl-word-003",
+"gl-word-021",
+"gl-word-022",
+"gl-word-023",
+"gl-word-041",
+"gl-word-042",
+"gl-word-043",
+"gl-word-061",
+"gl-word-062",
+"gl-word-063",
+"gl-word-081",
+"gl-word-082-polite",
+"gl-word-083-polite"
+],
+"reused_local": {
+"でも": "dl-hakata-tokyo.mp3"
+},
+"tts_adjust": {
+"は": "わ"
+},
+"note": "Glue Words SAMPLE 15장의 한 단어 — 14 new B2 clips (でも = existing local sample) · だから shared cn-003/cn-082"
 }
 }

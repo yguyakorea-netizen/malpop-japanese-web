@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""☁️ MalPop Japanese — Backblaze B2 PRO MP3 QA (3,500 clips = wave 1 500 + wave 2 1,000 + wave 3 1,000 + wave 4 1,000 · japanese/audio/b2/<id>.mp3).
+"""☁️ MalPop Japanese — Backblaze B2 PRO MP3 QA (3,514 clips = wave 1 500 + wave 2 1,000 + wave 3 1,000 + wave 4 1,000 · japanese/audio/b2/<id>.mp3).
 
 B2 CLASS-B SAFE in LOCAL mode: this script never HEADs or GETs a Backblaze URL. Every B2 request the page
 makes is intercepted in the browser and answered from the local work-jp-b2-3500/out/<id>.mp3 body (older waves:
@@ -8,8 +8,8 @@ work-jp-b2-2500/out/, work-jp-b2-1000/out/, work-jp-b2-500/out/) when present (e
 same UI checks against https://jp.malpop.com/ and optionally HEAD-checks a few B2 URLs (--head-sample N, default 3).
 
 A. repo  : audio/sample still exactly 357 MP3 (0 new repo MP3 · no audio/b2/) · SAMPLE_AUDIO_MAP 357 keys ·
-           B2_AUDIO_MAP 3,500 keys / 3,500 unique ids / 0 overlap with the sample map · audio/b2_map.json mirror ·
-           legacy + wave-1 + wave-2 + wave-3 keys intact · wave-4 keys point at japanese/audio/b2/<id> · index.html app.js?v=20261231b2pro3500
+           B2_AUDIO_MAP 3,514 keys / 3,514 unique ids / 0 overlap with the sample map · audio/b2_map.json mirror ·
+           legacy + wave-1 + wave-2 + wave-3 keys intact · wave-4 keys point at japanese/audio/b2/<id> · index.html app.js?v=20261231polish4
 B. http  : all 357 repo-local sample MP3 → 200 (localhost)
 C. js    : sampleAudioFor() = repo-local first → B2 URL second → null (smart ja-JP TTS) third · b2AudioFor()
 D. ui    : guest Pro lock kept (wave-4 sv6-onsen-16 · pt-644) · Pro → wave-3 sv5-clinic-31 kept · wave-4 sv6-onsen-16 1.0x / 0.8x B2 URL ·
@@ -17,7 +17,7 @@ D. ui    : guest Pro lock kept (wave-4 sv6-onsen-16 · pt-644) · Pro → wave-3
            Patterns pt-644 ex1/ex2 · pt-778 ex1 · pt-906 ex1 → B2 URL
 E. layout: desktop 1280 + mobile 390/360 · no horizontal overflow · buttons inside cards · console/pageerror 0
 F. kept  : 16,000 search · Vocab 7,000 (500 SAMPLE) · Patterns 4,000 (60 SAMPLE) · Survival 3,000 (216 SAMPLE) ·
-           15 tabs · sampleAudioMap 357 · b2AudioMap 3,500
+           15 tabs · sampleAudioMap 357 · b2AudioMap 3,514
 
 Usage:
   python3 qa/verify_b2pro3500.py [--report qa/out/report_b2pro3500.txt]
@@ -42,7 +42,7 @@ WORK_OUT_W3 = '/workspace/work-jp-b2-2500/out'
 WORK_OUT_W2 = '/workspace/work-jp-b2-1000/out'
 WORK_OUT_W1 = '/workspace/work-jp-b2-500/out'
 LIVE = 'https://jp.malpop.com/'
-VER = 'app.js?v=20261231b2pro3500'
+VER = 'app.js?v=20261231polish4'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/japanese/audio/b2/'
 PRO_KEY = 'malpop_jp_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
@@ -112,12 +112,12 @@ def main():
     check('repo: SAMPLE_AUDIO_MAP 357 keys → 357 unique files · all present on disk',
           len(mp) == 357 and len(set(mp.values())) == 357 and set(mp.values()) == set(s + '.mp3' for s in sample_files),
           {'keys': len(mp), 'files': len(sample_files)})
-    check('repo: B2_AUDIO_MAP 3,500 keys / 3,500 unique ids / 0 shared key or id with the 357 local clips',
-          len(bm) == 3500 and len(set(bm.values())) == 3500 and not (set(bm) & set(mp))
+    check('repo: B2_AUDIO_MAP 3,514 keys / 3,514 unique ids / 0 shared key or id with the 357 local clips',
+          len(bm) == 3514 and len(set(bm.values())) == 3514 and not (set(bm) & set(mp))
           and not (set(bm.values()) & set(sample_files)),
           {'keys': len(bm), 'ids': len(set(bm.values())), 'key_overlap': len(set(bm) & set(mp))})
-    check('repo: audio/b2_map.json = 3,500-key mirror of B2_AUDIO_MAP · prefix japanese/ · audio/b2/ · ja-JP-NanamiNeural',
-          bool(clips) and clips['count'] == 3500 and clips['map'] == bm and clips['prefix'] == 'japanese/'
+    check('repo: audio/b2_map.json = 3,514-key mirror of B2_AUDIO_MAP · prefix japanese/ · audio/b2/ · ja-JP-NanamiNeural',
+          bool(clips) and clips['count'] == 3514 and clips['map'] == bm and clips['prefix'] == 'japanese/'
           and clips['dir'] == 'audio/b2/' and clips['voice'] == 'ja-JP-NanamiNeural'
           and len(clips.get('patterns', [])) == 1750 and len(clips.get('survival', [])) == 1750,
           {'count': clips and clips.get('count'), 'map_eq': bool(clips) and clips['map'] == bm,
@@ -159,7 +159,7 @@ def main():
     check('repo: index.html loads ' + VER + ' · id="vipPass" · privacy.html + styles.css kept',
           ('<script src="%s"></script>' % VER) in idx and 'id="vipPass"' in idx
           and os.path.exists(os.path.join(ROOT, 'privacy.html')) and os.path.exists(os.path.join(ROOT, 'styles.css')), '')
-    check('repo: 3,500 B2 clip ids unique · 357 sample MP3 sizes not all identical',
+    check('repo: 3,514 B2 clip ids unique · 357 sample MP3 sizes not all identical',
           len(bm.values()) == len(set(bm.values()))
           and len({os.path.getsize(os.path.join(ROOT, 'audio/sample', s + '.mp3')) for s in sample_files}) > 1, '')
 
@@ -270,8 +270,8 @@ def main():
         pg.goto(base + ('?qa=live' if live else ''), wait_until='networkidle')
         pg.wait_for_selector('.mode-tab', timeout=25000)
         src = pg.evaluate("() => Array.from(document.scripts).map(s => s.getAttribute('src') || '').filter(s => s.indexOf('app.js') === 0)[0]")
-        check(tag + ': page loads ' + VER + ' · MalPopJP.b2AudioMap 3,500 keys · b2AudioBase japanese/',
-              src == VER and pg.evaluate("() => Object.keys(MalPopJP.b2AudioMap || {}).length") == 3500
+        check(tag + ': page loads ' + VER + ' · MalPopJP.b2AudioMap 3,514 keys · b2AudioBase japanese/',
+              src == VER and pg.evaluate("() => Object.keys(MalPopJP.b2AudioMap || {}).length") == 3514
               and pg.evaluate("() => (MalPopJP.b2AudioBase || '').indexOf('/malpop-audio/japanese/') > 0"), src)
 
         # ── C: JS resolution ──
@@ -461,9 +461,9 @@ def main():
         cnt = pg.evaluate("""() => { const M = MalPopJP; const c = M.dataCounts(); const idx = M.gsBuildIndex();
             return { voc: c.voc, pat: c.pat, sv: c.surv, vocS: c.vocS, patS: c.patS, svS: c.survS, gs: idx.length,
                      tabs: M.TAB_IDS.length, mapKeys: Object.keys(M.sampleAudioMap).length, b2Keys: Object.keys(M.b2AudioMap).length }; }""")
-        check(tag + ' kept: 16,000 search · Vocab 7,000 (500 SAMPLE) · Patterns 4,000 (60 SAMPLE) · Survival 3,000 (216 SAMPLE) · 15 tabs · map 357 + b2 3,500',
+        check(tag + ' kept: 16,000 search · Vocab 7,000 (500 SAMPLE) · Patterns 4,000 (60 SAMPLE) · Survival 3,000 (216 SAMPLE) · 15 tabs · map 357 + b2 3,514',
               cnt['voc'] == 7000 and cnt['pat'] == 4000 and cnt['sv'] == 3000 and cnt['vocS'] == 500 and cnt['patS'] == 60 and cnt['svS'] == 216
-              and cnt['gs'] == 16000 and cnt['tabs'] == 15 and cnt['mapKeys'] == 357 and cnt['b2Keys'] == 3500, cnt)
+              and cnt['gs'] == 16000 and cnt['tabs'] == 15 and cnt['mapKeys'] == 357 and cnt['b2Keys'] == 3514, cnt)
 
         # ── E. desktop layout ──
         dm = overflow(pg, '#patList')
@@ -535,7 +535,7 @@ def main():
     total = len(results)
     os.makedirs(os.path.dirname(a.report), exist_ok=True)
     with open(a.report, 'w', encoding='utf-8') as f:
-        f.write('MalPop Japanese — B2 PRO MP3 QA (3,500 clips · japanese/audio/b2/) · %s · %s\n' % (tag, time.strftime('%Y-%m-%d %H:%M:%S')))
+        f.write('MalPop Japanese — B2 PRO MP3 QA (3,514 clips · japanese/audio/b2/) · %s · %s\n' % (tag, time.strftime('%Y-%m-%d %H:%M:%S')))
         if not live:
             f.write('B2 network calls made by this QA: 0 Class B (every B2 URL intercepted in-browser and served from work-jp-b2-3500/out · wave-3 from work-jp-b2-2500/out · wave-2 from work-jp-b2-1000/out · wave-1 from work-jp-b2-500/out)\n\n')
         for n, o, d in results:

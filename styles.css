@@ -868,6 +868,11 @@ body.hf-open .toast { bottom: 200px; }
 .glue-pair-tag { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: .03em; color: var(--ink-2); }
 .glue-pair-jp { font-size: 17px; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
 .glue-pair-rom { font-size: 12px; font-weight: 700; color: var(--accent-d); }
+.glue-wrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-top: 9px; }
+.glue-wmain { min-width: 0; flex: 1; }
+.glue-wrow .parity-jp { margin-top: 0; }
+.glue-wrow .speak-big { width: 40px; height: 40px; font-size: 15px; margin-top: 0; }
+.glue-word-btn { width: 30px; height: 30px; font-size: 12px; box-shadow: none; }
 .glue-pair-arrow { text-align: center; font-size: 15px; font-weight: 800; color: var(--accent); line-height: 1; }
 .card-list > .glue-card { content-visibility: auto; contain-intrinsic-size: auto 320px; }
 
