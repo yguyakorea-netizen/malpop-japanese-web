@@ -7077,7 +7077,7 @@
     var img = new Image();
     img.onload = function () { wlImgCache = img; cb(); };
     img.onerror = function () { cb(); };
-    img.src = 'assets/malpop-mascot.webp';
+    img.src = 'assets/malpop-3d-handflag-japanese-256.webp';
   }
   function wlDraw() {
     var cv = $('#wlCanvas');
