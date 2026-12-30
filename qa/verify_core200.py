@@ -5,7 +5,7 @@
 Checks (local server by default · --live runs the same checks against https://jp.malpop.com/):
   A. Repo: audio/sample 357 MP3 files · SAMPLE_AUDIO_MAP 357 keys → 357 unique files · legacy 157 entries intact
            · new keys mapped (sv-conv-02 · sv-emg-02 · sv5-airport-04 · pt-003-ex1 · pt-019-ex2 · pt-139-ex1)
-           · index.html app.js?v=20261231polish4 · id="vipPass" · privacy.html kept · 357 md5 unique
+           · index.html app.js?v=20261231b2pro4500 · id="vipPass" · privacy.html kept · 357 md5 unique
   B. HTTP: all 357 sample MP3 return 200
   C. UI: Survival sv-conv-02 (new) Listen → sv-conv-02.mp3 · Slow 0.8x · 🔁 3x loop 1.0 → 0.8 → 1.0
          Survival dining sv-dining-02 · airport sv5-airport-02 · re-take sv5-airport-04
@@ -21,7 +21,7 @@ import argparse, functools, hashlib, http.server, json, os, re, socketserver, sy
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://jp.malpop.com/'
-VER = 'app.js?v=20261231polish4'
+VER = 'app.js?v=20261231b2pro4500'
 PRO_KEY = 'malpop_jp_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
 
