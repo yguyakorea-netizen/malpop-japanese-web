@@ -9,7 +9,7 @@ Covers v2.7:
   · 10 UI-language meanings · examples · tips on all 3,000 new items · 0 duplicates · pure-kana readings · 0 banned/adult wording
   · 🔍 global search 13,000 → 16,000
   · 🔊 smart TTS voice picker: ja-JP exact locale 1000 · quality +40 (Natural·Neural·Premium·Enhanced·Siri·Google·Online) · eSpeak/compact −80
-    · voiceschanged safe binding · session-once ttsNoVoice toast (10 UI languages) · MP3-first 157 preserved
+    · voiceschanged safe binding · session-once ttsNoVoice toast (10 UI languages) · MP3-first 357 preserved (157 + 200 core-200)
   · Metadata: 7,000 words (50 categories) · 3,000 Survival · 4,000 Patterns · 16,000-item search · og-card.png?v=16000 · I18N_V27
   · Regression: 10 UI languages, notranslate, cream #FBF5EA, Klook ×3, tel: ×5, 92 kana, 15 tabs, console errors 0, overflow 0.
   · Live proof screenshot → /workspace/downloads/malpop-jp-16k-live-2026-12-30.png
@@ -165,14 +165,14 @@ def main():
     check('index.html: lazy ext3k / pack7 / patterns-ext3k NOT script-tagged · ext1k/ext2k/pack6 not tagged either',
           all(f'src="{x}"' not in idx_src for x in ('data-vocab-ext1k.js', 'data-vocab-ext2k.js', 'data-vocab-ext3k.js', 'data-survival-pack6.js', 'data-survival-pack7.js', 'data-patterns-ext2k.js', 'data-patterns-ext3k.js'))
           and 'src="data-vocab-pack7.js"' in idx_src and 'src="data-survival-pack5.js"' in idx_src, len(idx_src))
-    check('index.html v2.7 meta: 7,000 words (50 categories) · 3,000 Survival · 4,000 Patterns · 16,000 items · og-card.png?v=16000 (og + twitter) · v2.7 label · app.js?v=20261230v27',
+    check('index.html v2.7 meta: 7,000 words (50 categories) · 3,000 Survival · 4,000 Patterns · 16,000 items · og-card.png?v=16000 (og + twitter) · v2.7 label · app.js?v=20261230c200',
           '7,000 essential words (50 categories)' in idx_src and '3,000 Travel Survival phrases' in idx_src and '4,000 Core Patterns' in idx_src
           and 'global search of 16,000 items' in idx_src and '7,000 vocab' in idx_src and '3,000 travel survival phrases' in idx_src
           and '4,000 core patterns' in idx_src and '16,000-item search' in idx_src
           and idx_src.count('assets/og-card.png?v=16000') == 2 and 'jp.malpop.com · v2.7' in idx_src
           and 'Vocab (7,000)' in idx_src and 'Survival (3,000)' in idx_src and 'Patterns (4,000)' in idx_src
           and '50 categories · 7,000 high-frequency words' in idx_src and '29 real-life situations · 3,000 phrases' in idx_src
-          and 'app.js?v=20261230v27' in idx_src
+          and 'app.js?v=20261230c200' in idx_src
           and 'og-card.png?v=13000' not in idx_src and 'Vocab (6,000)' not in idx_src and 'Survival (2,000)' not in idx_src and '13,000' not in idx_src, '')
     check('old 13,000 / 13000 gone from index.html · app.js · README · manifest · package · sitemap (0 left)',
           all('13,000' not in t and '13000' not in t for t in (idx_src, app_src, readme_src, manifest_src, pkg_src, sitemap_src)), '')
@@ -475,7 +475,7 @@ def main():
         page.keyboard.press('Escape'); page.wait_for_timeout(250)
         check('🔍 Search index 16,000 · 「見積書を確認していただけますか」 → patterns hit pt-3001 (new ext3k)', gs3['idx'] == 16000 and any(x == 'pt-3001' for x in gs3['pats']), gs3)
 
-        # ── 🔊 MP3-first 157 preserved ──
+        # ── 🔊 MP3-first 357 preserved (157 + 200 core-200) ──
         mp3 = page.evaluate('''async () => {
             const map = MalPopJP.sampleAudioMap; const urls = Array.from(new Set(Object.values(map)));
             const out = await Promise.all(urls.map(async u => { try { const r = await fetch('audio/sample/' + u, { cache: 'no-store' }); const b = await r.blob(); return [u, r.status, b.size]; } catch (e) { return [u, 'ERR', 0]; } }));
@@ -483,8 +483,8 @@ def main():
             return { keys: Object.keys(map).length, urls: urls.length, badN: out.filter(x => x[1] !== 200 || x[2] < 1000).length, bad: out.filter(x => x[1] !== 200).slice(0, 3),
                      mapped: MalPopJP.sampleAudioFor(firstKey) || null };
         }''')
-        check('🔊 Existing SAMPLE MP3 intact: sampleAudioMap 157 keys → 157 unique audio/sample/*.mp3 · every file HTTP 200 (>1 KB) · 0 bad',
-              mp3['keys'] == 157 and mp3['urls'] == 157 and mp3['badN'] == 0 and mp3['mapped'] and mp3['mapped'].endswith('.mp3'), mp3)
+        check('🔊 SAMPLE MP3 intact: sampleAudioMap 357 keys → 357 unique audio/sample/*.mp3 · every file HTTP 200 (>1 KB) · 0 bad (157 legacy + 200 core-200)',
+              mp3['keys'] == 357 and mp3['urls'] == 357 and mp3['badN'] == 0 and mp3['mapped'] and mp3['mapped'].endswith('.mp3'), mp3)
 
         # TTS stub (records utterances; getVoices fakeable)
         tts_stub = '''() => {

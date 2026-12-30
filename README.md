@@ -6,7 +6,7 @@ A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, 
 
 ## What's inside (v2.7)
 
-- **🎧 SAMPLE native MP3s (2026-12-30)** — **157 clips** in `audio/sample/*.mp3` (`qa/sample_mp3_manifest.json`) voiced by `speech` **Kore** (24 kHz mono 48 kbps · loudnorm −16 LUFS · silence trim 20/60 ms) for the first-exposure SAMPLE cards: Kana 5 hiragana + 5 katakana × (sound + word) 20 · Vocab 40 categories × first word 40 · Survival 19 situations × first phrase 19 · Patterns 3 levels × first 2 × 2 examples 12 · Vibe 3 sets × 3 temperatures 9 · Rizz 5 groups 5 · Dialects 8 regions × (Tokyo + dialect) 16 · Anime vs Real 4 × 2 = 8 · Glue Words 4 · Places 5 · J-Food 4 · Business 5 · Humor 6 · Literal vs Natural 4. `app.js` maps the exact card text → MP3 and plays `<audio>` first at **1.0x / 0.8x / 0.75x** (`playbackRate`, pitch preserved) on card 🔊, slow 🐢, 3× loop 🔁 and Hands-Free 🎧; unmapped text or a missing/failed clip falls back to Web Speech `ja-JP` TTS. QA: `qa/verify_sample_mp3.py` (local / live, 157 MP3 HTTP 200, 14-section `<audio>` clicks, fallback, 16,000 search, Pro lock, overflow 0).
+- **🎧 SAMPLE native MP3s (2026-12-30)** — **357 clips** in `audio/sample/*.mp3` (`qa/sample_mp3_manifest.json`) voiced by `speech` **Kore** (24 kHz mono 48 kbps · loudnorm −16 LUFS · silence trim 20/60 ms) for the first-exposure SAMPLE cards: Kana 5 hiragana + 5 katakana × (sound + word) 20 · Vocab 40 categories × first word 40 · Survival 19 situations × first phrase 19 · Patterns 3 levels × first 2 × 2 examples 12 · Vibe 3 sets × 3 temperatures 9 · Rizz 5 groups 5 · Dialects 8 regions × (Tokyo + dialect) 16 · Anime vs Real 4 × 2 = 8 · Glue Words 4 · Places 5 · J-Food 4 · Business 5 · Humor 6 · Literal vs Natural 4. **+ v2.7b core-200 (2026-12-30): +200 clips (157 → 357)** — Survival +100 = the next 100 SAMPLE phrases without MP3 in pack order (`sv-conv-02` … `sv5-clinic-04`: the remaining SAMPLE cards of 8 front categories conv·dining·train·shop·hotel·emg·airport·clinic) · Patterns +100 = core patterns #3 onward of each core level, round-robin (beginner `pt-003`–`pt-019` · travel `pt-063`–`pt-079` · polite `pt-123`–`pt-139` · 17 patterns per level · 51 patterns · 100 example clips; `pt-019-ex1` 「これはいくらですか。」 keeps legacy shared `vb-011-lv1.mp3`) · same voice **Kore** · 24 kHz mono 48 kbps · loudnorm −16 LUFS · trim 20/60 ms · ASR 200/200 ≥ 0.75 (median 1.000) · `app.js?v=20261230c200`. `app.js` maps the exact card text → MP3 and plays `<audio>` first at **1.0x / 0.8x / 0.75x** (`playbackRate`, pitch preserved) on card 🔊, slow 🐢, 3× loop 🔁 and Hands-Free 🎧; unmapped text or a missing/failed clip falls back to Web Speech `ja-JP` TTS. QA: `qa/verify_sample_mp3.py` (local / live, 157 MP3 HTTP 200, 14-section `<audio>` clicks, fallback, 16,000 search, Pro lock, overflow 0).
 
 | Tab | Data | Count |
 | --- | --- | --- |
@@ -64,9 +64,10 @@ A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, 
 | `assets/` | Mascot, logo, favicon, PWA icons, OG card |
 | `privacy.html` · `sitemap.xml` · `robots.txt` · `CNAME` | Privacy (10 langs), SEO, domain `jp.malpop.com` |
 | `manifest.json` · `capacitor.config.json` · `package.json` | PWA manifest · Capacitor 6 Android-ready config · version 2.7.0 |
-| `audio/sample/*.mp3` · `qa/sample_mp3_manifest.json` | 157 SAMPLE native Japanese MP3s (Kore · 24 kHz mono 48 kbps · −16 LUFS) + manifest |
+| `audio/sample/*.mp3` · `qa/sample_mp3_manifest.json` | **357** SAMPLE native Japanese MP3s (157 v2.6 + 200 core-200 · Kore · 24 kHz mono 48 kbps · −16 LUFS) + manifest (357 clips · `batch: core200-2026-12-30`) |
 | `qa/verify_sample_mp3.py` | **SAMPLE MP3 QA** — 157 MP3 HTTP 200 · 14-section `<audio>` playback · 1.0x/0.8x/0.75x · 3× loop · Hands-Free · TTS fallback · 16,000 search · Pro lock · overflow 0 (proof → `downloads/jp-sample-mp3-live-2026-12-30.png`) |
-| `qa/verify_v27.py` | **Current QA** — v2.7 📚 Vocab 7,000 + 🧳 Survival 3,000 + 🧩 Patterns 4,000 (16,000 search) + 🔊 smart voice (fake getVoices · session-once toast) + 157 MP3 HTTP 200 (local / live + proof screenshot → `downloads/malpop-jp-16k-live-2026-12-30.png`) |
+| `qa/verify_v27.py` | **v2.7 QA** — 📚 Vocab 7,000 + 🧳 Survival 3,000 + 🧩 Patterns 4,000 (16,000 search) + 🔊 smart voice (fake getVoices · session-once toast) + 357 MP3 HTTP 200 (local / live + proof screenshot → `downloads/malpop-jp-16k-live-2026-12-30.png`) |
+| **`qa/verify_core200.py`** | **v2.7b core-200 MP3 QA** (local / live) — 357 MP3 (map 357 keys → 357 unique files · md5 unique) · all HTTP 200 · legacy 157 spot-check · new keys mapped · Survival `sv-conv-02` 1.0x/0.8x/🔁 3x + dining `sv-dining-02` + airport `sv5-airport-02`/`sv5-airport-04` · Patterns `pt-003` ex1/ex2 · `pt-063` · `pt-123` · PRO `pt-009` lock→unlock · 16,000 counts · 1280 + 390/360/320 overflow 0 · console 0 → `qa/out/report_core200.txt` |
 | `qa/verify_v26.py` | Archived v2.6 QA — 📚 Vocab 6,000 + 🧳 Survival 2,000 (16,000 search) |
 | `qa/verify_v25.py` | Archived v2.5 QA — 📚 Vocab 5,000 + 🃏 3D swipe flashcard |
 | `qa/verify_v24.py` | Archived v2.4 QA — 1만 클럽 (Vocab 4,000 · search 10,000) |
@@ -76,7 +77,9 @@ A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, 
 ## QA (v2.7)
 
 ```bash
-python3 qa/verify_v27.py --target local        # v2.7 16,000 + smart voice + 157 MP3 + full regression
+python3 qa/verify_v27.py --target local        # v2.7 16,000 + smart voice + 357 MP3 + full regression
+python3 qa/verify_core200.py                   # v2.7b core-200 MP3 QA (local · 31/31)
+python3 qa/verify_core200.py --live            # same against https://jp.malpop.com/
 python3 qa/verify_v27.py --target live         # same against https://jp.malpop.com/ + live proof screenshot
                                                # → /workspace/downloads/malpop-jp-16k-live-2026-12-30.png
 ```
