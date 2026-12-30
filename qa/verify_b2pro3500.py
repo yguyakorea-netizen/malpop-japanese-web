@@ -1,0 +1,549 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""☁️ MalPop Japanese — Backblaze B2 PRO MP3 QA (3,500 clips = wave 1 500 + wave 2 1,000 + wave 3 1,000 + wave 4 1,000 · japanese/audio/b2/<id>.mp3).
+
+B2 CLASS-B SAFE in LOCAL mode: this script never HEADs or GETs a Backblaze URL. Every B2 request the page
+makes is intercepted in the browser and answered from the local work-jp-b2-3500/out/<id>.mp3 body (older waves:
+work-jp-b2-2500/out/, work-jp-b2-1000/out/, work-jp-b2-500/out/) when present (else aborted) — 0 network Class B transactions. --live runs the
+same UI checks against https://jp.malpop.com/ and optionally HEAD-checks a few B2 URLs (--head-sample N, default 3).
+
+A. repo  : audio/sample still exactly 357 MP3 (0 new repo MP3 · no audio/b2/) · SAMPLE_AUDIO_MAP 357 keys ·
+           B2_AUDIO_MAP 3,500 keys / 3,500 unique ids / 0 overlap with the sample map · audio/b2_map.json mirror ·
+           legacy + wave-1 + wave-2 + wave-3 keys intact · wave-4 keys point at japanese/audio/b2/<id> · index.html app.js?v=20261231b2pro3500
+B. http  : all 357 repo-local sample MP3 → 200 (localhost)
+C. js    : sampleAudioFor() = repo-local first → B2 URL second → null (smart ja-JP TTS) third · b2AudioFor()
+D. ui    : guest Pro lock kept (wave-4 sv6-onsen-16 · pt-644) · Pro → wave-3 sv5-clinic-31 kept · wave-4 sv6-onsen-16 1.0x / 0.8x B2 URL ·
+           wave-1 sv-conv-05 still B2 · local-first sv-conv-01 → audio/sample · Survival sv6-moving-40 (last) B2 ·
+           Patterns pt-644 ex1/ex2 · pt-778 ex1 · pt-906 ex1 → B2 URL
+E. layout: desktop 1280 + mobile 390/360 · no horizontal overflow · buttons inside cards · console/pageerror 0
+F. kept  : 16,000 search · Vocab 7,000 (500 SAMPLE) · Patterns 4,000 (60 SAMPLE) · Survival 3,000 (216 SAMPLE) ·
+           15 tabs · sampleAudioMap 357 · b2AudioMap 3,500
+
+Usage:
+  python3 qa/verify_b2pro3500.py [--report qa/out/report_b2pro3500.txt]
+  python3 qa/verify_b2pro3500.py --live --head-sample 3
+"""
+import argparse
+import functools
+import http.server
+import json
+import os
+import re
+import socketserver
+import sys
+import threading
+import time
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+WORK_OUT = '/workspace/work-jp-b2-3500/out'
+WORK_OUT_W3 = '/workspace/work-jp-b2-2500/out'
+WORK_OUT_W2 = '/workspace/work-jp-b2-1000/out'
+WORK_OUT_W1 = '/workspace/work-jp-b2-500/out'
+LIVE = 'https://jp.malpop.com/'
+VER = 'app.js?v=20261231b2pro3500'
+B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/japanese/audio/b2/'
+PRO_KEY = 'malpop_jp_pro_v1'
+PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
+
+results = []
+
+
+def check(name, ok, detail=''):
+    results.append((name, bool(ok), detail))
+    print(('PASS ' if ok else 'FAIL ') + name + ((' — ' + str(detail)[:260]) if detail != '' else ''), flush=True)
+    return ok
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def start_server():
+    handler = functools.partial(QuietHandler, directory=ROOT)
+
+    class TS(socketserver.ThreadingTCPServer):
+        allow_reuse_address = True
+        daemon_threads = True
+
+    srv = TS(('127.0.0.1', 0), handler)
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, port
+
+
+def load_playwright():
+    os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/workspace/.cache/ms-playwright')
+    for libdir in ('/workspace/tmp/sysroot/usr/lib/x86_64-linux-gnu', '/workspace/tmp/ek-capture/libs/usr/lib/x86_64-linux-gnu'):
+        if os.path.isdir(libdir):
+            cur = os.environ.get('LD_LIBRARY_PATH', '')
+            if libdir not in cur.split(':'):
+                os.environ['LD_LIBRARY_PATH'] = libdir + (':' + cur if cur else '')
+            break
+    from playwright.sync_api import sync_playwright
+    return sync_playwright
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--live', action='store_true')
+    ap.add_argument('--head-sample', type=int, default=None)
+    ap.add_argument('--report', default=os.path.join(HERE, 'out', 'report_b2pro3500.txt'))
+    a = ap.parse_args()
+    live = a.live
+    tag = 'LIVE' if live else 'LOCAL'
+    head_sample = a.head_sample if a.head_sample is not None else (3 if live else 0)
+
+    # ── A. repo-side ───────────────────────────────────────────────
+    app = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
+    idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    mp = json.loads(re.search(r'var SAMPLE_AUDIO_MAP = (\{.*?\});', app, re.S).group(1))
+    bm = json.loads(re.search(r'var B2_AUDIO_MAP = (\{.*?\});', app, re.S).group(1))
+    b2map_path = os.path.join(ROOT, 'audio', 'b2_map.json')
+    clips = json.load(open(b2map_path, encoding='utf-8')) if os.path.exists(b2map_path) else None
+    sample_files = sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, 'audio/sample')) if f.endswith('.mp3'))
+    repo_mp3 = [os.path.relpath(os.path.join(d, f), ROOT) for d, _, fs in os.walk(os.path.join(ROOT, 'audio'))
+                for f in fs if f.endswith('.mp3')]
+    check('repo: audio/sample = 357 MP3 (no new MP3 in the repo · 0 files under audio/b2/)',
+          len(sample_files) == 357 and len(repo_mp3) == 357 and not os.path.isdir(os.path.join(ROOT, 'audio', 'b2')),
+          {'sample': len(sample_files), 'audio_mp3_total': len(repo_mp3), 'b2_dir': os.path.isdir(os.path.join(ROOT, 'audio', 'b2'))})
+    check('repo: SAMPLE_AUDIO_MAP 357 keys → 357 unique files · all present on disk',
+          len(mp) == 357 and len(set(mp.values())) == 357 and set(mp.values()) == set(s + '.mp3' for s in sample_files),
+          {'keys': len(mp), 'files': len(sample_files)})
+    check('repo: B2_AUDIO_MAP 3,500 keys / 3,500 unique ids / 0 shared key or id with the 357 local clips',
+          len(bm) == 3500 and len(set(bm.values())) == 3500 and not (set(bm) & set(mp))
+          and not (set(bm.values()) & set(sample_files)),
+          {'keys': len(bm), 'ids': len(set(bm.values())), 'key_overlap': len(set(bm) & set(mp))})
+    check('repo: audio/b2_map.json = 3,500-key mirror of B2_AUDIO_MAP · prefix japanese/ · audio/b2/ · ja-JP-NanamiNeural',
+          bool(clips) and clips['count'] == 3500 and clips['map'] == bm and clips['prefix'] == 'japanese/'
+          and clips['dir'] == 'audio/b2/' and clips['voice'] == 'ja-JP-NanamiNeural'
+          and len(clips.get('patterns', [])) == 1750 and len(clips.get('survival', [])) == 1750,
+          {'count': clips and clips.get('count'), 'map_eq': bool(clips) and clips['map'] == bm,
+           'patterns': clips and len(clips.get('patterns', [])), 'survival': clips and len(clips.get('survival', []))})
+    legacy_probe = {'あ': 'kana-hira-01.mp3', 'ご飯': 'voc-food-01.mp3',
+                    'すみません、トイレはどこですか。': 'sv-conv-01.mp3', '私は学生です。': 'pt-001-ex1.mp3',
+                    'おおきに': 'dl-osaka-dial.mp3', '明日は雨が降るかもしれません。': 'pt-139-ex1.mp3'}
+    w1_probe = {'これは何ですか。': 'japanese/audio/b2/pt-020-ex1',
+                '豚肉は入っていますか。': 'japanese/audio/b2/pt-080-ex1',
+                '明日は晴れるでしょう。': 'japanese/audio/b2/pt-140-ex1',
+                'お箸をください。': 'japanese/audio/b2/sv-conv-05',
+                '京都駅から清水寺まで歩いて何分ですか。': 'japanese/audio/b2/sv3-train-20'}
+    w2_probe = {'この町は静かで便利です。': 'japanese/audio/b2/pt-187-ex1',
+                'クレジットカードで払いたいです。': 'japanese/audio/b2/pt-227-ex1',
+                '今夜は大雨のおそれがあります。': 'japanese/audio/b2/pt-265-ex1',
+                '写真を撮るのにいい駅はどこですか。': 'japanese/audio/b2/sv3-train-21',
+                '朝風呂は何時から入れますか。': 'japanese/audio/b2/sv3-hotel-17',
+                '胃薬はありますか。': 'japanese/audio/b2/sv5-clinic-30'}
+    w3_probe = {'来週から新しい部署で働くことになりました。': 'japanese/audio/b2/pt-355-ex1',
+                'このお皿は壊れやすいですか。': 'japanese/audio/b2/pt-456-ex1',
+                '休みなのだから、ゆっくり休んでください。': 'japanese/audio/b2/pt-552-ex1',
+                'この近くに薬局はありますか。': 'japanese/audio/b2/sv5-clinic-31',
+                'ロッカーの鍵をなくしました。': 'japanese/audio/b2/sv6-onsen-15'}
+    w4_probe = {'先生が教えてくださる。': 'japanese/audio/b2/pt-644-ex1',
+                'これを注文していません。': 'japanese/audio/b2/pt-778-ex1',
+                'こちらに座ってもよろしいでしょうか。': 'japanese/audio/b2/pt-906-ex1',
+                '服を掛けるところはどこですか。': 'japanese/audio/b2/sv6-onsen-16',
+                'もう少し広い部屋はありますか。': 'japanese/audio/b2/sv6-moving-40'}
+    new_probe = dict(w1_probe); new_probe.update(w2_probe); new_probe.update(w3_probe); new_probe.update(w4_probe)
+    bm_all = dict(bm)
+    check('repo: 6 legacy keys intact · 5 wave-1 + 6 wave-2 + 5 wave-3 + 5 wave-4 keys point at japanese/audio/b2/<id>.mp3',
+          all(mp.get(k) == v for k, v in legacy_probe.items())
+          and all(bm.get(k) == v.split('/')[-1] and ('japanese/audio/b2/' + bm.get(k, '')) == v for k, v in new_probe.items()),
+          {'missing_legacy': [k for k in legacy_probe if mp.get(k) != legacy_probe[k]],
+           'bad_w1': [k for k in w1_probe if 'japanese/audio/b2/' + bm.get(k, '?') != w1_probe[k]],
+           'bad_w2': [k for k in w2_probe if 'japanese/audio/b2/' + bm.get(k, '?') != w2_probe[k]],
+           'bad_w3': [k for k in w3_probe if 'japanese/audio/b2/' + bm.get(k, '?') != w3_probe[k]],
+           'bad_w4': [k for k in w4_probe if 'japanese/audio/b2/' + bm.get(k, '?') != w4_probe[k]]})
+    check('repo: index.html loads ' + VER + ' · id="vipPass" · privacy.html + styles.css kept',
+          ('<script src="%s"></script>' % VER) in idx and 'id="vipPass"' in idx
+          and os.path.exists(os.path.join(ROOT, 'privacy.html')) and os.path.exists(os.path.join(ROOT, 'styles.css')), '')
+    check('repo: 3,500 B2 clip ids unique · 357 sample MP3 sizes not all identical',
+          len(bm.values()) == len(set(bm.values()))
+          and len({os.path.getsize(os.path.join(ROOT, 'audio/sample', s + '.mp3')) for s in sample_files}) > 1, '')
+
+    sync_playwright = load_playwright()
+    srv = None
+    if live:
+        base = LIVE
+    else:
+        srv, port = start_server()
+        base = 'http://127.0.0.1:%d/' % port
+
+    HOOK = """
+      window.__audioLog = [];
+      (function(){
+        var orig = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function(){
+          try { window.__audioLog.push({src: this.src || this.currentSrc, rate: this.playbackRate, t: Date.now()}); } catch(e){}
+          return orig.apply(this, arguments);
+        };
+      })();
+    """
+
+    def hook(pg, bucket):
+        pg.on('console', lambda m: bucket.append('console: ' + m.text[:200]) if m.type == 'error' else None)
+        pg.on('pageerror', lambda e: bucket.append('pageerror: ' + str(e)[:300]))
+
+    def state(pg):
+        return pg.evaluate("""() => { const log = window.__audioLog || []; const last = log.length ? log[log.length - 1] : null;
+            const s = window.MalPopJP._sampleAudioState();
+            return {last: last, n: log.length, src: s.src, paused: s.paused, rate: s.playbackRate}; }""")
+
+    def clear_log(pg):
+        pg.evaluate("() => { window.__audioLog.length = 0; }")
+
+    def wait_log(pg, suffix, want_rate=None, ms=6000):
+        w = 0
+        st = state(pg)
+        while w < ms:
+            last = st['last']
+            if last and last['src'].split('?')[0].endswith(suffix) and (want_rate is None or abs(last['rate'] - want_rate) < 1e-6):
+                break
+            pg.wait_for_timeout(150); w += 150
+            st = state(pg)
+        pg.wait_for_timeout(150)
+        return state(pg)
+
+    def src_of(last):
+        return last['src'].split('?')[0] if last else None
+
+    def overflow(pg, root):
+        return pg.evaluate("""(root) => {
+          const cards = Array.from(document.querySelectorAll(root + ' .card'));
+          let cardOver = 0, btnOver = 0, nBtn = 0, bad = [];
+          for (const c of cards) {
+            if (c.scrollWidth > c.clientWidth + 1) cardOver++;
+            const cr = c.getBoundingClientRect();
+            for (const b of c.querySelectorAll('.actions button, .pat-ex-acts button, .pat-ex .actions button')) {
+              nBtn++;
+              const r = b.getBoundingClientRect();
+              if (r.right > cr.right + 1 || r.left < cr.left - 1) { btnOver++; if (bad.length < 3) bad.push(b.textContent.trim().slice(12)); }
+            }
+          }
+          return {w: document.documentElement.scrollWidth, vw: window.innerWidth, cards: cards.length, cardOver, nBtn, btnOver, bad};
+        }""", root)
+
+    def open_tab(pg, tab):
+        pg.evaluate("(t) => window.MalPopJP.selectTab(t)", tab)
+        pg.wait_for_timeout(350)
+
+    def more_until(pg, more_btn, selector, max_clicks=12):
+        for _ in range(max_clicks):
+            if pg.query_selector(selector):
+                return True
+            try:
+                pg.click(more_btn)
+            except Exception:
+                return False
+            pg.wait_for_timeout(350)
+        return bool(pg.query_selector(selector))
+
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=['--no-sandbox', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required'])
+        b2_reqs = []
+        ctx = b.new_context(viewport={'width': 1280, 'height': 900})
+        ctx.add_init_script(HOOK)
+
+        def route_handler(route):
+            url = route.request.url
+            if 'backblazeb2.com' in url:
+                b2_reqs.append(url)
+                if not live:
+                    name = url.split('?')[0].rsplit('/', 1)[-1]
+                    lp = next((q for q in (os.path.join(WORK_OUT, name), os.path.join(WORK_OUT_W3, name), os.path.join(WORK_OUT_W2, name), os.path.join(WORK_OUT_W1, name)) if os.path.exists(q)), None)
+                    if lp:
+                        try:
+                            route.fulfill(status=200, content_type='audio/mpeg', body=open(lp, 'rb').read())
+                            return
+                        except Exception:
+                            pass
+                route.abort()
+            else:
+                route.continue_()
+
+        if not live:
+            ctx.route('**/*', route_handler)
+        e0 = []
+        pg = ctx.new_page(); hook(pg, e0)
+        pg.goto(base + ('?qa=live' if live else ''), wait_until='networkidle')
+        pg.wait_for_selector('.mode-tab', timeout=25000)
+        src = pg.evaluate("() => Array.from(document.scripts).map(s => s.getAttribute('src') || '').filter(s => s.indexOf('app.js') === 0)[0]")
+        check(tag + ': page loads ' + VER + ' · MalPopJP.b2AudioMap 3,500 keys · b2AudioBase japanese/',
+              src == VER and pg.evaluate("() => Object.keys(MalPopJP.b2AudioMap || {}).length") == 3500
+              and pg.evaluate("() => (MalPopJP.b2AudioBase || '').indexOf('/malpop-audio/japanese/') > 0"), src)
+
+        # ── C: JS resolution ──
+        js = pg.evaluate("""() => ({
+            b2: MalPopJP.sampleAudioFor('この近くに薬局はありますか。'),
+            local: MalPopJP.sampleAudioFor('すみません、トイレはどこですか。'),
+            w1: MalPopJP.sampleAudioFor('お箸をください。'),
+            b2slow: MalPopJP.sampleAudioFor('  この町は静かで便利です。 '),
+            none: MalPopJP.sampleAudioFor('zzz not a mapped sentence zzz'),
+            w4: MalPopJP.sampleAudioFor('服を掛けるところはどこですか。'),
+            fn: MalPopJP.b2AudioFor('もう少し広い部屋はありますか。')
+        })""")
+        check(tag + ': sampleAudioFor() = local file first → B2 URL second (whitespace-normalised) → null third',
+              js['local'] == 'audio/sample/sv-conv-01.mp3' and js['b2'] == B2_BASE + 'sv5-clinic-31.mp3'
+              and js['w1'] == B2_BASE + 'sv-conv-05.mp3'
+              and js['b2slow'] == B2_BASE + 'pt-187-ex1.mp3' and js['none'] is None
+              and js['w4'] == B2_BASE + 'sv6-onsen-16.mp3' and js['fn'] == B2_BASE + 'sv6-moving-40.mp3', js)
+
+        # ── B: 357 local sample MP3 over localhost (local mode only) ──
+        if not live:
+            ok = 0; bad = []
+            for s in sample_files:
+                try:
+                    with urllib.request.urlopen(base + 'audio/sample/%s.mp3' % s, timeout=15) as r:
+                        if r.status == 200:
+                            ok += 1
+                        else:
+                            bad.append((s, r.status))
+                except Exception as e:  # noqa
+                    bad.append((s, str(e)[:40]))
+            check('http: all 357 repo-local sample MP3 → 200 on the local server', ok == 357 and not bad, {'ok': ok, 'bad': bad[:5]})
+
+        # ── guest: Pro lock kept on the new wave-4 PRO cards ──
+        open_tab(pg, 'survival')
+        pg.wait_for_selector('#survList .surv-card[data-id="sv-conv-01"]', timeout=25000)
+        pg.click('#survPills .pill[data-surv-cat="onsen"]')
+        pg.wait_for_selector('#survList .surv-card[data-id="sv6-onsen-01"]', timeout=20000)
+        found_g = more_until(pg, '#survMore', '#survList .surv-card[data-id="sv6-onsen-16"]', max_clicks=16)
+        pg.wait_for_timeout(200)
+        locked_sv = found_g and pg.evaluate("() => !!document.querySelector('#survList .surv-card[data-id=\"sv6-onsen-16\"].is-locked')")
+        check(tag + ': guest — new wave-4 PRO clip sv6-onsen-16 is locked (guest Pro lock kept, isPro false)',
+              found_g and locked_sv and pg.evaluate("() => MalPopJP.isPro()") is False, {'found': found_g, 'locked': locked_sv})
+        pg.click('#survPills .pill[data-surv-cat="all"]'); pg.wait_for_timeout(300)
+        pg.wait_for_selector('#survList .surv-card[data-id="sv-conv-01"]', timeout=25000)
+
+        # local-first: repo-local sample card still plays audio/sample
+        clear_log(pg)
+        pg.click('#survList .surv-card[data-id="sv-conv-01"] .actions .act-primary')
+        st = wait_log(pg, '/sv-conv-01.mp3')
+        check(tag + ': local-first kept — sv-conv-01 Listen → audio/sample/sv-conv-01.mp3 (not B2)',
+              bool(src_of(st['last'])) and src_of(st['last']).endswith('/audio/sample/sv-conv-01.mp3')
+              and 'backblazeb2' not in src_of(st['last']) and abs(st['last']['rate'] - 1.0) < 1e-6, st['last'])
+
+        # guest: new wave-4 PRO pattern pt-644 also stays locked
+        open_tab(pg, 'patterns')
+        pg.wait_for_selector('#patList .pat-card[data-id="pt-003"]', timeout=25000)
+        pg.click('#patPills .pill[data-pat-level="beginner"]'); pg.wait_for_timeout(300)
+        found_p = more_until(pg, '#patMore', '#patList .pat-card[data-id="pt-644"]', max_clicks=30)
+        pg.wait_for_timeout(200)
+        locked_pt = found_p and pg.evaluate("() => !!document.querySelector('#patList .pat-card[data-id=\"pt-644\"].is-locked')")
+        check(tag + ': guest — new wave-4 PRO pattern pt-644 is locked for guests', found_p and locked_pt, {'found': found_p, 'locked': locked_pt})
+        pg.click('#patPills .pill[data-pat-level="all"]'); pg.wait_for_timeout(250)
+
+        # ── Pro context ──
+        pg.evaluate("(v) => { try { localStorage.setItem('%s', v); } catch (e) {} }" % PRO_KEY, PRO_VAL)
+        pg.reload(wait_until='networkidle')
+        pg.wait_for_selector('.mode-tab', timeout=25000)
+        open_tab(pg, 'survival')
+        pg.wait_for_selector('#survList .surv-card[data-id="sv-conv-05"]', timeout=25000)
+        unlocked_w1 = pg.evaluate("() => MalPopJP.isPro() && !document.querySelector('#survList .surv-card[data-id=\"sv-conv-05\"].is-locked')")
+        clear_log(pg)
+        pg.click('#survList .surv-card[data-id="sv-conv-05"] .actions .act-primary')
+        st0 = wait_log(pg, '/japanese/audio/b2/sv-conv-05.mp3', 1.0)
+        check(tag + ': Pro — wave-1 clip sv-conv-05 still streams from B2 japanese/audio/b2/sv-conv-05.mp3 (kept)',
+              unlocked_w1 and src_of(st0['last']) == B2_BASE + 'sv-conv-05.mp3', {'unlocked': unlocked_w1, 'last': st0['last']})
+
+        # wave-3 first survival clip sv5-clinic-31 (clinic pill → more)
+        pg.click('#survPills .pill[data-surv-cat="clinic"]')
+        pg.wait_for_selector('#survList .surv-card[data-id="sv5-clinic-01"]', timeout=20000)
+        found = more_until(pg, '#survMore', '#survList .surv-card[data-id="sv5-clinic-31"]', max_clicks=16)
+        if found:
+            pg.wait_for_timeout(200)
+            unlocked_sv = pg.evaluate("() => MalPopJP.isPro() && !document.querySelector('#survList .surv-card[data-id=\"sv5-clinic-31\"].is-locked')")
+            clear_log(pg)
+            pg.click('#survList .surv-card[data-id="sv5-clinic-31"] .actions .act-primary')
+            st1 = wait_log(pg, '/japanese/audio/b2/sv5-clinic-31.mp3', 1.0)
+            check(tag + ': Pro — wave-3 sv5-clinic-31 Listen → B2 URL japanese/audio/b2/sv5-clinic-31.mp3 at 1.0x',
+                  unlocked_sv and src_of(st1['last']) == B2_BASE + 'sv5-clinic-31.mp3' and abs(st1['last']['rate'] - 1.0) < 1e-6,
+                  {'unlocked': unlocked_sv, 'last': st1['last']})
+            pg.wait_for_timeout(250)
+            clear_log(pg)
+            pg.click('#survList .surv-card[data-id="sv5-clinic-31"] .actions .act-soft')
+            st2 = wait_log(pg, '/japanese/audio/b2/sv5-clinic-31.mp3', 0.8)
+            check(tag + ': Pro — sv5-clinic-31 Slow → same B2 MP3 at 0.8x playbackRate',
+                  src_of(st2['last']) == B2_BASE + 'sv5-clinic-31.mp3' and abs(st2['last']['rate'] - 0.8) < 1e-6, st2['last'])
+            if not live:
+                check(tag + ': the B2 URL really left the app (intercepted in-browser · 0 network Class B calls)',
+                      any('japanese/audio/b2/sv5-clinic-31.mp3' in u for u in b2_reqs), b2_reqs[-2:])
+        else:
+            check(tag + ': Pro — wave-3 sv5-clinic-31 Listen → B2 URL japanese/audio/b2/sv5-clinic-31.mp3 at 1.0x', False, 'sv5-clinic-31 card not found')
+            check(tag + ': Pro — sv5-clinic-31 Slow → same B2 MP3 at 0.8x playbackRate', False, 'sv5-clinic-31 card not found')
+
+        # wave-4 first survival clip sv6-onsen-16 (onsen pill → more)
+        pg.click('#survPills .pill[data-surv-cat="onsen"]')
+        pg.wait_for_selector('#survList .surv-card[data-id="sv6-onsen-01"]', timeout=20000)
+        found_w4 = more_until(pg, '#survMore', '#survList .surv-card[data-id="sv6-onsen-16"]', max_clicks=16)
+        if found_w4:
+            pg.wait_for_timeout(200)
+            unlocked_w4 = pg.evaluate("() => MalPopJP.isPro() && !document.querySelector('#survList .surv-card[data-id=\"sv6-onsen-16\"].is-locked')")
+            clear_log(pg)
+            pg.click('#survList .surv-card[data-id="sv6-onsen-16"] .actions .act-primary')
+            st3 = wait_log(pg, '/japanese/audio/b2/sv6-onsen-16.mp3', 1.0)
+            check(tag + ': Pro — wave-4 sv6-onsen-16 Listen → B2 URL japanese/audio/b2/sv6-onsen-16.mp3 at 1.0x',
+                  unlocked_w4 and src_of(st3['last']) == B2_BASE + 'sv6-onsen-16.mp3' and abs(st3['last']['rate'] - 1.0) < 1e-6,
+                  {'unlocked': unlocked_w4, 'last': st3['last']})
+            pg.wait_for_timeout(250)
+            clear_log(pg)
+            pg.click('#survList .surv-card[data-id="sv6-onsen-16"] .actions .act-soft')
+            st3b = wait_log(pg, '/japanese/audio/b2/sv6-onsen-16.mp3', 0.8)
+            check(tag + ': Pro — sv6-onsen-16 Slow → same B2 MP3 at 0.8x playbackRate',
+                  src_of(st3b['last']) == B2_BASE + 'sv6-onsen-16.mp3' and abs(st3b['last']['rate'] - 0.8) < 1e-6, st3b['last'])
+            if not live:
+                check(tag + ': the B2 URL really left the app (wave-4 sv6-onsen-16 intercepted in-browser · 0 network Class B calls)',
+                      any('japanese/audio/b2/sv6-onsen-16.mp3' in u for u in b2_reqs), b2_reqs[-2:])
+        else:
+            check(tag + ': Pro — wave-4 sv6-onsen-16 Listen → B2 URL japanese/audio/b2/sv6-onsen-16.mp3 at 1.0x', False, 'sv6-onsen-16 card not found')
+            check(tag + ': Pro — sv6-onsen-16 Slow → same B2 MP3 at 0.8x playbackRate', False, 'sv6-onsen-16 card not found')
+
+        # wave-4 last survival clip sv6-moving-40 (moving pill → more)
+        pg.click('#survPills .pill[data-surv-cat="moving"]')
+        pg.wait_for_selector('#survList .surv-card[data-id="sv6-moving-01"]', timeout=20000)
+        found_last = more_until(pg, '#survMore', '#survList .surv-card[data-id="sv6-moving-40"]', max_clicks=16)
+        if found_last:
+            pg.wait_for_timeout(200)
+            clear_log(pg)
+            pg.click('#survList .surv-card[data-id="sv6-moving-40"] .actions .act-primary')
+            st3c = wait_log(pg, '/japanese/audio/b2/sv6-moving-40.mp3', 1.0)
+            check(tag + ': Pro — sv6-moving-40 (last clip of the wave-4 batch) Listen → B2 stream 1.0x',
+                  src_of(st3c['last']) == B2_BASE + 'sv6-moving-40.mp3', st3c['last'])
+        else:
+            check(tag + ': Pro — sv6-moving-40 (last clip of the wave-4 batch) Listen → B2 stream 1.0x', False, 'sv6-moving-40 card not found')
+        pg.click('#survPills .pill[data-surv-cat="all"]'); pg.wait_for_timeout(300)
+
+        # ── Patterns: wave-4 pt-644 (beginner), pt-778 (travel), pt-906 (polite) ──
+        open_tab(pg, 'patterns')
+        pg.wait_for_selector('#patList .pat-card[data-id="pt-003"]', timeout=25000)
+        pg.click('#patPills .pill[data-pat-level="beginner"]')
+        pg.wait_for_timeout(300)
+        more_until(pg, '#patMore', '#patList .pat-card[data-id="pt-644"]', max_clicks=30)
+        pg.wait_for_selector('#patList .pat-card[data-id="pt-644"]', timeout=20000)
+        unlocked_pt = pg.evaluate("() => MalPopJP.isPro() && !document.querySelector('#patList .pat-card[data-id=\"pt-644\"].is-locked')")
+        pg.wait_for_timeout(200)
+        clear_log(pg)
+        pg.click('#patList .pat-card[data-id="pt-644"] .pat-ex:nth-child(1) .act-primary')
+        st4 = wait_log(pg, '/japanese/audio/b2/pt-644-ex1.mp3', 1.0)
+        pg.wait_for_timeout(200)
+        clear_log(pg)
+        pg.click('#patList .pat-card[data-id="pt-644"] .pat-ex:nth-child(2) .act-primary')
+        st5 = wait_log(pg, '/japanese/audio/b2/pt-644-ex2.mp3', 1.0)
+        check(tag + ': Pro — Patterns beginner pt-644 ex1 + ex2 → B2 stream pt-644-ex1/2.mp3',
+              unlocked_pt and src_of(st4['last']) == B2_BASE + 'pt-644-ex1.mp3' and src_of(st5['last']) == B2_BASE + 'pt-644-ex2.mp3',
+              {'unlocked': unlocked_pt, 'ex1': st4['last'], 'ex2': st5['last']})
+
+        pg.click('#patPills .pill[data-pat-level="travel"]')
+        pg.wait_for_timeout(300)
+        more_until(pg, '#patMore', '#patList .pat-card[data-id="pt-778"]', max_clicks=30)
+        pg.wait_for_selector('#patList .pat-card[data-id="pt-778"]', timeout=20000)
+        pg.click('#patList .pat-card[data-id="pt-778"] .pat-ex:nth-child(1) .act-primary')
+        st6 = wait_log(pg, '/japanese/audio/b2/pt-778-ex1.mp3', 1.0)
+        pg.click('#patPills .pill[data-pat-level="polite"]')
+        pg.wait_for_timeout(300)
+        more_until(pg, '#patMore', '#patList .pat-card[data-id="pt-906"]', max_clicks=30)
+        pg.wait_for_selector('#patList .pat-card[data-id="pt-906"]', timeout=20000)
+        pg.click('#patList .pat-card[data-id="pt-906"] .pat-ex:nth-child(1) .act-primary')
+        st7 = wait_log(pg, '/japanese/audio/b2/pt-906-ex1.mp3', 1.0)
+        check(tag + ': Pro — Patterns travel pt-778 ex1 + polite pt-906 ex1 → B2 stream',
+              src_of(st6['last']) == B2_BASE + 'pt-778-ex1.mp3' and src_of(st7['last']) == B2_BASE + 'pt-906-ex1.mp3',
+              {'travel': st6['last'], 'polite': st7['last']})
+
+        check(tag + ': no pageerror from B2 playback path', not [e for e in e0 if e.startswith('pageerror')], e0[:3])
+
+        # ── F. preserved counts (Pro on → full data) ──
+        pg.wait_for_function('window.MalPopJP.vocabData().items.length === 7000', timeout=30000)
+        pg.wait_for_function('window.MalPopJP.survivalData().items.length === 3000', timeout=30000)
+        pg.wait_for_function('window.MalPopJP.patternData().items.length === 4000', timeout=30000)
+        pg.wait_for_timeout(1200)
+        cnt = pg.evaluate("""() => { const M = MalPopJP; const c = M.dataCounts(); const idx = M.gsBuildIndex();
+            return { voc: c.voc, pat: c.pat, sv: c.surv, vocS: c.vocS, patS: c.patS, svS: c.survS, gs: idx.length,
+                     tabs: M.TAB_IDS.length, mapKeys: Object.keys(M.sampleAudioMap).length, b2Keys: Object.keys(M.b2AudioMap).length }; }""")
+        check(tag + ' kept: 16,000 search · Vocab 7,000 (500 SAMPLE) · Patterns 4,000 (60 SAMPLE) · Survival 3,000 (216 SAMPLE) · 15 tabs · map 357 + b2 3,500',
+              cnt['voc'] == 7000 and cnt['pat'] == 4000 and cnt['sv'] == 3000 and cnt['vocS'] == 500 and cnt['patS'] == 60 and cnt['svS'] == 216
+              and cnt['gs'] == 16000 and cnt['tabs'] == 15 and cnt['mapKeys'] == 357 and cnt['b2Keys'] == 3500, cnt)
+
+        # ── E. desktop layout ──
+        dm = overflow(pg, '#patList')
+        check(tag + ' desktop 1280: Patterns — no horizontal overflow · buttons inside cards · 0 console errors',
+              dm['w'] <= dm['vw'] + 1 and dm['cardOver'] == 0 and dm['btnOver'] == 0 and not e0, {'m': dm, 'errs': e0[:2]})
+        open_tab(pg, 'survival')
+        pg.wait_for_selector('#survList .surv-card[data-id="sv-conv-05"]', timeout=20000)
+        dm2 = overflow(pg, '#survList')
+        check(tag + ' desktop 1280: Survival — no horizontal overflow · buttons inside cards',
+              dm2['w'] <= dm2['vw'] + 1 and dm2['cardOver'] == 0 and dm2['btnOver'] == 0, dm2)
+        ctx.close()
+
+        # ── E. mobile widths (fresh guest contexts: Pro locked) ──
+        for W, H in ((390, 844), (360, 780)):
+            c = b.new_context(viewport={'width': W, 'height': H}, is_mobile=True, has_touch=True)
+            c.add_init_script(HOOK)
+            seen = []
+
+            def rh(route, seen=seen):
+                if 'backblazeb2.com' in route.request.url:
+                    seen.append(route.request.url)
+                    route.abort()
+                else:
+                    route.continue_()
+            if not live:
+                c.route('**/*', rh)
+            e = []
+            m = c.new_page(); hook(m, e)
+            m.goto(base + ('?qa=live' + str(W) if live else ''), wait_until='networkidle')
+            m.wait_for_selector('.mode-tab', timeout=25000)
+            open_tab(m, 'survival')
+            m.wait_for_selector('#survList .surv-card[data-id="sv-conv-01"]', timeout=25000)
+            s1 = overflow(m, '#survList')
+            open_tab(m, 'patterns')
+            m.wait_for_selector('#patList .pat-card[data-id="pt-003"]', timeout=25000)
+            p1 = overflow(m, '#patList')
+            okw = all(x['w'] <= x['vw'] + 1 and x['cardOver'] == 0 and x['btnOver'] == 0 for x in (s1, p1)) and not e
+            check(tag + ' mobile %d: new PRO Survival + Patterns cards — no overflow · buttons never clip (n=%d/%d) · console 0'
+                  % (W, s1['nBtn'], p1['nBtn']), okw,
+                  {'survival': {k: s1[k] for k in ('w', 'vw', 'cardOver', 'nBtn', 'btnOver', 'bad')},
+                   'patterns': {k: p1[k] for k in ('w', 'vw', 'cardOver', 'nBtn', 'btnOver', 'bad')}, 'errs': e[:2]})
+            c.close()
+        b.close()
+    if srv:
+        srv.shutdown()
+
+    # ── LIVE only: small HEAD sample of real B2 URLs (Class B — explicit) ──
+    if live and head_sample > 0:
+        probes = ['sv6-onsen-16.mp3', 'pt-644-ex1.mp3', 'sv6-moving-40.mp3', 'pt-778-ex1.mp3', 'pt-906-ex1.mp3'][:head_sample]
+        oks = []
+        for name in probes:
+            url = B2_BASE + name
+            req = urllib.request.Request(url, method='HEAD', headers={'Origin': 'https://jp.malpop.com'})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    cl = int(r.headers.get('Content-Length', '0'))
+                    ct = r.headers.get('Content-Type', '')
+                    acao = r.headers.get('Access-Control-Allow-Origin', '')
+                    want = os.path.getsize(os.path.join(WORK_OUT, name)) if os.path.exists(os.path.join(WORK_OUT, name)) else None
+                    oks.append({'name': name, 'status': r.status, 'ct': ct, 'cl': cl, 'want': want, 'acao': acao})
+            except Exception as e:  # noqa
+                oks.append({'name': name, 'error': str(e)[:120]})
+        good = all(x.get('status') == 200 and x.get('ct', '').startswith('audio/mpeg') and (x.get('want') is None or x.get('cl') == x.get('want'))
+                   for x in oks)
+        check('LIVE: B2 HEAD sample (%d clips) → 200 audio/mpeg · size matches local · CORS ACAO https://jp.malpop.com' % len(probes),
+              good and all(x.get('acao') for x in oks), oks)
+
+    ok = sum(1 for _, o, _ in results if o)
+    total = len(results)
+    os.makedirs(os.path.dirname(a.report), exist_ok=True)
+    with open(a.report, 'w', encoding='utf-8') as f:
+        f.write('MalPop Japanese — B2 PRO MP3 QA (3,500 clips · japanese/audio/b2/) · %s · %s\n' % (tag, time.strftime('%Y-%m-%d %H:%M:%S')))
+        if not live:
+            f.write('B2 network calls made by this QA: 0 Class B (every B2 URL intercepted in-browser and served from work-jp-b2-3500/out · wave-3 from work-jp-b2-2500/out · wave-2 from work-jp-b2-1000/out · wave-1 from work-jp-b2-500/out)\n\n')
+        for n, o, d in results:
+            f.write(('PASS ' if o else 'FAIL ') + n + ((' — ' + str(d)) if d != '' else '') + '\n')
+        f.write('\n%d/%d PASS\n' % (ok, total))
+    print('%d/%d PASS · report %s' % (ok, total, a.report))
+    sys.exit(0 if ok == total else 1)
+
+
+if __name__ == '__main__':
+    main()
