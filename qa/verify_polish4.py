@@ -22,7 +22,7 @@ ROOT = os.path.dirname(HERE)
 SITE = 'jp' if 'japanese' in ROOT else ('en' if 'english' in ROOT else '?')
 WD = '/workspace/work-polish4'
 LIVE = {'jp': 'https://jp.malpop.com/', 'en': 'https://en.malpop.com/'}[SITE]
-VER = 'app.js?v=20261231b2pro6500'
+VER = 'app.js?v=20261231b2pro7500'
 B2_BASE = {'jp': 'https://f004.backblazeb2.com/file/malpop-audio/japanese/audio/b2/',
            'en': 'https://f004.backblazeb2.com/file/malpop-audio/english/audio/b2/'}[SITE]
 PRO_KEY = {'jp': 'malpop_jp_pro_v1', 'en': 'malpop_en_pro_v1'}[SITE]
@@ -97,8 +97,8 @@ def main():
               obj['ko']['tabLiteral'])
         check('repo: ko srcLiteral 직역→자연', obj['ko']['srcLiteral'] == '직역→자연', obj['ko']['srcLiteral'])
         check('repo: glue word button (glue-wrow · glue-word-btn · speak-big)', 'glue-wrow' in app and 'glue-word-btn' in app and '.glue-wrow' in open(os.path.join(ROOT, 'styles.css'), encoding='utf-8').read())
-        check('repo: B2_AUDIO_MAP 6,514 · ですけど → gl-word-001', 'gl-word-001' in app and len(json.loads(
-            __import__('re').search(r'var B2_AUDIO_MAP = (\{.*?\n  \});', app, __import__('re').S).group(1))) == 6514)
+        check('repo: B2_AUDIO_MAP 7,514 · ですけど → gl-word-001', 'gl-word-001' in app and len(json.loads(
+            __import__('re').search(r'var B2_AUDIO_MAP = (\{.*?\n  \});', app, __import__('re').S).group(1))) == 7514)
     else:
         check('repo: textbook 0.8x speaks it.real (not it.textbook)',
               "esc(it.textbook) + '\" data-lang=\"en-US\" data-rate=\"0.8\"" not in app
@@ -171,7 +171,10 @@ def main():
         if SITE == 'jp':
             # 1) literal tab label
             tabtxt = pg.evaluate("() => { const t = document.querySelector('.mode-tab[data-tab=\"literal\"]'); return t ? t.innerText.trim() : null; }")
-            check(tag + ' literal tab label = 🔄 직역→자연 (200)', tabtxt == '🔄 직역→자연 (200)', tabtxt)
+            # tab-polish.js (2026-12-31 mobile keep-all) splits the label into .tab-lbl + .tab-n, so
+            # innerText now carries a line break between label and count - compare on whitespace-normalised text.
+            check(tag + ' literal tab label = 🔄 직역→자연 (200)',
+                  bool(tabtxt) and ' '.join(tabtxt.split()) == '🔄 직역→자연 (200)', tabtxt)
             # 2) glue tab: #001 word button → B2 gl-word-001
             pg.click('.mode-tab[data-tab="connectors"]')
             pg.wait_for_selector('#glueList .glue-card[data-id="cn-001"]', timeout=20000)
