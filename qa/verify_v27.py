@@ -165,14 +165,14 @@ def main():
     check('index.html: lazy ext3k / pack7 / patterns-ext3k NOT script-tagged · ext1k/ext2k/pack6 not tagged either',
           all(f'src="{x}"' not in idx_src for x in ('data-vocab-ext1k.js', 'data-vocab-ext2k.js', 'data-vocab-ext3k.js', 'data-survival-pack6.js', 'data-survival-pack7.js', 'data-patterns-ext2k.js', 'data-patterns-ext3k.js'))
           and 'src="data-vocab-pack7.js"' in idx_src and 'src="data-survival-pack5.js"' in idx_src, len(idx_src))
-    check('index.html v2.7 meta: 7,000 words (50 categories) · 3,000 Survival · 4,000 Patterns · 16,000 items · og-card.png?v=16000 (og + twitter) · v2.7 label · app.js?v=20270101b2pro11514',
+    check('index.html v2.7 meta: 7,000 words (50 categories) · 3,000 Survival · 4,000 Patterns · 16,000 items · og-card.png?v=16000 (og + twitter) · v2.7 label · app.js?v=20270101b2pro12514',
           '7,000 essential words (50 categories)' in idx_src and '3,000 Travel Survival phrases' in idx_src and '4,000 Core Patterns' in idx_src
           and 'global search of 16,000 items' in idx_src and '7,000 vocab' in idx_src and '3,000 travel survival phrases' in idx_src
           and '4,000 core patterns' in idx_src and '16,000-item search' in idx_src
           and idx_src.count('assets/og-card.png?v=16000') == 2 and 'jp.malpop.com · v2.7' in idx_src
           and 'Vocab (7,000)' in idx_src and 'Survival (3,000)' in idx_src and 'Patterns (4,000)' in idx_src
           and '50 categories · 7,000 high-frequency words' in idx_src and '29 real-life situations · 3,000 phrases' in idx_src
-          and 'app.js?v=20270101b2pro11514' in idx_src
+          and 'app.js?v=20270101b2pro12514' in idx_src
           and 'og-card.png?v=13000' not in idx_src and 'Vocab (6,000)' not in idx_src and 'Survival (2,000)' not in idx_src and '13,000' not in idx_src, '')
     check('old 13,000 / 13000 gone from index.html · app.js · README · manifest · package · sitemap (0 left)',
           all('13,000' not in t and '13000' not in t for t in (idx_src, app_src, readme_src, manifest_src, pkg_src, sitemap_src)), '')
