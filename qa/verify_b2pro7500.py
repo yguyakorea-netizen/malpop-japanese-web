@@ -47,7 +47,7 @@ WORK_OUT_W2 = '/workspace/work-jp-b2-1000/out'
 WORK_OUT_W1 = '/workspace/work-jp-b2-500/out'
 WORK_OUT_GLUE = '/workspace/work-polish4/jp_gl/out'
 LIVE = 'https://jp.malpop.com/'
-VER = 'app.js?v=20261231b2pro7500'
+VER = 'app.js?v=20261231b2pro8500'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/japanese/audio/b2/'
 PRO_KEY = 'malpop_jp_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
