@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MalPop Japanese v2.7 — 16,000 + smart TTS voice picker QA (local or live).
+"""MalPop Japanese v2.7 — 16,060 + smart TTS voice picker QA (local or live).
 
 Covers v2.7:
   · 📚 Vocab 6,000 → 7,000 (+1,000 · 10 new categories × 100 · data-vocab-ext3k.js LAZY · 50 SAMPLE / 950 PRO)
   · 🧳 Survival 2,000 → 3,000 (+1,000 · 10 new categories × 100 · data-survival-pack7.js LAZY · 50 SAMPLE / 950 PRO)
   · 🧩 Patterns 3,000 → 4,000 (+1,000 · 5 new categories × 200 · data-patterns-ext3k.js LAZY · all PRO)
   · 10 UI-language meanings · examples · tips on all 3,000 new items · 0 duplicates · pure-kana readings · 0 banned/adult wording
-  · 🔍 global search 13,000 → 16,000
+  · 🔍 global search 13,000 → 16,060
   · 🔊 smart TTS voice picker: ja-JP exact locale 1000 · quality +40 (Natural·Neural·Premium·Enhanced·Siri·Google·Online) · eSpeak/compact −80
     · voiceschanged safe binding · session-once ttsNoVoice toast (10 UI languages) · MP3-first 357 preserved (157 + 200 core-200)
-  · Metadata: 7,000 words (50 categories) · 3,000 Survival · 4,000 Patterns · 16,000-item search · og-card.png?v=16000 · I18N_V27
+  · Metadata: 7,000 words (50 categories) · 3,000 Survival · 4,000 Patterns · 16,060-item search · og-card.png?v=16060 · I18N_V27
   · Regression: 10 UI languages, notranslate, cream #FBF5EA, Klook ×3, tel: ×5, 92 kana, 15 tabs, console errors 0, overflow 0.
   · Live proof screenshot → /workspace/downloads/malpop-jp-16k-live-2026-12-30.png
 
@@ -139,12 +139,12 @@ def main():
                     status = r.status; body = r.read(400000).decode('utf-8', 'replace')
             except Exception as e:
                 status = f'ERR {e}'; body = ''
-            if (isinstance(status, int) and status == 200 and 'v2.7' in body and 'Vocab (7,000)' in body and 'og-card.png?v=16000' in body) or time.time() >= deadline:
+            if (isinstance(status, int) and status == 200 and 'v2.7' in body and 'Vocab (7,000)' in body and 'og-card.png?v=16060' in body) or time.time() >= deadline:
                 break
             time.sleep(10)
         check(f'LIVE HTTP 200 — {args.url}', status == 200, status)
-        check('LIVE HTML built: v2.7 · Vocab (7,000) · Patterns (4,000) · Survival (3,000) · 16,000 items · og-card ?v=16000 · ext3k / pack7 / patterns-ext3k NOT script-tagged',
-              isinstance(status, int) and all(x in body for x in ['v2.7', 'Vocab (7,000)', 'Survival (3,000)', 'Patterns (4,000)', 'global search of 16,000 items', 'og-card.png?v=16000',
+        check('LIVE HTML built: v2.7 · Vocab (7,000) · Patterns (4,000) · Survival (3,000) · 16,060 items · og-card ?v=16060 · ext3k / pack7 / patterns-ext3k NOT script-tagged',
+              isinstance(status, int) and all(x in body for x in ['v2.7', 'Vocab (7,000)', 'Survival (3,000)', 'Patterns (4,000)', 'global search of 16,060 items', 'og-card.png?v=16060',
                                                                  '3,000 Travel Survival phrases', '7,000 essential words (50 categories)', '4,000 Core Patterns'])
               and 'src="data-vocab-ext3k.js"' not in body and 'src="data-survival-pack7.js"' not in body and 'src="data-patterns-ext3k.js"' not in body
               and 'src="data-vocab-ext2k.js"' not in body and 'src="data-survival-pack6.js"' not in body, (status, len(body)))
@@ -165,19 +165,19 @@ def main():
     check('index.html: lazy ext3k / pack7 / patterns-ext3k NOT script-tagged · ext1k/ext2k/pack6 not tagged either',
           all(f'src="{x}"' not in idx_src for x in ('data-vocab-ext1k.js', 'data-vocab-ext2k.js', 'data-vocab-ext3k.js', 'data-survival-pack6.js', 'data-survival-pack7.js', 'data-patterns-ext2k.js', 'data-patterns-ext3k.js'))
           and 'src="data-vocab-pack7.js"' in idx_src and 'src="data-survival-pack5.js"' in idx_src, len(idx_src))
-    check('index.html v2.7 meta: 7,000 words (50 categories) · 3,000 Survival · 4,000 Patterns · 16,000 items · og-card.png?v=16000 (og + twitter) · v2.7 label · app.js?v=20270101onvia1',
+    check('index.html v2.7 meta: 7,000 words (50 categories) · 3,000 Survival · 4,000 Patterns · 16,060 items · og-card.png?v=16060 (og + twitter) · v2.7 label · app.js?v=20270102biz200',
           '7,000 essential words (50 categories)' in idx_src and '3,000 Travel Survival phrases' in idx_src and '4,000 Core Patterns' in idx_src
-          and 'global search of 16,000 items' in idx_src and '7,000 vocab' in idx_src and '3,000 travel survival phrases' in idx_src
-          and '4,000 core patterns' in idx_src and '16,000-item search' in idx_src
-          and idx_src.count('assets/og-card.png?v=16000') == 2 and 'jp.malpop.com · v2.7' in idx_src
+          and 'global search of 16,060 items' in idx_src and '7,000 vocab' in idx_src and '3,000 travel survival phrases' in idx_src
+          and '4,000 core patterns' in idx_src and '16,060-item search' in idx_src
+          and idx_src.count('assets/og-card.png?v=16060') == 2 and 'jp.malpop.com · v2.7' in idx_src
           and 'Vocab (7,000)' in idx_src and 'Survival (3,000)' in idx_src and 'Patterns (4,000)' in idx_src
           and '50 categories · 7,000 high-frequency words' in idx_src and '29 real-life situations · 3,000 phrases' in idx_src
-          and 'app.js?v=20270101onvia1' in idx_src
+          and 'app.js?v=20270102biz200' in idx_src
           and 'og-card.png?v=13000' not in idx_src and 'Vocab (6,000)' not in idx_src and 'Survival (2,000)' not in idx_src and '13,000' not in idx_src, '')
     check('old 13,000 / 13000 gone from index.html · app.js · README · manifest · package · sitemap (0 left)',
           all('13,000' not in t and '13000' not in t for t in (idx_src, app_src, readme_src, manifest_src, pkg_src, sitemap_src)), '')
-    check('16,000 unified in index.html · app.js · manifest · package · sitemap · README',
-          all('16,000' in t for t in (idx_src, readme_src, manifest_src, pkg_src)) and '16,000' in app_src and 'lastmod>2026-12-30' in sitemap_src, '')
+    check('16,060 unified in index.html · app.js · manifest · package · sitemap · README',
+          all('16,060' in t for t in (idx_src, readme_src, manifest_src, pkg_src)) and '16,060' in app_src and 'lastmod>2026-12-30' in sitemap_src, '')
     check('app.js v2.7 wiring: ensureVocabExt3 · ensureSurvivalExt2 · ensurePatternsExt3 · data-vocab-ext3k.js · data-survival-pack7.js · data-patterns-ext3k.js · packId ext3k-1000 / pack7-1000 · renderTab · hfEnsureData · openGlobalSearch · gsJump · prefetch · exports · I18N_V27',
           all(x in app_src for x in ['function ensureVocabExt3', 'function ensureSurvivalExt2', 'function ensurePatternsExt3',
                                      'data-vocab-ext3k.js', 'data-survival-pack7.js', 'data-patterns-ext3k.js',
@@ -351,7 +351,7 @@ def main():
         page.wait_for_function('window.MalPopJP && window.MalPopJP.vocabData().items.length === 7000', timeout=30000)
         page.wait_for_function('window.MalPopJP.survivalData().items.length === 3000', timeout=30000)
         page.wait_for_function('window.MalPopJP.patternData().items.length === 4000', timeout=30000)
-        page.wait_for_function('window.MalPopJP.gsBuildIndex().length === 16000', timeout=30000)
+        page.wait_for_function('window.MalPopJP.gsBuildIndex().length === 16060', timeout=30000)
         page.wait_for_timeout(400)
         boot = page.evaluate('''() => { const M = window.MalPopJP; const c = M.dataCounts(); const idx = M.gsBuildIndex(); const by = {}; idx.forEach(x => by[x.type] = (by[x.type]||0)+1);
           const lv = {}; M.patternData().items.forEach(x => lv[x.level] = (lv[x.level]||0)+1);
@@ -364,13 +364,13 @@ def main():
                    p7Req: res.filter(r => r.indexOf('data-survival-pack7') !== -1).length,
                    pe3Req: res.filter(r => r.indexOf('data-patterns-ext3k') !== -1).length,
                    ext3Loaded: M.vocExt3Loaded(), surv2Loaded: M.survExt2Loaded(), pat3Loaded: M.patternsExt3Loaded(), wp: document.querySelector('.wp-txt').innerText }; }''')
-        check('📚 Boot (lazy loaders done): Vocab 7,000 (50 cats · 500 SAMPLE / 6,500 PRO) · Survival 3,000 (29 cats · 216 / 2,784) · Patterns 4,000 (60 / 3,940 · beginner 1,734 · travel 1,133 · polite 1,133) · global search 16,000 · 15 tabs',
+        check('📚 Boot (lazy loaders done): Vocab 7,000 (50 cats · 500 SAMPLE / 6,500 PRO) · Survival 3,000 (29 cats · 216 / 2,784) · Patterns 4,000 (60 / 3,940 · beginner 1,734 · travel 1,133 · polite 1,133) · global search 16,060 · 15 tabs',
               boot['c']['voc'] == 7000 and boot['c']['vocS'] == 500 and boot['c']['vocP'] == 6500
               and boot['c']['surv'] == 3000 and boot['c']['survS'] == 216 and boot['c']['survP'] == 2784
               and boot['c']['pat'] == 4000 and boot['c']['patS'] == 60 and boot['c']['patP'] == 3940
               and boot['lv'] == PAT_LEVEL_COUNTS
               and boot['vocCats'] == 50 and boot['survCats'] == 29 and boot['uniqV'] == 7000 and boot['uniqS'] == 3000
-              and boot['gs'] == 16000 and boot['by']['vocab'] == 7000 and boot['by']['survival'] == 3000 and boot['by']['patterns'] == 4000 and boot['tabs'] == 15
+              and boot['gs'] == 16060 and boot['by']['vocab'] == 7000 and boot['by']['survival'] == 3000 and boot['by']['patterns'] == 4000 and boot['tabs'] == 15
               and boot['ext3Loaded'] and boot['surv2Loaded'] and boot['pat3Loaded']
               and boot['ext3Req'] == 1 and boot['p7Req'] == 1 and boot['pe3Req'] == 1,
               {'voc': boot['c']['voc'], 'surv': boot['c']['surv'], 'pat': boot['c']['pat'], 'gs': boot['gs'], 'lv': boot['lv'], 'ext3Req': boot['ext3Req'], 'p7Req': boot['p7Req'], 'pe3Req': boot['pe3Req']})
@@ -455,7 +455,7 @@ def main():
         check('🔎 Patterns search 「見積書を確認していただけますか」 → new ext3k pattern pt-3001 (work · polite)', p2['id'] == 'pt-3001' and '見積書を確認' in p2['txt'] and 'pattern' in p2['count'], p2)
         page.locator('#patSearchClear').click(); page.wait_for_timeout(300)
 
-        # ── Global search 16,000 ──
+        # ── Global search 16,060 ──
         page.locator('#globalSearchBtn').click(); page.wait_for_timeout(350)
         page.locator('#gSearchInput').fill('口座名義'); page.wait_for_timeout(600)
         gs = page.evaluate('''() => ({ count: document.querySelector('#gsCount').innerText.trim(), voc: document.querySelectorAll('.gs-group[data-gs-group="vocab"] .gs-card').length,
@@ -473,7 +473,7 @@ def main():
         gs3 = page.evaluate('''() => ({ pats: Array.from(document.querySelectorAll('.gs-group[data-gs-group="patterns"] .gs-card')).map(x => x.getAttribute('data-gs-id')),
             total: MalPopJP.gsSearch('見積書を確認していただけますか').total, idx: MalPopJP.gsBuildIndex().length })''')
         page.keyboard.press('Escape'); page.wait_for_timeout(250)
-        check('🔍 Search index 16,000 · 「見積書を確認していただけますか」 → patterns hit pt-3001 (new ext3k)', gs3['idx'] == 16000 and any(x == 'pt-3001' for x in gs3['pats']), gs3)
+        check('🔍 Search index 16,060 · 「見積書を確認していただけますか」 → patterns hit pt-3001 (new ext3k)', gs3['idx'] == 16060 and any(x == 'pt-3001' for x in gs3['pats']), gs3)
 
         # ── 🔊 MP3-first 357 preserved (157 + 200 core-200) ──
         mp3 = page.evaluate('''async () => {
@@ -596,7 +596,7 @@ def main():
                 page.locator('#vocPills .pill[data-voc-cat="bank"]').click(); page.wait_for_timeout(350)
                 page.evaluate('''() => { const tw = document.querySelector('.tabs-wrap'); const h = tw ? tw.getBoundingClientRect().height : 0; const el = document.querySelector('#vocList'); el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -(h + 8)); }'''); page.wait_for_timeout(300)
                 s_voc = os.path.join(LIVE_SHOTS, 'vocab_bank.png'); page.screenshot(path=s_voc)
-                # Search 16,000 — 口座名義
+                # Search 16,060 — 口座名義
                 page.locator('#globalSearchBtn').click(); page.wait_for_timeout(250)
                 page.locator('#gSearchInput').fill('口座名義'); page.wait_for_timeout(550)
                 s_gs = os.path.join(LIVE_SHOTS, 'search.png'); page.screenshot(path=s_gs)
@@ -630,7 +630,7 @@ def main():
                     font_s = ImageFont.load_default()
                 cells = [('TOP · v2.7 · 15 tabs · 7,000 / 3,000 / 4,000', s_top),
                          ('Vocab 7,000 · Banking & Transfers (ext3k)', s_voc),
-                         ('Search 16,000 · 口座名義 → vc3-bank-01', s_gs),
+                         ('Search 16,060 · 口座名義 → vc3-bank-01', s_gs),
                          ('Search 遊泳区域 → pack7 survival', s_gs2),
                          ('Survival 3,000 · Beach & Swimming (pack7)', s_surv),
                          ('Patterns 4,000 · 見積書 → pt-3001 (ext3k)', s_pat)]
@@ -649,14 +649,14 @@ def main():
                 def _plain(x):
                     return ''.join(ch for ch in str(x) if ord(ch) < 0x10000 and ch != '\ufe0f')
                 dr.rectangle([0, 0, W, 40], fill=(21, 36, 63))
-                dr.text((14, 7), 'jp.malpop.com · v2.7 · LIVE · Vocab 7,000 · Survival 3,000 · Patterns 4,000 · Search 16,000', font=font_s, fill=(251, 245, 234))
+                dr.text((14, 7), 'jp.malpop.com · v2.7 · LIVE · Vocab 7,000 · Survival 3,000 · Patterns 4,000 · Search 16,060', font=font_s, fill=(251, 245, 234))
                 y = hdr
                 for r in (row1, row2):
                     x = 8
                     for cap, im in r:
                         dr.text((x + 4, y + 4), _plain(cap), font=font_s, fill=(21, 36, 63)); out.paste(im, (x, y + cap_h)); x += cw + 8
                     y += max(i.height for _, i in r) + cap_h
-                dr.text((16, y + 8), 'Desktop 1280×900 · Vocab 7,000 (50 categories) · 3D swipe flashcard · Search 16,000 items · smart TTS voice picker', font=font_s, fill=(21, 36, 63))
+                dr.text((16, y + 8), 'Desktop 1280×900 · Vocab 7,000 (50 categories) · 3D swipe flashcard · Search 16,060 items · smart TTS voice picker', font=font_s, fill=(21, 36, 63))
                 out.paste(imd, (16, y + 32)); out.save(args.out)
                 check('Proof screenshot saved: ' + args.out, os.path.exists(args.out) and os.path.getsize(args.out) > 100000, os.path.getsize(args.out) if os.path.exists(args.out) else 0)
             except Exception as e:

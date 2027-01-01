@@ -5,13 +5,13 @@
 Checks (local server by default · --live runs the same checks against https://jp.malpop.com/):
   A. Repo: audio/sample 357 MP3 files · SAMPLE_AUDIO_MAP 357 keys → 357 unique files · legacy 157 entries intact
            · new keys mapped (sv-conv-02 · sv-emg-02 · sv5-airport-04 · pt-003-ex1 · pt-019-ex2 · pt-139-ex1)
-           · index.html app.js?v=20270101onvia1 · id="vipPass" · privacy.html kept · 357 md5 unique
+           · index.html app.js?v=20270102biz200 · id="vipPass" · privacy.html kept · 357 md5 unique
   B. HTTP: all 357 sample MP3 return 200
   C. UI: Survival sv-conv-02 (new) Listen → sv-conv-02.mp3 · Slow 0.8x · 🔁 3x loop 1.0 → 0.8 → 1.0
          Survival dining sv-dining-02 · airport sv5-airport-02 · re-take sv5-airport-04
          Patterns pt-003 ex1/ex2 → pt-003-ex1/2.mp3 · travel pt-063 ex1 → pt-063-ex1.mp3
          PRO pt-009 locked for guest → unlocked with Pro record → pt-009-ex1.mp3
-  D. Preserved: search index 16,000 · Vocab 7,000 · Patterns 4,000 (60 SAMPLE) · Survival 3,000 (216 SAMPLE) · 15 tabs · guest Pro lock
+  D. Preserved: search index 16,060 · Vocab 7,000 · Patterns 4,000 (60 SAMPLE) · Survival 3,000 (216 SAMPLE) · 15 tabs · guest Pro lock
   E. Desktop 1280 + mobile 390/360/320: no horizontal overflow · .actions buttons never clip · console/page errors 0
 
 Usage: python3 qa/verify_core200.py [--live] [--report qa/out/report_core200.txt]
@@ -21,7 +21,7 @@ import argparse, functools, hashlib, http.server, json, os, re, socketserver, sy
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://jp.malpop.com/'
-VER = 'app.js?v=20270101onvia1'
+VER = 'app.js?v=20270102biz200'
 PRO_KEY = 'malpop_jp_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
 
@@ -293,9 +293,9 @@ def main():
         cnt = pg.evaluate("""() => { const M = MalPopJP; const c = M.dataCounts(); const idx = M.gsBuildIndex();
             return { voc: c.voc, pat: c.pat, sv: c.surv, vocS: c.vocS, patS: c.patS, svS: c.survS, gs: idx.length,
                      tabs: M.TAB_IDS.length, mapKeys: Object.keys(M.sampleAudioMap).length }; }""")
-        check(tag + ' 보존: 16,000 — Vocab 7,000 (500 SAMPLE) · Patterns 4,000 (60 SAMPLE) · Survival 3,000 (216 SAMPLE) · search 16,000 · 15 tabs · map 357',
+        check(tag + ' 보존: 16,060 — Vocab 7,000 (500 SAMPLE) · Patterns 4,000 (60 SAMPLE) · Survival 3,000 (216 SAMPLE) · search 16,060 · 15 tabs · map 357',
               cnt['voc'] == 7000 and cnt['pat'] == 4000 and cnt['sv'] == 3000 and cnt['vocS'] == 500 and cnt['patS'] == 60 and cnt['svS'] == 216
-              and cnt['gs'] == 16000 and cnt['tabs'] == 15 and cnt['mapKeys'] == 357, cnt)
+              and cnt['gs'] == 16060 and cnt['tabs'] == 15 and cnt['mapKeys'] == 357, cnt)
 
         # Desktop layout
         dm = overflow_metrics(pg, '#patList')
