@@ -31,7 +31,7 @@ HEAD-checks a few B2 URLs (--head-sample 3, default 3).
 
 A. repo  : audio/sample still exactly 357 MP3 (0 new repo MP3 · no audio/b2/) · SAMPLE_AUDIO_MAP 357 keys ·
            B2_AUDIO_MAP 16,514 keys / 16,514 unique ids / 0 overlap with the sample map · audio/b2_map.json mirror ·
-           legacy + wave-1 … wave-17 keys intact · wave-17 keys point at japanese/audio/b2/<id> · index.html app.js?v=20270101b2pro16514
+           legacy + wave-1 … wave-17 keys intact · wave-17 keys point at japanese/audio/b2/<id> · index.html app.js?v=20270101onvia1
 B. http  : all 357 repo-local sample MP3 → 200 (localhost)
 C. js    : sampleAudioFor() = repo-local first → B2 URL second → null (smart ja-JP TTS) third · b2AudioFor()
 D. ui    : guest Pro lock kept (anime an-282 · dialects dl-osaka-06 · vocab vc-food-06 + wave-17 vc6-health-41 + wave-16 vc5-home-33 · kept anime an-09 · places pl-02) ·
@@ -83,7 +83,7 @@ WORK_OUT_GLUE = '/workspace/work-polish4/jp_gl/out'
 OUT_DIRS = [WORK_OUT_W17, WORK_OUT_W16, WORK_OUT_W15, WORK_OUT_W13, WORK_OUT_W13OLD, WORK_OUT_W12, WORK_OUT_W11, WORK_OUT_W10, WORK_OUT_W9, WORK_OUT_W8, WORK_OUT_W7, WORK_OUT_W6, WORK_OUT_W5,
             WORK_OUT_W4, WORK_OUT_W3, WORK_OUT_W2, WORK_OUT_W1, WORK_OUT_GLUE]
 LIVE = 'https://jp.malpop.com/'
-VER = 'app.js?v=20270101b2pro16514'
+VER = 'app.js?v=20270101onvia1'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/japanese/audio/b2/'
 PRO_KEY = 'malpop_jp_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})

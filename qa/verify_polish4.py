@@ -22,7 +22,7 @@ ROOT = os.path.dirname(HERE)
 SITE = 'jp' if 'japanese' in ROOT else ('en' if 'english' in ROOT else '?')
 WD = '/workspace/work-polish4'
 LIVE = {'jp': 'https://jp.malpop.com/', 'en': 'https://en.malpop.com/'}[SITE]
-VER = 'app.js?v=20270101b2pro16514'
+VER = 'app.js?v=20270101onvia1'
 B2_BASE = {'jp': 'https://f004.backblazeb2.com/file/malpop-audio/japanese/audio/b2/',
            'en': 'https://f004.backblazeb2.com/file/malpop-audio/english/audio/b2/'}[SITE]
 PRO_KEY = {'jp': 'malpop_jp_pro_v1', 'en': 'malpop_en_pro_v1'}[SITE]
