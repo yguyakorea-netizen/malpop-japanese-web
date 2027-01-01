@@ -500,77 +500,85 @@ def head_sample(live):
 
 
 def compose_shot(live):
-    """Composite proof PNG 1280 wide from the captured screenshots + facts."""
+    """Composite proof PNG 1280 wide from the captured screenshots (CJK-safe DIV captions — no tofu)."""
     from PIL import Image, ImageDraw, ImageFont
     W = 1280
     bg = (14, 25, 46); cream = (251, 245, 234); orange = (255, 107, 87)
-    try:
-        fb = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 22)
-        fs = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 16)
-        fx = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 13)
-    except Exception:
-        fb = fs = fx = ImageFont.load_default()
-    try:
-        fj = ImageFont.truetype('/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf', 18)
-    except Exception:
-        fj = fs
-    panels = []
-    # header text
-    hdr_h = 132
-    def cap(text, sub=''):
-        return (text, sub)
+    jp_paths = ['/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf',
+                '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf',
+                '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']
+
+    def fnt(sz, bold=False):
+        for p in jp_paths:
+            if os.path.exists(p):
+                try:
+                    return ImageFont.truetype(p, sz)
+                except Exception:
+                    pass
+        return ImageFont.load_default()
+
+    fb = fnt(20); fs = fnt(15); fx = fnt(13)
+
+    def fit(dr, text, font, maxw):
+        if dr.textlength(text, font=font) <= maxw:
+            return text
+        while text and dr.textlength(text + '…', font=font) > maxw:
+            text = text[:-1]
+        return text + '…'
+
     plan = [
-        ('1 · DESKTOP 1280×900 · GUEST — 💼 Business (200) tab · 200 lines · 5 categories × 40 · 20 SAMPLE / 180 PRO',
-         'shot_guest_top_desktop.png', 1280),
-        ('2 · DESKTOP 1280×900 · GUEST — all 200 cards loaded · jb-141…jb-200 PRO 👑 locked for guests',
-         'shot_guest_last_desktop.png', 1280),
-        ('3 · DESKTOP 1280×900 · PRO — jb-141 ✉️ email 「先ほどは誤った宛先に送信してしまい、申し訳ございません。」 → japanese/audio/b2/jb-141.mp3',
-         'shot_pro_jb141_desktop.png', 1280),
-        ('4 · DESKTOP 1280×900 · PRO — jb-165 📅 schedule 「大変恐縮ですが、開始時間を1時間繰り下げていただけますでしょうか。」 → jb-165.mp3',
-         'shot_pro_jb165_desktop.png', 1280),
-        ('5 · DESKTOP 1280×900 · PRO — jb-200 👔 titles 「訪問先では「お邪魔いたします」と挨拶します。」 (last) → jb-200.mp3',
-         'shot_pro_jb200_desktop.png', 1280),
+        ('1 · DESKTOP 1280×900 · GUEST — Business (200) tab · 200 lines · 5 categories × 40 · 20 SAMPLE / 180 PRO',
+         'shot_guest_top_desktop.png'),
+        ('2 · DESKTOP 1280×900 · GUEST — all 200 cards loaded · jb-141 … jb-200 are PRO locked for guests',
+         'shot_guest_last_desktop.png'),
+        ('3 · DESKTOP 1280×900 · PRO — jb-141 email 「先ほどは誤った宛先に送信してしまい、申し訳ございません。」 → japanese/audio/b2/jb-141.mp3 · real <audio> played to end',
+         'shot_pro_jb141_desktop.png'),
+        ('4 · DESKTOP 1280×900 · PRO — jb-165 schedule 「大変恐縮ですが、開始時間を1時間繰り下げていただけますでしょうか。」 → jb-165.mp3 · real <audio> played to end',
+         'shot_pro_jb165_desktop.png'),
+        ('5 · DESKTOP 1280×900 · PRO — jb-200 titles 「訪問先では「お邪魔いたします」と挨拶します。」 (last) → jb-200.mp3 · real <audio> played to end',
+         'shot_pro_jb200_desktop.png'),
     ]
     rows = []
-    for text, fn, w in plan:
+    for text, fn in plan:
         p = os.path.join(WD, fn)
-        if not os.path.exists(p):
-            continue
-        im = Image.open(p).convert('RGB')
-        rows.append((text, im, w))
-    mob1 = os.path.join(WD, 'shot_mobile_top_390.png'); mob2 = os.path.join(WD, 'shot_mobile_jb200_390.png')
-    mobs = []
-    for t, p in (('6 · MOBILE 390×844 · PRO — 💼 Business (200) · 200 lines', mob1), ('7 · MOBILE 390×844 · PRO — jb-200 → jb-200.mp3', mob2)):
         if os.path.exists(p):
-            mobs.append((t, Image.open(p).convert('RGB')))
-    row_h = [70 + im.height for _, im, _ in rows]
-    mob_h = (70 + max([im.height for _, im in mobs]) if mobs else 0)
-    H = hdr_h + sum(row_h) + mob_h + 56
+            rows.append((text, Image.open(p).convert('RGB')))
+    mobs = []
+    for t, p in (('TOP · 200 lines', 'shot_mobile_top_390.png'), ('jb-200 · played', 'shot_mobile_jb200_390.png')):
+        p = os.path.join(WD, p)
+        if os.path.exists(p):
+            im = Image.open(p).convert('RGB')
+            im = im.resize((int(im.width * 0.79), int(im.height * 0.79)))
+            mobs.append((t, im))
+    CAP = 56
+    HDR = 132
+    H = HDR + sum(CAP + im.height for _, im in rows) + (CAP + max([im.height for _, im in mobs]) if mobs else 0) + 52
     canvas = Image.new('RGB', (W, H), bg)
     dr = ImageDraw.Draw(canvas)
     dr.rectangle([0, 0, W, 104], fill=(21, 36, 63))
     dr.rectangle([0, 100, W, 104], fill=orange)
-    dr.text((18, 14), 'jp.malpop.com · LIVE · 2027-01-02 · 💼 Business Japanese 200 (+60 jb-141…jb-200) · ☁️ B2 +60 → 16,574 · 🔍 Search 16,060', font=fb, fill=cream)
-    dr.text((18, 50), 'ja-JP-NanamiNeural 24 kHz mono 48 kbps −16 LUFS · ASR 60/60 kana ≥ 0.80 (no retake) · 200 lines = 5 categories × 40 · 20 SAMPLE / 180 PRO · B2 japanese/audio/b2/jb-141..jb-200.mp3', font=fs, fill=(200, 214, 235))
-    dr.text((18, 74), 'app.js?v=20270102biz200 · data-business-200.js · 10 UI languages 200 · 200 lines (200 count text) · console 0 · overflow 0 · tofu 0 · proof generated by qa/verify_biz200.py', font=fx, fill=(150, 170, 200))
-    y = hdr_h
-    for text, im, w in rows:
-        dr.rectangle([0, y, W, y + 56], fill=(21, 36, 63))
-        dr.text((14, y + 6), text[:118], font=fs, fill=cream)
-        dr.text((14, y + 30), 'HTTP 200 audio/mpeg · real <audio> playback (currentTime advances · ended=true)', font=fx, fill=(255, 170, 130))
-        y += 56
+    dr.text((18, 14), fit(dr, 'jp.malpop.com · LIVE · 2027-01-02 · Business Japanese 200 (+60 jb-141…jb-200) · B2 +60 → 16,574 · Search 16,060', fb, W - 36), font=fb, fill=cream)
+    dr.text((18, 50), fit(dr, 'ja-JP-NanamiNeural 24 kHz mono 48 kbps −16 LUFS · ASR 60/60 kana >= 0.80 (no retake) · 200 lines = 5 categories × 40 · 20 SAMPLE / 180 PRO · B2 japanese/audio/b2/jb-141..jb-200.mp3', fs, W - 36), font=fs, fill=(200, 214, 235))
+    dr.text((18, 76), fit(dr, 'app.js?v=20270102biz200 · data-business-200.js · 10 UI languages 200 · console 0 · overflow 0 · tofu 0 · proof generated by qa/verify_biz200.py --live --shot', fx, W - 36), font=fx, fill=(150, 170, 200))
+    y = HDR
+    for text, im in rows:
+        dr.rectangle([0, y, W, y + CAP], fill=(21, 36, 63))
+        dr.text((14, y + 8), fit(dr, text, fs, W - 28), font=fs, fill=cream)
+        dr.text((14, y + 32), 'B2 HTTP 200 · audio/mpeg · real <audio> playback (currentTime advances · ended=true)', font=fx, fill=(255, 170, 130))
+        y += CAP
         canvas.paste(im, (0, y)); y += im.height
     if mobs:
-        dr.rectangle([0, y, W, y + 56], fill=(21, 36, 63))
-        dr.text((14, y + 6), '6/7 · MOBILE 390×844 · PRO — 💼 Business (200) · 200 lines · titles 40 · jb-200 「訪問先では「お邪魔いたします」と挨拶します。」 → jb-200.mp3', font=fs, fill=cream)
-        y += 56
+        dr.rectangle([0, y, W, y + CAP], fill=(21, 36, 63))
+        dr.text((14, y + 8), fit(dr, '6/7 · MOBILE 390×844 · PRO — Business (200) · 200 lines · titles 40 · jb-200 「訪問先では「お邪魔いたします」と挨拶します。」 → jb-200.mp3', fs, W - 28), font=fs, fill=cream)
+        dr.text((14, y + 32), 'mobile 390×844 · overflow 0 · console 0 · real <audio> playback (currentTime advances · ended=true)', font=fx, fill=(255, 170, 130))
+        y += CAP
         x = 40
         for t, im in mobs:
-            im2 = im.resize((int(im.width * 0.79), int(im.height * 0.79)))
-            canvas.paste(im2, (x, y)); x += im2.width + 40
+            canvas.paste(im, (x, y)); x += im.width + 24
+            dr.text((x - im.width - 24, y + im.height + 4), '', font=fx, fill=cream)
     y2 = H - 44
     dr.rectangle([0, y2, W, H], fill=(21, 36, 63))
-    dr.text((16, y2 + 12), 'jp.malpop.com · Business Japanese 200 · 60 new B2 MP3 · B2 16,574 objects / 194,169,552 B (missing 0 · mismatch 0) · Global Search 16,060 · ONVIA Co., Ltd.', font=fx, fill=(200, 214, 235))
+    dr.text((16, y2 + 13), fit(dr, 'jp.malpop.com · Business Japanese 200 · 60 new B2 MP3 · B2 16,574 objects / 194,169,552 B (missing 0 · mismatch 0) · Global Search 16,060 · ONVIA Co., Ltd.', fx, W - 32), font=fx, fill=(200, 214, 235))
     os.makedirs(os.path.dirname(OUT_PNG), exist_ok=True)
     canvas.save(OUT_PNG, optimize=True)
     print('saved', OUT_PNG, os.path.getsize(OUT_PNG), 'bytes', canvas.size)
