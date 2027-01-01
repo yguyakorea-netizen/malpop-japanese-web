@@ -22,7 +22,7 @@ ROOT = os.path.dirname(HERE)
 SITE = 'jp' if 'japanese' in ROOT else ('en' if 'english' in ROOT else '?')
 WD = '/workspace/work-polish4'
 LIVE = {'jp': 'https://jp.malpop.com/', 'en': 'https://en.malpop.com/'}[SITE]
-VER = 'app.js?v=20270101b2pro13514'
+VER = 'app.js?v=20270101b2pro14514'
 B2_BASE = {'jp': 'https://f004.backblazeb2.com/file/malpop-audio/japanese/audio/b2/',
            'en': 'https://f004.backblazeb2.com/file/malpop-audio/english/audio/b2/'}[SITE]
 PRO_KEY = {'jp': 'malpop_jp_pro_v1', 'en': 'malpop_en_pro_v1'}[SITE]
@@ -97,8 +97,8 @@ def main():
               obj['ko']['tabLiteral'])
         check('repo: ko srcLiteral 직역→자연', obj['ko']['srcLiteral'] == '직역→자연', obj['ko']['srcLiteral'])
         check('repo: glue word button (glue-wrow · glue-word-btn · speak-big)', 'glue-wrow' in app and 'glue-word-btn' in app and '.glue-wrow' in open(os.path.join(ROOT, 'styles.css'), encoding='utf-8').read())
-        check('repo: B2_AUDIO_MAP 13,514 · ですけど → gl-word-001', 'gl-word-001' in app and len(json.loads(
-            __import__('re').search(r'var B2_AUDIO_MAP = (\{.*?\n  \});', app, __import__('re').S).group(1))) == 13514)
+        check('repo: B2_AUDIO_MAP 14,514 · ですけど → gl-word-001', 'gl-word-001' in app and len(json.loads(
+            __import__('re').search(r'var B2_AUDIO_MAP = (\{.*?\n  \});', app, __import__('re').S).group(1))) == 14514)
     else:
         check('repo: textbook 0.8x speaks it.real (not it.textbook)',
               "esc(it.textbook) + '\" data-lang=\"en-US\" data-rate=\"0.8\"" not in app
