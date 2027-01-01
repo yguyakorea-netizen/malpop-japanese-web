@@ -24209,9 +24209,9 @@
        love   · rz-161 「今日、会えて嬉しい。」 → local audio/sample/rz-couple-01.mp3
        work   · sv7-office-45 「ご挨拶に伺いたいのですが。」 → B2 sv7-office-45.mp3 */
   var WHY_SCENES = {
-    travel: { text: 'ラーメンを一つお願いします。', roman: 'Rāmen o hitotsu onegai shimasu.', t: { en: 'One ramen, please.', ko: '라멘 하나 주세요.', es: 'Un ramen, por favor.', zh: '請給我一碗拉麵。', vi: 'Cho tôi một bát ramen.', th: 'ขอราเมนหนึ่งชาม', fr: "Un ramen, s'il vous plaît.", de: 'Einmal Ramen, bitte.', id: 'Satu ramen, tolong.', pt: 'Um ramen, por favor.' } },
-    love: { text: '今日、会えて嬉しい。', roman: 'Kyō, aete ureshii.', t: { en: "I'm happy I got to see you today.", ko: '오늘 만나서 기뻐.', es: 'Me alegro de verte hoy.', zh: '今天見到你很開心。', vi: 'Hôm nay được gặp bạn, mình vui lắm.', th: 'วันนี้ได้เจอคุณแล้วดีใจ', fr: "Quel plaisir de te voir aujourd'hui.", de: 'Schön, dich heute gesehen zu haben.', id: 'Senang bisa bertemu denganmu hari ini.', pt: 'Fico feliz por te ver hoje.' } },
-    work: { text: 'ご挨拶に伺いたいのですが。', roman: 'Goaisatsu ni ukagaitai no desu ga.', t: { en: "I'd like to visit to introduce myself.", ko: '소개를 위해 방문하고 싶습니다.', es: 'Me gustaría visitarlo para presentarme.', zh: '我想去拜訪一下，介紹一下自己。', vi: 'Tôi muốn ghé thăm để giới thiệu bản thân mình.', th: 'ฉันอยากจะไปเยี่ยมชมเพื่อแนะนำตัวเอง', fr: "J'aimerais venir me présenter.", de: 'Ich würde gerne vorbeikommen, um mich vorzustellen.', id: 'Saya ingin berkunjung untuk memperkenalkan diri.', pt: 'Gostaria de visitar para me apresentar.' } }
+    travel: { text: 'ラーメンを一つお願いします。', roman: 'Rāmen o hitotsu onegai shimasu.', phon: { ko: '라멘 오 히토츠 오네가이시마스.' }, t: { en: 'One ramen, please.', ko: '라멘 하나 주세요.', es: 'Un ramen, por favor.', zh: '請給我一碗拉麵。', vi: 'Cho tôi một bát ramen.', th: 'ขอราเมนหนึ่งชาม', fr: "Un ramen, s'il vous plaît.", de: 'Einmal Ramen, bitte.', id: 'Satu ramen, tolong.', pt: 'Um ramen, por favor.' } },
+    love: { text: '今日、会えて嬉しい。', roman: 'Kyō, aete ureshii.', phon: { ko: '쿄오, 아에테 우레시이.' }, t: { en: "I'm happy I got to see you today.", ko: '오늘 만나서 기뻐.', es: 'Me alegro de verte hoy.', zh: '今天見到你很開心。', vi: 'Hôm nay được gặp bạn, mình vui lắm.', th: 'วันนี้ได้เจอคุณแล้วดีใจ', fr: "Quel plaisir de te voir aujourd'hui.", de: 'Schön, dich heute gesehen zu haben.', id: 'Senang bisa bertemu denganmu hari ini.', pt: 'Fico feliz por te ver hoje.' } },
+    work: { text: 'ご挨拶に伺いたいのですが。', roman: 'Goaisatsu ni ukagaitai no desu ga.', phon: { ko: '고아이사츠니 우카가이타이 노데스가.' }, t: { en: "I'd like to visit to introduce myself.", ko: '소개를 위해 방문하고 싶습니다.', es: 'Me gustaría visitarlo para presentarme.', zh: '我想去拜訪一下，介紹一下自己。', vi: 'Tôi muốn ghé thăm để giới thiệu bản thân mình.', th: 'ฉันอยากจะไปเยี่ยมชมเพื่อแนะนำตัวเอง', fr: "J'aimerais venir me présenter.", de: 'Ich würde gerne vorbeikommen, um mich vorzustellen.', id: 'Saya ingin berkunjung untuk memperkenalkan diri.', pt: 'Gostaria de visitar para me apresentar.' } }
   };
   var whySceneId = null;
   var whyPlayingBtn = null;
@@ -24226,13 +24226,38 @@
     try { return sampleAudioFor(sc.text); } catch (e) { return null; }
   }
 
+  /* 🈯 WHY pronunciation line — follows the UI language's own script:
+     ko UI → natural Hangul pronunciation · ja UI → the Japanese original itself (no extra line)
+     · every other UI → the existing romaji line. */
+  function whyPhonFor(sc) {
+    if (!sc) return '';
+    if (state.lang === 'ko') return (sc.phon && sc.phon.ko) || sc.roman || '';
+    if (state.lang === 'ja') return (sc.phon && sc.phon.ja) || '';
+    return sc.roman || '';
+  }
+  function whyPhonLang(sc) {
+    if (state.lang === 'ko' && sc && sc.phon && sc.phon.ko) return 'ko';
+    if (state.lang === 'ja' && sc && sc.phon && sc.phon.ja) return 'ja';
+    return 'ja-Latn';
+  }
+  function whyPaintPhon(sc) {
+    var rom = $('#whyRoman');
+    if (!rom) return;
+    var txt = whyPhonFor(sc);
+    rom.textContent = txt;
+    rom.lang = whyPhonLang(sc);
+    rom.hidden = !txt;
+  }
+
   function whySyncLang() {
     var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
     if (p1) p1.setAttribute('aria-label', t('whyPlayAria'));
     if (p08) p08.setAttribute('aria-label', t('whySlowAria'));
     if (!whySceneId) return;
+    var sc = whyScene(whySceneId);
     var mean = $('#whyMeaning');
-    if (mean) mean.textContent = whyMeaningFor(whyScene(whySceneId));
+    if (mean) mean.textContent = whyMeaningFor(sc);
+    whyPaintPhon(sc);
   }
 
   function whyPaint() {
@@ -24257,9 +24282,9 @@
     if (!sc) return;
     whySceneId = sceneId;
     whyErred = false;
-    var card = $('#whyCard'), el = $('#whyTarget'), rom = $('#whyRoman'), mean = $('#whyMeaning');
+    var card = $('#whyCard'), el = $('#whyTarget'), mean = $('#whyMeaning');
     if (el) el.textContent = sc.text;
-    if (rom) rom.textContent = sc.roman;
+    whyPaintPhon(sc);
     if (mean) mean.textContent = whyMeaningFor(sc);
     if (card) card.hidden = false;
     $$('.why-chip').forEach(function (b) {
@@ -24391,6 +24416,7 @@
     speak: speak,
     speakLoop3: speakLoop3,
     whyScenes: WHY_SCENES,
+    whyPhonFor: whyPhonFor,
     whySelect: whySelect,
     whyPlay: whyPlay,
     stopLoop: stopLoop,
