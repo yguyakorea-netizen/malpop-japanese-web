@@ -1641,8 +1641,8 @@ window.MALPOP_JP_VOCAB_PACKS.push({
    "id": "vc6-shop-16",
    "cat": "shop",
    "jp": "円高",
-   "kana": "えんたか",
-   "romaji": "en'taka",
+   "kana": "えんだか",
+   "romaji": "endaka",
    "t": {
     "en": "strong yen",
     "ko": "엔고",
