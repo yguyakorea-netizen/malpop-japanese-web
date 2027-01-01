@@ -20930,6 +20930,37 @@
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     $$('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
   }
+  /* 🈯 Native phonetic engine v1.1 (malpop-phonetic.min.js) — Japanese-site pronunciation line:
+     ko UI → natural Hangul reading (converted from the kana reading) · every other UI → the existing romaji line, unchanged.
+     (uiLang 'ja' on a Japanese site → the engine returns '' — the Japanese original is already the text.) */
+  var SITE_LANG = 'ja';
+  function nativePhon(text, hint) {
+    var h = (hint == null) ? '' : String(hint);
+    try {
+      if (window.MalPopPhonetic && window.MalPopPhonetic.toNative) {
+        var out = window.MalPopPhonetic.toNative(SITE_LANG, String(text == null ? '' : text), state.lang, h);
+        if (out) return String(out);
+      }
+    } catch (e) {}
+    return h;
+  }
+  function phonLangAttr() {
+    return state.lang === 'ko' ? ' lang="ko"' : (state.lang === 'ja' ? ' lang="ja"' : '');
+  }
+  function phonTag(tag, cls, text, kana, romaji) {
+    var p = '', la = '';
+    if (state.lang === 'ko') {
+      var k = (kana == null) ? '' : String(kana);
+      var out = nativePhon(text, k || (romaji || ''));
+      if (out && out !== k) { p = out; la = ' lang="ko"'; }
+    }
+    if (!p) p = (romaji == null) ? '' : String(romaji);
+    if (!p) return '';
+    return '<' + tag + ' class="' + cls + ' notranslate"' + la + ' translate="no">' + esc(p) + '</' + tag + '>';
+  }
+  function phonRow(text, kana, romaji, cls) {
+    return phonTag('div', cls || 'phonetic', text, kana, romaji);
+  }
   function setLang(l) {
     if (LANGS.indexOf(l) === -1) l = 'en';
     state.lang = l;
@@ -21018,7 +21049,7 @@
       rows.forEach(function (it) {
         var on = state.kanaSel === it.id;
         html += '<button class="kana-tile notranslate' + (on ? ' is-sel' : '') + '" type="button" data-kana="' + it.id + '" aria-pressed="' + on + '" lang="ja" translate="no">' +
-          '<span class="kt-char notranslate" translate="no">' + esc(it.kana) + '</span><span class="kt-rom notranslate" translate="no">' + esc(it.romaji) + '</span></button>';
+          '<span class="kt-char notranslate" translate="no">' + esc(it.kana) + '</span>' + phonTag('span', 'kt-rom', it.kana, it.kana, it.romaji) + '</button>';
       });
       html += '</div></div>';
     }
@@ -21037,8 +21068,8 @@
         '<div class="kd-char notranslate" translate="no" lang="ja">' + esc(it.kana) + '</div>' +
         '<div class="kd-info">' +
           '<span class="kd-script">' + esc(t(it.script === 'hira' ? 'kanaScriptHira' : 'kanaScriptKata')) + '</span>' +
-          '<div class="kd-rom notranslate" translate="no">' + esc(it.romaji) + '</div>' +
-          '<div class="kd-word"><span class="kd-word-lbl">' + esc(t('kanaSample')) + '</span> <b class="notranslate" translate="no" lang="ja">' + esc(it.word) + '</b> <span class="kd-word-rom notranslate" translate="no">' + esc(it.wordRomaji) + '</span> <span class="kd-word-eq">=</span> <span class="kd-word-mean">' + esc(pick(it.meaning)) + '</span></div>' +
+          phonTag('div', 'kd-rom', it.kana, it.kana, it.romaji) +
+          '<div class="kd-word"><span class="kd-word-lbl">' + esc(t('kanaSample')) + '</span> <b class="notranslate" translate="no" lang="ja">' + esc(it.word) + '</b> ' + phonTag('span', 'kd-word-rom', it.word, '', it.wordRomaji) + ' <span class="kd-word-eq">=</span> <span class="kd-word-mean">' + esc(pick(it.meaning)) + '</span></div>' +
           '<div class="kd-acts">' +
             '<button class="act act-primary" type="button" data-speak="' + esc(it.kana) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('kanaListen')) + '</button>' +
             '<button class="act act-soft" type="button" data-speak="' + esc(it.kana) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('kanaSlow')) + '</button>' +
@@ -21144,7 +21175,7 @@
         '<div class="jp-main">' +
           '<div class="jp-big" lang="ja">' + esc(it.jp) + '</div>' +
           '<div class="kana-line" lang="ja">' + esc(it.kana) + '</div>' +
-          '<div class="phonetic">' + esc(it.romaji) + '</div>' +
+          phonRow(it.jp, it.kana, it.romaji) +
         '</div>' +
         '<button class="speak-big" type="button" data-speak="' + esc(it.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
       '</div>' +
@@ -21239,7 +21270,7 @@
         '<div class="pat-ex-main">' +
           '<div class="pat-ex-jp" lang="ja">' + esc(ex.jp) + '</div>' +
           '<div class="kana-line" lang="ja">' + esc(ex.kana) + '</div>' +
-          '<div class="phonetic">' + esc(ex.romaji) + '</div>' +
+          phonRow(ex.jp, ex.kana, ex.romaji) +
         '</div>' +
         '<div class="pat-ex-t">' + esc(pick(ex.t)) + '</div>' +
         '<div class="actions">' +
@@ -21260,7 +21291,7 @@
         '<button class="star-btn srs-btn' + (srsOn ? ' is-on' : '') + '" type="button" data-srs-add="patterns:' + esc(it.id) + '" aria-pressed="' + srsOn + '" aria-label="' + esc(t('rvAddAria')) + '">🔁</button>' +
       '</div>' +
       '<div class="pat-formula" lang="ja">' + esc(it.pattern) + '</div>' +
-      '<div class="pat-romaji">' + esc(it.romaji) + '</div>' +
+      phonRow(it.pattern, '', it.romaji, 'pat-romaji') +
       (it.slot ? '<div class="pat-slot"><span class="pat-slot-tag">' + esc(t('patSlot')) + '</span> <span class="pat-slot-val" lang="ja">' + esc(it.slot[state.lang] || it.slot.en) + '</span></div>' : '') +
       '<div class="meaning">' + esc(pick(it.meaning)) + '</div>' +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('noteTag')) + '</span><p>' + esc(pick(it.note)) + '</p></div>' +
@@ -21364,12 +21395,12 @@
       '<div class="cmp-body"' + (open ? '' : ' hidden') + '>' +
         '<div class="cmp-row cmpr-tokyo">' +
           '<span class="cmp-region">🗼 ' + esc(t('dialTokyo')) + '</span>' +
-          '<span class="cmp-phrase"><span class="cmp-jp" lang="ja">' + esc(it.tokyo.jp) + '</span><span class="cmp-kana" lang="ja">' + esc(it.tokyo.kana) + '</span><span class="phonetic">' + esc(it.tokyo.romaji) + '</span></span>' +
+          '<span class="cmp-phrase"><span class="cmp-jp" lang="ja">' + esc(it.tokyo.jp) + '</span><span class="cmp-kana" lang="ja">' + esc(it.tokyo.kana) + '</span>' + phonTag('span', 'phonetic', it.tokyo.jp, it.tokyo.kana, it.tokyo.romaji) + '</span>' +
           '<button class="cmp-listen" type="button" data-speak="' + esc(it.tokyo.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen Tokyo">🔊</button>' +
         '</div>' +
         '<div class="cmp-row cmpr-dial">' +
           '<span class="cmp-region">' + esc(flag + ' ' + rname) + '</span>' +
-          '<span class="cmp-phrase"><span class="cmp-jp" lang="ja">' + esc(it.dialect.jp) + '</span><span class="cmp-kana" lang="ja">' + esc(it.dialect.kana) + '</span><span class="phonetic">' + esc(it.dialect.romaji) + '</span></span>' +
+          '<span class="cmp-phrase"><span class="cmp-jp" lang="ja">' + esc(it.dialect.jp) + '</span><span class="cmp-kana" lang="ja">' + esc(it.dialect.kana) + '</span>' + phonTag('span', 'phonetic', it.dialect.jp, it.dialect.kana, it.dialect.romaji) + '</span>' +
           '<button class="cmp-listen" type="button" data-speak="' + esc(it.dialect.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen dialect">🔊</button>' +
         '</div>' +
         '<div class="cmp-meaning"><span class="cmp-mean-lbl">' + esc(t('dialMeaning')) + '</span> ' + esc(pick(it.meaning)) + '</div>' +
@@ -21408,12 +21439,12 @@
       '</div>' +
       '<div class="an-row an-anime">' +
         '<span class="an-tag">🎬 ' + esc(t('animeAnime')) + '</span>' +
-        '<div class="an-phrase"><div class="an-jp" lang="ja">' + esc(it.anime.jp) + '</div><div class="kana-line" lang="ja">' + esc(it.anime.kana) + '</div><div class="phonetic">' + esc(it.anime.romaji) + '</div></div>' +
+        '<div class="an-phrase"><div class="an-jp" lang="ja">' + esc(it.anime.jp) + '</div><div class="kana-line" lang="ja">' + esc(it.anime.kana) + '</div>' + phonRow(it.anime.jp, it.anime.kana, it.anime.romaji) + '</div>' +
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.anime.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen anime line">🔊</button>' +
       '</div>' +
       '<div class="an-row an-real">' +
         '<span class="an-tag">🧑 ' + esc(t('animeReal')) + '</span>' +
-        '<div class="an-phrase"><div class="an-jp" lang="ja">' + esc(it.real.jp) + '</div><div class="kana-line" lang="ja">' + esc(it.real.kana) + '</div><div class="phonetic">' + esc(it.real.romaji) + '</div></div>' +
+        '<div class="an-phrase"><div class="an-jp" lang="ja">' + esc(it.real.jp) + '</div><div class="kana-line" lang="ja">' + esc(it.real.kana) + '</div>' + phonRow(it.real.jp, it.real.kana, it.real.romaji) + '</div>' +
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.real.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen real line">🔊</button>' +
       '</div>' +
       '<div class="meaning">' + esc(pick(it.meaning)) + '</div>' +
@@ -21477,7 +21508,7 @@
         '<div class="jp-main">' +
           '<div class="jp-big" lang="ja">' + esc(it.jp) + '</div>' +
           '<div class="kana-line" lang="ja">' + esc(it.kana) + '</div>' +
-          '<div class="phonetic">' + esc(it.romaji) + '</div>' +
+          phonRow(it.jp, it.kana, it.romaji) +
         '</div>' +
         '<button class="speak-big" type="button" data-speak="' + esc(ph.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
       '</div>' +
@@ -21488,7 +21519,7 @@
         '<div class="pl-sec-tag">' + esc(t('placesPhrase')) + '</div>' +
         '<div class="pl-phrase-jp" lang="ja">' + esc(ph.jp) + '</div>' +
         '<div class="kana-line" lang="ja">' + esc(ph.kana) + '</div>' +
-        '<div class="phonetic">' + esc(ph.romaji) + '</div>' +
+        phonRow(ph.jp, ph.kana, ph.romaji) +
         '<div class="pl-phrase-t">' + esc(pick(ph.t)) + '</div>' +
         '<div class="actions">' +
           '<button class="act act-primary" type="button" data-speak="' + esc(ph.jp) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
@@ -21566,7 +21597,7 @@
         '<div class="jp-main">' +
           '<div class="jp-big" lang="ja">' + esc(nm.jp) + '</div>' +
           '<div class="kana-line" lang="ja">' + esc(nm.kana) + '</div>' +
-          '<div class="phonetic">' + esc(nm.romaji) + '</div>' +
+          phonRow(nm.jp, nm.kana, nm.romaji) +
         '</div>' +
         '<button class="speak-big" type="button" data-speak="' + esc(od.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
       '</div>' +
@@ -21576,7 +21607,7 @@
         '<div class="pl-sec-tag">' + esc(t('jfoodOrder')) + '</div>' +
         '<div class="pl-phrase-jp" lang="ja">' + esc(od.jp) + '</div>' +
         '<div class="kana-line" lang="ja">' + esc(od.kana) + '</div>' +
-        '<div class="phonetic">' + esc(od.romaji) + '</div>' +
+        phonRow(od.jp, od.kana, od.romaji) +
         '<div class="pl-phrase-t">' + esc(pick(od.t)) + '</div>' +
         '<div class="actions">' +
           '<button class="act act-primary" type="button" data-speak="' + esc(od.jp) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
@@ -21589,7 +21620,7 @@
         '<div class="pl-sec-tag">' + esc(t('jfoodCheck')) + '</div>' +
         '<div class="pl-phrase-jp" lang="ja">' + esc(ck.jp) + '</div>' +
         '<div class="kana-line" lang="ja">' + esc(ck.kana) + '</div>' +
-        '<div class="phonetic">' + esc(ck.romaji) + '</div>' +
+        phonRow(ck.jp, ck.kana, ck.romaji) +
         '<div class="pl-phrase-t">' + esc(pick(ck.t)) + '</div>' +
         '<div class="actions">' +
           '<button class="act act-primary" type="button" data-speak="' + esc(ck.jp) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
@@ -21698,7 +21729,7 @@
         '<div class="jp-main">' +
           '<div class="jp-big" lang="ja">' + esc(it.jp) + '</div>' +
           '<div class="kana-line" lang="ja">' + esc(it.kana) + '</div>' +
-          '<div class="phonetic">' + esc(it.romaji) + '</div>' +
+          phonRow(it.jp, it.kana, it.romaji) +
         '</div>' +
         '<button class="speak-big" type="button" data-speak="' + esc(it.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
       '</div>' +
@@ -21707,7 +21738,7 @@
         '<div class="voc-ex-lbl">' + esc(t('vocExLabel')) + '</div>' +
         '<div class="pat-ex-jp" lang="ja">' + esc(it.ex.jp) + '</div>' +
         '<div class="kana-line" lang="ja">' + esc(it.ex.kana) + '</div>' +
-        '<div class="phonetic">' + esc(it.ex.romaji) + '</div>' +
+        phonRow(it.ex.jp, it.ex.kana, it.ex.romaji) +
         '<div class="voc-ex-t">' + esc(pick(it.ex.t)) + '</div>' +
         '<div class="actions">' +
           '<button class="act act-primary" type="button" data-speak="' + esc(it.ex.jp) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
@@ -21994,14 +22025,14 @@
       (it.tier === 'sample' ? '<span class="sample-badge">' + esc(t('sample')) + '</span>' : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
       '<span class="vcf-jp notranslate" translate="no" lang="ja">' + esc(it.jp) + '</span>' +
       '<span class="vcf-kana notranslate" translate="no" lang="ja">' + esc(it.kana) + '</span>' +
-      '<span class="vcf-rom phonetic">' + esc(it.romaji) + '</span>' +
+      phonTag('span', 'vcf-rom phonetic', it.jp, it.kana, it.romaji) +
       '<button class="vcf-tts" type="button" data-speak="' + esc(it.jp) + '" data-rate="1" aria-label="' + esc(t('listen') + ': ' + it.jp) + '">🔊</button>' +
       '<span class="vcf-hint">' + esc(t('vocFlashFlipHint')) + '</span>';
     var back = '<span class="vcf-phon notranslate" translate="no" lang="ja">' + esc(it.kana) + '</span>' +
       '<span class="vcf-mean">' + esc(pick(it.t)) + '</span>' +
       '<span class="vcf-ex-jp notranslate" translate="no" lang="ja">' + esc(it.ex.jp) + '</span>' +
       '<span class="vcf-ex-kana notranslate" translate="no" lang="ja">' + esc(it.ex.kana) + '</span>' +
-      '<span class="vcf-ex-rom phonetic">' + esc(it.ex.romaji) + '</span>' +
+      phonTag('span', 'vcf-ex-rom phonetic', it.ex.jp, it.ex.kana, it.ex.romaji) +
       '<span class="vcf-ex-mean">' + esc(pick(it.ex.t)) + '</span>' +
       (pro ? '<button class="lock-row" type="button" data-pro="vocab">' + esc(t('survLock')) + ' <span class="lock-arrow">›</span></button>' : '');
     scene.innerHTML = '<div class="vcf-card" id="vocFlash" data-voc-flip="' + esc(it.id) + '" role="button" tabindex="0" aria-pressed="false" aria-label="' + esc(t('vocFlashFlipHint') + ': ' + it.jp) + '">' +
@@ -22102,7 +22133,7 @@
     return '<div class="vb-lv-tag">' + esc(t(vbLvKey(lv))) + '</div>' +
       '<div class="vb-jp" lang="ja">' + esc(L.jp) + '</div>' +
       '<div class="kana-line" lang="ja">' + esc(L.kana) + '</div>' +
-      '<div class="phonetic">' + esc(L.romaji) + '</div>' +
+      phonRow(L.jp, L.kana, L.romaji) +
       '<div class="meaning">' + esc(pick(L.t)) + '</div>' +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('vibeTag')) + '</span><p>' + esc(pick(L.note)) + '</p></div>' +
       '<div class="actions">' +
@@ -22229,7 +22260,7 @@
         '<div class="jp-main">' +
           '<div class="jp-big rz-jp" lang="ja">' + esc(it.jp) + '</div>' +
           '<div class="kana-line" lang="ja">' + esc(it.kana) + '</div>' +
-          '<div class="phonetic">' + esc(it.romaji) + '</div>' +
+          phonRow(it.jp, it.kana, it.romaji) +
         '</div>' +
         '<button class="speak-big" type="button" data-speak="' + esc(it.jp) + '" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
       '</div>' +
@@ -22472,7 +22503,7 @@
     var html = '<div class="vq-card">' +
       '<div class="vq-scene">' + esc(q.scene) + '</div>' +
       '<div class="vq-prompt">' + esc(q.prompt) + '</div>' +
-      (q.kind === 'which-temp' ? '<div class="vq-sentence"><div class="vb-jp" lang="ja">' + esc(q.jp) + '</div><div class="kana-line" lang="ja">' + esc(q.kana) + '</div><div class="phonetic">' + esc(q.romaji) + '</div>' +
+      (q.kind === 'which-temp' ? '<div class="vq-sentence"><div class="vb-jp" lang="ja">' + esc(q.jp) + '</div><div class="kana-line" lang="ja">' + esc(q.kana) + '</div>' + phonRow(q.jp, q.kana, q.romaji) +
         '<div class="actions"><button class="act act-primary" type="button" data-speak="' + esc(q.jp) + '" data-rate="1" data-pulse="1">🔊 ' + esc(t('vqListen')) + '</button><button class="act act-soft" type="button" data-speak="' + esc(q.jp) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button></div></div>' : '') +
       '<div class="qz-opts vq-opts">' + q.options.map(function (o, i) {
         var cls = 'qz-opt vq-opt';
@@ -22968,7 +22999,7 @@
       (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="sample-badge parity-sample">' + esc(t('sample')) + '</span>' : '') : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
     '</div>';
     var head = '<h3 class="parity-jp notranslate" lang="ja" translate="no">' + esc(it.ja) + '</h3>' +
-      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+      phonRow(it.ja, '', it.rom, 'parity-rom phonetic') +
       '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>';
     if (!unlocked) {
       return '<article class="card parity-card biz-card is-locked" data-id="' + esc(it.id) + '" data-pro="business" role="button" tabindex="0">' + top + head +
@@ -23016,7 +23047,7 @@
       (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="sample-badge parity-sample">' + esc(t('sample')) + '</span>' : '') : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
     '</div>';
     var head = '<h3 class="parity-jp notranslate" lang="ja" translate="no">' + esc(it.ja) + '</h3>' +
-      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>';
+      phonRow(it.ja, '', it.rom, 'parity-rom phonetic');
     var surface = '<div class="hm-box hm-surface"><span class="hm-tag">' + esc(t('humSurfaceTag')) + '</span><p lang="en" translate="no">' + esc(it.literal) + '</p></div>';
     if (!unlocked) {
       return '<article class="card parity-card hum-card is-locked" data-id="' + esc(it.id) + '" data-pro="humor" role="button" tabindex="0">' + top + head + surface +
@@ -23067,7 +23098,7 @@
     '</div>';
     var wrong = '<div class="lit-row lit-wrong"><span class="lit-tag">' + esc(t('litWrongTag')) + '</span>' +
       '<p class="lit-jp notranslate" lang="ja" translate="no">' + esc(it.wrong) + '</p>' +
-      '<p class="lit-rom phonetic notranslate" translate="no">' + esc(it.wrongRom) + '</p></div>';
+      phonRow(it.wrong, '', it.wrongRom, 'lit-rom phonetic') + '</div>';
     if (!unlocked) {
       return '<article class="card parity-card lit-card is-locked" data-id="' + esc(it.id) + '" data-pro="literal" role="button" tabindex="0">' + top + wrong +
         '<div class="lit-row lit-right is-blurred" aria-hidden="true"><span class="lit-tag">' + esc(t('litRightTag')) + '</span>' +
@@ -23080,7 +23111,7 @@
       '<div class="lit-arrow" aria-hidden="true">↓</div>' +
       '<div class="lit-row lit-right"><span class="lit-tag">' + esc(t('litRightTag')) + '</span>' +
         '<p class="lit-jp notranslate" lang="ja" translate="no">' + esc(it.ja) + '</p>' +
-        '<p class="lit-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+        phonRow(it.ja, '', it.rom, 'lit-rom phonetic') +
         '<p class="lit-en" lang="en" translate="no">' + esc(it.en) + '</p></div>' +
       '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('litWhyTag')) + '</span><p lang="en" translate="no">' + esc(it.why) + '</p></div>' +
       parityActsHTML(it.ja) +
@@ -23174,19 +23205,19 @@
       head = '<div class="glue-pair">' +
         '<div class="glue-pair-row glue-pair-casual"><span class="glue-pair-tag">' + esc(t('glueCasualTag')) + '</span>' +
           '<b class="glue-pair-jp notranslate" lang="ja" translate="no">' + esc(it.jp) + '</b>' +
-          '<span class="glue-pair-rom phonetic notranslate" translate="no">' + esc(it.romaji) + '</span>' +
+          phonTag('span', 'glue-pair-rom phonetic', it.jp, it.kana, it.romaji) +
           '<button class="cmp-listen glue-word-btn" type="button" data-speak="' + esc(it.jp) + '" data-rate="1" data-pulse="1" aria-label="' + esc(t('listen') + ': ' + it.jp) + '">🔊</button></div>' +
         '<div class="glue-pair-arrow" aria-hidden="true">↔</div>' +
         '<div class="glue-pair-row glue-pair-polite"><span class="glue-pair-tag">' + esc(t('gluePoliteTag')) + '</span>' +
           '<b class="glue-pair-jp notranslate" lang="ja" translate="no">' + esc(it.polite) + '</b>' +
-          '<span class="glue-pair-rom phonetic notranslate" translate="no">' + esc(it.politeRomaji) + '</span>' +
+          phonTag('span', 'glue-pair-rom phonetic', it.polite, it.politeKana, it.politeRomaji) +
           '<button class="cmp-listen glue-word-btn" type="button" data-speak="' + esc(it.polite) + '" data-rate="1" data-pulse="1" aria-label="' + esc(t('listen') + ': ' + it.polite) + '">🔊</button></div>' +
       '</div>' +
       '<p class="parity-en">' + esc(pick(it.t)) + '</p>';
     } else {
       head = '<div class="glue-wrow"><div class="glue-wmain">' +
         '<h3 class="parity-jp notranslate" lang="ja" translate="no">' + esc(it.jp) + '</h3>' +
-        '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.romaji) + '</p>' +
+        phonRow(it.jp, it.kana, it.romaji, 'parity-rom phonetic') +
         '<p class="parity-en">' + esc(pick(it.t)) + '</p>' +
       '</div>' +
       '<button class="speak-big" type="button" data-speak="' + esc(it.jp) + '" data-rate="1" data-pulse="1" aria-label="' + esc(t('listen') + ': ' + it.jp) + '">🔊</button></div>';
@@ -23201,7 +23232,7 @@
     var exHtml = '<div class="glue-ex"><span class="hm-tag">' + esc(t('glueExTag')) + '</span>' +
       '<p class="glue-ex-jp notranslate" lang="ja" translate="no">' + esc(ex.jp) + '</p>' +
       '<p class="glue-ex-kana notranslate" lang="ja" translate="no">' + esc(ex.kana) + '</p>' +
-      '<p class="glue-ex-rom phonetic notranslate" translate="no">' + esc(ex.romaji) + '</p>' +
+      phonRow(ex.jp, ex.kana, ex.romaji, 'glue-ex-rom phonetic') +
       '<p class="glue-ex-t">' + esc(pick(ex.t)) + '</p></div>';
     return '<article class="card parity-card glue-card" data-id="' + esc(it.id) + '">' + top + head + easy + exHtml +
       parityActsHTML(ex.jp || it.jp) +
@@ -23340,7 +23371,7 @@
       '<div class="gs-card-body">' +
         '<div class="gs-jp" lang="ja">' + esc(it.jp) + '</div>' +
         (it.kana ? '<div class="gs-kana" lang="ja">' + esc(it.kana) + '</div>' : '') +
-        (it.romaji ? '<div class="gs-romaji">' + esc(it.romaji) + '</div>' : '') +
+        (it.romaji ? phonRow(it.jp, it.kana, it.romaji, 'gs-romaji') : '') +
         '<div class="gs-mean">' + esc(it.meaning) + '</div>' +
         (it.sub ? '<div class="gs-sub" lang="ja">' + esc(it.sub) + '</div>' : '') +
       '</div>' +
