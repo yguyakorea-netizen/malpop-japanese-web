@@ -36,9 +36,9 @@
 <link rel="icon" type="image/webp" href="assets/malpop-logo.webp">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261231ux2">
+<link rel="stylesheet" href="styles.css?v=20270102why">
 <link rel="stylesheet" href="stamp.css?v=20261231c">
-<link rel="stylesheet" href="hermes.css?v=20261231hermes1">
+<link rel="stylesheet" href="hermes.css?v=20270102why">
 <style>@media (min-width:900px){#stampMount.pst-inset{margin-left:28px;margin-right:28px}}</style>
   <meta name="naver-site-verification" content="c99beb252d842e48b39c3b7a2972dcbe19cf30ed" />
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
@@ -198,8 +198,27 @@
       <div class="mascot"><img class="notranslate" src="assets/malpop-3d-handflag-japanese-mascot.webp" alt="Mochipop, the MalPop Japanese 3D mascot holding a miniature Japan flag" width="76" height="76" decoding="async"></div>
       <div class="hero-txt">
         <span class="streak" id="streakBadge">🔥 Day 1 streak</span>
-        <h1 id="heroTitle" data-i18n-html="heroTitle">Speak real Japanese,<br>one pop at a time.</h1>
-        <p class="hero-sub" id="heroSub" data-i18n="heroSub">92 kana · 7,000 vocab · 100 vibe · 200 love &amp; rizz · 3,000 survival · 4,000 patterns · 500 dialects · 300 anime vs real · 30 places · 30 J-Food</p>
+        <h1 id="heroTitle" data-i18n-html="heroTitle">Order ramen, laugh with<br>locals, and sound real<br>in Japanese.</h1>
+      </div>
+    </div>
+    <!-- ✨ WHY → listen: 3-second scene chips + slim sample card (existing native MP3 only · no new audio) -->
+    <div class="why-try" id="whyTry">
+      <div class="why-chips" role="tablist" aria-label="Pick a scene" data-i18n-aria="whySceneAria">
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="travel" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">✈️</span><span data-i18n="whyChipTravel">Travel</span></button>
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="love" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">💕</span><span data-i18n="whyChipLove">Love &amp; Daily</span></button>
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="work" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">💼</span><span data-i18n="whyChipWork">Work &amp; Opportunity</span></button>
+      </div>
+      <div class="why-card" id="whyCard" role="tabpanel" aria-live="polite" hidden>
+        <div class="why-card-txt">
+          <p class="why-target" id="whyTarget" lang="ja"></p>
+          <p class="why-roman" id="whyRoman" lang="ja-Latn"></p>
+          <p class="why-meaning" id="whyMeaning"></p>
+        </div>
+        <div class="why-actions">
+          <button class="why-play" type="button" id="whyPlay1x" data-rate="1" aria-label="Play at 1.0x"><span class="why-play-ico" aria-hidden="true">🔊</span><span>1.0x</span></button>
+          <button class="why-play" type="button" id="whyPlaySlow" data-rate="0.8" aria-label="Play slowly at 0.8x"><span class="why-play-ico" aria-hidden="true">🐢</span><span>0.8x</span></button>
+        </div>
+        <audio id="whyAudio" preload="none"></audio>
       </div>
     </div>
     <div class="phon-row">
@@ -212,6 +231,7 @@
         <span class="slider"></span>
       </label>
     </div>
+    <p class="hero-trust" id="heroTrust" data-i18n="heroTrust">16,060 items · 16,574 native AI MP3 · by ONVIA</p>
   </section>
 
   <!-- Duolingo-style Daily 3-Min Quest (JS-rendered, persisted daily in localStorage) -->
@@ -788,7 +808,7 @@
 <script src="data-rizz.js"></script>
 <script src="data-places-30.js"></script>
 <script src="data-jfood-30.js"></script>
-<script src="app.js?v=20270102biz200"></script>
+<script src="app.js?v=20270102whyhero"></script>
 <script src="tab-polish.js?v=20261231ux" defer></script>
 <script src="scroll-tabs.js?v=20261231a" defer></script>
 <!-- ✨ MalPop Passport Stamp (Daily Passport Stamp) — listen to one line a day → a quiet orange stamp (localStorage · 0 cost) -->

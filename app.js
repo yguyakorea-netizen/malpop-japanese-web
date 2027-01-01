@@ -73,7 +73,7 @@
       wpText: 'jp.malpop.com · v2.0',
       langAria: 'Learner language',
       streakOne: '🔥 Day 1 streak', streakMany: '🔥 {n}-day streak',
-      heroTitle: 'Speak real Japanese,<br>one pop at a time.',
+      heroTitle: 'Order ramen, laugh with<br>locals, and sound real<br>in Japanese.',
       heroSub: '{kana} kana · {voc} vocab · {vb} vibe · {rz} rizz · {surv} survival · {pat} patterns · {dial} dialects · {anime} anime vs real · {pl} places · {jf} J-Food',
       phonTitle: 'Romaji', phonSample: '“sumimasen” style',
       tabKana: '🔤 Kana', tabPatterns: '🧩 Patterns ({pat})', tabSurvival: '🧳 Survival ({surv})', tabDialects: '🐙 Dialects ({dial})', tabAnime: '🎬 Anime vs Real ({anime})', tabQuiz: '🎮 Quiz · 5 LV',
@@ -239,7 +239,7 @@
       wpText: 'jp.malpop.com · v2.0',
       langAria: '학습 언어',
       streakOne: '🔥 1일 연속', streakMany: '🔥 {n}일 연속',
-      heroTitle: '진짜 일본어를,<br>한 음씩.',
+      heroTitle: '라멘을 주문하고, 현지인과 웃고,<br>진짜 일본어처럼 들리게.',
       heroSub: '가나 {kana}자 · 단어 {voc}개 · 말투 {vb} · 리즈 {rz} · 생존 {surv}문장 · 패턴 {pat}개 · 방언 {dial} · 애니 vs 현실 {anime} · 명소 {pl}곳 · J-푸드 {jf}',
       phonTitle: '로마자', phonSample: '‘스미마셍’ 표기',
       tabKana: '🔤 가나', tabPatterns: '🧩 패턴 ({pat})', tabSurvival: '🧳 생존 회화 ({surv})', tabDialects: '🐙 방언 ({dial})', tabAnime: '🎬 애니 vs 현실 ({anime})', tabQuiz: '🎮 퀴즈 · 5단계',
@@ -405,7 +405,7 @@
       wpText: 'jp.malpop.com · v2.0',
       langAria: 'Idioma de estudio',
       streakOne: '🔥 Racha de 1 día', streakMany: '🔥 Racha de {n} días',
-      heroTitle: 'Habla japonés de verdad,<br>pop a pop.',
+      heroTitle: 'Pide ramen, ríe con los locales<br>y suena como un japonés.',
       heroSub: '{kana} kana · {voc} vocabulario · {vb} vibe · {rz} rizz · {surv} de supervivencia · {pat} patrones · {dial} dialectos · {anime} anime vs realidad · {pl} lugares · {jf} J-Food',
       phonTitle: 'Romaji', phonSample: 'estilo «sumimasen»',
       tabKana: '🔤 Kana', tabPatterns: '🧩 Patrones ({pat})', tabSurvival: '🧳 Supervivencia ({surv})', tabDialects: '🐙 Dialectos ({dial})', tabAnime: '🎬 Anime vs Real ({anime})', tabQuiz: '🎮 Quiz · 5 LV',
@@ -571,7 +571,7 @@
       wpText: 'jp.malpop.com · v2.0',
       langAria: '學習語言',
       streakOne: '🔥 連續 1 天', streakMany: '🔥 連續 {n} 天',
-      heroTitle: '開口說真正的日語，<br>一次一個音。',
+      heroTitle: '點拉麵、和當地人說笑，<br>說一口道地的日語。',
       heroSub: '假名 {kana} 個 · 單字 {voc} 個 · 語氣 {vb} 組 · 撩人金句 {rz} 句 · 旅遊生存 {surv} 句 · 句型 {pat} 個 · 方言 {dial} · 動漫 vs 現實 {anime} · 景點 {pl} 處 · 日式美食 {jf}',
       phonTitle: '羅馬拼音', phonSample: '「sumimasen」式標音',
       tabKana: '🔤 五十音', tabPatterns: '🧩 句型 ({pat})', tabSurvival: '🧳 旅遊生存 ({surv})', tabDialects: '🐙 方言 ({dial})', tabAnime: '🎬 動漫 vs 現實 ({anime})', tabQuiz: '🎮 測驗 · 5級',
@@ -738,7 +738,7 @@
       langAria: 'Ngôn ngữ học',
       streakOne: '🔥 Chuỗi 1 ngày',
       streakMany: '🔥 Chuỗi {n} ngày',
-      heroTitle: 'Nói tiếng Nhật thật,<br>từng chút một.',
+      heroTitle: 'Gọi ramen, cười với người bản xứ,<br>nói tiếng Nhật như thật.',
       heroSub: '{kana} kana · {voc} từ vựng · {vb} sắc thái · {rz} rizz · {surv} sinh tồn · {pat} mẫu câu · {dial} phương ngữ · {anime} anime vs đời thực · {pl} địa điểm · {jf} J-Food',
       phonTitle: 'Romaji',
       phonSample: 'kiểu “sumimasen”',
@@ -1068,7 +1068,7 @@
       langAria: 'ภาษาที่ใช้เรียน',
       streakOne: '🔥 ต่อเนื่อง 1 วัน',
       streakMany: '🔥 ต่อเนื่อง {n} วัน',
-      heroTitle: 'พูดญี่ปุ่นได้จริง<br>ทีละคำ',
+      heroTitle: 'สั่งราเมน หัวเราะกับคนท้องถิ่น<br>และพูดญี่ปุ่นเหมือนเจ้าของภาษา',
       heroSub: '{kana} ตัวคานะ · {voc} คำศัพท์ · {vb} โทนภาษา · {rz} ริซซ์ · {surv} เอาตัวรอด · {pat} สำนวน · {dial} ภาษาถิ่น · {anime} อนิเมะ vs ชีวิตจริง · {pl} สถานที่ · {jf} J-Food',
       phonTitle: 'โรมาจิ',
       phonSample: 'แบบ “ซูมามาเซ็น”',
@@ -1398,7 +1398,7 @@
       langAria: 'Langue d’apprentissage',
       streakOne: '🔥 Série de 1 jour',
       streakMany: '🔥 Série de {n} jours',
-      heroTitle: 'Parlez un vrai japonais,<br>pop après pop.',
+      heroTitle: 'Commandez un ramen, riez avec les locaux<br>et parlez un vrai japonais.',
       heroSub: '{kana} kana · {voc} mots de vocabulaire · {vb} vibe · {rz} rizz · {surv} survie · {pat} structures · {dial} dialectes · {anime} anime vs réalité · {pl} lieux · {jf} J-Food',
       phonTitle: 'Romaji',
       phonSample: 'style « sumimasen »',
@@ -1728,7 +1728,7 @@
       langAria: 'Lernsprache',
       streakOne: '🔥 1 Tag in Folge',
       streakMany: '🔥 {n} Tage in Folge',
-      heroTitle: 'Sprich echtes Japanisch,<br>Pop für Pop.',
+      heroTitle: 'Bestell Ramen, lach mit Einheimischen<br>und kling wie ein Japaner.',
       heroSub: '{kana} Kana · {voc} Vokabeln · {vb} Vibe · {rz} Rizz · {surv} Survival · {pat} Muster · {dial} Dialekte · {anime} Anime vs Realität · {pl} Orte · {jf} J-Food',
       phonTitle: 'Romaji',
       phonSample: '„sumimasen“-Stil',
@@ -2058,7 +2058,7 @@
       langAria: 'Bahasa belajar',
       streakOne: '🔥 Streak 1 hari',
       streakMany: '🔥 Streak {n} hari',
-      heroTitle: 'Bicara bahasa Jepang asli,<br>sedikit demi sedikit.',
+      heroTitle: 'Pesan ramen, tertawa dengan warga lokal,<br>dan terdengar fasih.',
       heroSub: '{kana} kana · {voc} kosakata · {vb} vibe · {rz} rizz · {surv} darurat · {pat} pola · {dial} dialek · {anime} anime vs nyata · {pl} tempat · {jf} J-Food',
       phonTitle: 'Romaji',
       phonSample: 'gaya “sumimasen”',
@@ -2388,7 +2388,7 @@
       langAria: 'Idioma de estudo',
       streakOne: '🔥 Sequência de 1 dia',
       streakMany: '🔥 Sequência de {n} dias',
-      heroTitle: 'Fale japonês de verdade,<br>um pop de cada vez.',
+      heroTitle: 'Peça um ramen, ria com os locais<br>e fale japonês de verdade.',
       heroSub: '{kana} kana · {voc} vocabulário · {vb} vibe · {rz} rizz · {surv} sobrevivência · {pat} padrões · {dial} dialetos · {anime} anime vs real · {pl} lugares · {jf} J-Food',
       phonTitle: 'Romaji',
       phonSample: 'estilo “sumimasen”',
@@ -2755,6 +2755,23 @@
     Object.keys(I18N_V27[l]).forEach(function (k) { I18N[l][k] = I18N_V27[l][k]; });
   });
 
+  /* ───────── ✨ WHY hero i18n — 3-second scene chips + trust line (10 learner languages) ───────── */
+  var WHY_I18N = {
+    en: { heroTrust: "16,060 items · 16,574 native AI MP3 · by ONVIA", whyChipTravel: "Travel", whyChipLove: "Love & Daily", whyChipWork: "Work & Opportunity", whySceneAria: "Pick a scene", whyPlayAria: "Play at 1.0x", whySlowAria: "Play slowly at 0.8x", whyError: "Couldn't load the sound — check your connection." },
+    ko: { heroTrust: "16,060개 표현 · 원어민 AI MP3 16,574개 · by ONVIA", whyChipTravel: "여행", whyChipLove: "연애·일상", whyChipWork: "직장·기회", whySceneAria: "장면 고르기", whyPlayAria: "1.0x로 재생", whySlowAria: "0.8x로 느리게 재생", whyError: "소리를 불러오지 못했어요 — 연결을 확인해 주세요." },
+    zh: { heroTrust: "16,060 個內容 · 16,574 句母語級 AI MP3 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "戀愛・日常", whyChipWork: "職場・機會", whySceneAria: "選一個場景", whyPlayAria: "以 1.0 倍播放", whySlowAria: "以 0.8 倍慢速播放", whyError: "無法載入音效 — 請檢查網路連線。" },
+    es: { heroTrust: "16.060 elementos · 16.574 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viaje", whyChipLove: "Amor y día a día", whyChipWork: "Trabajo y oportunidad", whySceneAria: "Elige una escena", whyPlayAria: "Reproducir a 1.0x", whySlowAria: "Reproducir despacio a 0.8x", whyError: "No se pudo cargar el sonido — revisa tu conexión." },
+    vi: { heroTrust: "16.060 mục · 16.574 MP3 AI giọng bản xứ · by ONVIA", whyChipTravel: "Du lịch", whyChipLove: "Tình yêu & đời thường", whyChipWork: "Công việc & cơ hội", whySceneAria: "Chọn một cảnh", whyPlayAria: "Phát 1.0x", whySlowAria: "Phát chậm 0.8x", whyError: "Không tải được âm thanh — hãy kiểm tra kết nối." },
+    th: { heroTrust: "16,060 รายการ · MP3 AI เสียงเจ้าของภาษา 16,574 คลิป · by ONVIA", whyChipTravel: "ท่องเที่ยว", whyChipLove: "ความรัก & ชีวิตประจำวัน", whyChipWork: "งาน & โอกาส", whySceneAria: "เลือกฉาก", whyPlayAria: "เล่นที่ 1.0x", whySlowAria: "เล่นช้า ๆ ที่ 0.8x", whyError: "โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ" },
+    fr: { heroTrust: "16 060 éléments · 16 574 MP3 IA voix natives · by ONVIA", whyChipTravel: "Voyage", whyChipLove: "Amour & quotidien", whyChipWork: "Travail & opportunité", whySceneAria: "Choisissez une scène", whyPlayAria: "Lire à 1.0x", whySlowAria: "Lire lentement à 0.8x", whyError: "Impossible de charger le son — vérifiez votre connexion." },
+    de: { heroTrust: "16.060 Einträge · 16.574 KI-MP3 in Muttersprache · by ONVIA", whyChipTravel: "Reise", whyChipLove: "Liebe & Alltag", whyChipWork: "Beruf & Chance", whySceneAria: "Szene wählen", whyPlayAria: "Mit 1.0x abspielen", whySlowAria: "Langsam mit 0.8x abspielen", whyError: "Sound konnte nicht geladen werden — prüfe deine Verbindung." },
+    id: { heroTrust: "16.060 item · 16.574 MP3 AI penutur asli · by ONVIA", whyChipTravel: "Jalan-jalan", whyChipLove: "Cinta & sehari-hari", whyChipWork: "Kerja & peluang", whySceneAria: "Pilih adegan", whyPlayAria: "Putar 1.0x", whySlowAria: "Putar pelan 0.8x", whyError: "Tidak dapat memuat suara — periksa koneksi Anda." },
+    pt: { heroTrust: "16.060 itens · 16.574 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viagem", whyChipLove: "Amor e dia a dia", whyChipWork: "Trabalho e oportunidade", whySceneAria: "Escolha uma cena", whyPlayAria: "Reproduzir em 1.0x", whySlowAria: "Reproduzir devagar em 0.8x", whyError: "Não foi possível carregar o som — verifique sua conexão." }
+  };
+  LANGS.forEach(function (code) {
+    if (!I18N[code] || !WHY_I18N[code]) return;
+    Object.keys(WHY_I18N[code]).forEach(function (k) { I18N[code][k] = WHY_I18N[code][k]; });
+  });
   function t(key) {
     var d = I18N[state.lang] || I18N.en;
     var v = d[key] != null ? d[key] : (I18N.en[key] != null ? I18N.en[key] : key);
@@ -20101,6 +20118,7 @@
   function playSampleMp3(url, rate, onDone, onFail) {
     var a = getSampleAudioEl();
     if (!a || !url) return false;
+    if (typeof whyStop === 'function') whyStop();
     var r = Number(rate) || 1;
     var my = ++sampleAudioToken;
     try { a.onended = null; a.onerror = null; a.onloadedmetadata = null; a.onplay = null; a.pause(); } catch (e) {}
@@ -20205,6 +20223,7 @@
   }
   function speakTts(text, rate) {
     rate = rate || 1;
+    if (typeof whyStop === 'function') whyStop();
     if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
       showToast(t('ttsUnsupported'));
       return false;
@@ -20566,6 +20585,7 @@
     hf.limitHit = false;
     hf.started = true;
     hf.playing = true;
+    if (typeof whyStop === 'function') whyStop();
     hfStopTimer();
     hfSilenceAudio();
     hf.steps = hfStepsFor(hf.idx);
@@ -20920,6 +20940,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     applyStaticI18n();
+    if (typeof whySyncLang === 'function') whySyncLang();
     updateStreak();
     if (state.quiz.view !== 'levels') { state.quiz.view = 'levels'; state.quiz.level = null; }
     wlRender();
@@ -24180,6 +24201,133 @@
     }
   }
 
+  /* ───────── ✨ WHY hero — 3-second scene chips + slim sample card ─────────
+     WHY headline → tap ✈️ / 💕 / 💼 → one real line plays from the existing native MP3
+     (repo-local audio/sample first → Backblaze B2 stream · both already in SAMPLE_AUDIO_MAP / B2_AUDIO_MAP).
+     No new audio is generated — each line is an existing site item:
+       travel · sv-dining-06 「ラーメンを一つお願いします。」 → B2 sv-dining-06.mp3
+       love   · rz-161 「今日、会えて嬉しい。」 → local audio/sample/rz-couple-01.mp3
+       work   · sv7-office-45 「ご挨拶に伺いたいのですが。」 → B2 sv7-office-45.mp3 */
+  var WHY_SCENES = {
+    travel: { text: 'ラーメンを一つお願いします。', roman: 'Rāmen o hitotsu onegai shimasu.', t: { en: 'One ramen, please.', ko: '라멘 하나 주세요.', es: 'Un ramen, por favor.', zh: '請給我一碗拉麵。', vi: 'Cho tôi một bát ramen.', th: 'ขอราเมนหนึ่งชาม', fr: "Un ramen, s'il vous plaît.", de: 'Einmal Ramen, bitte.', id: 'Satu ramen, tolong.', pt: 'Um ramen, por favor.' } },
+    love: { text: '今日、会えて嬉しい。', roman: 'Kyō, aete ureshii.', t: { en: "I'm happy I got to see you today.", ko: '오늘 만나서 기뻐.', es: 'Me alegro de verte hoy.', zh: '今天見到你很開心。', vi: 'Hôm nay được gặp bạn, mình vui lắm.', th: 'วันนี้ได้เจอคุณแล้วดีใจ', fr: "Quel plaisir de te voir aujourd'hui.", de: 'Schön, dich heute gesehen zu haben.', id: 'Senang bisa bertemu denganmu hari ini.', pt: 'Fico feliz por te ver hoje.' } },
+    work: { text: 'ご挨拶に伺いたいのですが。', roman: 'Goaisatsu ni ukagaitai no desu ga.', t: { en: "I'd like to visit to introduce myself.", ko: '소개를 위해 방문하고 싶습니다.', es: 'Me gustaría visitarlo para presentarme.', zh: '我想去拜訪一下，介紹一下自己。', vi: 'Tôi muốn ghé thăm để giới thiệu bản thân mình.', th: 'ฉันอยากจะไปเยี่ยมชมเพื่อแนะนำตัวเอง', fr: "J'aimerais venir me présenter.", de: 'Ich würde gerne vorbeikommen, um mich vorzustellen.', id: 'Saya ingin berkunjung untuk memperkenalkan diri.', pt: 'Gostaria de visitar para me apresentar.' } }
+  };
+  var whySceneId = null;
+  var whyPlayingBtn = null;
+  var whyBound = false;
+  var whyErred = false;
+
+  function whyAudioEl() { return $('#whyAudio'); }
+  function whyScene(id) { return (id && WHY_SCENES[id]) || null; }
+  function whyMeaningFor(sc) { return sc ? (sc.t[state.lang] || sc.t.en || '') : ''; }
+  function whySrcFor(sc) {
+    if (!sc) return null;
+    try { return sampleAudioFor(sc.text); } catch (e) { return null; }
+  }
+
+  function whySyncLang() {
+    var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
+    if (p1) p1.setAttribute('aria-label', t('whyPlayAria'));
+    if (p08) p08.setAttribute('aria-label', t('whySlowAria'));
+    if (!whySceneId) return;
+    var mean = $('#whyMeaning');
+    if (mean) mean.textContent = whyMeaningFor(whyScene(whySceneId));
+  }
+
+  function whyPaint() {
+    var a = whyAudioEl();
+    var playing = !!(a && !a.paused && !a.ended && whyPlayingBtn);
+    $$('.why-play').forEach(function (b) {
+      var on = playing && b === whyPlayingBtn;
+      b.classList.toggle('is-playing', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function whyStop() {
+    var a = whyAudioEl();
+    if (a && !a.paused) { try { a.pause(); } catch (e) { /* ignore */ } }
+    whyPlayingBtn = null;
+    whyPaint();
+  }
+
+  function whySelect(sceneId, autoplay) {
+    var sc = whyScene(sceneId);
+    if (!sc) return;
+    whySceneId = sceneId;
+    whyErred = false;
+    var card = $('#whyCard'), el = $('#whyTarget'), rom = $('#whyRoman'), mean = $('#whyMeaning');
+    if (el) el.textContent = sc.text;
+    if (rom) rom.textContent = sc.roman;
+    if (mean) mean.textContent = whyMeaningFor(sc);
+    if (card) card.hidden = false;
+    $$('.why-chip').forEach(function (b) {
+      var on = b.getAttribute('data-scene') === sceneId;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (autoplay) whyPlay(1.0);
+  }
+
+  function whyPlay(rate) {
+    var sc = whyScene(whySceneId);
+    var a = whyAudioEl();
+    if (!sc || !a) return;
+    var src = whySrcFor(sc);
+    if (!src) { whyPlayFailed(); return; }
+    whyErred = false;
+    try { stopSampleAudio(); } catch (e) { /* ignore */ }
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+    try { if (typeof hf !== 'undefined' && hf.playing && !hfGuard) hfPause(); } catch (e) { /* ignore */ }
+    try { a.pause(); } catch (e) { /* ignore */ }
+    if (a.getAttribute('data-src') !== src) {
+      a.setAttribute('data-src', src);
+      a.src = src;
+    }
+    try { a.currentTime = 0; } catch (e) { /* ignore */ }
+    a.defaultPlaybackRate = rate;
+    a.playbackRate = rate;
+    try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) { /* ignore */ }
+    whyPlayingBtn = rate < 1 ? $('#whyPlaySlow') : $('#whyPlay1x');
+    whyPaint();
+    var p = null;
+    try { p = a.play(); } catch (e) { whyPlayFailed(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { whyErred = false; whyPaint(); }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') { whyPlayingBtn = null; whyPaint(); return; }
+        whyPlayFailed();
+      });
+    }
+  }
+
+  function whyPlayFailed() {
+    whyPlayingBtn = null;
+    whyPaint();
+    if (!whyErred) { whyErred = true; try { showToast(t('whyError')); } catch (e) { /* ignore */ } }
+  }
+
+  function initWhy() {
+    if (whyBound) return;
+    var wrap = $('#whyTry');
+    if (!wrap) return;
+    whyBound = true;
+    $$('.why-chip').forEach(function (b) {
+      b.addEventListener('click', function () { whySelect(b.getAttribute('data-scene'), true); });
+    });
+    var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
+    if (p1) p1.addEventListener('click', function () { whyPlay(1.0); });
+    if (p08) p08.addEventListener('click', function () { whyPlay(0.8); });
+    var a = whyAudioEl();
+    if (a) {
+      a.addEventListener('playing', whyPaint);
+      a.addEventListener('pause', function () { if (a.paused) { whyPlayingBtn = null; whyPaint(); } });
+      a.addEventListener('ended', function () { whyPlayingBtn = null; whyPaint(); });
+      a.addEventListener('error', function () { if (a.getAttribute('data-src')) whyPlayFailed(); });
+    }
+  }
+
   /* ═══════════════ Init ═══════════════ */
   function init() {
     // restore settings
@@ -24203,6 +24351,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     applyStaticI18n();
+    initWhy();
     updateStreak();
     updateProPill();
     loadQuest();
@@ -24241,6 +24390,9 @@
     _setPro: setPro,
     speak: speak,
     speakLoop3: speakLoop3,
+    whyScenes: WHY_SCENES,
+    whySelect: whySelect,
+    whyPlay: whyPlay,
     stopLoop: stopLoop,
     sampleAudioFor: sampleAudioFor,
     sampleAudioMap: SAMPLE_AUDIO_MAP,
