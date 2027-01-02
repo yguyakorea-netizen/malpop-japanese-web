@@ -1,0 +1,93 @@
+/* ═════════════════════════════════════════════════════════════
+   MalPop — 🎵 Tokyo pitch accent · 100 essential words (jp.malpop.com · 2027-01-02)
+   1) sub-view switch inside the Kana panel  2) pitch hero  3) 4-pattern guide
+   4) 100 cards with a high/low pitch line SVG  5) one shared <audio id="pitchAudio"> · 1.0x / 0.8x
+   Scoped with .pitch-* / .pc-* / .pg-* / .kana-sub-seg — touches no existing style.
+   ═════════════════════════════════════════════════════════════ */
+
+/* ── 1. sub-view switch (Kana chart ↔ 🎵 Pitch accent) ── */
+.kana-sub-seg { margin: 2px 0 10px; }
+
+/* ── 2. hero ── */
+.pitch-hero {
+  position: relative; overflow: hidden; margin-top: 2px;
+  background: linear-gradient(140deg, #FFF3E8 0%, #FFFBF5 62%, #FFE7D3 140%);
+  border: 1px solid var(--accent-line); border-radius: 22px; padding: 16px 16px 14px;
+  box-shadow: var(--shadow);
+}
+.pitch-hero-kicker { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .09em; color: var(--accent-d); }
+.pitch-hero-title { margin-top: 6px; font-size: 20px; font-weight: 800; line-height: 1.22; letter-spacing: -.02em; color: var(--ink); }
+.pitch-hero-sub { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); font-weight: 600; }
+.pitch-hero-stats {
+  display: inline-block; margin-top: 10px; padding: 5px 10px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--accent-line); font-size: 11px; font-weight: 800; color: var(--accent-d); line-height: 1.2;
+}
+
+/* ── 3. four-pattern guide ── */
+.pitch-guide {
+  margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 22px;
+  padding: 13px 13px 14px; box-shadow: var(--shadow);
+}
+.pg-head { padding: 0 2px; }
+.pg-kicker { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+.pg-sub { margin-top: 3px; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--ink-3); }
+.pg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.pg-tile { min-width: 0; background: #FFFBF5; border: 1px solid var(--line-2); border-radius: 16px; padding: 9px 9px 10px; }
+.pg-tile-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 6px; flex-wrap: wrap; }
+.pg-tile-top b { font-size: 12px; font-weight: 800; color: var(--accent-d); letter-spacing: -.01em; }
+.pg-eg { font-size: 10.5px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+.pg-tile .pitch-svg { margin: 4px 0 2px; }
+.pg-desc { margin-top: 1px; font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--ink-2); }
+
+/* ── pitch line SVG (shared by guide + cards) ── */
+.pitch-svg { display: block; height: auto; max-width: 100%; }
+.pitch-svg text { font-family: inherit; }
+.pg-tile .pitch-svg { width: 100%; }
+.pc-pitch .pitch-svg { width: auto; }
+
+/* ── 4. cards ── */
+.pitch-list { display: flex; flex-direction: column; gap: 12px; }
+.pitch-card {
+  padding: 13px 15px 14px; background: #fff; border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: var(--shadow); position: relative; min-width: 0;
+}
+.pitch-card .pc-top { display: flex; align-items: center; gap: 7px; }
+.pc-num { font-family: Georgia, "Times New Roman", serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #8B7A5E; font-variant-numeric: tabular-nums; line-height: 1; }
+.pc-cat { font-size: 10px; font-weight: 800; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: #F4EEE2; color: #7C6A50; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+.pc-type { margin-left: auto; flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; background: #FFF2E7; border: 1px solid var(--accent-line); color: var(--accent-d); line-height: 1.15; white-space: nowrap; }
+.pitch-card .pc-main { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; margin-top: 7px; }
+.pc-w { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 3px 8px; flex-wrap: wrap; }
+.pc-word { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: var(--ink); }
+.pc-kana { font-size: 14px; font-weight: 700; color: var(--ink-2); line-height: 1.2; }
+.pc-phon { font-size: 12.5px; font-weight: 700; color: #8B7A5E; line-height: 1.2; }
+.pc-acts { flex: none; margin-left: auto; display: flex; gap: 6px; }
+.pc-play {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 7px 11px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 12px; font-weight: 800;
+  font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; cursor: pointer;
+  transition: background .18s, border-color .18s, color .18s, transform .12s;
+}
+.pc-play:active { transform: scale(.96); }
+.pc-play.is-playing { background: var(--ink); border-color: var(--ink); color: #FFF4E8; }
+.pc-pitch { margin: 7px -3px 0; }
+.pc-mean { margin-top: 1px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; }
+.pc-pair { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.4; }
+.pc-pair-lbl { font-size: 10px; font-weight: 800; letter-spacing: .04em; color: #8B7A5E; white-space: nowrap; }
+.pc-pair-words { color: var(--ink-3); }
+.pc-pair-words b { color: var(--accent-d); font-weight: 800; }
+
+/* ── desktop ── */
+@media (min-width: 900px) {
+  .pitch-hero { padding: 18px 18px 16px; }
+  .pitch-hero-title { font-size: 22px; }
+  .pg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pitch-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .pc-pitch .pitch-svg { max-width: 420px; }
+}
+@media (max-width: 359px) {
+  .pc-word { font-size: 23px; }
+  .pc-play { padding: 6px 9px; min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-play { transition: none; }
+}

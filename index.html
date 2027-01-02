@@ -80,6 +80,7 @@
 <link rel="stylesheet" href="stamp.css?v=20261231c">
 <link rel="stylesheet" href="hermes.css?v=20270102why">
 <link rel="stylesheet" href="taboos.css?v=20270102a">
+<link rel="stylesheet" href="pitch.css?v=20270102a">
 <link rel="stylesheet" href="scroll-ux.css?v=20270102scroll1">
 <link rel="stylesheet" href="lang-picker.css?v=20270102lp1">
 <style>@media (min-width:900px){#stampMount.pst-inset{margin-left:28px;margin-right:28px}}</style>
@@ -314,16 +315,43 @@
   </div>
 
   <main>
-    <!-- ═══════════ TAB 1 · KANA ═══════════ -->
+    <!-- ═══════════ TAB 1 · KANA (sub-view: 🎵 Tokyo pitch accent · 100 words — lazy data-pitch-100.js) ═══════════ -->
     <section class="panel" id="panel-kana" role="tabpanel" aria-labelledby="tab-kana">
-      <div class="panel-head">
-        <h2 data-i18n="kanaTitle">Kana Chart — 92 characters</h2>
-        <p data-i18n="kanaSub">Tap any character to hear it.</p>
+      <div id="kanaHead">
+        <div class="panel-head">
+          <h2 data-i18n="kanaTitle">Kana Chart — 92 characters</h2>
+          <p data-i18n="kanaSub">Tap any character to hear it.</p>
+        </div>
       </div>
-      <div class="pills" id="kanaPills" aria-label="Kana filter"></div>
-      <div class="kana-detail" id="kanaDetail" aria-live="polite"></div>
-      <div id="kanaGrid"></div>
-      <p class="kana-foot" data-i18n="kanaFoot"></p>
+      <!-- 🎵 sub-view switch: Kana chart · Tokyo pitch accent 100 (default = chart, nothing above changes) -->
+      <div class="seg kana-sub-seg" role="group" id="kanaSubSeg" aria-label="Kana / pitch accent" data-i18n-aria="kanaSubAria">
+        <button class="seg-btn is-active" type="button" id="kanaSubChart" data-kana-sub="chart" aria-pressed="true" data-i18n="kanaSubChart">🔤 Kana · 92</button>
+        <button class="seg-btn" type="button" id="kanaSubPitch" data-kana-sub="pitch" aria-pressed="false" data-i18n="kanaSubPitch">🎵 Pitch accent · 100</button>
+      </div>
+      <div id="kanaChartWrap">
+        <div class="pills" id="kanaPills" aria-label="Kana filter"></div>
+        <div class="kana-detail" id="kanaDetail" aria-live="polite"></div>
+        <div id="kanaGrid"></div>
+        <p class="kana-foot" data-i18n="kanaFoot"></p>
+      </div>
+      <!-- 🎵 Tokyo pitch accent · 100 essential words (100% open · 1.0x/0.8x B2 native MP3) -->
+      <div id="pitchWrap" hidden>
+        <header class="pitch-hero">
+          <span class="pitch-hero-kicker" data-i18n="pitchHeroKicker">🎵 TOKYO PITCH ACCENT · 100 WORDS</span>
+          <h3 class="pitch-hero-title" data-i18n="pitchHeroTitle">The rise and fall that changes the meaning</h3>
+          <p class="pitch-hero-sub" data-i18n="pitchHeroSub">Japanese words often share the same sounds — only the pitch tells them apart.</p>
+          <span class="pitch-hero-stats" data-i18n="pitchHeroStats">100 words · 37 homophones · NHK / OJAD</span>
+        </header>
+        <div class="pitch-guide" id="pitchGuide" role="note"></div>
+        <div class="pills" id="pitchPills" aria-label="Pitch accent category" data-i18n-aria="pitchPillsAria"></div>
+        <div class="list-meta">
+          <span class="count" id="pitchCount">100 words</span>
+          <span id="pitchHint" data-i18n="pitchHint">Tap 1.0x or 0.8x to hear the native voice.</span>
+        </div>
+        <div class="pitch-list" id="pitchList"></div>
+        <div class="empty" id="pitchEmpty" hidden data-i18n="pitchEmpty">No words to show.</div>
+        <audio id="pitchAudio" preload="none"></audio>
+      </div>
     </section>
 
     <!-- ═══════════ TAB 2 · VOCAB (7,000 = 10 base categories × 300 + 10 new categories × 100 + 10 ext categories × 100 (data-vocab-ext1k.js, lazy) + 10 ext2 categories × 100 (data-vocab-ext2k.js, lazy) + 10 ext3 categories × 100 (data-vocab-ext3k.js, lazy)) ═══════════ -->
@@ -880,7 +908,7 @@
 <script src="data-jfood-30.js"></script>
 <script src="malpop-phonetic.min.js?v=20270102v11" defer></script>
 <script src="lang-picker.js?v=20270102lp1"></script>
-<script src="app.js?v=20270102fouc1"></script>
+<script src="app.js?v=20270102pitch100"></script>
 <script src="tab-polish.js?v=20261231ux" defer></script>
 <script src="scroll-tabs.js?v=20261231a" defer></script>
 <script src="scroll-ux.js?v=20270102scroll1" defer></script>

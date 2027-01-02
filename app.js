@@ -35,7 +35,7 @@
   var LANGS = ['en', 'ko', 'zh', 'es', 'vi', 'th', 'fr', 'de', 'id', 'pt'];
   var state = {
     lang: 'en', tab: 'kana', phon: true,
-    kanaFilter: 'all', kanaSel: 'hira-01',
+    kanaFilter: 'all', kanaSel: 'hira-01', kanaSub: 'chart', pitchCat: 'all',
     survCat: 'all', survQuery: '', survPage: 1,
     patLevel: 'all', patQuery: '', patPage: 1,
     vocCat: 'all', vocQuery: '', vocPage: 1, vocSaved: {},
@@ -20969,6 +20969,7 @@
   }
   function selectTab(tab) {
     stopTabooAudio();
+    stopPitchAudio();
     if (typeof hf !== 'undefined' && hf.open && state.tab !== tab) hfClose();
     state.tab = tab;
     $$('.mode-tab').forEach(function (b) {
@@ -21019,6 +21020,7 @@
     section('hira', kd.hiragana, 'kanaScriptHira');
     section('kata', kd.katakana, 'kanaScriptKata');
     grid.innerHTML = html;
+    pitchAfterKanaRender();
   }
   function renderKanaDetail() {
     var box = $('#kanaDetail');
@@ -23525,6 +23527,14 @@
     var tbPlayBtn = tgt.closest('[data-taboo-play]');
     if (tbPlayBtn) { tabooPlay(tbPlayBtn.getAttribute('data-taboo-play'), Number(tbPlayBtn.getAttribute('data-rate')) || 1); return; }
 
+    // 🎵 Tokyo pitch accent — sub-view switch · category pills · 1.0x / 0.8x play
+    var ksub = tgt.closest('[data-kana-sub]');
+    if (ksub) { selectKanaSub(ksub.getAttribute('data-kana-sub')); return; }
+    var pcat = tgt.closest('[data-pitch-cat]');
+    if (pcat) { state.pitchCat = pcat.getAttribute('data-pitch-cat'); renderPitch(); return; }
+    var pplay = tgt.closest('[data-pitch-play]');
+    if (pplay) { pitchPlay(pplay.getAttribute('data-pitch-play'), Number(pplay.getAttribute('data-rate')) || 1); return; }
+
     // 🎧 Hands-Free continuous listening controls
     if (tgt.closest('[data-hf-open]')) { hfOpen(); return; }
     if (tgt.closest('#hfClose')) { hfClose(); return; }
@@ -24566,6 +24576,284 @@
     play: tabooPlay, stop: stopTabooAudio
   };
 
+  /* ══════════════ 🎵 Tokyo pitch accent · 100 essential words (2027-01-02) ══════════════
+     Data: data-pitch-100.js (window.MALPOP_JP_PITCH · 100 words × 10 UI languages) — lazy-loaded the first
+     time the 🎵 Pitch accent sub-view of the Kana panel opens (ensurePitch) — never on initial load.
+     Sub-view: #kanaSubSeg [data-kana-sub="chart" | "pitch"] · state.kanaSub · default = chart (Kana chart untouched).
+     Pitch line: SVG built from morae[] + accent (mora index of the drop · 0 = heiban) + the particle が.
+     Audio: Backblaze B2 japanese/audio/b2/<audio>.mp3 — one shared <audio id="pitchAudio"> · 1.0x / 0.8x.
+     No MP3 is stored in the repo. */
+  var PITCH_I18N = {"en":{"kanaSubAria":"Kana chart or pitch accent","kanaSubChart":"🔤 Kana · 92","kanaSubPitch":"🎵 Pitch accent · 100","pitchHeroKicker":"🎵 TOKYO PITCH ACCENT · 100 WORDS","pitchHeroTitle":"The rise and fall that changes the meaning","pitchHeroSub":"Japanese words often share the same sounds — only the pitch tells them apart. 100 must-know words in Tokyo standard accent (NHK / OJAD): 37 homophone contrasts plus travel, food, business and daily essentials. Follow the line, listen, repeat.","pitchHeroStats":"100 words · 37 homophones · NHK / OJAD","pitchGuideTitle":"The four pitch patterns","pitchGuideSub":"Top dot = high · bottom dot = low. Where the line steps down, the pitch drops. The grey dot is the particle が.","pitchCountTpl":"{n} words","pitchHint":"Tap 1.0x or 0.8x to hear the native voice.","pitchEmpty":"No words to show.","pitchPillsAria":"Pitch accent category","pitchCat_all":"All","pitchCat_homophone":"Homophones","pitchCat_travel":"Travel","pitchCat_food":"Food & shopping","pitchCat_business":"Business","pitchCat_daily":"Daily verbs & adjectives","pitchType_heiban":"Heiban","pitchType_atamadaka":"Atamadaka","pitchType_nakadaka":"Nakadaka","pitchType_odaka":"Odaka","pitchTypeDesc_heiban":"Low first, then high to the end — even the particle が stays high.","pitchTypeDesc_atamadaka":"High on the first mora, then drops — everything after stays low.","pitchTypeDesc_nakadaka":"Low first, high up to the drop, then low for the rest.","pitchTypeDesc_odaka":"High to the last mora — the drop comes on the particle が.","pitchPairLabel":"Same sound","pitchPlayAria":"Play at 1.0x","pitchSlowAria":"Play slowly at 0.8x","pitchError":"Couldn't load the sound — check your connection."},"ko":{"kanaSubAria":"가나 표 또는 고저 악센트","kanaSubChart":"🔤 가나 · 92","kanaSubPitch":"🎵 고저 악센트 · 100","pitchHeroKicker":"🎵 도쿄 표준 고저 악센트 · 필수 100단어","pitchHeroTitle":"높낮이 하나로 뜻이 갈려요","pitchHeroSub":"일본어는 같은 소리라도 고저가 다르면 뜻이 달라져요. 도쿄 표준 악센트(NHK·OJAD)로 검증한 필수 100단어 — 헷갈리는 동음이의어 37개와 여행·식당·비즈니스·매일 쓰는 단어. 선을 따라 읽고, 듣고, 따라 말해 보세요.","pitchHeroStats":"100단어 · 동음이의어 37 · NHK·OJAD","pitchGuideTitle":"네 가지 고저 패턴","pitchGuideSub":"위 점 = 높음 · 아래 점 = 낮음. 선이 한 칸 내려가는 곳에서 소리가 떨어져요. 회색 점은 뒤에 붙는 조사 が예요.","pitchCountTpl":"{n}단어","pitchHint":"1.0x·0.8x를 눌러 원어민 음성으로 들어 보세요.","pitchEmpty":"표시할 단어가 없어요.","pitchPillsAria":"고저 악센트 분류","pitchCat_all":"전체","pitchCat_homophone":"동음이의어","pitchCat_travel":"여행","pitchCat_food":"음식·쇼핑","pitchCat_business":"비즈니스","pitchCat_daily":"매일 동사·형용사","pitchType_heiban":"平板","pitchType_atamadaka":"頭高","pitchType_nakadaka":"中高","pitchType_odaka":"尾高","pitchTypeDesc_heiban":"첫 음절은 낮게, 그 뒤로 끝까지 높게 유지해요. 조사 が도 높아요.","pitchTypeDesc_atamadaka":"첫 음절이 높고 바로 내려가요. 그 뒤로는 계속 낮아요.","pitchTypeDesc_nakadaka":"첫 음절은 낮고, 내려가는 자리까지 높다가 그다음부터 낮아져요.","pitchTypeDesc_odaka":"마지막 음절까지 높고, 뒤에 붙는 조사 が에서 내려가요.","pitchPairLabel":"같은 발음","pitchPlayAria":"1.0x로 재생","pitchSlowAria":"0.8x로 느리게 재생","pitchError":"소리를 불러오지 못했어요 — 연결을 확인해 주세요."},"zh":{"kanaSubAria":"假名表或高低重音","kanaSubChart":"🔤 假名 · 92","kanaSubPitch":"🎵 高低重音 · 100","pitchHeroKicker":"🎵 東京標準高低重音 · 必學 100 詞","pitchHeroTitle":"高低一變，意思就不同","pitchHeroSub":"日語即使讀音相同，高低重音不同意思也不同。以東京標準重音（NHK・OJAD）驗證的必學 100 詞 — 37 個同音異義詞，加上旅遊、餐飲、商務與每天用得到的單字。跟著線條讀、聽、複述。","pitchHeroStats":"100 詞 · 同音異義 37 · NHK・OJAD","pitchGuideTitle":"四種高低重音型","pitchGuideSub":"上點＝高，下點＝低。線條下降的地方就是重音落下處。灰點是後面接的助詞 が。","pitchCountTpl":"{n} 詞","pitchHint":"按 1.0x 或 0.8x 聽母語音檔。","pitchEmpty":"沒有可顯示的單字。","pitchPillsAria":"高低重音分類","pitchCat_all":"全部","pitchCat_homophone":"同音異義詞","pitchCat_travel":"旅遊","pitchCat_food":"餐飲・購物","pitchCat_business":"商務","pitchCat_daily":"常用動詞・形容詞","pitchType_heiban":"平板","pitchType_atamadaka":"頭高","pitchType_nakadaka":"中高","pitchType_odaka":"尾高","pitchTypeDesc_heiban":"第一拍低，之後一路保持高，連助詞 が 也高。","pitchTypeDesc_atamadaka":"第一拍高，隨即下降，之後一路低。","pitchTypeDesc_nakadaka":"第一拍低，升到重音位置後下降，其後皆低。","pitchTypeDesc_odaka":"到最後一拍都高，在助詞 が 才下降。","pitchPairLabel":"同音","pitchPlayAria":"以 1.0 倍播放","pitchSlowAria":"以 0.8 倍慢速播放","pitchError":"無法載入音效 — 請檢查網路連線。"},"es":{"kanaSubAria":"Tabla de kana o acento tonal","kanaSubChart":"🔤 Kana · 92","kanaSubPitch":"🎵 Acento tonal · 100","pitchHeroKicker":"🎵 ACENTO TONAL DE TOKIO · 100 PALABRAS","pitchHeroTitle":"Subir o bajar cambia el significado","pitchHeroSub":"En japonés, dos palabras pueden sonar igual y distinguirse solo por el tono. 100 palabras imprescindibles con el acento estándar de Tokio (NHK / OJAD): 37 homófonos y básicos de viaje, comida, negocios y día a día. Sigue la línea, escucha y repite.","pitchHeroStats":"100 palabras · 37 homófonos · NHK / OJAD","pitchGuideTitle":"Los cuatro patrones de tono","pitchGuideSub":"Punto arriba = tono alto · punto abajo = tono bajo. La línea muestra dónde cae el tono; la partícula が va en gris.","pitchCountTpl":"{n} palabras","pitchHint":"Toca 1.0x o 0.8x para oír la voz nativa.","pitchEmpty":"No hay palabras para mostrar.","pitchPillsAria":"Categoría de acento tonal","pitchCat_all":"Todas","pitchCat_homophone":"Homófonos","pitchCat_travel":"Viaje","pitchCat_food":"Comida y compras","pitchCat_business":"Negocios","pitchCat_daily":"Verbos y adjetivos diarios","pitchType_heiban":"Heiban","pitchType_atamadaka":"Atamadaka","pitchType_nakadaka":"Nakadaka","pitchType_odaka":"Odaka","pitchTypeDesc_heiban":"Empieza bajo y sigue alto hasta el final; la partícula が también queda alta.","pitchTypeDesc_atamadaka":"La primera mora es alta y cae enseguida; todo lo demás queda bajo.","pitchTypeDesc_nakadaka":"Empieza bajo, sube hasta la caída y luego sigue bajo.","pitchTypeDesc_odaka":"Alto hasta la última mora; la caída llega en la partícula が.","pitchPairLabel":"Mismo sonido","pitchPlayAria":"Reproducir a 1.0x","pitchSlowAria":"Reproducir despacio a 0.8x","pitchError":"No se pudo cargar el sonido — revisa tu conexión."},"vi":{"kanaSubAria":"Bảng kana hoặc cao độ","kanaSubChart":"🔤 Kana · 92","kanaSubPitch":"🎵 Cao độ · 100","pitchHeroKicker":"🎵 CAO ĐỘ TOKYO · 100 TỪ THIẾT YẾU","pitchHeroTitle":"Lên xuống một chút là đổi nghĩa","pitchHeroSub":"Tiếng Nhật có những từ nghe giống hệt nhau, chỉ khác cao độ. 100 từ thiết yếu theo chuẩn Tokyo (NHK / OJAD): 37 cặp đồng âm cùng từ vựng du lịch, ăn uống, công sở và hằng ngày. Nhìn đường cao độ, nghe và nhắc lại.","pitchHeroStats":"100 từ · 37 từ đồng âm · NHK / OJAD","pitchGuideTitle":"Bốn kiểu cao độ","pitchGuideSub":"Chấm trên = cao · chấm dưới = thấp. Đường gấp khúc cho thấy chỗ cao độ hạ xuống; trợ từ が được tô xám.","pitchCountTpl":"{n} từ","pitchHint":"Chạm 1.0x hoặc 0.8x để nghe giọng người bản xứ.","pitchEmpty":"Không có từ nào để hiển thị.","pitchPillsAria":"Nhóm cao độ","pitchCat_all":"Tất cả","pitchCat_homophone":"Từ đồng âm","pitchCat_travel":"Du lịch","pitchCat_food":"Ăn uống & mua sắm","pitchCat_business":"Công sở","pitchCat_daily":"Động từ & tính từ hằng ngày","pitchType_heiban":"Heiban","pitchType_atamadaka":"Atamadaka","pitchType_nakadaka":"Nakadaka","pitchType_odaka":"Odaka","pitchTypeDesc_heiban":"Mora đầu thấp, sau đó cao đến hết — trợ từ が cũng cao.","pitchTypeDesc_atamadaka":"Mora đầu cao rồi hạ ngay — phần sau giữ thấp.","pitchTypeDesc_nakadaka":"Mora đầu thấp, cao đến chỗ nhấn rồi hạ xuống thấp.","pitchTypeDesc_odaka":"Cao đến mora cuối — hạ ở trợ từ が.","pitchPairLabel":"Cùng âm","pitchPlayAria":"Phát 1.0x","pitchSlowAria":"Phát chậm 0.8x","pitchError":"Không tải được âm thanh — hãy kiểm tra kết nối."},"th":{"kanaSubAria":"ตารางคานะหรือระดับเสียง","kanaSubChart":"🔤 คานะ · 92","kanaSubPitch":"🎵 ระดับเสียง · 100","pitchHeroKicker":"🎵 ระดับเสียงโตเกียว · 100 คำสำคัญ","pitchHeroTitle":"เสียงสูงต่ำเปลี่ยนความหมาย","pitchHeroSub":"ภาษาญี่ปุ่นมีคำที่ออกเสียงเหมือนกันแต่ต่างกันที่ระดับเสียง 100 คำสำคัญตามมาตรฐานโตเกียว (NHK / OJAD): คำพ้องเสียง 37 คำ พร้อมศัพท์ท่องเที่ยว อาหาร ธุรกิจ และชีวิตประจำวัน ดูเส้นระดับเสียง ฟัง แล้วพูดตาม","pitchHeroStats":"100 คำ · คำพ้องเสียง 37 · NHK / OJAD","pitchGuideTitle":"รูปแบบเสียงสูงต่ำ 4 แบบ","pitchGuideSub":"จุดบน = เสียงสูง · จุดล่าง = เสียงต่ำ เส้นจะหักลงตรงจุดที่เสียงลด และจุดสีเทาคือคำช่วย が","pitchCountTpl":"{n} คำ","pitchHint":"แตะ 1.0x หรือ 0.8x เพื่อฟังเสียงเจ้าของภาษา","pitchEmpty":"ไม่มีคำให้แสดง","pitchPillsAria":"หมวดระดับเสียง","pitchCat_all":"ทั้งหมด","pitchCat_homophone":"คำพ้องเสียง","pitchCat_travel":"ท่องเที่ยว","pitchCat_food":"อาหารและช้อปปิง","pitchCat_business":"ธุรกิจ","pitchCat_daily":"กริยาและคำคุณศัพท์ใช้บ่อย","pitchType_heiban":"เฮบัน","pitchType_atamadaka":"อาตามาดากะ","pitchType_nakadaka":"นากาดากะ","pitchType_odaka":"โอดากะ","pitchTypeDesc_heiban":"พยางค์แรกต่ำ แล้วสูงไปจนจบ คำช่วย が ก็สูงด้วย","pitchTypeDesc_atamadaka":"พยางค์แรกสูงแล้วลดทันที หลังจากนั้นต่ำตลอด","pitchTypeDesc_nakadaka":"พยางค์แรกต่ำ สูงจนถึงจุดลงเสียง แล้วจึงต่ำลง","pitchTypeDesc_odaka":"สูงจนถึงพยางค์สุดท้าย แล้วลงเสียงที่คำช่วย が","pitchPairLabel":"เสียงเดียวกัน","pitchPlayAria":"เล่นที่ 1.0x","pitchSlowAria":"เล่นช้าๆ ที่ 0.8x","pitchError":"โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ"},"fr":{"kanaSubAria":"Tableau des kana ou accent de hauteur","kanaSubChart":"🔤 Kana · 92","kanaSubPitch":"🎵 Accent de hauteur · 100","pitchHeroKicker":"🎵 ACCENT DE HAUTEUR DE TOKYO · 100 MOTS","pitchHeroTitle":"La hauteur change le sens","pitchHeroSub":"En japonais, deux mots peuvent se prononcer pareil et ne se distinguer que par la hauteur. 100 mots essentiels selon l'accent standard de Tokyo (NHK / OJAD) : 37 homophones, plus voyage, restaurant, bureau et quotidien. Suivez la ligne, écoutez, répétez.","pitchHeroStats":"100 mots · 37 homophones · NHK / OJAD","pitchGuideTitle":"Les quatre schémas de hauteur","pitchGuideSub":"Point en haut = haut · point en bas = bas. La ligne montre où la hauteur chute ; la particule が est en gris.","pitchCountTpl":"{n} mots","pitchHint":"Touchez 1.0x ou 0.8x pour entendre la voix native.","pitchEmpty":"Aucun mot à afficher.","pitchPillsAria":"Catégorie d'accent de hauteur","pitchCat_all":"Tous","pitchCat_homophone":"Homophones","pitchCat_travel":"Voyage","pitchCat_food":"Restaurant et achats","pitchCat_business":"Bureau","pitchCat_daily":"Verbes et adjectifs du quotidien","pitchType_heiban":"Heiban","pitchType_atamadaka":"Atamadaka","pitchType_nakadaka":"Nakadaka","pitchType_odaka":"Odaka","pitchTypeDesc_heiban":"Première more basse, puis haut jusqu'à la fin — la particule が reste haute.","pitchTypeDesc_atamadaka":"Première more haute, puis chute immédiate — tout le reste reste bas.","pitchTypeDesc_nakadaka":"Bas d'abord, haut jusqu'à la chute, puis bas ensuite.","pitchTypeDesc_odaka":"Haut jusqu'à la dernière more — la chute tombe sur la particule が.","pitchPairLabel":"Même son","pitchPlayAria":"Lire à 1.0x","pitchSlowAria":"Lire lentement à 0.8x","pitchError":"Impossible de charger le son — vérifiez votre connexion."},"de":{"kanaSubAria":"Kana-Tafel oder Tonhöhenakzent","kanaSubChart":"🔤 Kana · 92","kanaSubPitch":"🎵 Tonhöhenakzent · 100","pitchHeroKicker":"🎵 TOKIOER TONHÖHENAKZENT · 100 WÖRTER","pitchHeroTitle":"Hoch und tief ändert die Bedeutung","pitchHeroSub":"Japanische Wörter können gleich klingen und sich nur in der Tonhöhe unterscheiden. 100 wichtige Wörter im Standardakzent von Tokio (NHK / OJAD): 37 Homophone plus Reise, Essen, Büro und Alltag. Linie folgen, hören, nachsprechen.","pitchHeroStats":"100 Wörter · 37 Homophone · NHK / OJAD","pitchGuideTitle":"Die vier Tonmuster","pitchGuideSub":"Punkt oben = hoch · Punkt unten = tief. Die Linie zeigt, wo die Tonhöhe fällt; die Partikel が ist grau.","pitchCountTpl":"{n} Wörter","pitchHint":"Tippe 1.0x oder 0.8x, um die Muttersprachler-Stimme zu hören.","pitchEmpty":"Keine Wörter anzuzeigen.","pitchPillsAria":"Tonhöhenakzent-Kategorie","pitchCat_all":"Alle","pitchCat_homophone":"Homophone","pitchCat_travel":"Reise","pitchCat_food":"Essen & Einkaufen","pitchCat_business":"Büro","pitchCat_daily":"Alltagsverben & Adjektive","pitchType_heiban":"Heiban","pitchType_atamadaka":"Atamadaka","pitchType_nakadaka":"Nakadaka","pitchType_odaka":"Odaka","pitchTypeDesc_heiban":"Erste More tief, danach hoch bis zum Ende — auch die Partikel が bleibt hoch.","pitchTypeDesc_atamadaka":"Erste More hoch, dann sofort fallend — alles Weitere bleibt tief.","pitchTypeDesc_nakadaka":"Tief, hoch bis zum Fall, danach tief.","pitchTypeDesc_odaka":"Hoch bis zur letzten More — der Fall kommt auf der Partikel が.","pitchPairLabel":"Gleicher Klang","pitchPlayAria":"Mit 1.0x abspielen","pitchSlowAria":"Langsam mit 0.8x abspielen","pitchError":"Sound konnte nicht geladen werden — prüfe deine Verbindung."},"id":{"kanaSubAria":"Tabel kana atau aksen tinggi-rendah","kanaSubChart":"🔤 Kana · 92","kanaSubPitch":"🎵 Aksen nada · 100","pitchHeroKicker":"🎵 AKSEN NADA TOKYO · 100 KATA PENTING","pitchHeroTitle":"Naik-turun nada mengubah arti","pitchHeroSub":"Kata Jepang bisa terdengar sama dan hanya dibedakan oleh tinggi-rendah nada. 100 kata penting dengan aksen standar Tokyo (NHK / OJAD): 37 homofon plus kata penting perjalanan, makanan, kantor, dan sehari-hari. Ikuti garisnya, dengarkan, ulangi.","pitchHeroStats":"100 kata · 37 homofon · NHK / OJAD","pitchGuideTitle":"Empat pola nada","pitchGuideSub":"Titik atas = tinggi · titik bawah = rendah. Garis menunjukkan tempat nada turun; partikel が berwarna abu-abu.","pitchCountTpl":"{n} kata","pitchHint":"Ketuk 1.0x atau 0.8x untuk mendengar suara penutur asli.","pitchEmpty":"Tidak ada kata untuk ditampilkan.","pitchPillsAria":"Kategori aksen nada","pitchCat_all":"Semua","pitchCat_homophone":"Homofon","pitchCat_travel":"Perjalanan","pitchCat_food":"Makanan & belanja","pitchCat_business":"Kantor","pitchCat_daily":"Kata kerja & sifat harian","pitchType_heiban":"Heiban","pitchType_atamadaka":"Atamadaka","pitchType_nakadaka":"Nakadaka","pitchType_odaka":"Odaka","pitchTypeDesc_heiban":"Mora pertama rendah, lalu tinggi sampai akhir — partikel が juga tinggi.","pitchTypeDesc_atamadaka":"Mora pertama tinggi lalu langsung turun — sisanya tetap rendah.","pitchTypeDesc_nakadaka":"Rendah dulu, tinggi sampai titik turun, lalu rendah.","pitchTypeDesc_odaka":"Tinggi sampai mora terakhir — turunnya di partikel が.","pitchPairLabel":"Bunyi sama","pitchPlayAria":"Putar 1.0x","pitchSlowAria":"Putar pelan 0.8x","pitchError":"Tidak dapat memuat suara — periksa koneksi Anda."},"pt":{"kanaSubAria":"Tabela de kana ou acento de altura","kanaSubChart":"🔤 Kana · 92","kanaSubPitch":"🎵 Acento de altura · 100","pitchHeroKicker":"🎵 ACENTO DE ALTURA DE TÓQUIO · 100 PALAVRAS","pitchHeroTitle":"Subir ou descer muda o significado","pitchHeroSub":"Em japonês, duas palavras podem soar iguais e só se distinguirem pela altura. 100 palavras essenciais no acento padrão de Tóquio (NHK / OJAD): 37 homófonos e básicos de viagem, comida, trabalho e dia a dia. Siga a linha, ouça e repita.","pitchHeroStats":"100 palavras · 37 homófonos · NHK / OJAD","pitchGuideTitle":"Os quatro padrões de altura","pitchGuideSub":"Ponto em cima = alto · ponto em baixo = baixo. A linha mostra onde a altura cai; a partícula が está em cinza.","pitchCountTpl":"{n} palavras","pitchHint":"Toque em 1.0x ou 0.8x para ouvir a voz nativa.","pitchEmpty":"Nenhuma palavra para mostrar.","pitchPillsAria":"Categoria de acento de altura","pitchCat_all":"Todas","pitchCat_homophone":"Homófonos","pitchCat_travel":"Viagem","pitchCat_food":"Comida e compras","pitchCat_business":"Trabalho","pitchCat_daily":"Verbos e adjetivos do dia a dia","pitchType_heiban":"Heiban","pitchType_atamadaka":"Atamadaka","pitchType_nakadaka":"Nakadaka","pitchType_odaka":"Odaka","pitchTypeDesc_heiban":"Primeira mora baixa, depois alta até o fim — a partícula が também fica alta.","pitchTypeDesc_atamadaka":"Primeira mora alta e cai logo — o resto fica baixo.","pitchTypeDesc_nakadaka":"Baixa no início, alta até a queda e depois baixa.","pitchTypeDesc_odaka":"Alta até a última mora — a queda vem na partícula が.","pitchPairLabel":"Mesmo som","pitchPlayAria":"Reproduzir em 1.0x","pitchSlowAria":"Reproduzir devagar em 0.8x","pitchError":"Não foi possível carregar o som — verifique sua conexão."}};
+  LANGS.forEach(function (code) {
+    if (!I18N[code] || !PITCH_I18N[code]) return;
+    Object.keys(PITCH_I18N[code]).forEach(function (k) { I18N[code][k] = PITCH_I18N[code][k]; });
+  });
+  var PT = null;
+  var pitchReady = false, pitchLoading = false, pitchWaiters = [];
+  var pitchPlaying = null, pitchErred = false, pitchAudioBound = false;
+  var PITCH_DATA_GLOB = 'MALPOP_JP_PITCH';
+  var PITCH_GUIDE = [
+    { type: 'heiban', kanji: '端', morae: ['は', 'し'], accent: 0 },
+    { type: 'atamadaka', kanji: '箸', morae: ['は', 'し'], accent: 1 },
+    { type: 'nakadaka', kanji: '高い', morae: ['た', 'か', 'い'], accent: 2 },
+    { type: 'odaka', kanji: '橋', morae: ['は', 'し'], accent: 2 }
+  ];
+
+  function pitchList() { return (PT && PT.items) ? PT.items : []; }
+  function pitchItem(id) { var l = pitchList(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+  function pitchCountText(n) { return String(t('pitchCountTpl') || '{n}').replace('{n}', n); }
+  function pitchMeaning(it) { var m = (it && it.m) || {}; return m[state.lang] || m.en || ''; }
+  function pitchPhonOf(it) { return state.lang === 'ko' ? (it.ko || it.romaji || '') : (it.romaji || ''); }
+  function pitchPhonLang() { return state.lang === 'ko' ? 'ko' : 'ja-Latn'; }
+
+  function ensurePitch(cb) {
+    if (pitchReady) { if (cb) cb(); return; }
+    if (cb) pitchWaiters.push(cb);
+    if (pitchLoading) return;
+    pitchLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-pitch-100.js?v=20270102a';
+    sc.async = true;
+    sc.onload = function () {
+      pitchLoading = false;
+      PT = window[PITCH_DATA_GLOB];
+      pitchReady = true;
+      initPitchAudio();
+      var ws = pitchWaiters; pitchWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[pitch]', e); } });
+      document.dispatchEvent(new Event('malpop:pitch-ready'));
+    };
+    sc.onerror = function () { pitchLoading = false; console.error('MalPop: data-pitch-100.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  /* H/L per mora (1..n) + the particle が — H = 1 · L = 0 */
+  function pitchLevels(n, k) {
+    var a = [], i;
+    for (i = 1; i <= n; i++) {
+      var hi;
+      if (k === 0) hi = (i !== 1);
+      else if (i === 1) hi = (k === 1);
+      else hi = (i <= k);
+      a.push(hi ? 1 : 0);
+    }
+    a.push(k === 0 ? 1 : 0);
+    return a;
+  }
+
+  function pitchSVG(morae, accent, opts) {
+    opts = opts || {};
+    var particle = opts.particle || 'が';
+    var small = !!opts.small;
+    var n = morae.length;
+    var lv = pitchLevels(n, accent);
+    var labels = morae.concat([particle]);
+    var m = labels.length;
+    var step = small ? 44 : 72;
+    var x0 = small ? 22 : 32;
+    var W = x0 * 2 + step * (m - 1);
+    var H = small ? 104 : 122;
+    var yH = small ? 18 : 26, yL = small ? 54 : 72;
+    var r = small ? 5.5 : 8;
+    var fs = small ? 16 : 25;
+    var i, x, y, pts = [];
+    for (i = 0; i < m; i++) { x = x0 + step * i; y = lv[i] ? yH : yL; pts.push([x, y]); }
+    var out = '<svg class="pitch-svg' + (small ? ' is-small' : '') + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img"' +
+      (opts.aria ? ' aria-label="' + esc(opts.aria) + '"' : ' aria-hidden="true"') + '>';
+    out += '<line x1="' + (x0 - 14) + '" y1="' + yH + '" x2="' + (W - x0 + 14) + '" y2="' + yH + '" stroke="#F3E3D2" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/>';
+    out += '<line x1="' + (x0 - 14) + '" y1="' + yL + '" x2="' + (W - x0 + 14) + '" y2="' + yL + '" stroke="#F3E3D2" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/>';
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (i = 1; i < m; i++) {
+      var px = pts[i - 1][0], py = pts[i - 1][1], cx = pts[i][0], cy = pts[i][1];
+      if (cy !== py) { var mx = px + (cx - px) * 0.5; d += ' L' + mx + ' ' + py + ' L' + mx + ' ' + cy + ' L' + cx + ' ' + cy; }
+      else d += ' L' + cx + ' ' + cy;
+    }
+    out += '<path d="' + d + '" fill="none" stroke="#FF5E1A" stroke-width="' + (small ? 3.2 : 3.8) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    for (i = 1; i < m; i++) {
+      if (pts[i - 1][1] === yH && pts[i][1] === yL) {
+        var mx2 = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * 0.5;
+        var ay = yH + r + (small ? 13 : 17);
+        var aw = small ? 5.5 : 7;
+        out += '<path d="M' + (mx2 - aw) + ' ' + ay + ' L' + mx2 + ' ' + (ay + aw + 2) + ' L' + (mx2 + aw) + ' ' + ay + '" fill="none" stroke="#FF5E1A" stroke-width="' + (small ? 2.4 : 3.2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      }
+    }
+    for (i = 0; i < m; i++) {
+      var isP = (i === m - 1);
+      var hi2 = lv[i];
+      var fill = isP ? '#C9B9A3' : (hi2 ? '#FF5E1A' : '#CDBDA8');
+      out += '<circle cx="' + pts[i][0] + '" cy="' + pts[i][1] + '" r="' + r + '" fill="' + fill + '"/>';
+      var ty = pts[i][1] + r + fs + 2;
+      var tfill = isP ? '#A08F79' : (hi2 ? '#15243F' : '#6B6459');
+      var tfw = (hi2 && !isP) ? '800' : '700';
+      out += '<text x="' + pts[i][0] + '" y="' + ty + '" text-anchor="middle" font-size="' + (isP ? fs - 3 : fs) + '" font-weight="' + tfw + '" fill="' + tfill + '" class="notranslate" translate="no">' + esc(labels[i]) + '</text>';
+    }
+    return out + '</svg>';
+  }
+
+  function pitchGuideHTML() {
+    var h = '<div class="pg-head"><span class="pg-kicker">' + esc(t('pitchGuideTitle')) + '</span>' +
+      '<p class="pg-sub">' + esc(t('pitchGuideSub')) + '</p></div><div class="pg-grid">';
+    PITCH_GUIDE.forEach(function (g) {
+      var typeName = t('pitchType_' + g.type);
+      h += '<div class="pg-tile" data-pitch-type-tile="' + g.type + '">' +
+        '<div class="pg-tile-top"><b>' + esc(typeName) + '</b><span class="pg-eg notranslate" lang="ja" translate="no">' + esc(g.kanji + ' ' + g.morae.join('') + 'が') + '</span></div>' +
+        pitchSVG(g.morae, g.accent, { small: true, aria: typeName + ' · ' + g.kanji + ' ' + g.morae.join('') + 'が' }) +
+        '<p class="pg-desc">' + esc(t('pitchTypeDesc_' + g.type)) + '</p></div>';
+    });
+    return h + '</div>';
+  }
+
+  function pitchCardHTML(it) {
+    var typeName = t('pitchType_' + it.type);
+    var phon = pitchPhonOf(it);
+    var pairHtml = '';
+    if (it.pair && it.pair.words && it.pair.words.length > 1) {
+      var ws = it.pair.words.map(function (w) {
+        return w === it.kanji ? '<b>' + esc(w) + '</b>' : esc(w);
+      }).join(' · ');
+      pairHtml = '<p class="pc-pair"><span class="pc-pair-lbl">' + esc(t('pitchPairLabel')) + ' · <span class="notranslate" lang="ja" translate="no">' + esc(it.pair.kana) + '</span></span> <span class="pc-pair-words notranslate" lang="ja" translate="no">' + ws + '</span></p>';
+    }
+    return '<article class="card pitch-card" data-pitch-id="' + esc(it.id) + '" data-pitch-cat-of="' + esc(it.cat) + '" data-pitch-accent-type="' + esc(it.type) + '">' +
+      '<div class="pc-top"><span class="pc-num">#' + (it.rank < 10 ? '0' : '') + it.rank + '</span>' +
+        '<span class="pc-cat">' + esc(t('pitchCat_' + it.cat)) + '</span>' +
+        '<span class="pc-type">' + esc(typeName) + '</span></div>' +
+      '<div class="pc-main"><div class="pc-w">' +
+          '<span class="pc-word notranslate" lang="ja" translate="no">' + esc(it.kanji) + '</span>' +
+          '<span class="pc-kana notranslate" lang="ja" translate="no">' + esc(it.kana) + '</span>' +
+          '<span class="pc-phon notranslate" lang="' + pitchPhonLang() + '" translate="no">' + esc(phon) + '</span>' +
+        '</div>' +
+        '<div class="pc-acts">' +
+          '<button class="pc-play" type="button" data-pitch-play="' + esc(it.id) + '" data-rate="1" aria-pressed="false" aria-label="' + esc(t('pitchPlayAria') + ': ' + it.kanji + ' (' + it.kana + ')') + '"><span aria-hidden="true">🔊</span><span>1.0x</span></button>' +
+          '<button class="pc-play" type="button" data-pitch-play="' + esc(it.id) + '" data-rate="0.8" aria-pressed="false" aria-label="' + esc(t('pitchSlowAria') + ': ' + it.kanji + ' (' + it.kana + ')') + '"><span aria-hidden="true">🐢</span><span>0.8x</span></button>' +
+        '</div></div>' +
+      '<div class="pc-pitch">' + pitchSVG(it.morae, it.accent, { particle: it.particle || 'が', aria: it.kana + ' — ' + typeName }) + '</div>' +
+      '<p class="pc-mean" translate="no">' + esc(pitchMeaning(it)) + '</p>' + pairHtml +
+    '</article>';
+  }
+
+  function pitchFiltered() {
+    var items = pitchList();
+    if (state.pitchCat === 'all') return items;
+    return items.filter(function (it) { return it.cat === state.pitchCat; });
+  }
+
+  function renderPitch() {
+    if (!pitchReady) return;
+    var guide = $('#pitchGuide');
+    if (guide) guide.innerHTML = pitchGuideHTML();
+    var items = pitchList();
+    var pills = $('#pitchPills');
+    if (pills) {
+      var cats = (PT.categories && PT.categories.length) ? PT.categories : [{ id: 'all', count: items.length }];
+      pills.innerHTML = cats.map(function (c) {
+        var n = (c.id === 'all') ? items.length : items.filter(function (it) { return it.cat === c.id; }).length;
+        var on = state.pitchCat === c.id;
+        return '<button class="pill' + (on ? ' is-active' : '') + '" type="button" data-pitch-cat="' + esc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t('pitchCat_' + c.id)) + ' · ' + n + '</button>';
+      }).join('');
+    }
+    var list = pitchFiltered();
+    var cnt = $('#pitchCount');
+    if (cnt) cnt.textContent = pitchCountText(list.length);
+    var el = $('#pitchList');
+    if (el) el.innerHTML = list.map(pitchCardHTML).join('');
+    var em = $('#pitchEmpty');
+    if (em) em.hidden = list.length > 0;
+    pitchPaint();
+  }
+
+  /* ── one shared <audio> · 1.0x / 0.8x B2 native MP3 ── */
+  function pitchAudioEl() { return $('#pitchAudio'); }
+  function pitchPaint() {
+    $$('#pitchList .pc-play').forEach(function (b) {
+      var on = !!(pitchPlaying && b.getAttribute('data-pitch-play') === pitchPlaying.id && Number(b.getAttribute('data-rate')) === pitchPlaying.rate);
+      b.classList.toggle('is-playing', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function stopPitchAudio() {
+    var a = pitchAudioEl();
+    if (a && !a.paused) { try { a.pause(); } catch (e) { /* ignore */ } }
+    pitchPlaying = null;
+    if (pitchReady) pitchPaint();
+  }
+  function pitchPlay(id, rate) {
+    var it = pitchItem(id), a = pitchAudioEl();
+    if (!it || !a) return;
+    rate = rate < 1 ? 0.8 : 1.0;
+    if (!it.audio) { speak(it.kana, rate); return; }
+    var src = PT.audioBase + it.audio + '.mp3';
+    try { stopSampleAudio(); stopLoop(); if (typeof whyStop === 'function') whyStop(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+    try { a.pause(); } catch (e) { /* ignore */ }
+    if (a.getAttribute('data-src') !== src) { a.setAttribute('data-src', src); a.src = src; }
+    try { a.currentTime = 0; } catch (e) { /* ignore */ }
+    a.defaultPlaybackRate = rate;
+    a.playbackRate = rate;
+    try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) { /* ignore */ }
+    pitchPlaying = { id: id, rate: rate };
+    pitchErred = false;
+    pitchPaint();
+    var p = null;
+    try { p = a.play(); } catch (e) { pitchPlayFailed(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { pitchErred = false; pitchPaint(); }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') { pitchPlaying = null; pitchPaint(); return; }
+        pitchPlayFailed();
+      });
+    }
+  }
+  function pitchPlayFailed() {
+    pitchPlaying = null;
+    pitchPaint();
+    if (!pitchErred) { pitchErred = true; showToast(t('pitchError')); }
+  }
+  function initPitchAudio() {
+    if (pitchAudioBound) return;
+    var a = pitchAudioEl();
+    if (!a) return;
+    pitchAudioBound = true;
+    a.addEventListener('playing', pitchPaint);
+    a.addEventListener('pause', function () { if (a.paused) { pitchPlaying = null; pitchPaint(); } });
+    a.addEventListener('ended', function () { pitchPlaying = null; pitchPaint(); });
+    a.addEventListener('error', function () { if (a.getAttribute('data-src')) pitchPlayFailed(); });
+  }
+
+  /* ── Kana panel sub-view: Kana chart (default) ↔ 🎵 Pitch accent 100 ── */
+  function syncKanaSub() {
+    var pitch = (state.kanaSub === 'pitch');
+    var head = $('#kanaHead'); if (head) head.hidden = pitch;
+    var cw = $('#kanaChartWrap'); if (cw) cw.hidden = pitch;
+    var pw = $('#pitchWrap'); if (pw) pw.hidden = !pitch;
+    $$('#kanaSubSeg [data-kana-sub]').forEach(function (b) {
+      var on = b.getAttribute('data-kana-sub') === state.kanaSub;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function selectKanaSub(sub) {
+    if (sub !== 'pitch') sub = 'chart';
+    state.kanaSub = sub;
+    if (sub === 'pitch') stopTabooAudio(); else stopPitchAudio();
+    syncKanaSub();
+    if (sub === 'pitch') { if (pitchReady) renderPitch(); else ensurePitch(renderPitch); }
+  }
+  function pitchAfterKanaRender() {
+    syncKanaSub();
+    if (state.kanaSub === 'pitch') { if (pitchReady) renderPitch(); else ensurePitch(renderPitch); }
+  }
+  var PITCH_EXPORT = {
+    ready: function () { return pitchReady; }, total: function () { return pitchList().length; },
+    cards: function () { return document.querySelectorAll('#pitchList .pitch-card').length; },
+    svgs: function () { return document.querySelectorAll('#pitchList .pitch-svg').length; },
+    visible: function () { var w = $('#pitchWrap'); return !!(w && !w.hidden); },
+    categories: function () { return document.querySelectorAll('#pitchPills [data-pitch-cat]').length; },
+    playButtons: function () { return document.querySelectorAll('#pitchList [data-pitch-play]').length; },
+    items: function () { return pitchList(); },
+    levels: pitchLevels, selectSub: selectKanaSub, svg: pitchSVG,
+    audio: function () { var a = pitchAudioEl(); return { src: a ? a.src : '', paused: a ? a.paused : true, rate: a ? a.playbackRate : 0, t: a ? a.currentTime : 0, dur: a ? a.duration : 0, ready: a ? a.readyState : 0, err: a && a.error ? a.error.code : 0 }; },
+    play: pitchPlay, stop: stopPitchAudio
+  };
+
   function init() {
     // restore settings
     var l = store.get(LS.lang);
@@ -24627,6 +24915,7 @@
     setLang: setLang,
     selectTab: selectTab,
     _taboos: TABOO_EXPORT,
+    _pitch: PITCH_EXPORT,
     isPro: isPro,
     _setPro: setPro,
     speak: speak,
