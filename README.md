@@ -1,5 +1,7 @@
 # MalPop Japanese v2.7 — web app (jp.malpop.com)
 
+> **B2 19th wave (2027-01-02) — 🎙️ P0 패턴 예문 누락 백필 Wave 2: +69 클립 → B2 16,643** (16,574 → 16,643 · sample-tier 패턴 36개 · `pt-181` 「私は学生ではありません。」 … `pt-871-ex2` 「資料をいただけますでしょうか。」 · ja-JP-NanamiNeural · ETag==MD5 69/69 · ASR 69/69 ≥ 0.80 · `app.js?v=20270102pat366`)
+
 > Status: **v2.7 — https://jp.malpop.com/ · GitHub Pages (`main` branch, `/` root) · HTTPS enforced (Let's Encrypt) · repo https://github.com/yguyakorea-netizen/malpop-japanese-web
 
 A mobile-first, zero-build Japanese learning web app (pure HTML/CSS/vanilla JS, no CDN, no external requests) for **English · 한국어 · 繁體中文 · Español · Tiếng Việt · ไทย · Français · Deutsch · Bahasa Indonesia · Português** learners (10 UI languages; card meanings fall back to English when a translation is not available). Warm cream MalPop theme only (`color-scheme: light only`), `notranslate` protected Japanese, and a `← MalPop` link back to https://malpop.com/.

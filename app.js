@@ -14,6 +14,7 @@
    v2.6: 📚 Vocab 5,000 → 6,000 (+1,000 · 10 new categories × 100 · data-vocab-ext2k.js lazily loaded · 10 UI-language meanings) · 🧳 Survival 1,000 → 2,000 (+1,000 · 10 new categories × 100 · data-survival-pack6.js lazily loaded · 10 UI-language meanings & tips)
    v2.7: 📚 Vocab 6,000 → 7,000 (+1,000 · 10 new categories × 100 · data-vocab-ext3k.js lazily loaded) · 🧳 Survival 2,000 → 3,000 (+1,000 · 10 new categories × 100 · data-survival-pack7.js lazily loaded) · 🧩 Patterns 3,000 → 4,000 (+1,000 · 5 new categories × 200 · data-patterns-ext3k.js lazily loaded) · global search 16,000 items · 🔊 smart TTS voice picker (exact locale 1000 + quality +40 / eSpeak·compact −80 · voiceschanged safe binding · session-once ttsNoVoice toast ×10)
    v2.7b (2027-01-02): 💼 Business Japanese 200 (+60 · jb-141 … jb-200 · 5 categories × 12 · email 12 · meeting 12 · schedule 12 · negotiation 12 · titles 12 · all PRO · 60 new Backblaze B2 native MP3 → B2 16,574 clips · 20 SAMPLE / 180 PRO) · 🔍 Global Search 16,000 → 16,060 items.
+   v2.7c (2027-01-02): 🎙️ P0 감사 Wave 2 — sample-tier 패턴 예문 누락 백필 69 (36 patterns · pt-181 「私は学生ではありません。」 … pt-871-ex2 「資料をいただけますでしょうか。」 · ja-JP-NanamiNeural → japanese/audio/b2/ · B2 16,574 → 16,643 clips · ASR 69/69 ≥ 0.80 [66 raw + 3 recheck 1.000] · ETag==MD5 69/69).
    TTS: Web Speech API (ja-JP smart voice picker) with a safe silent fallback. */
 (function () {
   'use strict';
@@ -2719,16 +2720,16 @@
 
   /* ───────── ✨ WHY hero i18n — 3-second scene chips + trust line (10 learner languages) ───────── */
   var WHY_I18N = {
-    en: { heroTrust: "16,060 items · 16,574 native AI MP3 · by ONVIA", whyChipTravel: "Travel", whyChipLove: "Love & Daily", whyChipWork: "Work & Opportunity", whySceneAria: "Pick a scene", whyPlayAria: "Play at 1.0x", whySlowAria: "Play slowly at 0.8x", whyError: "Couldn't load the sound — check your connection." },
-    ko: { heroTrust: "16,060개 표현 · 원어민 AI MP3 16,574개 · by ONVIA", whyChipTravel: "여행", whyChipLove: "연애·일상", whyChipWork: "직장·기회", whySceneAria: "장면 고르기", whyPlayAria: "1.0x로 재생", whySlowAria: "0.8x로 느리게 재생", whyError: "소리를 불러오지 못했어요 — 연결을 확인해 주세요." },
-    zh: { heroTrust: "16,060 個內容 · 16,574 句母語級 AI MP3 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "戀愛・日常", whyChipWork: "職場・機會", whySceneAria: "選一個場景", whyPlayAria: "以 1.0 倍播放", whySlowAria: "以 0.8 倍慢速播放", whyError: "無法載入音效 — 請檢查網路連線。" },
-    es: { heroTrust: "16.060 elementos · 16.574 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viaje", whyChipLove: "Amor y día a día", whyChipWork: "Trabajo y oportunidad", whySceneAria: "Elige una escena", whyPlayAria: "Reproducir a 1.0x", whySlowAria: "Reproducir despacio a 0.8x", whyError: "No se pudo cargar el sonido — revisa tu conexión." },
-    vi: { heroTrust: "16.060 mục · 16.574 MP3 AI giọng bản xứ · by ONVIA", whyChipTravel: "Du lịch", whyChipLove: "Tình yêu & đời thường", whyChipWork: "Công việc & cơ hội", whySceneAria: "Chọn một cảnh", whyPlayAria: "Phát 1.0x", whySlowAria: "Phát chậm 0.8x", whyError: "Không tải được âm thanh — hãy kiểm tra kết nối." },
-    th: { heroTrust: "16,060 รายการ · MP3 AI เสียงเจ้าของภาษา 16,574 คลิป · by ONVIA", whyChipTravel: "ท่องเที่ยว", whyChipLove: "ความรัก & ชีวิตประจำวัน", whyChipWork: "งาน & โอกาส", whySceneAria: "เลือกฉาก", whyPlayAria: "เล่นที่ 1.0x", whySlowAria: "เล่นช้า ๆ ที่ 0.8x", whyError: "โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ" },
-    fr: { heroTrust: "16 060 éléments · 16 574 MP3 IA voix natives · by ONVIA", whyChipTravel: "Voyage", whyChipLove: "Amour & quotidien", whyChipWork: "Travail & opportunité", whySceneAria: "Choisissez une scène", whyPlayAria: "Lire à 1.0x", whySlowAria: "Lire lentement à 0.8x", whyError: "Impossible de charger le son — vérifiez votre connexion." },
-    de: { heroTrust: "16.060 Einträge · 16.574 KI-MP3 in Muttersprache · by ONVIA", whyChipTravel: "Reise", whyChipLove: "Liebe & Alltag", whyChipWork: "Beruf & Chance", whySceneAria: "Szene wählen", whyPlayAria: "Mit 1.0x abspielen", whySlowAria: "Langsam mit 0.8x abspielen", whyError: "Sound konnte nicht geladen werden — prüfe deine Verbindung." },
-    id: { heroTrust: "16.060 item · 16.574 MP3 AI penutur asli · by ONVIA", whyChipTravel: "Jalan-jalan", whyChipLove: "Cinta & sehari-hari", whyChipWork: "Kerja & peluang", whySceneAria: "Pilih adegan", whyPlayAria: "Putar 1.0x", whySlowAria: "Putar pelan 0.8x", whyError: "Tidak dapat memuat suara — periksa koneksi Anda." },
-    pt: { heroTrust: "16.060 itens · 16.574 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viagem", whyChipLove: "Amor e dia a dia", whyChipWork: "Trabalho e oportunidade", whySceneAria: "Escolha uma cena", whyPlayAria: "Reproduzir em 1.0x", whySlowAria: "Reproduzir devagar em 0.8x", whyError: "Não foi possível carregar o som — verifique sua conexão." }
+    en: { heroTrust: "16,060 items · 16,643 native AI MP3 · by ONVIA", whyChipTravel: "Travel", whyChipLove: "Love & Daily", whyChipWork: "Work & Opportunity", whySceneAria: "Pick a scene", whyPlayAria: "Play at 1.0x", whySlowAria: "Play slowly at 0.8x", whyError: "Couldn't load the sound — check your connection." },
+    ko: { heroTrust: "16,060개 표현 · 원어민 AI MP3 16,643개 · by ONVIA", whyChipTravel: "여행", whyChipLove: "연애·일상", whyChipWork: "직장·기회", whySceneAria: "장면 고르기", whyPlayAria: "1.0x로 재생", whySlowAria: "0.8x로 느리게 재생", whyError: "소리를 불러오지 못했어요 — 연결을 확인해 주세요." },
+    zh: { heroTrust: "16,060 個內容 · 16,643 句母語級 AI MP3 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "戀愛・日常", whyChipWork: "職場・機會", whySceneAria: "選一個場景", whyPlayAria: "以 1.0 倍播放", whySlowAria: "以 0.8 倍慢速播放", whyError: "無法載入音效 — 請檢查網路連線。" },
+    es: { heroTrust: "16.060 elementos · 16.643 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viaje", whyChipLove: "Amor y día a día", whyChipWork: "Trabajo y oportunidad", whySceneAria: "Elige una escena", whyPlayAria: "Reproducir a 1.0x", whySlowAria: "Reproducir despacio a 0.8x", whyError: "No se pudo cargar el sonido — revisa tu conexión." },
+    vi: { heroTrust: "16.060 mục · 16.643 MP3 AI giọng bản xứ · by ONVIA", whyChipTravel: "Du lịch", whyChipLove: "Tình yêu & đời thường", whyChipWork: "Công việc & cơ hội", whySceneAria: "Chọn một cảnh", whyPlayAria: "Phát 1.0x", whySlowAria: "Phát chậm 0.8x", whyError: "Không tải được âm thanh — hãy kiểm tra kết nối." },
+    th: { heroTrust: "16,060 รายการ · MP3 AI เสียงเจ้าของภาษา 16,643 คลิป · by ONVIA", whyChipTravel: "ท่องเที่ยว", whyChipLove: "ความรัก & ชีวิตประจำวัน", whyChipWork: "งาน & โอกาส", whySceneAria: "เลือกฉาก", whyPlayAria: "เล่นที่ 1.0x", whySlowAria: "เล่นช้า ๆ ที่ 0.8x", whyError: "โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ" },
+    fr: { heroTrust: "16 060 éléments · 16 643 MP3 IA voix natives · by ONVIA", whyChipTravel: "Voyage", whyChipLove: "Amour & quotidien", whyChipWork: "Travail & opportunité", whySceneAria: "Choisissez une scène", whyPlayAria: "Lire à 1.0x", whySlowAria: "Lire lentement à 0.8x", whyError: "Impossible de charger le son — vérifiez votre connexion." },
+    de: { heroTrust: "16.060 Einträge · 16.643 KI-MP3 in Muttersprache · by ONVIA", whyChipTravel: "Reise", whyChipLove: "Liebe & Alltag", whyChipWork: "Beruf & Chance", whySceneAria: "Szene wählen", whyPlayAria: "Mit 1.0x abspielen", whySlowAria: "Langsam mit 0.8x abspielen", whyError: "Sound konnte nicht geladen werden — prüfe deine Verbindung." },
+    id: { heroTrust: "16.060 item · 16.643 MP3 AI penutur asli · by ONVIA", whyChipTravel: "Jalan-jalan", whyChipLove: "Cinta & sehari-hari", whyChipWork: "Kerja & peluang", whySceneAria: "Pilih adegan", whyPlayAria: "Putar 1.0x", whySlowAria: "Putar pelan 0.8x", whyError: "Tidak dapat memuat suara — periksa koneksi Anda." },
+    pt: { heroTrust: "16.060 itens · 16.643 MP3 de IA nativa · by ONVIA", whyChipTravel: "Viagem", whyChipLove: "Amor e dia a dia", whyChipWork: "Trabalho e oportunidade", whySceneAria: "Escolha uma cena", whyPlayAria: "Reproduzir em 1.0x", whySlowAria: "Reproduzir devagar em 0.8x", whyError: "Não foi possível carregar o som — verifique sua conexão." }
   };
   LANGS.forEach(function (code) {
     if (!I18N[code] || !WHY_I18N[code]) return;
@@ -3024,7 +3025,7 @@
      Glue Words 5 categories · Places 5 · J-Food 4 · Business 5 · Humor 6 · Literal vs Natural 5 —
      maps the exact card text (data-speak / data-loop3) → audio/sample/<id>.mp3.
      MP3-first playback (playbackRate 1.0x / 0.8x / 0.75x, pitch preserved); any missing/failed clip falls back to Web Speech ja-JP TTS.
-     +16,574 clips (2026-12-30…2027-01-02 · wave 1 500 + wave 2 1,000 + wave 3 1,000 + wave 4 1,000 + 🔗 Glue word 14 + wave 5 1,000 + wave 6 1,000 + wave 7 1,000 + wave 8 1,000 + wave 9 1,000 + wave 10 1,000 + wave 11 1,000 + wave 12 1,000 + wave 13 1,000 + wave 14 1,000 + wave 15 1,000 + wave 16 1,000 + wave 17 1,000 + wave 18 60 Business Japanese) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). ═══════════════ */
+     +16,643 clips (2026-12-30…2027-01-02 · wave 1 500 + wave 2 1,000 + wave 3 1,000 + wave 4 1,000 + 🔗 Glue word 14 + wave 5 1,000 + wave 6 1,000 + wave 7 1,000 + wave 8 1,000 + wave 9 1,000 + wave 10 1,000 + wave 11 1,000 + wave 12 1,000 + wave 13 1,000 + wave 14 1,000 + wave 15 1,000 + wave 16 1,000 + wave 17 1,000 + wave 18 60 Business Japanese) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). ═══════════════ */
   var SAMPLE_AUDIO_BASE = 'audio/sample/';
   var SAMPLE_AUDIO_MAP = {
     "あ": "kana-hira-01.mp3",
@@ -3386,7 +3387,7 @@
     "明日は雨が降るかもしれません。": "pt-139-ex1.mp3"
   };
   function sampleKey(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
-  /* ═══════════════ ☁️ Backblaze B2 PRO MP3 index (japanese/audio/b2/<id>.mp3 · 16,574 clips · 2026-12-30…2027-01-02 · ja-JP-NanamiNeural · edge-tts)
+  /* ═══════════════ ☁️ Backblaze B2 PRO MP3 index (japanese/audio/b2/<id>.mp3 · 16,643 clips · 2026-12-30…2027-01-02 · ja-JP-NanamiNeural · edge-tts)
      1st wave 500: Patterns 250 (125 complete PRO patterns × 2 examples: beginner pt-020 … pt-186 · travel pt-080 … pt-226 ·
        polite pt-140 … pt-180; pt-042 · pt-102 skipped) + Survival 250 (PRO phrases in list order: sv-conv-05 … sv3-train-20).
      2nd wave 1,000: Patterns 500 (250 complete PRO patterns × 2 examples, round-robin continuing the wave-1 cursors:
@@ -3465,14 +3466,17 @@
        japanese/audio/b2/jb-141.mp3 … jb-200.mp3 · ja-JP-NanamiNeural · first jb-141 「先ほどは誤った宛先に送信してしまい、申し訳ございません。」 ·
        last jb-200 「訪問先では「お邪魔いたします」と挨拶します。」 · ASR 60/60 kana ≥ 0.80 (first-pass raw 58/60 · 2 orthographic re-checked 1.000) ·
        B2 16,514 → 16,574 clips · 🔍 Global Search 16,000 → 16,060.
+     19th wave 69 (2027-01-02): 🎙️ P0 audit Wave 2 — missing pattern examples backfill (sample-tier pattern packs · 36 patterns · 33 first examples + 36 second examples = 69 ·
+       first pt-181-ex1 「私は学生ではありません。」 · last pt-871-ex2 「資料をいただけますでしょうか。」 · ja-JP-NanamiNeural ·
+       ASR 69/69 ≥ 0.80 (raw 66/69 · pt-301-ex1 · pt-603-ex1 · pt-736-ex2 kana/homophone recheck 1.000) · ETag==MD5 69/69 · B2 16,574 → 16,643 clips.
      Streamed from the public Backblaze B2 bucket `malpop-audio`:
 
      https://f004.backblazeb2.com/file/malpop-audio/japanese/audio/b2/<id>.mp3 (CORS + Range enabled · audio/mpeg).
      Glue word 14 (2026-12-31): 🔗 Glue Words SAMPLE 15장의 한 단어 — gl-word-001 ですけど · 003 だから · 021 やっぱり · 022 ちょっと · 023 すごく ·
        041 は (TTS만 わ) · 042 が · 043 を · 061 えっと · 062 あのう · 063 まあ · 081 けど · 082-polite ですから · 083-polite ですが
        (でも → 기존 로컬 샘플 dl-hakata-tokyo.mp3 재사용 · だから는 cn-003·cn-082 공용 · 저장소 MP3 추가 0).
-     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 357 clips) FIRST → B2 stream (this map · 16,574 clips) → smart ja-JP TTS.
-     Mirror of audio/b2_map.json (16,574 keys). ═══════════════ */
+     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 357 clips) FIRST → B2 stream (this map · 16,643 clips) → smart ja-JP TTS.
+     Mirror of audio/b2_map.json (16,643 keys). ═══════════════ */
   var B2_AUDIO_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/japanese/';
   var B2_AUDIO_DIR = 'audio/b2/';
   var B2_AUDIO_MAP = {
@@ -20049,7 +20053,76 @@
     "「おっしゃる」は相手の動作に、「申し上げる」は自分の動作に使います。": "jb-197",
     "「了解しました」より「承知しました」のほうが丁寧です。": "jb-198",
     "目上の人には「ご苦労さま」ではなく「お疲れさまです」と言います。": "jb-199",
-    "訪問先では「お邪魔いたします」と挨拶します。": "jb-200"
+    "訪問先では「お邪魔いたします」と挨拶します。": "jb-200",
+    "私は学生ではありません。": "pt-181-ex1",
+    "これはお土産ではありません。": "pt-181-ex2",
+    "昨日は雨でした。": "pt-182-ex1",
+    "それはいい経験でした。": "pt-182-ex2",
+    "会議は昨日ではありませんでした。": "pt-183-ex1",
+    "それは簡単ではありませんでした。": "pt-183-ex2",
+    "この部屋は広くないです。": "pt-184-ex1",
+    "この料理は辛くないです。": "pt-184-ex2",
+    "このツアーは予約できますか。": "pt-221-ex2",
+    "この注文をキャンセルしたいです。": "pt-222-ex2",
+    "部屋を変更したいです。": "pt-223-ex2",
+    "お風呂は何時から開いていますか。": "pt-224-ex1",
+    "美術館は何時から開いていますか。": "pt-224-ex2",
+    "明日は試験なので、遊んでいるわけにはいきません。": "pt-261-ex1",
+    "この仕事は大事なので、休むわけにはいきません。": "pt-261-ex2",
+    "工事のため、迂回せざるを得ません。": "pt-262-ex1",
+    "中止せざるを得ません。": "pt-262-ex2",
+    "外は雨に違いありません。": "pt-263-ex1",
+    "この店は人気があるに違いありません。": "pt-263-ex2",
+    "そんな高い物、買えないに決まっています。": "pt-264-ex1",
+    "明日は混むに決まっています。": "pt-264-ex2",
+    "象は鼻が長いです。": "pt-301-ex1",
+    "この店はラーメンが美味しいです。": "pt-301-ex2",
+    "机の上に本があります。": "pt-302-ex1",
+    "駅の前にコンビニがあります。": "pt-302-ex2",
+    "公園でお祭りがあります。": "pt-303-ex1",
+    "明日この会場でコンサートがあります。": "pt-303-ex2",
+    "鞄を椅子の上に置きました。": "pt-304-ex1",
+    "傘はドアのそばに置いてください。": "pt-304-ex2",
+    "この温泉は何時から何時までですか。": "pt-401-ex1",
+    "美術館は何時から何時までですか。": "pt-401-ex2",
+    "ホテルには何時までに戻ればいいですか。": "pt-402-ex1",
+    "門限は何時までに戻ればいいですか。": "pt-402-ex2",
+    "空港まで何本ですか。": "pt-403-ex1",
+    "乗り換えて大阪まで何本ですか。": "pt-403-ex2",
+    "この線で何番目の駅ですか。": "pt-404-ex1",
+    "新宿から何番目の駅ですか。": "pt-404-ex2",
+    "予約しておけばよかったです。": "pt-501-ex1",
+    "地図をダウンロードしておけばよかったです。": "pt-501-ex2",
+    "あんなことを言わなければよかったです。": "pt-502-ex1",
+    "あの店で買わなければよかったです。": "pt-502-ex2",
+    "もっと早く来たらよかったです。": "pt-503-ex1",
+    "バスで行ったらよかったです。": "pt-503-ex2",
+    "旅行を楽しみにしています。": "pt-504-ex1",
+    "週末のパーティーを楽しみにしています。": "pt-504-ex2",
+    "お子さんは何歳ですか。": "pt-601-ex1",
+    "彼女は何歳ですか。": "pt-601-ex2",
+    "家族は何人ですか。": "pt-602-ex1",
+    "この会は何人ですか。": "pt-602-ex2",
+    "りんごは何個ですか。": "pt-603-ex1",
+    "箱の中は何個ですか。": "pt-603-ex2",
+    "映画は何時に終わりますか。": "pt-604-ex1",
+    "会議は何時に終わりますか。": "pt-604-ex2",
+    "この店は何時まで開いていますか。": "pt-735-ex1",
+    "美術館は何時まで開いていますか。": "pt-735-ex2",
+    "この店は何曜日が休みですか。": "pt-736-ex1",
+    "病院は何曜日が休みですか。": "pt-736-ex2",
+    "このレストランは子供連れでも大丈夫ですか。": "pt-737-ex1",
+    "この温泉は子供連れでも大丈夫ですか。": "pt-737-ex2",
+    "このカフェはペットと入れますか。": "pt-738-ex1",
+    "この公園はペットと入れますか。": "pt-738-ex2",
+    "確認していただくことは可能ですか。": "pt-868-ex1",
+    "ご参加していただくことは可能ですか。": "pt-868-ex2",
+    "確認していただけますと助かります。": "pt-869-ex1",
+    "ご返信していただけますと助かります。": "pt-869-ex2",
+    "ご確認をお願いできますでしょうか。": "pt-870-ex1",
+    "ご対応をお願いできますでしょうか。": "pt-870-ex2",
+    "お水をいただけますでしょうか。": "pt-871-ex1",
+    "資料をいただけますでしょうか。": "pt-871-ex2"
   };
   function b2AudioFor(text) {
     var k = sampleKey(text);
