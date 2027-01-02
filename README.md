@@ -1,6 +1,6 @@
 # MalPop Japanese v2.7 — web app (jp.malpop.com)
 
-> **B2 20th wave (2027-01-02) — 🎙️ P0 맛보기(SAMPLE) 누락 Wave 4: +1,236 클립 → B2 17,879** (16,643 → 17,879 · 감사 SAMPLE 결손 1,306값 중 패턴 예문 백필 69클립(70값) 후 잔여 1,236값 = 1,236클립 · Anime 31 · Business 15 · Connectors(ex) 10 · Dialects 47 · Humor 23 · Literal 10 · Rizz 15 · Survival_Packs 97 · Vibe 47 · Vocab 942 · ja-JP-NanamiNeural · ETag==MD5 1,236/1,236 · ASR 2,149클립 전수 게이트: 2,052 ≥ 0.80 + 문맥 프롬프트 48 + 카나 읽기 교체 8(空·雲·畳·一昨年·鍼×2·店·並盛) · 잔여 49건 ASR 오청취·숫자 표기 판정(내용 불일치 0) · `app.js?v=20270102p0sample4`)
+> **B2 20th wave (2027-01-02) — 🎙️ P0 맛보기(SAMPLE) 누락 Wave 4: +1,236 클립 → B2 17,879** (16,643 → 17,879 · 감사 SAMPLE 결손 1,306값 중 패턴 예문 백필 69클립(70값) 후 잔여 1,236값 = 1,236클립 · Anime 31 · Business 15 · Connectors(ex) 10 · Dialects 47 · Humor 23 · Literal 10 · Rizz 15 · Survival_Packs 97 · Vibe 47 · Vocab 942 · ja-JP-NanamiNeural · ETag==MD5 1,236/1,236 · ASR 1,236클립 전수: 게이트 ≥0.80 1,175 + 문맥 프롬프트 31 → 1,206(97.6%) · 카나 읽기 교체 8(空·雲·畳·一昨年·鍼×2·店·並盛) · 잔여 30건 ASR 오청취·숫자 표기 판정(내용 불일치 0) · `app.js?v=20270102p0sample4`)
 
 > **B2 19th wave (2027-01-02) — 🎙️ P0 패턴 예문 누락 백필 Wave 2: +69 클립 → B2 16,643** (16,574 → 16,643 · sample-tier 패턴 36개 · `pt-181` 「私は学生ではありません。」 … `pt-871-ex2` 「資料をいただけますでしょうか。」 · ja-JP-NanamiNeural · ETag==MD5 69/69 · ASR 69/69 ≥ 0.80 · `app.js?v=20270102pat366`)
 
