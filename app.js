@@ -24586,6 +24586,8 @@
     // restore settings
     var l = store.get(LS.lang);
     state.lang = (l && LANGS.indexOf(l) !== -1) ? l : 'en';
+    /* 🌐 Wave 1 (2027-01-02) — URL ?lang= → localStorage → navigator.languages auto-detect */
+    if (window.MalPopLangPick) { var lpPick = window.MalPopLangPick.initial(LANGS, l); if (lpPick && LANGS.indexOf(lpPick) !== -1) state.lang = lpPick; }
     var ph = store.get(LS.phon);
     state.phon = ph !== '0';
     var cb = $('#phonToggle');
