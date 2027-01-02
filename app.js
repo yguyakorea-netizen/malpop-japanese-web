@@ -124,9 +124,7 @@
       patEmptySearch: 'No patterns match your search. Try another word.', patEmptyLevel: 'No patterns in this level yet.',
       proNotePatterns: 'PRO patterns ({patP} of {pat}) unlock with MalPop Pro. {patS} SAMPLE patterns are open now.',
       proTitle: 'MalPop Pro', proSub: 'Unlock every PRO word, phrase, pattern, dialect card, anime-vs-real card, vibe set, rizz line, place and J-Food card.',
-      priceMonthly: 'Monthly', priceMonthlySub: 'Cancel anytime', priceYearly: 'Yearly', priceYearlySub: '7-day trial at launch · $4.17/mo', saveBadge: 'SAVE 40%', priceLifetime: 'Launch Lifetime', priceLifetimeSub: 'Launch price · keep forever',
-      perMo: '/mo', perYr: '/yr', once: 'once',
-      proCta: 'Pro opens at Google Play launch', proFine: 'This web preview is open to browse. Pro unlocks with Google Play billing when the app launches.',
+      priceMonthly: 'Monthly', priceMonthlySub: 'Cancel anytime', priceYearly: 'Yearly', priceYearlySub: '7-day trial at launch · $4.17/mo', saveBadge: 'SAVE 40%', perMo: '/mo', perYr: '/yr', proCta: 'Pro opens at Google Play launch', proFine: 'This web preview is open to browse. Pro unlocks with Google Play billing when the app launches.',
       proNoteGeneric: 'PRO items unlock with MalPop Pro at launch. Everything marked SAMPLE is yours to explore now.',
       proNoteSurvival: 'PRO phrases ({survP} of {surv}) unlock with MalPop Pro. {survS} SAMPLE phrases — 14 in every category — are open now.',
       proNoteDialects: 'PRO dialect cards ({dialP} of {dial}) unlock with MalPop Pro. {dialS} SAMPLE cards — 5 per region — are open now.',
@@ -290,9 +288,7 @@
       patEmptySearch: '검색 결과가 없어요. 다른 단어로 찾아보세요.', patEmptyLevel: '이 레벨에는 아직 패턴이 없어요.',
       proNotePatterns: 'PRO 패턴({pat}개 중 {patP}개)은 MalPop Pro로 열려요. SAMPLE {patS}개는 지금 열려 있어요.',
       proTitle: 'MalPop Pro', proSub: '모든 PRO 단어, 문장, 패턴, 방언 카드, 애니 vs 현실 카드, 말투 세트, 리즈 멘트, 명소와 J-푸드 카드를 열어요.',
-      priceMonthly: '월간', priceMonthlySub: '언제든 해지', priceYearly: '연간', priceYearlySub: '출시 시 7일 체험 · 월 $4.17', saveBadge: '40% 할인', priceLifetime: '출시 평생권', priceLifetimeSub: '출시가 · 영구 소장',
-      perMo: '/월', perYr: '/년', once: '1회',
-      proCta: 'Pro는 Google Play 출시와 함께 열려요', proFine: '이 웹 미리보기는 자유롭게 둘러볼 수 있어요. 앱 출시 시 Google Play 결제로 Pro가 열립니다.',
+      priceMonthly: '월간', priceMonthlySub: '언제든 해지', priceYearly: '연간', priceYearlySub: '출시 시 7일 체험 · 월 $4.17', saveBadge: '40% 할인', perMo: '/월', perYr: '/년', proCta: 'Pro는 Google Play 출시와 함께 열려요', proFine: '이 웹 미리보기는 자유롭게 둘러볼 수 있어요. 앱 출시 시 Google Play 결제로 Pro가 열립니다.',
       proNoteGeneric: 'PRO 항목은 출시 시 MalPop Pro로 열려요. SAMPLE 표시된 내용은 지금 바로 볼 수 있어요.',
       proNoteSurvival: 'PRO 문장({surv}개 중 {survP}개)은 MalPop Pro로 열려요. SAMPLE {survS}개(카테고리마다 14개)는 지금 열려 있어요.',
       proNoteDialects: 'PRO 방언 카드({dial}개 중 {dialP}개)는 MalPop Pro로 열려요. SAMPLE {dialS}개(지역마다 5개)는 지금 열려 있어요.',
@@ -456,9 +452,7 @@
       patEmptySearch: 'Ningún patrón coincide con tu búsqueda. Prueba otra palabra.', patEmptyLevel: 'Todavía no hay patrones en este nivel.',
       proNotePatterns: 'Los patrones PRO ({patP} de {pat}) se desbloquean con MalPop Pro. {patS} patrones SAMPLE ya están abiertos.',
       proTitle: 'MalPop Pro', proSub: 'Desbloquea cada palabra, frase, patrón, tarjeta de dialecto, anime-vs-real, trío de vibe, frase de rizz y tarjeta de lugar y J-Food PRO.',
-      priceMonthly: 'Mensual', priceMonthlySub: 'Cancela cuando quieras', priceYearly: 'Anual', priceYearlySub: 'Prueba de 7 días al lanzarse · $4.17/mes', saveBadge: 'AHORRA 40%', priceLifetime: 'Vitalicio de lanzamiento', priceLifetimeSub: 'Precio de lanzamiento · para siempre',
-      perMo: '/mes', perYr: '/año', once: 'único',
-      proCta: 'Pro abre con el lanzamiento en Google Play', proFine: 'Esta vista previa web es libre de explorar. Pro se desbloquea con la facturación de Google Play cuando salga la app.',
+      priceMonthly: 'Mensual', priceMonthlySub: 'Cancela cuando quieras', priceYearly: 'Anual', priceYearlySub: 'Prueba de 7 días al lanzarse · $4.17/mes', saveBadge: 'AHORRA 40%', perMo: '/mes', perYr: '/año', proCta: 'Pro abre con el lanzamiento en Google Play', proFine: 'Esta vista previa web es libre de explorar. Pro se desbloquea con la facturación de Google Play cuando salga la app.',
       proNoteGeneric: 'Los elementos PRO se desbloquean con MalPop Pro al lanzarse. Todo lo marcado como SAMPLE ya es tuyo.',
       proNoteSurvival: 'Las frases PRO ({survP} de {surv}) se desbloquean con MalPop Pro. {survS} frases SAMPLE — 14 por categoría — ya están abiertas.',
       proNoteDialects: 'Las tarjetas de dialecto PRO ({dialP} de {dial}) se desbloquean con MalPop Pro. {dialS} SAMPLE — 5 por región — ya están abiertas.',
@@ -622,9 +616,7 @@
       patEmptySearch: '找不到符合的句型，換個關鍵字試試。', patEmptyLevel: '這個等級還沒有句型。',
       proNotePatterns: 'PRO 句型（{pat} 個中的 {patP} 個）以 MalPop Pro 解鎖。SAMPLE {patS} 個現在就開放。',
       proTitle: 'MalPop Pro', proSub: '解鎖所有 PRO 單字、句子、句型、方言卡、動漫 vs 現實卡、語氣組、撩人金句、景點與日式美食卡。',
-      priceMonthly: '月繳', priceMonthlySub: '隨時可取消', priceYearly: '年繳', priceYearlySub: '上市時 7 天試用 · 每月 $4.17', saveBadge: '省 40%', priceLifetime: '上市終身版', priceLifetimeSub: '上市價 · 永久擁有',
-      perMo: '/月', perYr: '/年', once: '一次',
-      proCta: 'Pro 將隨 Google Play 上市開放', proFine: '這個網頁預覽可自由瀏覽。App 上市後將透過 Google Play 結帳開放 Pro。',
+      priceMonthly: '月繳', priceMonthlySub: '隨時可取消', priceYearly: '年繳', priceYearlySub: '上市時 7 天試用 · 每月 $4.17', saveBadge: '省 40%', perMo: '/月', perYr: '/年', proCta: 'Pro 將隨 Google Play 上市開放', proFine: '這個網頁預覽可自由瀏覽。App 上市後將透過 Google Play 結帳開放 Pro。',
       proNoteGeneric: 'PRO 內容會在上市時以 MalPop Pro 解鎖。標示 SAMPLE 的內容現在就能看。',
       proNoteSurvival: 'PRO 句子（{surv} 句中的 {survP} 句）以 MalPop Pro 解鎖。SAMPLE {survS} 句（每個分類 14 句）現在就開放。',
       proNoteDialects: 'PRO 方言卡（{dial} 張中的 {dialP} 張）以 MalPop Pro 解鎖。SAMPLE {dialS} 張（每個地區 5 張）現在就開放。',
@@ -861,13 +853,8 @@
       priceMonthlySub: 'Hủy bất cứ lúc nào',
       priceYearly: 'Hàng năm',
       priceYearlySub: 'Dùng thử 7 ngày khi ra mắt · $4.17/tháng',
-      saveBadge: 'TIẾT KIỆM 40%',
-      priceLifetime: 'Trọn đời ra mắt',
-      priceLifetimeSub: 'Giá ra mắt · giữ mãi mãi',
-      perMo: '/tháng',
-      perYr: '/năm',
-      once: 'một lần',
-      proCta: 'Pro mở khi ra mắt trên Google Play',
+      saveBadge: 'TIẾT KIỆM 40%', perMo: '/tháng',
+      perYr: '/năm', proCta: 'Pro mở khi ra mắt trên Google Play',
       proFine: 'Bản xem trước web này mở tự do để khám phá. Pro mở khóa bằng thanh toán Google Play khi ứng dụng ra mắt.',
       proNoteGeneric: 'Các mục PRO mở khóa với MalPop Pro khi ra mắt. Mọi thứ gắn nhãn SAMPLE đều có thể khám phá ngay.',
       proNoteSurvival: 'Câu PRO ({survP} trong {surv}) mở khóa với MalPop Pro. {survS} câu SAMPLE — 14 câu mỗi chủ đề — đang mở ngay.',
@@ -1191,13 +1178,8 @@
       priceMonthlySub: 'ยกเลิกได้ทุกเมื่อ',
       priceYearly: 'รายปี',
       priceYearlySub: 'ทดลอง 7 วันเมื่อเปิดตัว · $4.17/เดือน',
-      saveBadge: 'ประหยัด 40%',
-      priceLifetime: 'Lifetime รุ่นเปิดตัว',
-      priceLifetimeSub: 'ราคาเปิดตัว · ใช้ได้ตลอดไป',
-      perMo: '/เดือน',
-      perYr: '/ปี',
-      once: 'ครั้งเดียว',
-      proCta: 'Pro เปิดพร้อมการเปิดตัวบน Google Play',
+      saveBadge: 'ประหยัด 40%', perMo: '/เดือน',
+      perYr: '/ปี', proCta: 'Pro เปิดพร้อมการเปิดตัวบน Google Play',
       proFine: 'เว็บพรีวิวนี้เปิดให้สำรวจได้ตามสบาย Pro จะปลดล็อกผ่านการชำระเงินของ Google Play เมื่อแอปเปิดตัว',
       proNoteGeneric: 'รายการ PRO จะปลดล็อกด้วย MalPop Pro เมื่อเปิดตัว ทุกอย่างที่ติดป้าย SAMPLE สำรวจได้แล้วตอนนี้',
       proNoteSurvival: 'ประโยค PRO ({survP} จาก {surv}) ปลดล็อกด้วย MalPop Pro ตอนนี้เปิดให้ดูประโยค SAMPLE {survS} ประโยค — 14 ประโยคในทุกหมวด',
@@ -1521,13 +1503,8 @@
       priceMonthlySub: 'Résiliez à tout moment',
       priceYearly: 'Annuel',
       priceYearlySub: 'Essai de 7 jours au lancement · 4,17 $/mois',
-      saveBadge: '−40 %',
-      priceLifetime: 'À vie (lancement)',
-      priceLifetimeSub: 'Prix de lancement · à vie',
-      perMo: '/mois',
-      perYr: '/an',
-      once: 'paiement unique',
-      proCta: 'Pro ouvre au lancement sur Google Play',
+      saveBadge: '−40 %', perMo: '/mois',
+      perYr: '/an', proCta: 'Pro ouvre au lancement sur Google Play',
       proFine: 'Cet aperçu web est librement explorable. Pro se débloque avec la facturation Google Play au lancement de l’application.',
       proNoteGeneric: 'Les éléments PRO se débloquent avec MalPop Pro au lancement. Tout ce qui porte la mention SAMPLE est à explorer dès maintenant.',
       proNoteSurvival: 'Les phrases PRO ({survP} sur {surv}) se débloquent avec MalPop Pro. {survS} phrases SAMPLE — 14 par catégorie — sont déjà ouvertes.',
@@ -1851,13 +1828,8 @@
       priceMonthlySub: 'Jederzeit kündbar',
       priceYearly: 'Jährlich',
       priceYearlySub: '7 Tage testen bei Launch · 4,17 $/Monat',
-      saveBadge: '40 % SPAREN',
-      priceLifetime: 'Launch Lifetime',
-      priceLifetimeSub: 'Launch-Preis · für immer',
-      perMo: '/Mon.',
-      perYr: '/Jahr',
-      once: 'einmalig',
-      proCta: 'Pro öffnet zum Google-Play-Launch',
+      saveBadge: '40 % SPAREN', perMo: '/Mon.',
+      perYr: '/Jahr', proCta: 'Pro öffnet zum Google-Play-Launch',
       proFine: 'Diese Web-Vorschau ist frei zugänglich. Pro wird beim App-Launch über Google-Play-Abrechnung freigeschaltet.',
       proNoteGeneric: 'PRO-Elemente werden mit MalPop Pro zum Launch freigeschaltet. Alles mit SAMPLE-Markierung kannst du jetzt erkunden.',
       proNoteSurvival: 'PRO-Sätze ({survP} von {surv}) werden mit MalPop Pro freigeschaltet. {survS} SAMPLE-Sätze — 14 pro Kategorie — sind schon offen.',
@@ -2181,13 +2153,8 @@
       priceMonthlySub: 'Batal kapan saja',
       priceYearly: 'Tahunan',
       priceYearlySub: 'Uji coba 7 hari saat rilis · $4,17/bln',
-      saveBadge: 'HEMAT 40%',
-      priceLifetime: 'Lifetime Peluncuran',
-      priceLifetimeSub: 'Harga peluncuran · simpan selamanya',
-      perMo: '/bln',
-      perYr: '/thn',
-      once: 'sekali bayar',
-      proCta: 'Pro terbuka saat rilis di Google Play',
+      saveBadge: 'HEMAT 40%', perMo: '/bln',
+      perYr: '/thn', proCta: 'Pro terbuka saat rilis di Google Play',
       proFine: 'Pratinjau web ini terbuka bebas dijelajahi. Pro terbuka lewat penagihan Google Play saat aplikasi rilis.',
       proNoteGeneric: 'Item PRO terbuka dengan MalPop Pro saat rilis. Semua yang bertanda SAMPLE bisa dijelajahi sekarang.',
       proNoteSurvival: 'Frasa PRO ({survP} dari {surv}) terbuka dengan MalPop Pro. {survS} frasa SAMPLE — 14 di setiap kategori — sudah terbuka sekarang.',
@@ -2511,13 +2478,8 @@
       priceMonthlySub: 'Cancele quando quiser',
       priceYearly: 'Anual',
       priceYearlySub: 'Teste de 7 dias no lançamento · US$ 4,17/mês',
-      saveBadge: 'ECONOMIZE 40%',
-      priceLifetime: 'Vitalício de lançamento',
-      priceLifetimeSub: 'Preço de lançamento · para sempre',
-      perMo: '/mês',
-      perYr: '/ano',
-      once: 'pagamento único',
-      proCta: 'O Pro abre no lançamento na Google Play',
+      saveBadge: 'ECONOMIZE 40%', perMo: '/mês',
+      perYr: '/ano', proCta: 'O Pro abre no lançamento na Google Play',
       proFine: 'Esta prévia web está aberta para explorar. O Pro desbloqueia com a cobrança do Google Play quando o app for lançado.',
       proNoteGeneric: 'Os itens PRO desbloqueiam com MalPop Pro no lançamento. Tudo marcado como SAMPLE é seu para explorar agora.',
       proNoteSurvival: 'As frases PRO ({survP} de {surv}) desbloqueiam com MalPop Pro. {survS} frases SAMPLE — 14 por categoria — já estão abertas.',
@@ -20972,6 +20934,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     applyStaticI18n();
+    if (window.__mpI18nReveal) window.__mpI18nReveal();
     if (typeof whySyncLang === 'function') whySyncLang();
     updateStreak();
     if (state.quiz.view !== 'levels') { state.quiz.view = 'levels'; state.quiz.level = null; }
@@ -23591,6 +23554,27 @@
       return;
     }
 
+
+    // 🔒 PRO locked card (vocab · survival · patterns · anime · places · j-food · vibe · rizz · parity): its 듣기 1.0x / 느리게 0.8x / 🔊 / 3× loop / 복습 buttons open the Pro sheet — never play speech or show the browser TTS toast
+    var lkCard = tgt.closest('.card.is-locked');
+    if (lkCard && tgt.closest('[data-speak], [data-loop3], [data-srs-add]')) {
+      var lkReason = lkCard.classList.contains('voc-card') ? 'vocab'
+        : lkCard.classList.contains('surv-card') ? 'survival'
+        : lkCard.classList.contains('pat-card') ? 'patterns'
+        : lkCard.classList.contains('an-card') ? 'anime'
+        : lkCard.classList.contains('pl-card') ? 'places'
+        : lkCard.classList.contains('jf-card') ? 'jfood'
+        : lkCard.classList.contains('vb-card') ? 'vibe'
+        : lkCard.classList.contains('rz-card') ? 'rizz'
+        : lkCard.classList.contains('biz-card') ? 'business'
+        : lkCard.classList.contains('hum-card') ? 'humor'
+        : lkCard.classList.contains('lit-card') ? 'literal'
+        : lkCard.classList.contains('glue-card') ? 'connectors'
+        : (lkCard.getAttribute('data-pro') || 'generic');
+      openPro(lkReason);
+      return;
+    }
+
     // 🔁 3x loop buttons (Survival · Pattern · Rizz)
     var lb3 = tgt.closest('[data-loop3]');
     if (lb3) { speakLoop3(lb3.getAttribute('data-loop3'), lb3); return; }
@@ -24606,6 +24590,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     applyStaticI18n();
+    if (window.__mpI18nReveal) window.__mpI18nReveal();
     initWhy();
     updateStreak();
     updateProPill();
